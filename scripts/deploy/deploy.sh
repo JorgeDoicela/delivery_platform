@@ -70,7 +70,10 @@ for svc in backend frontend nginx; do
 
   img="$(docker compose -f "$COMPOSE_FILE" images -q "$svc" 2>/dev/null || true)"
   if [ -n "$img" ]; then
-    tag_name="$(docker inspect --format='{{index .RepoTags 0}}' "$img" 2>/dev/null || true)"
+    tag_name="$(docker inspect --format='{{range .RepoTags}}{{println .}}{{end}}' "$img" 2>/dev/null | grep -E ':latest$' | head -n 1 || true)"
+    if [ -z "$tag_name" ]; then
+      tag_name="$(docker inspect --format='{{index .RepoTags 0}}' "$img" 2>/dev/null || true)"
+    fi
     if [ -n "$tag_name" ] && [ "$tag_name" != "<none>:<none>" ]; then
       base="${tag_name%%:*}"
       docker tag "$tag_name" "${base}:previous" 2>/dev/null || true

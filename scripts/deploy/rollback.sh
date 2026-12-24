@@ -125,5 +125,13 @@ else
   die "El frontend no pudo recuperarse tras el rollback."
 fi
 
+if [ "$TARGET" = "all" ] || [ "$TARGET" = "infra" ]; then
+  if check_container_health "delivery-nginx"; then
+    log "Nginx operativo tras rollback."
+  else
+    die "Nginx no pudo recuperarse tras el rollback."
+  fi
+fi
+
 log "Procedimiento de ROLLBACK finalizado con exito. El sistema se encuentra en su version estable previa."
 exit 0
