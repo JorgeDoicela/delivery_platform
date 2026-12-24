@@ -56,7 +56,7 @@ flowchart TD
   ```
 
 ### 2.3. Backend API .NET 8: `delivery-backend`
-* **Imagen:** `${BACKEND_IMAGE:-${IMAGE_REGISTRY_PREFIX:-ghcr.io/jorgedoicela/delivery-platform}/delivery-backend:latest}`
+* **Imagen:** `${BACKEND_IMAGE:-${IMAGE_REGISTRY_PREFIX:-ghcr.io/jorgedoicela/delivery_platform}/delivery-backend:latest}`
 * **Contenedor:** `delivery-backend`
 * **Puerto:** `${API_BIND_IP:-127.0.0.1}:${API_PORT:-5005}:5005`
 * **Variables de Entorno:**
@@ -89,7 +89,7 @@ flowchart TD
   ```
 
 ### 2.4. Frontend Web Next.js 16: `delivery-frontend`
-* **Imagen:** `${FRONTEND_IMAGE:-${IMAGE_REGISTRY_PREFIX:-ghcr.io/jorgedoicela/delivery-platform}/delivery-frontend:latest}`
+* **Imagen:** `${FRONTEND_IMAGE:-${IMAGE_REGISTRY_PREFIX:-ghcr.io/jorgedoicela/delivery_platform}/delivery-frontend:latest}`
 * **Contenedor:** `delivery-frontend`
 * **Puerto:** `${FRONTEND_BIND_IP:-127.0.0.1}:${PORT:-3005}:3005`
 * **Variables de Entorno:**
@@ -113,7 +113,7 @@ flowchart TD
   ```
 
 ### 2.5. Proxy Perimetral TLS: `delivery-nginx`
-* **Imagen:** `${NGINX_IMAGE:-${IMAGE_REGISTRY_PREFIX:-ghcr.io/jorgedoicela/delivery-platform}/delivery-nginx:latest}`
+* **Imagen:** `${NGINX_IMAGE:-${IMAGE_REGISTRY_PREFIX:-ghcr.io/jorgedoicela/delivery_platform}/delivery-nginx:latest}`
 * **Contenedor:** `delivery-nginx`
 * **Puertos Expuestos:** `80:80` (HTTP) y `443:443` (HTTPS).
 * **Volúmenes:** `./docker/nginx/certs:/etc/nginx/certs`

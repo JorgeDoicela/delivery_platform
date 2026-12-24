@@ -48,7 +48,7 @@ services:
     build:
       context: .
       dockerfile: backend/Dockerfile
-    image: ${BACKEND_IMAGE:-${IMAGE_REGISTRY_PREFIX:-ghcr.io/jorgedoicela/delivery-platform}/delivery-backend:latest}
+    image: ${BACKEND_IMAGE:-${IMAGE_REGISTRY_PREFIX:-ghcr.io/jorgedoicela/delivery_platform}/delivery-backend:latest}
     container_name: delivery-backend
     restart: unless-stopped
     environment:
@@ -107,7 +107,7 @@ services:
         NEXT_PUBLIC_PLATFORM_DOMAIN: ${NEXT_PUBLIC_PLATFORM_DOMAIN:-mesafy.doicela.dev}
         NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${NEXT_PUBLIC_GOOGLE_CLIENT_ID:-}
         NEXT_PUBLIC_ENABLE_WHATSAPP_AUTH: ${NEXT_PUBLIC_ENABLE_WHATSAPP_AUTH:-false}
-    image: ${FRONTEND_IMAGE:-${IMAGE_REGISTRY_PREFIX:-ghcr.io/jorgedoicela/delivery-platform}/delivery-frontend:latest}
+    image: ${FRONTEND_IMAGE:-${IMAGE_REGISTRY_PREFIX:-ghcr.io/jorgedoicela/delivery_platform}/delivery-frontend:latest}
     container_name: delivery-frontend
     restart: unless-stopped
     environment:
@@ -139,7 +139,7 @@ services:
     build:
       context: .
       dockerfile: docker/nginx/Dockerfile
-    image: ${NGINX_IMAGE:-${IMAGE_REGISTRY_PREFIX:-ghcr.io/jorgedoicela/delivery-platform}/delivery-nginx:latest}
+    image: ${NGINX_IMAGE:-${IMAGE_REGISTRY_PREFIX:-ghcr.io/jorgedoicela/delivery_platform}/delivery-nginx:latest}
     container_name: delivery-nginx
     restart: unless-stopped
     environment:

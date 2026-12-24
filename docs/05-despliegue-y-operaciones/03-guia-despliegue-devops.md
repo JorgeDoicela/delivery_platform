@@ -55,7 +55,7 @@ Para habilitar el despliegue automático hacia un nuevo servidor o VPS, configur
 | `SSH_USER` | Usuario del servidor con permisos en Docker y Git. | `deploy` |
 | `SSH_KEY` | Clave privada SSH sin contraseña (formato OpenSSH ed25519 o RSA). | Contenido completo de `~/.ssh/id_ed25519` |
 | `SSH_PORT` | Puerto del demonio SSH en el servidor remoto. | `22` (o puerto personalizado) |
-| `DEPLOY_PATH` | Ruta absoluta de despliegue en el sistema de archivos del servidor. | `/opt/delivery-platform` |
+| `DEPLOY_PATH` | Ruta absoluta de despliegue en el sistema de archivos del servidor. | `/opt/delivery_platform` |
 
 ### 2.2. Secretos y Variables Opcionales
 
@@ -107,18 +107,18 @@ sudo ufw --force enable
 
 ### 3.4. Preparación del Directorio de Despliegue
 ```bash
-sudo mkdir -p /opt/delivery-platform
-sudo chown -R deploy:deploy /opt/delivery-platform
+sudo mkdir -p /opt/delivery_platform
+sudo chown -R deploy:deploy /opt/delivery_platform
 ```
 
 ### 3.5. Archivo de Variables de Entorno (`.env`) en el Nuevo Servidor
-Cree el archivo `/opt/delivery-platform/.env` con permisos restringidos (`chmod 600 .env`):
+Cree el archivo `/opt/delivery_platform/.env` con permisos restringidos (`chmod 600 .env`):
 ```bash
-cd /opt/delivery-platform
+cd /opt/delivery_platform
 cp .env.example .env # o crearlo manualmente si es primera ejecucion
 chmod 600 .env
 ```
-Contenido de `/opt/delivery-platform/.env` adaptado para producción:
+Contenido de `/opt/delivery_platform/.env` adaptado para producción:
 ```ini
 # Puertos y Seguridad de Red
 HTTP_PORT=80
@@ -134,7 +134,7 @@ API_BIND_IP=127.0.0.1
 FRONTEND_BIND_IP=127.0.0.1
 
 # Registro de Contenedores
-IMAGE_REGISTRY_PREFIX=ghcr.io/jorgedoicela/delivery-platform
+IMAGE_REGISTRY_PREFIX=ghcr.io/jorgedoicela/delivery_platform
 
 # Base de Datos PostgreSQL 16 + PostGIS
 POSTGRES_DB=delivery

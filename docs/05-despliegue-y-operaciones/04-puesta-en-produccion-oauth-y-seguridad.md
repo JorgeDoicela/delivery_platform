@@ -64,7 +64,7 @@ En el cliente OAuth 2.0 (*Google Auth Platform -> Clientes -> Mesafy Web Client*
 
 ## 3. Matriz de Variables de Entorno en el Servidor de Produccion (`.env`)
 
-En el servidor de produccion (`/opt/delivery-platform/.env`), las credenciales deben apuntar a los secretos reales y a los dominios bajo HTTPS:
+En el servidor de produccion (`/opt/delivery_platform/.env`), las credenciales deben apuntar a los secretos reales y a los dominios bajo HTTPS:
 
 ```ini
 # ==============================================================================

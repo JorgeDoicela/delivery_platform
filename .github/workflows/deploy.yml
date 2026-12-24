@@ -149,6 +149,9 @@ jobs:
     name: Despliegue en Servidor de Produccion
     needs: [pre-deploy-validation, build-and-push-images]
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
     steps:
       - name: Ejecutar despliegue remoto via SSH
         uses: appleboy/ssh-action@v1.2.0
@@ -176,7 +179,8 @@ jobs:
             echo "[CI/CD] Autenticando Docker con GitHub Container Registry..."
             echo "${{ secrets.GHCR_PAT || secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin || true
 
-            echo "[CI/CD] Actualizando manifiestos y scripts desde origin/main..."
+            echo "[CI/CD] Sincronizando remoto origin y actualizando desde origin/main..."
+            git remote set-url origin "https://github.com/${{ github.repository }}.git"
             git fetch origin main
             git checkout -f main
             git reset --hard origin/main
