@@ -70,10 +70,10 @@ export function PaymentMethodSection({
   return (
     <div className="space-y-4">
       <div>
-        <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-text-strong font-display">
+        <h3 className="text-base font-bold uppercase tracking-wider text-text-strong font-display">
           {showSelector ? "Método de Pago" : "Pago por Transferencia / Deuna"}
         </h3>
-        <p className="text-[11px] text-text-muted">
+        <p className="text-sm text-text-muted">
           {showSelector
             ? `Opciones habilitadas por ${tenant?.name || "el restaurante"}`
             : `Realiza tu transferencia y valida el comprobante con ${tenant?.name || "el restaurante"}`}
@@ -85,17 +85,17 @@ export function PaymentMethodSection({
           <button
             type="button"
             onClick={() => handleSelectPaymentMethod(1)}
-            className={`py-2 px-2.5 sm:px-4 transition-colors flex flex-col items-center justify-center text-center gap-0.5 cursor-pointer border-r border-surface-border ${
+            className={`py-3 px-3 sm:px-4 min-h-[56px] transition-colors flex flex-col items-center justify-center text-center gap-0.5 cursor-pointer border-r border-surface-border ${
               selectedPaymentMethod === 1
                 ? "bg-brand-primary text-white"
                 : "bg-surface-card text-text-strong hover:bg-surface-canvas"
             }`}
           >
-            <span className="flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-bold font-display uppercase tracking-wide">
-              <Banknote className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${selectedPaymentMethod === 1 ? "text-white" : "text-text-muted"}`} />
+            <span className="flex items-center justify-center gap-1.5 text-sm sm:text-base font-bold font-display uppercase tracking-wide">
+              <Banknote className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 ${selectedPaymentMethod === 1 ? "text-white" : "text-text-muted"}`} />
               <span className="truncate">Efectivo</span>
             </span>
-            <span className={`text-[10px] leading-tight ${selectedPaymentMethod === 1 ? "text-white/85" : "text-text-muted"}`}>
+            <span className={`text-xs leading-tight ${selectedPaymentMethod === 1 ? "text-white/85" : "text-text-muted"}`}>
               Al recibir o en caja
             </span>
           </button>
@@ -103,17 +103,17 @@ export function PaymentMethodSection({
           <button
             type="button"
             onClick={() => handleSelectPaymentMethod(2)}
-            className={`py-2 px-2.5 sm:px-4 transition-colors flex flex-col items-center justify-center text-center gap-0.5 cursor-pointer ${
+            className={`py-3 px-3 sm:px-4 min-h-[56px] transition-colors flex flex-col items-center justify-center text-center gap-0.5 cursor-pointer ${
               selectedPaymentMethod === 2
                 ? "bg-brand-primary text-white"
                 : "bg-surface-card text-text-strong hover:bg-surface-canvas"
             }`}
           >
-            <span className="flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-bold font-display uppercase tracking-wide">
-              <ArrowLeftRight className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${selectedPaymentMethod === 2 ? "text-white" : "text-text-muted"}`} />
+            <span className="flex items-center justify-center gap-1.5 text-sm sm:text-base font-bold font-display uppercase tracking-wide">
+              <ArrowLeftRight className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 ${selectedPaymentMethod === 2 ? "text-white" : "text-text-muted"}`} />
               <span className="truncate">Transferencia / Deuna</span>
             </span>
-            <span className={`text-[10px] leading-tight ${selectedPaymentMethod === 2 ? "text-white/85" : "text-text-muted"}`}>
+            <span className={`text-xs leading-tight ${selectedPaymentMethod === 2 ? "text-white/85" : "text-text-muted"}`}>
               Valida tu comprobante
             </span>
           </button>
@@ -122,25 +122,25 @@ export function PaymentMethodSection({
 
       {/* Subsección Informativa: Transferencia Bancaria */}
       {showBankDetails && (
-        <div className="p-3.5 bg-surface-canvas border border-surface-border/80 rounded-xl space-y-2.5 text-xs animate-in fade-in duration-200">
+        <div className="p-4 bg-surface-canvas border border-surface-border/80 rounded-xl space-y-3 text-sm animate-in fade-in duration-200">
           <div className="flex items-center justify-between gap-2">
-            <p className="font-bold uppercase tracking-wide font-display text-text-strong">
+            <p className="font-bold uppercase tracking-wide font-display text-base text-text-strong">
               Datos Bancarios ({tenant?.name}):
             </p>
             {activeAccount?.accountNumber && (
               <button
                 type="button"
                 onClick={() => handleCopyAccount(activeAccount.accountNumber)}
-                className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-primary hover:underline cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-primary hover:underline cursor-pointer shrink-0"
               >
-                {copiedAccount ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                {copiedAccount ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 <span>{copiedAccount ? "Copiado" : "Copiar Cuenta"}</span>
               </button>
             )}
           </div>
 
           {bankAccounts.length > 1 && (
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-2">
               {bankAccounts.map((acc, idx) => {
                 const isSelected = idx === (selectedAccountIndex < bankAccounts.length ? selectedAccountIndex : 0);
                 return (
@@ -151,7 +151,7 @@ export function PaymentMethodSection({
                       setSelectedAccountIndex(idx);
                       setCopiedAccount(false);
                     }}
-                    className={`px-3 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer ${
+                    className={`px-3.5 py-1.5 min-h-[38px] rounded-full text-xs font-bold transition-colors cursor-pointer ${
                       isSelected
                         ? "bg-brand-primary text-white"
                         : "bg-surface-card border border-surface-border text-text-base hover:text-text-strong"
@@ -165,7 +165,7 @@ export function PaymentMethodSection({
           )}
 
           {activeAccount ? (
-            <div className="space-y-1 text-[11px] leading-relaxed text-text-strong">
+            <div className="space-y-1.5 text-sm leading-relaxed text-text-strong">
               {activeAccount.bankName && (
                 <p>
                   <span className="font-semibold text-text-muted">Banco:</span> {activeAccount.bankName}
@@ -190,7 +190,7 @@ export function PaymentMethodSection({
               )}
             </div>
           ) : applicableQrCodes.length === 0 ? (
-            <p className="text-[11px] text-text-muted">
+            <p className="text-sm text-text-muted">
               Solicita los datos bancarios directamente al comercio al confirmar tu pedido.
             </p>
           ) : null}
@@ -201,7 +201,7 @@ export function PaymentMethodSection({
             existingAccountHolder={activeAccount?.accountHolder}
           />
 
-          <p className="text-[10px] text-text-muted pt-1.5 border-t border-surface-border/70">
+          <p className="text-xs text-text-muted pt-2 border-t border-surface-border/70">
             Comparte tu comprobante al repartidor o por WhatsApp al confirmar.
           </p>
         </div>

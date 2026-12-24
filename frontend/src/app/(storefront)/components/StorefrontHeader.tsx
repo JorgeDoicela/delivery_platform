@@ -193,10 +193,10 @@ export function StorefrontHeader() {
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen(true)}
-            className="p-1.5 -ml-1 sm:-ml-2 rounded-full text-text-strong hover:bg-surface-card-hover cursor-pointer shrink-0 transition-colors xl:hidden"
+            className="p-2 -ml-1 sm:-ml-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-text-strong hover:bg-surface-card-hover cursor-pointer shrink-0 transition-colors xl:hidden"
             aria-label="Abrir menú de navegación"
           >
-            <Menu className="w-5 h-5 sm:w-6 sm:h-6" />
+            <Menu className="w-6 h-6" />
           </button>
         }
         brand={{
@@ -207,7 +207,7 @@ export function StorefrontHeader() {
           variant: "primary",
         }}
         navigation={
-          <div className="flex items-center gap-5 lg:gap-6 text-xs sm:text-sm font-display font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-5 lg:gap-7 text-base lg:text-[17px] font-display font-bold uppercase tracking-wider">
             {isCustomerOrGuest && (
               <>
                 <Link

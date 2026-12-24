@@ -38,12 +38,12 @@ export function AppHeaderBrand({
 
   const content = (
     <>
-      <div className="relative w-7 h-7 sm:w-9 sm:h-9 shrink-0 flex items-center justify-center">
+      <div className="relative w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center">
         <Image
           src={logo}
           alt={`Logo ${name}`}
-          width={36}
-          height={36}
+          width={40}
+          height={40}
           priority
           className="w-full h-full object-contain group-hover:scale-105 transition-transform"
         />
@@ -51,12 +51,12 @@ export function AppHeaderBrand({
       <div className="min-w-0 flex flex-col justify-center">
         <span
           data-display-brand
-          className={`font-black text-base sm:text-xl tracking-tight block leading-none uppercase font-display truncate max-w-[130px] xs:max-w-[160px] sm:max-w-none ${brandTextColor}`}
+          className={`font-black text-xl sm:text-2xl tracking-tight block leading-none uppercase font-display truncate max-w-[155px] xs:max-w-[185px] sm:max-w-none ${brandTextColor}`}
         >
           {name}
         </span>
         {(subtitle || tagline) && (
-          <span className="text-[9px] sm:text-[10px] tracking-widest text-text-muted font-bold uppercase mt-0.5 truncate hidden xs:block">
+          <span className="text-xs tracking-wider text-text-muted font-semibold uppercase mt-0.5 truncate hidden xs:block">
             {subtitle || tagline}
           </span>
         )}
@@ -113,7 +113,7 @@ export function AppHeaderNav({
 }: AppHeaderNavProps) {
   return (
     <nav
-      className={`hidden md:flex items-center gap-1.5 sm:gap-4 lg:gap-6 text-xs sm:text-sm font-display uppercase tracking-wider ${className}`}
+      className={`hidden md:flex items-center gap-2 sm:gap-5 lg:gap-7 text-base lg:text-[17px] font-display uppercase tracking-wider ${className}`}
     >
       {children}
     </nav>
@@ -131,7 +131,7 @@ export function AppHeaderActions({
 }: AppHeaderActionsProps) {
   return (
     <div
-      className={`flex items-center gap-1.5 sm:gap-3 text-xs shrink-0 ${className}`}
+      className={`flex items-center gap-2 sm:gap-3 text-sm shrink-0 ${className}`}
     >
       {children}
     </div>
@@ -202,7 +202,7 @@ export function AppHeader({
       className={`sticky top-0 z-40 bg-surface-card border-b border-surface-border shrink-0 transition-all duration-300 ease-in-out will-change-transform ${visibilityClass} ${scrollElevationClass} ${className}`}
     >
       <div
-        className={`${maxWidthClass} px-2.5 sm:px-6 lg:px-8 h-14 sm:h-[70px] flex items-center justify-between gap-2 sm:gap-6 ${innerClassName}`}
+        className={`${maxWidthClass} px-3 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-2 sm:gap-6 ${innerClassName}`}
       >
         {children ? (
           children

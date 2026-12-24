@@ -55,7 +55,7 @@ export function AccountSecuritySection({
         <h2 className="text-lg font-black text-text-strong font-display uppercase tracking-tight">
           Seguridad y Acceso a la Cuenta
         </h2>
-        <p className="text-xs sm:text-[13px] text-text-muted mt-1">
+        <p className="text-sm text-text-muted mt-1">
           {allowCustomBilling
             ? "Actualiza tu clave periódicamente para proteger tu información de pedidos y facturación."
             : "Actualiza tu clave periódicamente para proteger el acceso a tu cuenta y tus pedidos."}
@@ -78,7 +78,7 @@ export function AccountSecuritySection({
         <div className="space-y-1.5">
           <label
             htmlFor="security-current-password"
-            className="block text-[11px] font-bold text-text-base uppercase tracking-wider"
+            className="block text-sm font-bold text-text-base uppercase tracking-wider"
           >
             Contraseña Actual <span className="text-brand-primary">*</span>
           </label>
@@ -87,10 +87,10 @@ export function AccountSecuritySection({
             type="password"
             {...register("currentPassword")}
             placeholder="••••••••"
-            className="w-full h-[46px] px-4 rounded-xl border border-surface-border bg-surface-canvas text-text-strong placeholder:text-text-subtle text-sm font-medium focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:bg-surface-card transition-all"
+            className="w-full min-h-[48px] px-4 rounded-xl border border-surface-border bg-surface-canvas text-text-strong placeholder:text-text-subtle text-base font-medium focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:bg-surface-card transition-all"
           />
           {errors.currentPassword && (
-            <p className="text-xs text-brand-primary font-semibold">
+            <p className="text-sm text-brand-primary font-semibold">
               {errors.currentPassword.message}
             </p>
           )}
@@ -99,7 +99,7 @@ export function AccountSecuritySection({
         <div className="space-y-1.5">
           <label
             htmlFor="security-new-password"
-            className="block text-[11px] font-bold text-text-base uppercase tracking-wider"
+            className="block text-sm font-bold text-text-base uppercase tracking-wider"
           >
             Nueva Contraseña <span className="text-brand-primary">*</span>
           </label>
@@ -108,10 +108,10 @@ export function AccountSecuritySection({
             type="password"
             {...register("newPassword")}
             placeholder="Mínimo 8 caracteres, mayúscula y número"
-            className="w-full h-[46px] px-4 rounded-xl border border-surface-border bg-surface-canvas text-text-strong placeholder:text-text-subtle text-sm font-medium focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:bg-surface-card transition-all"
+            className="w-full min-h-[48px] px-4 rounded-xl border border-surface-border bg-surface-canvas text-text-strong placeholder:text-text-subtle text-base font-medium focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:bg-surface-card transition-all"
           />
           {errors.newPassword && (
-            <p className="text-xs text-brand-primary font-semibold">
+            <p className="text-sm text-brand-primary font-semibold">
               {errors.newPassword.message}
             </p>
           )}
@@ -120,7 +120,7 @@ export function AccountSecuritySection({
         <div className="space-y-1.5">
           <label
             htmlFor="security-confirm-password"
-            className="block text-[11px] font-bold text-text-base uppercase tracking-wider"
+            className="block text-sm font-bold text-text-base uppercase tracking-wider"
           >
             Confirmar Nueva Contraseña <span className="text-brand-primary">*</span>
           </label>
@@ -129,10 +129,10 @@ export function AccountSecuritySection({
             type="password"
             {...register("confirmPassword")}
             placeholder="Repite la nueva contraseña"
-            className="w-full h-[46px] px-4 rounded-xl border border-surface-border bg-surface-canvas text-text-strong placeholder:text-text-subtle text-sm font-medium focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:bg-surface-card transition-all"
+            className="w-full min-h-[48px] px-4 rounded-xl border border-surface-border bg-surface-canvas text-text-strong placeholder:text-text-subtle text-base font-medium focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:bg-surface-card transition-all"
           />
           {errors.confirmPassword && (
-            <p className="text-xs text-brand-primary font-semibold">
+            <p className="text-sm text-brand-primary font-semibold">
               {errors.confirmPassword.message}
             </p>
           )}
@@ -142,7 +142,7 @@ export function AccountSecuritySection({
           <button
             type="submit"
             disabled={isSaving}
-            className="w-full sm:w-auto bg-brand-primary hover:brightness-110 active:scale-95 text-white font-black text-xs uppercase tracking-wider font-display px-8 py-3.5 rounded-full shadow-sm min-h-[44px] inline-flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full sm:w-auto bg-brand-primary hover:brightness-110 active:scale-95 text-white font-black text-base uppercase tracking-wider font-display px-8 py-3.5 rounded-full shadow-sm min-h-[48px] inline-flex items-center justify-center gap-2 cursor-pointer"
           >
             {isSaving ? (
               <>

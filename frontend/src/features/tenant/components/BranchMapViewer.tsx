@@ -129,7 +129,7 @@ export function BranchMapViewer({
         <button
           type="button"
           onClick={handleRecenter}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold font-display uppercase tracking-wider transition-all duration-200 shadow-lg active:scale-95 cursor-pointer backdrop-blur-md ${
+          className={`inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full text-sm font-bold font-display uppercase tracking-wider transition-all duration-200 shadow-lg active:scale-95 cursor-pointer backdrop-blur-md ${
             isCentered
               ? "bg-surface-card/95 text-text-strong border border-surface-border hover:bg-surface-card hover:border-brand-primary"
               : "bg-brand-primary text-white hover:bg-brand-primary-hover ring-2 ring-white/50 animate-bounce-subtle"
@@ -137,7 +137,7 @@ export function BranchMapViewer({
           title="Centrar mapa en la ubicación del local"
           aria-label="Reubicar y centrar el mapa en el restaurante"
         >
-          <LocateFixed className={`w-3.5 h-3.5 ${isCentered ? "text-brand-primary" : "text-white"}`} />
+          <LocateFixed className={`w-4 h-4 ${isCentered ? "text-brand-primary" : "text-white"}`} />
           <span>Centrar Local</span>
         </button>
 
@@ -146,10 +146,10 @@ export function BranchMapViewer({
           href={googleMapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-950/90 hover:bg-neutral-900 text-white text-xs font-bold font-display uppercase tracking-wider transition-all shadow-lg active:scale-95 backdrop-blur-sm cursor-pointer border border-white/10"
+          className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-neutral-950/90 hover:bg-neutral-900 text-white text-sm font-bold font-display uppercase tracking-wider transition-all shadow-lg active:scale-95 backdrop-blur-sm cursor-pointer border border-white/10"
         >
           <span>Abrir en Google Maps</span>
-          <ExternalLink className="w-3.5 h-3.5 text-white/80" />
+          <ExternalLink className="w-4 h-4 text-white/80" />
         </a>
       </div>
     </div>

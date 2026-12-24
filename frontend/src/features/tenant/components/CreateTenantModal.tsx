@@ -95,7 +95,7 @@ export function CreateTenantModal({
   };
 
   const inputClass =
-    "w-full px-3.5 py-2.5 rounded-xl bg-surface-canvas border border-surface-border text-sm text-text-strong focus:outline-none focus:border-brand-primary focus:bg-surface-card transition-colors placeholder:text-text-muted";
+    "w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-canvas border border-surface-border text-sm sm:text-base text-text-strong focus:outline-none focus:border-brand-primary focus:bg-surface-card transition-colors placeholder:text-text-muted";
 
   return (
     <div
@@ -107,7 +107,7 @@ export function CreateTenantModal({
       <div className="w-full max-w-2xl bg-surface-card border border-surface-border rounded-3xl shadow-2xl overflow-hidden my-4 sm:my-8 text-text-strong max-h-[92vh] flex flex-col">
         <div className="px-4 sm:px-8 py-4 sm:py-5 border-b border-surface-border flex items-center justify-between bg-surface-canvas shrink-0">
           <div className="min-w-0 pr-2">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-brand-primary block font-display truncate">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-primary block font-display truncate">
               Aprovisionamiento Multi-Tenant SaaS
             </span>
             <h2
@@ -121,28 +121,28 @@ export function CreateTenantModal({
             type="button"
             onClick={onClose}
             aria-label="Cerrar modal"
-            className="p-2 rounded-full text-text-muted hover:text-text-strong hover:bg-surface-card-hover transition-colors cursor-pointer shrink-0"
+            className="w-11 h-11 rounded-full flex items-center justify-center text-text-muted hover:text-text-strong hover:bg-surface-card-hover transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-4 sm:p-8 space-y-5 sm:space-y-6 flex-1 overflow-y-auto overscroll-contain text-xs">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-8 space-y-5 sm:space-y-6 flex-1 overflow-y-auto overscroll-contain text-sm">
           {formError && (
-            <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-xs text-red-500 font-semibold">
+            <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-sm text-red-500 font-semibold">
               {formError}
             </div>
           )}
 
           {/* 1. Datos Comerciales y Fiscales */}
           <div className="space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-brand-primary font-display">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-brand-primary font-display">
               1. Identidad Comercial y Tributaria
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                   Nombre Comercial *
                 </label>
                 <input
@@ -156,7 +156,7 @@ export function CreateTenantModal({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                   Slug URL (Subdominio / Identificador) *
                 </label>
                 <input
@@ -173,7 +173,7 @@ export function CreateTenantModal({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                   Razón Social (SRI) *
                 </label>
                 <input
@@ -187,7 +187,7 @@ export function CreateTenantModal({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                   RUC / Identificación Tributaria *
                 </label>
                 <input
@@ -201,7 +201,7 @@ export function CreateTenantModal({
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                   Dominio Propio Personalizado (Opcional)
                 </label>
                 <input
@@ -217,13 +217,13 @@ export function CreateTenantModal({
 
           {/* 2. Personalización Visual y Sucursal Matriz */}
           <div className="space-y-4 pt-4 border-t border-surface-border">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-brand-primary font-display">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-brand-primary font-display">
               2. Tema de Marca y Sucursal Matriz
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                   Color Primario (#HEX)
                 </label>
                 <div className="flex items-center gap-2">
@@ -233,19 +233,19 @@ export function CreateTenantModal({
                     onChange={(e) =>
                       setForm({ ...form, brandPrimaryColor: e.target.value, brandPrimaryHoverColor: e.target.value })
                     }
-                    className="w-10 h-10 rounded-lg border border-surface-border cursor-pointer bg-surface-card"
+                    className="w-11 h-11 rounded-lg border border-surface-border cursor-pointer bg-surface-card shrink-0"
                   />
                   <input
                     type="text"
                     value={form.brandPrimaryColor}
                     onChange={(e) => setForm({ ...form, brandPrimaryColor: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-surface-canvas border border-surface-border text-xs font-mono text-text-strong"
+                    className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-surface-canvas border border-surface-border text-sm sm:text-base font-mono text-text-strong"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                   Tarifa Envío Base (USD)
                 </label>
                 <input
@@ -263,7 +263,7 @@ export function CreateTenantModal({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                   Teléfono Comercial
                 </label>
                 <input
@@ -278,7 +278,7 @@ export function CreateTenantModal({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                   Nombre de Sucursal Matriz *
                 </label>
                 <input
@@ -291,7 +291,7 @@ export function CreateTenantModal({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                   Dirección de Sucursal Matriz *
                 </label>
                 <input
@@ -315,7 +315,7 @@ export function CreateTenantModal({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                   URL del Logotipo (Opcional)
                 </label>
                 <input
@@ -323,7 +323,7 @@ export function CreateTenantModal({
                   value={form.logoUrl || ""}
                   onChange={(e) => setForm({ ...form, logoUrl: e.target.value })}
                   placeholder="/images/shared/placeholders/logo-default.png o https://..."
-                  className={`${inputClass} text-xs font-mono`}
+                  className={`${inputClass} font-mono`}
                 />
               </div>
             </div>
@@ -331,13 +331,13 @@ export function CreateTenantModal({
 
           {/* 3. Credenciales del TenantAdmin Inicial */}
           <div className="space-y-4 pt-4 border-t border-surface-border">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-brand-primary font-display">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-brand-primary font-display">
               3. Cuenta Propietaria (TenantAdmin)
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                   Nombre del Administrador *
                 </label>
                 <input
@@ -351,7 +351,7 @@ export function CreateTenantModal({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                   Correo de Acceso *
                 </label>
                 <input
@@ -371,7 +371,7 @@ export function CreateTenantModal({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                   Contraseña Inicial *
                 </label>
                 <input
@@ -390,14 +390,14 @@ export function CreateTenantModal({
             <button
               type="button"
               onClick={onClose}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-full border border-surface-border text-xs font-bold uppercase tracking-wider text-text-muted hover:text-text-strong hover:bg-surface-card-hover transition-colors cursor-pointer min-h-[44px] text-center"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-full border border-surface-border text-sm font-bold uppercase tracking-wider text-text-muted hover:text-text-strong hover:bg-surface-card-hover transition-colors cursor-pointer min-h-[44px] text-center"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={createMutation.isPending}
-              className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover disabled:opacity-50 text-white text-xs font-black uppercase tracking-wider font-display inline-flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md active:scale-95 min-h-[44px]"
+              className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover disabled:opacity-50 text-white text-sm font-black uppercase tracking-wider font-display inline-flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md active:scale-95 min-h-[44px]"
             >
               {createMutation.isPending && <Loader2 className="w-4 h-4 animate-spin" />}
               <span>Aprovisionar Comercio</span>

@@ -61,7 +61,7 @@ export function CartDrawerSummary({
 
   return (
     <div className="pt-2 space-y-4">
-      <div className="space-y-2 text-xs sm:text-sm text-text-muted">
+      <div className="space-y-2 text-sm sm:text-base text-text-muted">
         <div className="flex items-center justify-between">
           <span>Subtotal:</span>
           <span className="font-mono font-bold text-text-strong tabular-nums">
@@ -103,13 +103,13 @@ export function CartDrawerSummary({
           </div>
         )}
 
-        <div className="flex items-center justify-between pt-2.5 border-t border-surface-border text-base font-black text-text-strong font-display uppercase tracking-wide">
+        <div className="flex items-center justify-between pt-2.5 border-t border-surface-border text-lg font-black text-text-strong font-display uppercase tracking-wide">
           <span>
             {isDeliveryOnly || isTakeoutSelectedOrOnly
               ? "Total del pedido:"
               : "Subtotal del pedido:"}
           </span>
-          <span className="font-mono font-black text-xl text-text-strong tabular-nums">
+          <span className="font-mono font-black text-2xl text-text-strong tabular-nums">
             ${displayTotal.toFixed(2)}
           </span>
         </div>
@@ -119,13 +119,13 @@ export function CartDrawerSummary({
         <button
           type="button"
           onClick={handleCheckout}
-          className="w-full h-13 sm:h-14 py-4 px-6 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white flex items-center justify-between font-display font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:shadow-xl transition-all active:scale-[0.98] cursor-pointer"
+          className="w-full h-14 py-4 px-6 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white flex items-center justify-between font-display font-black text-base sm:text-lg uppercase tracking-wider shadow-lg hover:shadow-xl transition-all active:scale-[0.98] cursor-pointer"
         >
           <div className="flex items-center gap-2">
             <span>{isDeliveryOnly || isTakeoutSelectedOrOnly ? "Ir a pagar" : "Continuar"}</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-5 h-5" />
           </div>
-          <span className="font-mono text-base sm:text-lg font-black tabular-nums">
+          <span className="font-mono text-lg sm:text-xl font-black tabular-nums">
             ${displayTotal.toFixed(2)}
           </span>
         </button>

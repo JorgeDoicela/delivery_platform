@@ -57,7 +57,7 @@ export function AccountOrdersSection() {
         <h2 className="text-lg font-black text-text-strong font-display uppercase tracking-tight">
           Historial de Pedidos
         </h2>
-        <p className="text-xs sm:text-[13px] text-text-muted mt-1">
+        <p className="text-sm text-text-muted mt-1">
           Consulta tus órdenes anteriores, revisa su estado y vuelve a pedir en un clic.
         </p>
       </div>
@@ -65,18 +65,18 @@ export function AccountOrdersSection() {
       {isLoadingOrders ? (
         <div className="py-10 text-center space-y-4 animate-pulse">
           <Loader2 className="w-8 h-8 animate-spin mx-auto text-brand-primary" />
-          <p className="text-xs text-text-muted font-bold uppercase tracking-wider">
+          <p className="text-sm text-text-muted font-bold uppercase tracking-wider">
             Cargando historial de pedidos...
           </p>
         </div>
       ) : ordersError ? (
         <div className="py-10 text-center space-y-4">
           <AlertCircle className="w-8 h-8 mx-auto text-brand-primary" />
-          <p className="text-xs text-text-base font-medium">{ordersError}</p>
+          <p className="text-sm text-text-base font-medium">{ordersError}</p>
           <button
             type="button"
             onClick={() => fetchOrders()}
-            className="bg-brand-primary hover:brightness-110 text-white text-xs font-bold uppercase px-6 py-2.5 rounded-full min-h-[44px] cursor-pointer"
+            className="bg-brand-primary hover:brightness-110 text-white text-sm font-bold uppercase px-6 py-2.5 rounded-full min-h-[44px] cursor-pointer"
           >
             Reintentar
           </button>
@@ -85,17 +85,17 @@ export function AccountOrdersSection() {
         <div className="py-10 text-center space-y-4">
           <Package className="w-8 h-8 text-text-subtle mx-auto" />
           <div className="space-y-1">
-            <h3 className="text-sm font-black text-text-strong font-display uppercase tracking-tight">
+            <h3 className="text-base font-black text-text-strong font-display uppercase tracking-tight">
               Aún no tienes pedidos registrados
             </h3>
-            <p className="text-xs text-text-muted max-w-sm mx-auto">
+            <p className="text-sm text-text-muted max-w-sm mx-auto">
               Explora las opciones de nuestra plataforma gastronómica y realiza tu primer pedido en minutos.
             </p>
           </div>
           <div className="pt-2">
             <Link
               href="/"
-              className="inline-flex items-center justify-center bg-brand-primary hover:brightness-110 text-white font-black text-xs uppercase tracking-wider font-display px-8 py-3.5 rounded-full shadow-sm min-h-[44px]"
+              className="inline-flex items-center justify-center bg-brand-primary hover:brightness-110 text-white font-black text-sm uppercase tracking-wider font-display px-8 py-3.5 rounded-full shadow-sm min-h-[44px]"
             >
               Explorar Restaurantes
             </Link>
@@ -128,7 +128,7 @@ export function AccountOrdersSection() {
                     {order.tenantName}
                   </span>
                   <span
-                    className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
+                    className={`text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
                       order.isActive
                         ? "bg-brand-primary text-white"
                         : "bg-surface-canvas border border-surface-border text-text-muted"
@@ -137,13 +137,13 @@ export function AccountOrdersSection() {
                     {order.statusText}
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5 text-xs text-text-muted">
-                  <span className="flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5 text-text-subtle shrink-0" />
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5 text-sm text-text-muted">
+                  <span className="flex items-center gap-1.5">
+                    <Clock className="w-4 h-4 text-text-subtle shrink-0" />
                     <span>{orderDate}</span>
                   </span>
-                  <span className="flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-text-subtle shrink-0" />
+                  <span className="flex items-center gap-1.5">
+                    <MapPin className="w-4 h-4 text-text-subtle shrink-0" />
                     <span>{order.branchName}</span>
                   </span>
                 </div>
@@ -151,7 +151,7 @@ export function AccountOrdersSection() {
 
               {/* Total */}
               <div className="text-left sm:text-right pt-2 sm:pt-0 border-t sm:border-t-0 border-surface-border">
-                <span className="text-[11px] uppercase font-bold text-text-subtle block">
+                <span className="text-xs uppercase font-bold text-text-subtle block">
                   Total Pagado
                 </span>
                 <span className="text-xl font-black text-text-strong font-display">
@@ -162,14 +162,14 @@ export function AccountOrdersSection() {
 
             {/* Lista de productos */}
             <div className="space-y-2">
-              <span className="text-[11px] uppercase font-bold text-text-subtle tracking-wider block">
+              <span className="text-xs uppercase font-bold text-text-subtle tracking-wider block">
                 Detalle de Productos
               </span>
               <div className="divide-y divide-surface-border border border-surface-border rounded-2xl p-3 bg-surface-canvas/50">
                 {order.items.map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center justify-between py-1.5 text-xs gap-3"
+                    className="flex items-center justify-between py-1.5 text-sm gap-3"
                   >
                     <span className="text-text-base break-words">
                       <strong className="font-bold text-text-strong">{item.quantity}x</strong>{" "}
@@ -185,8 +185,8 @@ export function AccountOrdersSection() {
 
             {/* Dirección de entrega */}
             {order.addressStreet && (
-              <div className="text-xs text-text-muted flex items-center gap-1.5 break-words">
-                <MapPin className="w-3.5 h-3.5 text-text-subtle shrink-0" />
+              <div className="text-sm text-text-muted flex items-center gap-1.5 break-words">
+                <MapPin className="w-4 h-4 text-text-subtle shrink-0" />
                 <span>Entregado en: <strong className="text-text-strong">{order.addressStreet}</strong></span>
               </div>
             )}
@@ -195,18 +195,18 @@ export function AccountOrdersSection() {
             <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 pt-2">
               <Link
                 href={`/${order.tenantSlug}/pedidos/${order.orderId}`}
-                className="inline-flex items-center justify-center gap-2 bg-brand-primary hover:brightness-110 active:scale-95 text-white font-black text-xs uppercase tracking-wider font-display px-6 py-2.5 rounded-full transition-all min-h-[44px]"
+                className="inline-flex items-center justify-center gap-2 bg-brand-primary hover:brightness-110 active:scale-95 text-white font-black text-sm uppercase tracking-wider font-display px-6 py-2.5 rounded-full transition-all min-h-[44px]"
               >
                 <span>{order.isActive ? "Rastrear Pedido en Vivo" : "Ver Resumen"}</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <ExternalLink className="w-4 h-4" />
               </Link>
 
               <button
                 type="button"
                 onClick={() => handleReorder(order)}
-                className="inline-flex items-center justify-center gap-2 bg-surface-canvas hover:bg-surface-card border border-surface-border active:scale-95 text-text-strong font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full transition-colors min-h-[44px] cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 bg-surface-canvas hover:bg-surface-card border border-surface-border active:scale-95 text-text-strong font-bold text-sm uppercase tracking-wider px-5 py-2.5 rounded-full transition-colors min-h-[44px] cursor-pointer"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
+                <RotateCcw className="w-4 h-4" />
                 <span>Pedir Nuevamente</span>
               </button>
             </div>

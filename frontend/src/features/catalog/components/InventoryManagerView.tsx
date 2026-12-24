@@ -79,9 +79,9 @@ export function InventoryManagerView() {
         </p>
         <button
           onClick={() => refetch()}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-surface-card hover:bg-surface-card-hover border border-surface-border text-text-strong text-xs rounded-xl font-semibold transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-surface-card hover:bg-surface-card-hover border border-surface-border text-text-strong text-sm rounded-xl font-semibold transition-colors cursor-pointer"
         >
-          <RefreshCw className="h-3.5 w-3.5" />
+          <RefreshCw className="h-4 w-4" />
           Reintentar
         </button>
       </div>
@@ -114,17 +114,17 @@ export function InventoryManagerView() {
               Control de Inventario y Disponibilidad
             </h1>
           </div>
-          <p className="text-xs text-text-muted mt-1 leading-relaxed">
+          <p className="text-sm text-text-muted mt-1 leading-relaxed">
             Conmutador de stock en tiempo real. Los cambios se sincronizan al KDS y al catálogo cliente al instante.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="bg-surface-card border border-surface-border px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-xs">
+          <div className="bg-surface-card border border-surface-border px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-xs">
             <span className="w-2 h-2 rounded-full bg-status-success animate-pulse" />
             <span className="text-text-strong">{activeCount} Disponibles</span>
           </div>
-          <div className="bg-surface-card border border-surface-border px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-xs">
+          <div className="bg-surface-card border border-surface-border px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-xs">
             <span className="w-2 h-2 rounded-full bg-status-danger" />
             <span className="text-text-strong">{inactiveCount} Agotados</span>
           </div>
@@ -134,9 +134,9 @@ export function InventoryManagerView() {
               setEditingProduct(null);
               setIsProductModalOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-black uppercase tracking-wider font-display shadow-md transition-all active:scale-95 cursor-pointer"
+            className="inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black uppercase tracking-wider font-display shadow-md transition-all active:scale-95 cursor-pointer"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="w-4 h-4" />
             <span>Nuevo Producto</span>
           </button>
         </div>
@@ -145,7 +145,7 @@ export function InventoryManagerView() {
       {/* Alerta de Acción */}
       {actionMessage && (
         <div
-          className={`p-3.5 rounded-2xl border text-xs font-semibold flex items-center gap-2 animate-in fade-in ${
+          className={`p-3.5 rounded-2xl border text-sm font-semibold flex items-center gap-2 animate-in fade-in ${
             actionMessage.type === "success"
               ? "bg-status-success/20 border-status-success/40 text-status-success"
               : "bg-status-danger/20 border-status-danger/40 text-status-danger"
@@ -161,14 +161,14 @@ export function InventoryManagerView() {
       )}
 
       {/* Barra de Filtro y Búsqueda */}
-      <div className="flex items-center gap-3 bg-surface-card border border-surface-border rounded-full px-5 py-3 shadow-xs">
+      <div className="flex items-center gap-3 min-h-[48px] bg-surface-card border border-surface-border rounded-full px-5 py-2.5 shadow-xs">
         <Search className="w-4 h-4 text-text-muted shrink-0" />
         <input
           type="text"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           placeholder="Buscar producto por nombre o categoría..."
-          className="bg-transparent text-xs text-text-strong placeholder:text-text-muted flex-1 focus:outline-none"
+          className="bg-transparent text-sm sm:text-base text-text-strong placeholder:text-text-muted flex-1 focus:outline-none"
         />
         {searchTerm && (
           <button
@@ -201,26 +201,26 @@ export function InventoryManagerView() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-bold text-text-strong text-sm leading-snug line-clamp-2">
+                      <h3 className="font-bold text-text-strong text-base leading-snug line-clamp-2">
                         {product.name}
                       </h3>
-                      <span className="font-mono font-bold text-brand-accent text-sm whitespace-nowrap">
+                      <span className="font-mono font-bold text-brand-accent text-base whitespace-nowrap">
                         {formatCurrency(product.basePrice)}
                       </span>
                     </div>
                     <div className="flex items-center gap-2 mt-1">
-                      <span className="bg-surface-canvas text-text-muted font-mono text-[10px] px-2 py-0.5 rounded border border-surface-border truncate">
+                      <span className="bg-surface-canvas text-text-muted font-mono text-xs px-2 py-0.5 rounded border border-surface-border truncate">
                         {product.categoryName}
                       </span>
                       {product.modifierGroups.length > 0 && (
-                        <span className="text-text-muted text-[10px]">
+                        <span className="text-text-muted text-xs">
                           {product.modifierGroups.length} modif.
                         </span>
                       )}
                     </div>
                     <div className="mt-2">
                       <span
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold ${
                           product.isActive
                             ? "bg-status-success/20 text-status-success border border-status-success/40"
                             : "bg-status-danger/20 text-status-danger border border-status-danger/40"
@@ -228,12 +228,12 @@ export function InventoryManagerView() {
                       >
                         {product.isActive ? (
                           <>
-                            <CheckCircle2 className="w-3 h-3" />
+                            <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>En Menú</span>
                           </>
                         ) : (
                           <>
-                            <XCircle className="w-3 h-3" />
+                            <XCircle className="w-3.5 h-3.5" />
                             <span>Agotado</span>
                           </>
                         )}
@@ -242,7 +242,7 @@ export function InventoryManagerView() {
                   </div>
                 </div>
 
-                {/* Acciones móviles con botones de al menos 42px para pulsación táctil ergonómica */}
+                {/* Acciones móviles con botones de al menos 44px para pulsación táctil ergonómica */}
                 <div className="grid grid-cols-2 gap-2 pt-1 border-t border-surface-border/60">
                   <button
                     type="button"
@@ -250,9 +250,9 @@ export function InventoryManagerView() {
                       setEditingProduct(product);
                       setIsProductModalOpen(true);
                     }}
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-surface-canvas hover:bg-surface-card-hover text-text-strong border border-surface-border transition-colors cursor-pointer min-h-[42px]"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-sm font-bold uppercase tracking-wider bg-surface-canvas hover:bg-surface-card-hover text-text-strong border border-surface-border transition-colors cursor-pointer min-h-[44px]"
                   >
-                    <Pencil className="w-3.5 h-3.5 text-brand-accent" />
+                    <Pencil className="w-4 h-4 text-brand-accent" />
                     <span>Editar</span>
                   </button>
 
@@ -260,7 +260,7 @@ export function InventoryManagerView() {
                     type="button"
                     onClick={() => handleToggleStatus(product.id, product.isActive)}
                     disabled={isPending}
-                    className={`inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all active:scale-95 disabled:opacity-50 cursor-pointer min-h-[42px] ${
+                    className={`inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-sm font-bold uppercase tracking-wider transition-all active:scale-95 disabled:opacity-50 cursor-pointer min-h-[44px] ${
                       product.isActive
                         ? "bg-status-danger/15 hover:bg-status-danger/25 text-status-danger border border-status-danger/40"
                         : "bg-status-success/15 hover:bg-status-success/25 text-status-success border border-status-success/40"

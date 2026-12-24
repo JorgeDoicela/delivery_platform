@@ -119,10 +119,10 @@ export function PaymentQrCodesManager({
       {/* Cabecera */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-surface-border pb-4">
         <div className="space-y-1">
-          <h3 className="text-base font-black uppercase tracking-wide text-text-strong font-display">
+          <h3 className="text-lg font-black uppercase tracking-wide text-text-strong font-display">
             Códigos QR de Pago (Deuna / Bancos)
           </h3>
-          <p className="text-xs text-text-muted leading-relaxed">
+          <p className="text-sm text-text-muted leading-relaxed">
             Carga uno o varios códigos QR globales para toda la marca o específicos por sucursal. Si una sucursal tiene QR propio, el checkout lo prioriza automáticamente.
           </p>
         </div>
@@ -130,7 +130,7 @@ export function PaymentQrCodesManager({
         <button
           type="button"
           onClick={handleOpenCreate}
-          className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-display font-black text-xs uppercase tracking-wider shadow-sm transition-all cursor-pointer shrink-0"
+          className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-display font-black text-sm uppercase tracking-wider shadow-sm transition-all cursor-pointer shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Agregar QR</span>
@@ -143,7 +143,7 @@ export function PaymentQrCodesManager({
           <button
             type="button"
             onClick={() => setScopeFilter("all")}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer shrink-0 ${
+            className={`min-h-[44px] px-4 py-2 rounded-full text-sm font-bold transition-colors cursor-pointer shrink-0 ${
               scopeFilter === "all"
                 ? "bg-brand-primary text-white"
                 : "bg-surface-canvas border border-surface-border text-text-muted hover:text-text-strong"
@@ -154,7 +154,7 @@ export function PaymentQrCodesManager({
           <button
             type="button"
             onClick={() => setScopeFilter("global")}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer shrink-0 ${
+            className={`min-h-[44px] px-4 py-2 rounded-full text-sm font-bold transition-colors cursor-pointer shrink-0 ${
               scopeFilter === "global"
                 ? "bg-brand-primary text-white"
                 : "bg-surface-canvas border border-surface-border text-text-muted hover:text-text-strong"
@@ -169,7 +169,7 @@ export function PaymentQrCodesManager({
                 key={branch.id}
                 type="button"
                 onClick={() => setScopeFilter(branch.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer shrink-0 ${
+                className={`min-h-[44px] px-4 py-2 rounded-full text-sm font-bold transition-colors cursor-pointer shrink-0 ${
                   scopeFilter === branch.id
                     ? "bg-brand-primary text-white"
                     : "bg-surface-canvas border border-surface-border text-text-muted hover:text-text-strong"
@@ -186,7 +186,7 @@ export function PaymentQrCodesManager({
       {actionError && (
         <div
           role="alert"
-          className="p-3.5 rounded-2xl bg-surface-canvas border border-surface-border text-xs text-text-strong flex items-center gap-2.5"
+          className="p-3.5 rounded-2xl bg-surface-canvas border border-surface-border text-sm text-text-strong flex items-center gap-2.5"
         >
           <AlertCircle className="w-4 h-4 text-brand-primary shrink-0" />
           <span className="font-medium">{actionError}</span>
@@ -205,13 +205,13 @@ export function PaymentQrCodesManager({
         </div>
       ) : isError ? (
         <div className="p-6 rounded-2xl bg-surface-canvas border border-surface-border text-center space-y-3">
-          <p className="text-xs font-semibold text-text-strong">
+          <p className="text-sm font-semibold text-text-strong">
             No se pudieron cargar los códigos QR configurados.
           </p>
           <button
             type="button"
             onClick={() => refetch()}
-            className="px-4 py-2 rounded-full bg-surface-card border border-surface-border text-xs font-bold text-text-strong hover:bg-surface-card-hover cursor-pointer"
+            className="min-h-[44px] px-5 py-2.5 rounded-full bg-surface-card border border-surface-border text-sm font-bold text-text-strong hover:bg-surface-card-hover cursor-pointer"
           >
             Reintentar
           </button>
@@ -219,10 +219,10 @@ export function PaymentQrCodesManager({
       ) : filteredQrs.length === 0 ? (
         <div className="p-8 rounded-2xl bg-surface-canvas border border-dashed border-surface-border text-center space-y-2.5">
           <QrCode className="w-8 h-8 text-text-muted mx-auto" />
-          <p className="text-sm font-bold text-text-strong">
+          <p className="text-base font-bold text-text-strong">
             No hay códigos QR registrados en esta vista
           </p>
-          <p className="text-xs text-text-muted max-w-md mx-auto">
+          <p className="text-sm text-text-muted max-w-md mx-auto">
             Agrega tu QR de Deuna o transferencia bancaria para que tus clientes puedan escanearlo o descargarlo directo desde el checkout.
           </p>
         </div>
@@ -249,11 +249,11 @@ export function PaymentQrCodesManager({
 
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-brand-primary truncate">
+                      <span className="text-xs font-bold uppercase tracking-wider text-brand-primary truncate">
                         {qr.provider}
                       </span>
                       <span
-                        className={`text-[10px] font-bold uppercase tracking-wider shrink-0 ${
+                        className={`text-xs font-bold uppercase tracking-wider shrink-0 ${
                           qr.isActive ? "text-status-success" : "text-text-muted"
                         }`}
                       >
@@ -261,26 +261,26 @@ export function PaymentQrCodesManager({
                       </span>
                     </div>
 
-                    <h4 className="text-sm font-bold text-text-strong leading-tight truncate">
+                    <h4 className="text-base font-bold text-text-strong leading-tight truncate">
                       {qr.label}
                     </h4>
 
-                    <p className="text-[11px] text-text-muted flex items-center gap-1 truncate">
+                    <p className="text-sm text-text-muted flex items-center gap-1.5 truncate">
                       {qr.branchId ? (
                         <>
-                          <Building2 className="w-3 h-3 shrink-0" />
+                          <Building2 className="w-4 h-4 shrink-0" />
                           <span className="truncate">{qr.branchName || `Sucursal #${qr.branchId}`}</span>
                         </>
                       ) : (
                         <>
-                          <Globe className="w-3 h-3 shrink-0" />
+                          <Globe className="w-4 h-4 shrink-0" />
                           <span>Todas las sucursales</span>
                         </>
                       )}
                     </p>
 
                     {qr.accountHolder && (
-                      <p className="text-[11px] text-text-muted truncate">
+                      <p className="text-sm text-text-muted truncate">
                         Titular: {qr.accountHolder}
                       </p>
                     )}
@@ -291,7 +291,7 @@ export function PaymentQrCodesManager({
                 <div className="pt-3 border-t border-surface-border flex items-center justify-between gap-2">
                   {isDeletingThis ? (
                     <div className="flex items-center justify-between w-full gap-2">
-                      <span className="text-[11px] font-semibold text-text-strong">
+                      <span className="text-sm font-semibold text-text-strong">
                         ¿Eliminar este QR?
                       </span>
                       <div className="flex items-center gap-1.5">
@@ -299,7 +299,7 @@ export function PaymentQrCodesManager({
                           type="button"
                           onClick={() => setConfirmDeleteId(null)}
                           disabled={deleteMutation.isPending}
-                          className="px-3 py-1.5 rounded-full bg-surface-card border border-surface-border text-[11px] font-bold text-text-strong cursor-pointer"
+                          className="min-h-[44px] px-4 py-2 rounded-full bg-surface-card border border-surface-border text-sm font-bold text-text-strong cursor-pointer"
                         >
                           No
                         </button>
@@ -307,7 +307,7 @@ export function PaymentQrCodesManager({
                           type="button"
                           onClick={() => handleDelete(qr.id)}
                           disabled={deleteMutation.isPending}
-                          className="px-3 py-1.5 rounded-full bg-brand-primary text-white text-[11px] font-bold cursor-pointer disabled:opacity-50"
+                          className="min-h-[44px] px-4 py-2 rounded-full bg-brand-primary text-white text-sm font-bold cursor-pointer disabled:opacity-50"
                         >
                           Sí, eliminar
                         </button>
@@ -319,9 +319,9 @@ export function PaymentQrCodesManager({
                         type="button"
                         onClick={() => handleToggleActive(qr)}
                         disabled={updateMutation.isPending}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-card hover:bg-surface-card-hover border border-surface-border text-[11px] font-semibold text-text-strong transition-colors cursor-pointer disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-surface-card hover:bg-surface-card-hover border border-surface-border text-sm font-semibold text-text-strong transition-colors cursor-pointer disabled:opacity-50"
                       >
-                        <Power className="w-3.5 h-3.5 text-text-muted" />
+                        <Power className="w-4 h-4 text-text-muted" />
                         <span>{qr.isActive ? "Pausar" : "Activar"}</span>
                       </button>
 
@@ -330,17 +330,17 @@ export function PaymentQrCodesManager({
                           type="button"
                           onClick={() => handleOpenEdit(qr)}
                           aria-label={`Editar ${qr.label}`}
-                          className="w-9 h-9 rounded-full bg-surface-card hover:bg-surface-card-hover border border-surface-border flex items-center justify-center text-text-strong transition-colors cursor-pointer"
+                          className="w-11 h-11 rounded-full bg-surface-card hover:bg-surface-card-hover border border-surface-border flex items-center justify-center text-text-strong transition-colors cursor-pointer"
                         >
-                          <Pencil className="w-3.5 h-3.5" />
+                          <Pencil className="w-4 h-4" />
                         </button>
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(qr.id)}
                           aria-label={`Eliminar ${qr.label}`}
-                          className="w-9 h-9 rounded-full bg-surface-card hover:bg-surface-card-hover border border-surface-border flex items-center justify-center text-text-muted hover:text-brand-primary transition-colors cursor-pointer"
+                          className="w-11 h-11 rounded-full bg-surface-card hover:bg-surface-card-hover border border-surface-border flex items-center justify-center text-text-muted hover:text-brand-primary transition-colors cursor-pointer"
                         >
-                          <Trash2 className="w-3.5 h-3.5" />
+                          <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
                     </>

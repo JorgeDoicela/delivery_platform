@@ -147,7 +147,7 @@ export function ProductFormModal({
   };
 
   const inputClass =
-    "w-full px-3.5 py-2.5 rounded-xl bg-surface-canvas border border-surface-border text-sm text-text-strong focus:outline-none focus:border-brand-primary focus:bg-surface-card transition-colors placeholder:text-text-muted";
+    "w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-canvas border border-surface-border text-sm sm:text-base text-text-strong focus:outline-none focus:border-brand-primary focus:bg-surface-card transition-colors placeholder:text-text-muted";
 
   return (
     <div
@@ -159,7 +159,7 @@ export function ProductFormModal({
       <div className="w-full max-w-xl bg-surface-card border border-surface-border rounded-3xl shadow-2xl overflow-hidden my-4 sm:my-8 text-text-strong max-h-[92vh] flex flex-col">
         <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-surface-border flex items-center justify-between bg-surface-canvas shrink-0">
           <div className="min-w-0 pr-2">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-brand-primary block font-display truncate">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-primary block font-display truncate">
               Catálogo Multi-Tenant • Imagen y Ficha de Producto
             </span>
             <h2
@@ -173,22 +173,22 @@ export function ProductFormModal({
             type="button"
             onClick={onClose}
             aria-label="Cerrar modal"
-            className="p-2 rounded-full text-text-muted hover:text-text-strong hover:bg-surface-card-hover transition-colors cursor-pointer shrink-0"
+            className="h-11 w-11 rounded-full flex items-center justify-center text-text-muted hover:text-text-strong hover:bg-surface-card-hover transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 text-xs overflow-y-auto flex-1 overscroll-contain">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 text-sm overflow-y-auto flex-1 overscroll-contain">
           {errorMsg && (
-            <div className="p-3.5 rounded-2xl bg-status-danger/20 border border-status-danger/40 text-status-danger font-semibold">
+            <div className="p-3.5 rounded-2xl bg-status-danger/20 border border-status-danger/40 text-status-danger text-sm font-semibold">
               {errorMsg}
             </div>
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div className="sm:col-span-2">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+              <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1.5">
                 Nombre del Plato o Combo *
               </label>
               <input
@@ -202,7 +202,7 @@ export function ProductFormModal({
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+              <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1.5">
                 Categoría del Menú *
               </label>
               <input
@@ -222,7 +222,7 @@ export function ProductFormModal({
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+              <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1.5">
                 Precio Base (USD) *
               </label>
               <input
@@ -239,7 +239,7 @@ export function ProductFormModal({
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+              <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1.5">
                 Descripción Gastronómica *
               </label>
               <textarea
@@ -257,14 +257,14 @@ export function ProductFormModal({
 
           {/* Sección de Fotografía Personalizada del Producto */}
           <div className="pt-3 border-t border-surface-border space-y-3">
-            <div className="flex items-center gap-2 text-brand-primary font-bold uppercase tracking-wider text-[11px]">
+            <div className="flex items-center gap-2 text-brand-primary font-bold uppercase tracking-wider text-sm">
               <ImageIcon className="w-4 h-4" />
               <span>Fotografía del Producto (Propia por Establecimiento)</span>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1.5">
                   Subir Foto desde tu Equipo (Multi-Tenant Aislado)
                 </label>
                 <input
@@ -278,18 +278,18 @@ export function ProductFormModal({
                   type="button"
                   disabled={isUploading}
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-4 py-2 rounded-xl bg-surface-canvas hover:bg-surface-card-hover text-text-strong text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 border border-surface-border transition-colors cursor-pointer disabled:opacity-50"
+                  className="min-h-[44px] px-4 py-2.5 rounded-xl bg-surface-canvas hover:bg-surface-card-hover text-text-strong text-sm font-bold uppercase tracking-wider inline-flex items-center gap-2 border border-surface-border transition-colors cursor-pointer disabled:opacity-50"
                 >
                   {isUploading ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    <Loader2 className="w-4 h-4 animate-spin" />
                   ) : (
-                    <Upload className="w-3.5 h-3.5 text-brand-primary" />
+                    <Upload className="w-4 h-4 text-brand-primary" />
                   )}
                   <span>{isUploading ? "Subiendo imagen..." : "Seleccionar Archivo Local"}</span>
                 </button>
               </div>
 
-              <div className="text-[11px] text-text-muted sm:text-right">
+              <div className="text-xs text-text-muted sm:text-right">
                 <span>Destino aislado: </span>
                 <code className="text-brand-primary font-mono">/tenants/{currentTenantSlug}/menu/</code>
               </div>
@@ -310,7 +310,7 @@ export function ProductFormModal({
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+              <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1.5">
                 URL o Ruta de la Imagen (https://... o /images/...) *
               </label>
               <div className="flex items-center gap-3">
@@ -330,21 +330,21 @@ export function ProductFormModal({
                     setForm({ ...form, imageUrl: e.target.value })
                   }
                   placeholder="https://images.unsplash.com/... o /images/tenants/uploads/mi-plato.webp"
-                  className={`${inputClass} font-mono text-xs`}
+                  className={`${inputClass} font-mono`}
                 />
               </div>
             </div>
           </div>
 
           <div className="pt-3 border-t border-surface-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <label className="flex items-center gap-2 text-text-strong cursor-pointer text-xs">
+            <label className="flex items-center gap-2.5 text-text-strong cursor-pointer text-sm">
               <input
                 type="checkbox"
                 checked={form.isActive}
                 onChange={(e) =>
                   setForm({ ...form, isActive: e.target.checked })
                 }
-                className="w-4 h-4 rounded border-surface-border text-brand-primary focus:ring-brand-primary"
+                className="w-5 h-5 rounded border-surface-border text-brand-primary focus:ring-brand-primary"
               />
               <span>Disponible inmediatamente en el menú</span>
             </label>
@@ -353,16 +353,16 @@ export function ProductFormModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 sm:flex-initial px-4 py-2.5 rounded-full border border-surface-border text-text-muted hover:text-text-strong font-bold uppercase tracking-wider transition-colors cursor-pointer min-h-[42px] text-center"
+                className="flex-1 sm:flex-initial px-5 py-2.5 rounded-full border border-surface-border text-text-muted hover:text-text-strong text-sm font-bold uppercase tracking-wider transition-colors cursor-pointer min-h-[44px] text-center"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex-1 sm:flex-initial px-5 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-black uppercase tracking-wider font-display inline-flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer shadow-md active:scale-95 min-h-[42px]"
+                className="flex-1 sm:flex-initial px-5 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black uppercase tracking-wider font-display inline-flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer shadow-md active:scale-95 min-h-[44px]"
               >
-                {isSubmitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                 <span>{isEditing ? "Guardar" : "Crear Producto"}</span>
               </button>
             </div>

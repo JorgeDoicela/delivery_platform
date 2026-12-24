@@ -49,20 +49,20 @@ export function PopularProductsSection({
         <div className="w-12 h-12 rounded-2xl bg-surface-canvas border border-surface-border flex items-center justify-center text-brand-primary mx-auto">
           <AlertTriangle className="w-6 h-6" />
         </div>
-        <div className="space-y-1">
-          <h3 className="font-bold text-text-strong text-base font-display uppercase tracking-wide">
+        <div className="space-y-1.5">
+          <h3 className="font-bold text-text-strong text-lg font-display uppercase tracking-wide">
             No se pudieron cargar los platos destacados
           </h3>
-          <p className="text-xs text-text-muted max-w-md mx-auto leading-relaxed">
+          <p className="text-sm text-text-muted max-w-md mx-auto leading-relaxed">
             Verifica la conexión con el servidor gastronómico.
           </p>
         </div>
         <button
           type="button"
           onClick={() => refetch()}
-          className="inline-flex items-center gap-2 bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-full transition-all active:scale-95 shadow-sm cursor-pointer font-display"
+          className="inline-flex items-center gap-2 bg-neutral-900 hover:bg-neutral-800 text-white text-sm font-bold uppercase tracking-wider px-6 py-3 min-h-[46px] rounded-full transition-all active:scale-95 shadow-sm cursor-pointer font-display"
         >
-          <RefreshCw className="w-3.5 h-3.5" />
+          <RefreshCw className="w-4 h-4" />
           <span>Reintentar</span>
         </button>
       </div>
@@ -78,7 +78,7 @@ export function PopularProductsSection({
           className="group inline-flex items-center gap-1.5 sm:gap-2.5 text-brand-primary hover:text-brand-primary-hover transition-colors"
           aria-label="Ver todos los platos en el menú completo"
         >
-          <h2 className="text-xl sm:text-4xl font-black uppercase tracking-wide font-display">
+          <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide font-display">
             Platos Más Populares
           </h2>
           <ArrowRight className="w-5 h-5 sm:w-8 sm:h-8 stroke-[2.5] transition-transform group-hover:translate-x-1 shrink-0" />
@@ -100,10 +100,10 @@ export function PopularProductsSection({
       <div className="flex justify-center pt-2 sm:pt-4">
         <Link
           href={menuUrl}
-          className="inline-flex items-center gap-2 bg-surface-card hover:bg-surface-card-hover border border-surface-border text-text-strong hover:text-brand-primary text-xs sm:text-sm font-bold uppercase tracking-wider px-6 py-2.5 sm:px-8 sm:py-3.5 rounded-full transition-all duration-200 group shadow-xs hover:shadow-md hover:scale-105 active:scale-95 font-display"
+          className="inline-flex items-center gap-2 bg-surface-card hover:bg-surface-card-hover border border-surface-border text-text-strong hover:text-brand-primary text-base sm:text-lg font-bold uppercase tracking-wider px-7 py-3 sm:px-9 sm:py-3.5 min-h-[48px] rounded-full transition-all duration-200 group shadow-xs hover:shadow-md hover:scale-105 active:scale-95 font-display"
         >
           <span>Ver Menú Completo</span>
-          <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-1" />
+          <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:translate-x-1" />
         </Link>
       </div>
     </div>

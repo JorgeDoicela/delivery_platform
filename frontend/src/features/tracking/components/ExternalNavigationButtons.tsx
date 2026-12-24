@@ -34,7 +34,7 @@ export function ExternalNavigationButtons({ links }: ExternalNavigationButtonsPr
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 min-h-[44px] bg-surface-canvas hover:bg-surface-card-hover text-text-strong font-bold uppercase tracking-wider py-3 px-4 rounded-full text-xs transition-colors border border-surface-border active:scale-95"
+            className="flex items-center justify-center gap-2 min-h-[48px] bg-surface-canvas hover:bg-surface-card-hover text-text-strong font-bold uppercase tracking-wider py-3 px-4 rounded-full text-sm transition-colors border border-surface-border active:scale-95"
           >
             <Icon className={`w-4 h-4 shrink-0 ${iconClass}`} />
             <span>{label}</span>
@@ -44,7 +44,7 @@ export function ExternalNavigationButtons({ links }: ExternalNavigationButtonsPr
             key={key}
             type="button"
             disabled
-            className="flex items-center justify-center gap-2 min-h-[44px] bg-surface-canvas text-text-muted font-bold uppercase tracking-wider py-3 px-4 rounded-full text-xs border border-surface-border opacity-50 cursor-not-allowed"
+            className="flex items-center justify-center gap-2 min-h-[48px] bg-surface-canvas text-text-muted font-bold uppercase tracking-wider py-3 px-4 rounded-full text-sm border border-surface-border opacity-50 cursor-not-allowed"
           >
             <Icon className="w-4 h-4 shrink-0" />
             <span>{label}</span>

@@ -106,8 +106,8 @@ describe("Select Component", () => {
       <Select options={MOCK_OPTIONS} size="lg" />
     );
 
-    expect(htmlSm).toContain("min-h-[36px]");
-    expect(htmlLg).toContain("min-h-[50px]");
+    expect(htmlSm).toContain("min-h-[40px]");
+    expect(htmlLg).toContain("min-h-[52px]");
   });
 
   it("debe permitir pasar clases personalizadas en triggerClassName y className", () => {

@@ -19,11 +19,11 @@ export function CartEmptyState({ tenantSlug }: CartEmptyStateProps) {
         <ShoppingBag className="w-12 h-12 stroke-[1.5]" />
       </div>
 
-      <div className="space-y-1 max-w-xs">
-        <h3 className="font-display font-black text-xl uppercase tracking-wide text-text-strong">
+      <div className="space-y-1.5 max-w-xs">
+        <h3 className="font-display font-black text-2xl uppercase tracking-wide text-text-strong">
           Tu carrito está vacío
         </h3>
-        <p className="text-xs text-text-muted leading-relaxed">
+        <p className="text-sm text-text-muted leading-relaxed">
           Agrega tus especialidades, combos y guarniciones favoritas para iniciar tu pedido.
         </p>
       </div>
@@ -31,10 +31,10 @@ export function CartEmptyState({ tenantSlug }: CartEmptyStateProps) {
       <Link
         href={catalogHref}
         onClick={closeCart}
-        className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-black font-display uppercase tracking-wider transition-all active:scale-95 shadow-md"
+        className="inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-base font-black font-display uppercase tracking-wider transition-all active:scale-95 shadow-md"
       >
         <span>Explorar Menú</span>
-        <ArrowRight className="w-4 h-4" />
+        <ArrowRight className="w-5 h-5" />
       </Link>
     </div>
   );

@@ -98,7 +98,7 @@ export function AccountProfileSection({
                 <h2 className="text-lg font-black text-text-strong font-display uppercase tracking-tight">
                     {showBillingFields ? "Datos Personales y de Facturación" : "Datos Personales"}
                 </h2>
-                <p className="text-xs sm:text-[13px] text-text-muted mt-1">
+                <p className="text-sm text-text-muted mt-1">
                     {isStaffOrAdmin
                         ? "Actualiza tu nombre y teléfono de contacto asociados a tu cuenta operativa."
                         : showBillingFields
@@ -125,7 +125,7 @@ export function AccountProfileSection({
                     <div className="space-y-1.5">
                         <label
                             htmlFor="profile-full-name"
-                            className="block text-[11px] font-bold text-text-base uppercase tracking-wider"
+                            className="block text-sm font-bold text-text-base uppercase tracking-wider"
                         >
                             Nombre Completo <span className="text-brand-primary">*</span>
                         </label>
@@ -134,10 +134,10 @@ export function AccountProfileSection({
                             type="text"
                             {...register("fullName")}
                             placeholder="Ej: Carlos Mendoza"
-                            className="w-full h-[46px] px-4 rounded-xl border border-surface-border bg-surface-canvas text-text-strong placeholder:text-text-subtle focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:bg-surface-card text-sm font-medium transition-all"
+                            className="w-full min-h-[48px] px-4 rounded-xl border border-surface-border bg-surface-canvas text-text-strong placeholder:text-text-subtle focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:bg-surface-card text-base font-medium transition-all"
                         />
                         {errors.fullName && (
-                            <p className="text-xs text-brand-primary font-semibold">
+                            <p className="text-sm text-brand-primary font-semibold">
                                 {errors.fullName.message}
                             </p>
                         )}
@@ -181,7 +181,7 @@ export function AccountProfileSection({
                             <div className="space-y-1.5">
                                 <label
                                     htmlFor="profile-id-number"
-                                    className="block text-[11px] font-bold text-text-base uppercase tracking-wider"
+                                    className="block text-sm font-bold text-text-base uppercase tracking-wider"
                                 >
                                     Número de Identificación
                                 </label>
@@ -190,10 +190,10 @@ export function AccountProfileSection({
                                     type="text"
                                     {...register("identificationNumber")}
                                     placeholder="Ej: 1712345678"
-                                    className="w-full h-[46px] px-4 rounded-xl border border-surface-border bg-surface-canvas text-text-strong placeholder:text-text-subtle focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:bg-surface-card text-sm font-medium transition-all"
+                                    className="w-full min-h-[48px] px-4 rounded-xl border border-surface-border bg-surface-canvas text-text-strong placeholder:text-text-subtle focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:bg-surface-card text-base font-medium transition-all"
                                 />
                                 {errors.identificationNumber && (
-                                    <p className="text-xs text-brand-primary font-semibold">
+                                    <p className="text-sm text-brand-primary font-semibold">
                                         {errors.identificationNumber.message}
                                     </p>
                                 )}
@@ -206,7 +206,7 @@ export function AccountProfileSection({
                 <div className="space-y-1.5">
                     <label
                         htmlFor="profile-email-readonly"
-                        className="block text-[11px] font-bold text-text-muted uppercase tracking-wider"
+                        className="block text-sm font-bold text-text-muted uppercase tracking-wider"
                     >
                         {profile?.email?.toLowerCase().endsWith("@mesafy.local")
                             ? "Método de Acceso"
@@ -221,10 +221,10 @@ export function AccountProfileSection({
                                 : profile?.email || ""
                         }
                         disabled
-                        className="w-full h-[46px] px-4 rounded-xl border border-surface-border bg-surface-canvas/60 text-text-muted text-sm font-medium cursor-not-allowed"
+                        className="w-full min-h-[48px] px-4 rounded-xl border border-surface-border bg-surface-canvas/60 text-text-muted text-base font-medium cursor-not-allowed"
                     />
                     {profile?.email?.toLowerCase().endsWith("@mesafy.local") && (
-                        <p className="text-[11px] text-text-subtle">
+                        <p className="text-xs text-text-subtle">
                             Tu cuenta está vinculada directamente a tu número celular de WhatsApp.
                         </p>
                     )}
@@ -234,7 +234,7 @@ export function AccountProfileSection({
                     <button
                         type="submit"
                         disabled={isSaving}
-                        className="w-full sm:w-auto bg-brand-primary hover:bg-brand-primary-hover active:scale-95 disabled:opacity-50 text-white font-black text-xs uppercase tracking-wider font-display px-8 py-3.5 rounded-full shadow-sm transition-all flex items-center justify-center gap-2 min-h-[44px] cursor-pointer"
+                        className="w-full sm:w-auto bg-brand-primary hover:bg-brand-primary-hover active:scale-95 disabled:opacity-50 text-white font-black text-base uppercase tracking-wider font-display px-8 py-3.5 rounded-full shadow-sm transition-all flex items-center justify-center gap-2 min-h-[48px] cursor-pointer"
                     >
                         {isSaving ? (
                             <>

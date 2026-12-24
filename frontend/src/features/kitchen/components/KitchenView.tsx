@@ -174,12 +174,12 @@ export function KitchenView() {
         {hasMultipleBranches && (
           <div className="flex flex-wrap items-center gap-2">
             {isBranchScopedStaff ? (
-              <div className="flex items-center gap-2 bg-surface-card border border-surface-border rounded-full px-3.5 py-1.5 shadow-xs">
+              <div className="flex items-center gap-2 bg-surface-card border border-surface-border rounded-full px-4 py-2 shadow-xs">
                 <Building2 className="h-4 w-4 text-brand-primary" />
-                <span className="text-xs text-text-strong font-bold uppercase tracking-wider">
+                <span className="text-sm text-text-strong font-bold uppercase tracking-wider">
                   {activeBranch?.name || `Sucursal #${branchId}`}
                 </span>
-                <span className="text-[9px] bg-brand-primary/10 text-brand-primary font-bold uppercase px-2 py-0.5 rounded-full font-mono">
+                <span className="text-xs text-brand-primary font-bold uppercase font-mono">
                   Sede Asignada
                 </span>
               </div>
@@ -192,7 +192,7 @@ export function KitchenView() {
                 leftIcon={Building2}
                 variant="surface"
                 className="w-auto min-w-[170px]"
-                triggerClassName="!rounded-full !py-1.5 !px-3.5 shadow-xs font-bold uppercase tracking-wider text-xs"
+                triggerClassName="!rounded-full !py-2 !px-4 shadow-xs font-bold uppercase tracking-wider text-sm"
               />
             )}
           </div>
@@ -200,7 +200,7 @@ export function KitchenView() {
       </div>
 
       {!useKitchenWorkflow && isKitchenOnlyRole && (
-        <div className="p-4 rounded-2xl bg-status-info/10 border border-status-info/30 text-text-strong text-xs leading-relaxed">
+        <div className="p-4 rounded-2xl bg-surface-card border border-status-info/40 text-text-strong text-sm leading-relaxed">
           <strong className="font-bold uppercase tracking-wider font-display text-status-info block mb-0.5">
             Modo Solo Mostrador Activo
           </strong>
@@ -209,7 +209,7 @@ export function KitchenView() {
       )}
 
       {error && (
-        <div className="p-4 rounded-2xl bg-status-danger/15 border border-status-danger/30 text-status-danger text-xs font-semibold">
+        <div className="p-4 rounded-2xl bg-status-danger/15 border border-status-danger/30 text-status-danger text-sm font-semibold">
           {error}
         </div>
       )}
@@ -218,10 +218,10 @@ export function KitchenView() {
       {pendingValidationOrders.length > 0 && (
         <section className="space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-surface-border">
-            <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-brand-accent font-display">
+            <h2 className="text-sm sm:text-base font-black uppercase tracking-wider text-brand-accent font-display">
               Transferencias por Validar
             </h2>
-            <span className="font-mono text-xs font-black tabular-nums text-brand-accent">
+            <span className="font-mono text-sm font-black tabular-nums text-brand-accent">
               {pendingValidationOrders.length}{" "}
               {pendingValidationOrders.length === 1 ? "pendiente" : "pendientes"}
             </span>
@@ -246,14 +246,14 @@ export function KitchenView() {
         <button
           type="button"
           onClick={() => setMobileColumn("confirmed")}
-          className={`flex-1 py-2 px-2 rounded-xl text-[11px] font-black uppercase font-display tracking-wide transition-all flex items-center justify-center gap-1.5 ${
+          className={`flex-1 min-h-[44px] py-2 px-2 rounded-xl text-sm font-black uppercase font-display tracking-wide transition-all flex items-center justify-center gap-1.5 ${
             effectiveMobileColumn === "confirmed"
               ? "bg-status-warning text-neutral-950 shadow-sm"
               : "text-text-muted hover:text-text-strong"
           }`}
         >
           <span>{useKitchenWorkflow ? "Espera" : "Recibidos"}</span>
-          <span className="font-mono text-[10px] font-bold bg-black/15 px-1.5 py-0.2 rounded-full">
+          <span className="font-mono text-xs font-bold bg-black/15 px-1.5 py-0.5 rounded-full">
             {confirmedOrders.length}
           </span>
         </button>
@@ -262,14 +262,14 @@ export function KitchenView() {
           <button
             type="button"
             onClick={() => setMobileColumn("inkitchen")}
-            className={`flex-1 py-2 px-2 rounded-xl text-[11px] font-black uppercase font-display tracking-wide transition-all flex items-center justify-center gap-1.5 ${
+            className={`flex-1 min-h-[44px] py-2 px-2 rounded-xl text-sm font-black uppercase font-display tracking-wide transition-all flex items-center justify-center gap-1.5 ${
               effectiveMobileColumn === "inkitchen"
                 ? "bg-status-info text-white shadow-sm"
                 : "text-text-muted hover:text-text-strong"
             }`}
           >
             <span>Horno</span>
-            <span className="font-mono text-[10px] font-bold bg-white/20 px-1.5 py-0.2 rounded-full">
+            <span className="font-mono text-xs font-bold bg-white/20 px-1.5 py-0.5 rounded-full">
               {inKitchenOrders.length}
             </span>
           </button>
@@ -278,14 +278,14 @@ export function KitchenView() {
         <button
           type="button"
           onClick={() => setMobileColumn("ready")}
-          className={`flex-1 py-2 px-2 rounded-xl text-[11px] font-black uppercase font-display tracking-wide transition-all flex items-center justify-center gap-1.5 ${
+          className={`flex-1 min-h-[44px] py-2 px-2 rounded-xl text-sm font-black uppercase font-display tracking-wide transition-all flex items-center justify-center gap-1.5 ${
             effectiveMobileColumn === "ready"
               ? "bg-status-success text-white shadow-sm"
               : "text-text-muted hover:text-text-strong"
           }`}
         >
           <span>Listos</span>
-          <span className="font-mono text-[10px] font-bold bg-white/20 px-1.5 py-0.2 rounded-full">
+          <span className="font-mono text-xs font-bold bg-white/20 px-1.5 py-0.5 rounded-full">
             {readyOrders.length}
           </span>
         </button>

@@ -62,39 +62,39 @@ export function SteakhouseGourmetLandingLayout({
             </p>
 
             {/* Ficha técnica rápida de cocción gourmet */}
-            <div className="grid grid-cols-3 gap-3 pt-2 max-w-lg border-y border-white/10 py-3.5">
+            <div className="grid grid-cols-3 gap-3 pt-2 max-w-lg border-y border-white/10 py-4">
               <div>
-                <span className="text-[10px] uppercase font-bold text-neutral-400 block tracking-wider">
+                <span className="text-xs uppercase font-bold text-neutral-400 block tracking-wider">
                   Leña & Fuego
                 </span>
-                <span className="text-sm font-black text-white font-mono">Quebracho</span>
+                <span className="text-base font-black text-white font-mono">Quebracho</span>
               </div>
               <div>
-                <span className="text-[10px] uppercase font-bold text-neutral-400 block tracking-wider">
+                <span className="text-xs uppercase font-bold text-neutral-400 block tracking-wider">
                   Maduración
                 </span>
-                <span className="text-sm font-black text-emerald-400 font-mono">28 Días Dry</span>
+                <span className="text-base font-black text-emerald-400 font-mono">28 Días Dry</span>
               </div>
               <div>
-                <span className="text-[10px] uppercase font-bold text-neutral-400 block tracking-wider">
+                <span className="text-xs uppercase font-bold text-neutral-400 block tracking-wider">
                   Puntos
                 </span>
-                <span className="text-sm font-black text-white font-mono">Bleu • 3/4 • Well</span>
+                <span className="text-base font-black text-white font-mono">Bleu • 3/4 • Well</span>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href="#catalogo"
-                className="inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white font-black text-xs uppercase tracking-wider px-8 py-4 rounded-full shadow-2xl transition-all hover:scale-105 active:scale-95"
+                className="inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white font-black font-display text-base uppercase tracking-wider px-8 py-4 min-h-[50px] rounded-full shadow-2xl transition-all hover:scale-105 active:scale-95"
               >
                 <span>{primarySlide?.ctaText || "VER CARTA DE CORTES"}</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-5 h-5" />
               </a>
 
               <Link
                 href={routes.getSucursalesHref()}
-                className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 text-white font-bold text-xs uppercase tracking-wider px-6 py-4 rounded-full border border-white/20 transition-all backdrop-blur-md"
+                className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 text-white font-bold text-sm uppercase tracking-wider px-6 py-4 min-h-[50px] rounded-full border border-white/20 transition-all backdrop-blur-md"
               >
                 <MapPin className="w-4 h-4 text-emerald-400" />
                 <span>{tenant?.branches?.[0]?.name || "Sucursales & Horarios"}</span>
@@ -111,10 +111,10 @@ export function SteakhouseGourmetLandingLayout({
             <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
               <Award className="w-6 h-6" />
             </div>
-            <h2 className="text-lg font-black uppercase tracking-tight text-white font-display">
+            <h2 className="text-xl font-black uppercase tracking-tight text-white font-display">
               Cortes Angus Certificados
             </h2>
-            <p className="text-xs text-neutral-400 leading-relaxed">
+            <p className="text-sm text-neutral-300 leading-relaxed">
               Selección de lomo fino, bife de chorizo y asado de tira con marmoleo grado superior para garantizar jugosidad extrema.
             </p>
           </div>
@@ -123,10 +123,10 @@ export function SteakhouseGourmetLandingLayout({
             <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
               <Clock className="w-6 h-6" />
             </div>
-            <h2 className="text-lg font-black uppercase tracking-tight text-white font-display">
+            <h2 className="text-xl font-black uppercase tracking-tight text-white font-display">
               Cámara de Maduración Controlada
             </h2>
-            <p className="text-xs text-neutral-400 leading-relaxed">
+            <p className="text-sm text-neutral-300 leading-relaxed">
               28 días de reposo bajo temperatura y humedad de precisión que concentran las notas ahumadas naturales de la carne.
             </p>
           </div>
@@ -135,10 +135,10 @@ export function SteakhouseGourmetLandingLayout({
             <div className="w-12 h-12 rounded-2xl bg-brand-accent/10 border border-brand-accent/30 flex items-center justify-center text-amber-300">
               <Sparkles className="w-6 h-6" />
             </div>
-            <h2 className="text-lg font-black uppercase tracking-tight text-white font-display">
+            <h2 className="text-xl font-black uppercase tracking-tight text-white font-display">
               Salsas & Chimichurri de Autor
             </h2>
-            <p className="text-xs text-neutral-400 leading-relaxed">
+            <p className="text-sm text-neutral-300 leading-relaxed">
               Elaborados cada mañana con hierbas frescas del huerto, ajo asado en horno de leña y aceite de oliva virgen extra.
             </p>
           </div>
@@ -155,13 +155,13 @@ export function SteakhouseGourmetLandingLayout({
         <section id="catalogo" className="space-y-6 pt-4 w-full">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 border-b border-neutral-800 gap-3">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-widest text-emerald-400 block mb-1">
+              <span className="text-xs font-bold uppercase tracking-widest text-emerald-400 block mb-1">
                 La Carta de la Brasa
               </span>
               <h2 className="text-3xl sm:text-4xl font-black text-white uppercase tracking-tight font-display" suppressHydrationWarning>
                 Cortes, Parrilladas & Entradas
               </h2>
-              <p className="text-xs sm:text-sm text-neutral-400 mt-1 leading-relaxed" suppressHydrationWarning>
+              <p className="text-sm sm:text-base text-neutral-300 mt-1 leading-relaxed" suppressHydrationWarning>
                 {tenant?.heroSubtitle || "Pide a domicilio con empaque térmico al vacío para conservar el calor de la brasa"}
               </p>
             </div>
@@ -180,27 +180,27 @@ export function SteakhouseGourmetLandingLayout({
         />
 
         {/* 6. Pie de Página Gourmet / Franquicia */}
-        <div className="bg-neutral-900 border border-neutral-800 rounded-3xl p-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
+        <div className="bg-neutral-900 border border-neutral-800 rounded-3xl p-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-neutral-300">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-emerald-950 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <div className="w-11 h-11 rounded-2xl bg-emerald-950 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
               <UtensilsCrossed className="w-5 h-5" />
             </div>
             <div>
               <p className="font-bold text-white uppercase">{tenant?.name} • Boutique de Carnes</p>
-              <p className="text-[11px]">{tenant?.businessName} • RUC {tenant?.taxId}</p>
+              <p className="text-xs text-neutral-400">{tenant?.businessName} • RUC {tenant?.taxId}</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <Link
               href={routes.getCatalogHref()}
-              className="px-4 py-2 rounded-full bg-neutral-800 hover:bg-neutral-700 text-white font-bold uppercase tracking-wider text-[11px] transition-colors"
+              className="px-5 py-2.5 min-h-[44px] inline-flex items-center rounded-full bg-neutral-800 hover:bg-neutral-700 text-white font-bold uppercase tracking-wider text-xs transition-colors"
             >
               Ver Menú & Cortes
             </Link>
             <Link
               href={routes.getLoginHref()}
-              className="px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold uppercase tracking-wider text-[11px] transition-colors"
+              className="px-5 py-2.5 min-h-[44px] inline-flex items-center rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold uppercase tracking-wider text-xs transition-colors"
             >
               Acceso Clientes / Staff
             </Link>

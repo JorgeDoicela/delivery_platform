@@ -20,13 +20,13 @@ export const FALLBACK_TENANT_CONFIGS: Record<string, TenantStorefrontConfigDto> 
     heroSubtitle:
       "Combos completos con consomé, arroz, menestra, papas fritas, ensalada fresca y salsas",
     businessName: "Asadero La Granjita Cia. Ltda.",
-    taxId: "1754455341001",
+    taxId: "",
     logoUrl: "/images/tenants/la-granjita/identidad/logo.png",
     brandPrimaryColor: "#E4002B",
     brandPrimaryHoverColor: "#C40024",
     brandAccentColor: "#F59E0B",
     contactPhone: "+593981772784",
-    contactEmail: "pedidos@lagranjita.com",
+    contactEmail: "",
     currencyCode: "USD",
     baseDeliveryFee: 1.5,
     enableDelivery: true,
@@ -43,7 +43,7 @@ export const FALLBACK_TENANT_CONFIGS: Record<string, TenantStorefrontConfigDto> 
       accountType: "Cuenta Corriente",
       accountNumber: "2100456789",
       accountHolder: "Asadero La Granjita Cia. Ltda.",
-      taxId: "1754455341001",
+      taxId: "",
     },
     heroSlides: [
       {

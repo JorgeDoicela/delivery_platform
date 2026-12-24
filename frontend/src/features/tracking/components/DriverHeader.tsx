@@ -58,18 +58,18 @@ export function DriverHeader({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h1 className="font-display font-black text-lg sm:text-xl uppercase tracking-tight text-text-strong truncate">
+              <h1 className="font-display font-black text-xl sm:text-2xl uppercase tracking-tight text-text-strong truncate">
                 {profile?.fullName || 'Repartidor'}
               </h1>
               {profile?.licensePlate && (
-                <span className="font-mono text-xs text-text-muted shrink-0 font-bold">
+                <span className="font-mono text-sm text-text-muted shrink-0 font-bold">
                   • {profile.licensePlate}
                 </span>
               )}
             </div>
 
             {branches.length > 1 ? (
-              <div className="flex items-center gap-1.5 mt-0.5">
+              <div className="flex items-center gap-1.5 mt-1">
                 <Select<string>
                   options={branchOptions}
                   value={selectedBranchId ? String(selectedBranchId) : ""}
@@ -79,15 +79,15 @@ export function DriverHeader({
                   }}
                   size="sm"
                   leftIcon={Building2}
-                  className="w-auto min-w-[150px] max-w-[220px]"
-                  triggerClassName="!min-h-[30px] !py-0.5 !px-2.5 !rounded-full !text-[11px] font-bold uppercase tracking-wider"
+                  className="w-auto min-w-[160px] max-w-[230px]"
+                  triggerClassName="!min-h-[36px] !py-1 !px-3 !rounded-full !text-xs font-bold uppercase tracking-wider"
                   aria-label="Filtrar pedidos por sucursal"
                 />
-                <span className="text-text-muted text-[10px]">•</span>
-                <span className="text-[11px] text-text-muted font-mono">{profile?.vehicleType || 'MOTO'}</span>
+                <span className="text-text-muted text-xs">•</span>
+                <span className="text-xs text-text-muted font-mono">{profile?.vehicleType || 'MOTO'}</span>
               </div>
             ) : (
-              <p className="text-xs text-text-muted truncate mt-0.5">
+              <p className="text-sm text-text-muted truncate mt-0.5">
                 {profile?.branchName || 'Todas las sucursales'} • {profile?.vehicleType || 'Motocicleta'}
               </p>
             )}
@@ -100,7 +100,7 @@ export function DriverHeader({
             type="button"
             onClick={handleToggle}
             disabled={isToggling}
-            className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider border transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-4 py-2.5 min-h-[42px] rounded-full text-sm font-bold uppercase tracking-wider border transition-all cursor-pointer ${
               isAvailable
                 ? 'bg-status-success/15 text-status-success border-status-success/40 hover:bg-status-success/25'
                 : 'bg-status-warning/15 text-status-warning border-status-warning/40 hover:bg-status-warning/25'
@@ -108,12 +108,12 @@ export function DriverHeader({
           >
             {isAvailable ? (
               <>
-                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>Disponible</span>
               </>
             ) : (
               <>
-                <PauseCircle className="w-3.5 h-3.5 shrink-0" />
+                <PauseCircle className="w-4 h-4 shrink-0" />
                 <span>En Pausa</span>
               </>
             )}
@@ -122,22 +122,22 @@ export function DriverHeader({
       </div>
 
       {/* Resumen Rápido de Turno */}
-      <div className="grid grid-cols-2 gap-2 pt-2 border-t border-surface-border text-xs">
+      <div className="grid grid-cols-2 gap-2 pt-2.5 border-t border-surface-border text-sm">
         <div className="flex items-center gap-2.5 py-1">
-          <Package className="w-4 h-4 text-brand-primary shrink-0" />
+          <Package className="w-5 h-5 text-brand-primary shrink-0" />
           <div className="min-w-0">
-            <span className="text-[10px] text-text-muted block leading-none">Entregados hoy</span>
-            <span className="font-mono font-bold text-text-strong text-sm">
+            <span className="text-xs text-text-muted block leading-none">Entregados hoy</span>
+            <span className="font-mono font-bold text-text-strong text-base">
               {shiftSummary.completedCount} pedidos
             </span>
           </div>
         </div>
 
         <div className="flex items-center gap-2.5 py-1">
-          <DollarSign className="w-4 h-4 text-status-success shrink-0" />
+          <DollarSign className="w-5 h-5 text-status-success shrink-0" />
           <div className="min-w-0">
-            <span className="text-[10px] text-text-muted block leading-none">Efectivo en mano</span>
-            <span className="font-mono font-bold text-status-success text-sm">
+            <span className="text-xs text-text-muted block leading-none">Efectivo en mano</span>
+            <span className="font-mono font-bold text-status-success text-base">
               ${shiftSummary.cashCollected.toFixed(2)}
             </span>
           </div>

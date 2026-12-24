@@ -53,19 +53,19 @@ export interface SelectHandle {
 
 const SIZE_STYLES = {
   sm: {
-    trigger: "min-h-[36px] px-3 py-1.5 text-xs rounded-xl",
-    icon: "w-3.5 h-3.5",
-    menuItem: "px-3 py-2 text-xs rounded-lg",
+    trigger: "min-h-[40px] px-3.5 py-2 text-sm rounded-xl",
+    icon: "w-4 h-4",
+    menuItem: "px-3.5 py-2.5 text-sm rounded-lg",
   },
   md: {
-    trigger: "min-h-[44px] px-3.5 py-2.5 text-xs sm:text-sm rounded-2xl",
-    icon: "w-4 h-4",
-    menuItem: "px-3.5 py-2.5 text-xs sm:text-sm rounded-xl",
+    trigger: "min-h-[48px] px-4 py-2.5 text-sm sm:text-base rounded-2xl",
+    icon: "w-4 h-4 sm:w-5 sm:h-5",
+    menuItem: "px-4 py-3 text-sm sm:text-base rounded-xl",
   },
   lg: {
-    trigger: "min-h-[50px] px-4 py-3 text-sm sm:text-base rounded-2xl",
-    icon: "w-4 h-4 sm:w-5 sm:h-5",
-    menuItem: "px-4 py-3 text-sm rounded-xl",
+    trigger: "min-h-[52px] px-4 py-3 text-base rounded-2xl",
+    icon: "w-5 h-5",
+    menuItem: "px-4 py-3 text-base rounded-xl",
   },
 };
 
@@ -311,7 +311,7 @@ function InnerSelect<T extends string | number = string>(
         <label
           id={labelId}
           htmlFor={selectId}
-          className="block text-xs font-bold text-text-strong uppercase tracking-wider mb-1.5"
+          className="block text-sm font-bold text-text-strong uppercase tracking-wider mb-1.5"
         >
           {label}
           {required && <span className="text-brand-primary ml-1">*</span>}
@@ -362,7 +362,7 @@ function InnerSelect<T extends string | number = string>(
                 {selectedOption.label}
               </span>
               {selectedOption.badge && (
-                <span className="ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-surface-canvas border border-surface-border text-text-muted">
+                <span className="ml-1 px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-surface-canvas border border-surface-border text-text-muted">
                   {selectedOption.badge}
                 </span>
               )}
@@ -407,7 +407,7 @@ function InnerSelect<T extends string | number = string>(
           {searchable && (
             <div className="p-1.5 mb-1 border-b border-surface-border">
               <div className="relative flex items-center">
-                <Search className="w-3.5 h-3.5 text-text-muted absolute left-2.5 pointer-events-none" />
+                <Search className="w-4 h-4 text-text-muted absolute left-3 pointer-events-none" />
                 <input
                   ref={searchInputRef}
                   type="text"
@@ -417,7 +417,7 @@ function InnerSelect<T extends string | number = string>(
                     setHighlightedIndex(0);
                   }}
                   placeholder={searchPlaceholder}
-                  className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-surface-canvas border border-surface-border text-text-strong placeholder:text-text-muted focus:outline-none focus:border-brand-primary"
+                  className="w-full pl-9 pr-3 py-2 text-sm rounded-xl bg-surface-canvas border border-surface-border text-text-strong placeholder:text-text-muted focus:outline-none focus:border-brand-primary"
                 />
               </div>
             </div>
@@ -433,7 +433,7 @@ function InnerSelect<T extends string | number = string>(
             className="max-h-60 overflow-y-auto space-y-0.5 focus:outline-none"
           >
             {filteredOptions.length === 0 ? (
-              <li className="px-3.5 py-4 text-center text-xs text-text-muted">
+              <li className="px-3.5 py-4 text-center text-sm text-text-muted">
                 No se encontraron opciones
               </li>
             ) : (
@@ -475,9 +475,9 @@ function InnerSelect<T extends string | number = string>(
                         <span className="block truncate">{opt.label}</span>
                         {opt.description && (
                           <span
-                            className={`block text-[11px] font-normal truncate ${
+                            className={`block text-xs font-normal truncate ${
                               isSelected
-                                ? "text-white/80"
+                                ? "text-white/85"
                                 : "text-text-muted"
                             }`}
                           >
@@ -490,7 +490,7 @@ function InnerSelect<T extends string | number = string>(
                     <div className="flex items-center gap-1.5 shrink-0">
                       {opt.badge && (
                         <span
-                          className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                          className={`px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider ${
                             isSelected
                               ? "bg-white/20 text-white"
                               : "bg-surface-canvas border border-surface-border text-text-muted"
@@ -515,7 +515,7 @@ function InnerSelect<T extends string | number = string>(
       {hasError && (
         <p
           id={errorId}
-          className="mt-1 text-xs text-red-500 font-semibold tracking-wide"
+          className="mt-1.5 text-sm text-red-500 font-semibold tracking-wide"
         >
           {error}
         </p>
@@ -525,7 +525,7 @@ function InnerSelect<T extends string | number = string>(
       {!hasError && helperText && (
         <p
           id={helperId}
-          className="mt-1 text-[11px] text-text-muted font-medium"
+          className="mt-1.5 text-xs text-text-muted font-medium"
         >
           {helperText}
         </p>

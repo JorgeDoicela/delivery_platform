@@ -143,14 +143,14 @@ export function AccountDashboardView({ tenantSlug }: AccountDashboardViewProps) 
                       type="button"
                       onClick={() => setActiveTab(tab.id)}
                       aria-current={isActive ? "page" : undefined}
-                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all min-h-[40px] cursor-pointer ${
+                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold transition-all min-h-[44px] cursor-pointer ${
                         isActive
                           ? "bg-surface-card text-text-strong ring-1 ring-surface-border shadow-xs"
                           : "text-text-muted hover:text-text-strong hover:bg-surface-card/70"
                       }`}
                     >
                       <Icon
-                        className={`w-3.5 h-3.5 shrink-0 ${
+                        className={`w-4 h-4 shrink-0 ${
                           isActive ? "text-brand-primary" : "text-text-subtle"
                         }`}
                       />
@@ -163,9 +163,9 @@ export function AccountDashboardView({ tenantSlug }: AccountDashboardViewProps) 
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold text-text-muted hover:text-brand-primary hover:bg-surface-card transition-colors min-h-[40px] cursor-pointer shrink-0"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-sm font-semibold text-text-muted hover:text-brand-primary hover:bg-surface-card transition-colors min-h-[44px] cursor-pointer shrink-0"
               >
-                <LogOut className="w-3.5 h-3.5 shrink-0" />
+                <LogOut className="w-4 h-4 shrink-0" />
                 <span>Cerrar Sesión</span>
               </button>
             </nav>
@@ -186,7 +186,7 @@ export function AccountDashboardView({ tenantSlug }: AccountDashboardViewProps) 
                       type="button"
                       onClick={() => setActiveTab(tab.id)}
                       aria-current={isActive ? "page" : undefined}
-                      className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] transition-all min-h-[44px] cursor-pointer text-left ${
+                      className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition-all min-h-[44px] cursor-pointer text-left ${
                         isActive
                           ? "bg-surface-card text-text-strong font-bold shadow-2xs ring-1 ring-surface-border"
                           : "text-text-muted font-medium hover:text-text-strong hover:bg-surface-card/70"
@@ -207,7 +207,7 @@ export function AccountDashboardView({ tenantSlug }: AccountDashboardViewProps) 
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-medium text-text-muted hover:text-brand-primary hover:bg-surface-card transition-colors min-h-[44px] cursor-pointer text-left"
+                  className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-text-muted hover:text-brand-primary hover:bg-surface-card transition-colors min-h-[44px] cursor-pointer text-left"
                 >
                   <LogOut className="w-4 h-4 shrink-0" />
                   <span>Cerrar Sesión</span>
@@ -233,7 +233,7 @@ export function AccountDashboardView({ tenantSlug }: AccountDashboardViewProps) 
               <button
                 type="button"
                 onClick={handleLogout}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-surface-canvas border border-surface-border text-xs font-bold uppercase tracking-wider font-display text-text-muted hover:text-brand-primary hover:bg-surface-card-hover active:scale-95 transition-all min-h-[48px] cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-surface-canvas border border-surface-border text-sm font-bold uppercase tracking-wider font-display text-text-muted hover:text-brand-primary hover:bg-surface-card-hover active:scale-95 transition-all min-h-[48px] cursor-pointer"
               >
                 <LogOut className="w-4 h-4 text-brand-primary" />
                 <span>Cerrar Sesión</span>

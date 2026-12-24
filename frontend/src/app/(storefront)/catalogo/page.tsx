@@ -14,7 +14,7 @@ export default function CatalogoPage() {
         <h1 className="text-3xl sm:text-4xl font-black text-text-strong uppercase tracking-wide font-display">
           Menú y Combos
         </h1>
-        <p className="text-xs sm:text-sm text-text-muted mt-1 leading-relaxed">
+        <p className="text-sm text-text-muted mt-1 leading-relaxed">
           Explora nuestros combos, platos individuales, extras y bebidas recién preparados
         </p>
       </div>
@@ -23,7 +23,7 @@ export default function CatalogoPage() {
         fallback={
           <div className="flex flex-col items-center justify-center min-h-[40vh] text-text-muted gap-2">
             <Loader2 className="w-6 h-6 animate-spin text-brand-primary" />
-            <span className="text-xs font-semibold uppercase tracking-wider">
+            <span className="text-sm font-semibold uppercase tracking-wider">
               Cargando catálogo...
             </span>
           </div>

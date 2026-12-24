@@ -188,7 +188,7 @@ export function WhatsAppSignInButton({
       <button
         type="button"
         onClick={handleOpen}
-        className="relative w-full max-w-[400px] mx-auto h-[40px] px-10 bg-[#25D366] hover:bg-[#20BD5A] active:scale-95 text-white font-medium text-sm font-sans rounded-full shadow-xs transition-all flex items-center justify-center cursor-pointer"
+        className="relative w-full max-w-[400px] mx-auto min-h-[44px] px-10 bg-[#25D366] hover:bg-[#20BD5A] active:scale-95 text-white font-medium text-sm font-sans rounded-full shadow-xs transition-all flex items-center justify-center cursor-pointer"
       >
         <WhatsAppIcon className="w-[18px] h-[18px] fill-current shrink-0 absolute left-3.5" />
         <span>
@@ -228,7 +228,7 @@ export function WhatsAppSignInButton({
 
               {/* Alerta de Error */}
               {error && (
-                <div className="border border-surface-border bg-surface-canvas text-text-strong text-xs p-3.5 rounded-2xl flex items-start gap-2.5">
+                <div className="border border-surface-border bg-surface-canvas text-text-strong text-sm p-3.5 rounded-2xl flex items-start gap-2.5">
                   <AlertCircle className="w-4 h-4 shrink-0 text-brand-primary mt-0.5" />
                   <span className="leading-relaxed">{error}</span>
                 </div>
@@ -238,7 +238,7 @@ export function WhatsAppSignInButton({
               {isCreating ? (
                 <div className="py-8 flex flex-col items-center justify-center gap-3 text-center">
                   <Loader2 className="w-7 h-7 animate-spin text-[#25D366]" />
-                  <p className="text-xs text-text-muted">
+                  <p className="text-sm text-text-muted">
                     Preparando acceso...
                   </p>
                 </div>
@@ -250,13 +250,13 @@ export function WhatsAppSignInButton({
 
                   {isExpired ? (
                     <div className="space-y-3 pt-1">
-                      <p className="text-xs text-text-muted">
+                      <p className="text-sm text-text-muted">
                         El enlace expiró. Genera uno nuevo para continuar.
                       </p>
                       <button
                         type="button"
                         onClick={() => void startChallenge()}
-                        className="w-full min-h-[46px] px-4 py-2.5 bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-sm uppercase tracking-wider font-display rounded-full transition-all flex items-center justify-center gap-2 cursor-pointer"
+                        className="w-full min-h-[48px] px-4 py-2.5 bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-base uppercase tracking-wider font-display rounded-full transition-all flex items-center justify-center gap-2 cursor-pointer"
                       >
                         <RotateCw className="w-4 h-4" />
                         <span>Intentar de nuevo</span>
@@ -268,18 +268,18 @@ export function WhatsAppSignInButton({
                         href={challenge.whatsAppUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full min-h-[44px] px-5 py-2.5 bg-[#25D366] hover:bg-[#20BD5A] active:scale-95 text-white font-semibold text-sm font-sans rounded-full shadow-sm transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+                        className="w-full min-h-[48px] px-5 py-2.5 bg-[#25D366] hover:bg-[#20BD5A] active:scale-95 text-white font-semibold text-sm font-sans rounded-full shadow-sm transition-all flex items-center justify-center gap-2.5 cursor-pointer"
                       >
                         <WhatsAppIcon className="w-5 h-5 fill-current shrink-0" />
                         <span>Abrir WhatsApp</span>
                       </a>
 
-                      <div className="flex flex-col items-center gap-1 text-xs text-text-muted pt-1">
+                      <div className="flex flex-col items-center gap-1 text-sm text-text-muted pt-1">
                         <span className="inline-flex items-center gap-2">
-                          <Loader2 className="w-3.5 h-3.5 animate-spin text-[#25D366]" />
+                          <Loader2 className="w-4 h-4 animate-spin text-[#25D366]" />
                           <span>Esperando confirmación</span>
                         </span>
-                        <span className="font-mono tabular-nums text-[11px] text-text-subtle">
+                        <span className="font-mono tabular-nums text-xs text-text-subtle">
                           {challenge.shortCode} · {formatSeconds(remainingSeconds)}
                         </span>
                       </div>
@@ -291,7 +291,7 @@ export function WhatsAppSignInButton({
                   <button
                     type="button"
                     onClick={() => void startChallenge()}
-                    className="w-full min-h-[46px] px-4 py-2.5 bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-sm uppercase tracking-wider font-display rounded-full transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full min-h-[48px] px-4 py-2.5 bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-base uppercase tracking-wider font-display rounded-full transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <RotateCw className="w-4 h-4" />
                     <span>Reintentar</span>

@@ -161,12 +161,12 @@ export function KitchenTicketCard({
       {/* Cabecera limpia sin recuadros internos */}
       <div className="flex items-baseline justify-between gap-2">
         <div className="flex items-baseline gap-2 min-w-0">
-          <span className="font-mono text-sm font-black text-text-strong tabular-nums">
+          <span className="font-mono text-base font-black text-text-strong tabular-nums">
             #{getOrderDisplayCode(order)}
           </span>
           <span className="text-text-subtle text-xs">·</span>
           <span
-            className={`text-[11px] font-bold uppercase tracking-wider ${
+            className={`text-xs font-bold uppercase tracking-wider ${
               isTakeout ? 'text-brand-primary' : 'text-text-muted'
             }`}
           >
@@ -175,7 +175,7 @@ export function KitchenTicketCard({
         </div>
 
         <div
-          className="text-right text-[11px] tabular-nums shrink-0 leading-tight"
+          className="text-right text-xs tabular-nums shrink-0 leading-tight"
           title={`Pedido recibido: ${createdTimeLabel}`}
         >
           <span className={elapsedTextColor}>{formatElapsedLabel(elapsedMinutes)}</span>
@@ -186,18 +186,18 @@ export function KitchenTicketCard({
       </div>
 
       {/* Cliente, dirección con acceso a mapa y total */}
-      <div className="space-y-1">
+      <div className="space-y-1.5">
         <div className="flex items-baseline justify-between gap-2">
-          <p className="font-bold text-sm text-text-strong truncate">{order.customerName}</p>
+          <p className="font-bold text-base text-text-strong truncate">{order.customerName}</p>
           {order.total !== undefined && order.total > 0 && (
-            <span className="font-mono font-black text-brand-primary text-base tabular-nums shrink-0">
+            <span className="font-mono font-black text-brand-primary text-lg tabular-nums shrink-0">
               ${order.total.toFixed(2)}
             </span>
           )}
         </div>
 
         {hasLocationInfo && (
-          <div className="flex items-start justify-between gap-2 text-xs">
+          <div className="flex items-start justify-between gap-2 text-sm">
             <p className="text-text-muted leading-snug line-clamp-2 min-w-0">
               {order.addressStreet || 'Ubicación por coordenadas GPS'}
               {order.addressReference ? ` (${order.addressReference})` : ''}
@@ -206,9 +206,9 @@ export function KitchenTicketCard({
               <button
                 type="button"
                 onClick={() => onViewLocation(order)}
-                className="inline-flex items-center gap-1 text-xs font-bold text-brand-primary hover:underline shrink-0 cursor-pointer py-0.5"
+                className="inline-flex items-center gap-1 text-sm font-bold text-brand-primary hover:underline shrink-0 cursor-pointer py-0.5"
               >
-                <MapPin className="h-3.5 w-3.5" />
+                <MapPin className="h-4 w-4" />
                 <span>Ver mapa</span>
               </button>
             )}
@@ -219,7 +219,7 @@ export function KitchenTicketCard({
           order.changeDue !== undefined &&
           order.changeDue !== null &&
           order.changeDue > 0 && (
-            <p className="text-xs text-brand-accent font-semibold">
+            <p className="text-sm text-brand-accent font-semibold">
               Cambio a entregar:{' '}
               <strong className="font-mono font-black tabular-nums">
                 ${order.changeDue.toFixed(2)}
@@ -228,7 +228,7 @@ export function KitchenTicketCard({
           )}
 
         {!isPendingValidation && order.paymentMethod === PaymentMethod.BankTransfer && (
-          <p className="text-xs text-text-muted">
+          <p className="text-sm text-text-muted">
             Pago: <span className="font-semibold text-text-strong">Transferencia / Deuna</span>
           </p>
         )}
@@ -236,9 +236,9 @@ export function KitchenTicketCard({
 
       {/* Bloque de Transferencia Bancaria por Validar */}
       {isPendingValidation && (
-        <div className="pt-2.5 border-t border-surface-border text-xs space-y-1.5">
+        <div className="pt-2.5 border-t border-surface-border text-sm space-y-1.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold text-brand-accent uppercase tracking-wider font-display">
+            <span className="text-xs font-bold text-brand-accent uppercase tracking-wider font-display">
               Transferencia / Deuna
             </span>
             <div className="flex items-center gap-3 shrink-0">
@@ -247,9 +247,9 @@ export function KitchenTicketCard({
                   href={order.transferReceiptUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-primary hover:underline font-display uppercase tracking-wide"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-brand-primary hover:underline font-display uppercase tracking-wide"
                 >
-                  Comprobante <ExternalLink className="h-3 w-3" />
+                  Comprobante <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               )}
               {whatsAppReceiptHref && (
@@ -257,7 +257,7 @@ export function KitchenTicketCard({
                   href={whatsAppReceiptHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-status-success hover:underline font-display uppercase tracking-wide"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-status-success hover:underline font-display uppercase tracking-wide"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   <span>WhatsApp</span>
@@ -265,25 +265,25 @@ export function KitchenTicketCard({
               )}
             </div>
           </div>
-          <p className="text-[11px] text-text-muted leading-snug">
+          <p className="text-sm text-text-muted leading-snug">
             Valida por WhatsApp o confirma si el cliente presenta el comprobante al recibir.
           </p>
         </div>
       )}
 
       {/* Lista de Productos limpia */}
-      <div className="pt-2.5 border-t border-surface-border space-y-2 flex-1 overflow-y-auto max-h-60">
+      <div className="pt-2.5 border-t border-surface-border space-y-2.5 flex-1 overflow-y-auto max-h-60">
         {order.items.map((item, idx) => (
-          <div key={idx} className="flex items-start gap-2">
-            <span className="font-mono font-black text-brand-accent text-sm w-6 text-right tabular-nums shrink-0">
+          <div key={idx} className="flex items-start gap-2.5">
+            <span className="font-mono font-black text-brand-accent text-base w-7 text-right tabular-nums shrink-0">
               {item.quantity}x
             </span>
             <div className="flex-1 min-w-0">
-              <p className="text-text-strong text-xs font-bold leading-snug">
+              <p className="text-text-strong text-base font-bold leading-snug">
                 {item.productName}
               </p>
               {item.modifiers && item.modifiers.length > 0 && (
-                <p className="mt-0.5 text-[11px] text-text-muted leading-snug">
+                <p className="mt-0.5 text-sm text-text-muted leading-snug">
                   {item.modifiers.map((m) => `+ ${m.modifierName}`).join(' · ')}
                 </p>
               )}

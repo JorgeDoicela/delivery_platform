@@ -99,7 +99,7 @@ export function FloatingPwaInstallButton() {
                   ) : (
                     <Smartphone className="w-5 h-5 text-brand-primary shrink-0" />
                   )}
-                  <h3 className="font-display font-black text-base uppercase tracking-tight text-text-strong truncate">
+                  <h3 className="font-display font-black text-xl uppercase tracking-tight text-text-strong truncate">
                     Instalar Aplicación
                   </h3>
                 </div>
@@ -109,102 +109,102 @@ export function FloatingPwaInstallButton() {
                   className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center rounded-full text-text-muted hover:text-text-strong hover:bg-surface-card-hover transition-colors cursor-pointer shrink-0"
                   aria-label="Cerrar instrucciones"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-5 h-5" />
                 </button>
               </div>
 
               <div className="overflow-y-auto overscroll-contain px-5 py-4 space-y-4">
-                <p className="text-xs text-text-muted leading-relaxed">
+                <p className="text-sm text-text-muted leading-relaxed">
                   Instala la aplicación directa de{" "}
                   <strong className="text-text-strong">{appDisplayName}</strong> en tu
                   dispositivo para pedir más rápido y sin intermediarios:
                 </p>
 
                 {isIos ? (
-                  <div className="space-y-2.5 text-xs">
-                    <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-surface-canvas border border-surface-border">
-                      <div className="p-1.5 rounded-xl bg-surface-card text-brand-primary shrink-0">
-                        <Share className="w-4 h-4" />
+                  <div className="space-y-3 text-sm">
+                    <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-surface-canvas border border-surface-border">
+                      <div className="p-2 rounded-xl bg-surface-card text-brand-primary shrink-0">
+                        <Share className="w-5 h-5" />
                       </div>
                       <div>
                         <p className="font-bold text-text-strong">
                           1. Toca &quot;Compartir&quot;
                         </p>
-                        <p className="text-[11px] text-text-muted">
+                        <p className="text-xs text-text-muted mt-0.5">
                           En la barra inferior de Safari (o superior en iPad).
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-surface-canvas border border-surface-border">
-                      <div className="p-1.5 rounded-xl bg-surface-card text-brand-primary shrink-0">
-                        <PlusSquare className="w-4 h-4" />
+                    <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-surface-canvas border border-surface-border">
+                      <div className="p-2 rounded-xl bg-surface-card text-brand-primary shrink-0">
+                        <PlusSquare className="w-5 h-5" />
                       </div>
                       <div>
                         <p className="font-bold text-text-strong">
                           2. Selecciona &quot;Agregar a inicio&quot;
                         </p>
-                        <p className="text-[11px] text-text-muted">
+                        <p className="text-xs text-text-muted mt-0.5">
                           Desliza hacia abajo y presiona &quot;Agregar a pantalla de inicio&quot;.
                         </p>
                       </div>
                     </div>
                   </div>
                 ) : isAndroid ? (
-                  <div className="space-y-2.5 text-xs">
-                    <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-surface-canvas border border-surface-border">
-                      <div className="p-1.5 rounded-xl bg-surface-card text-brand-primary shrink-0">
-                        <MoreVertical className="w-4 h-4" />
+                  <div className="space-y-3 text-sm">
+                    <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-surface-canvas border border-surface-border">
+                      <div className="p-2 rounded-xl bg-surface-card text-brand-primary shrink-0">
+                        <MoreVertical className="w-5 h-5" />
                       </div>
                       <div>
                         <p className="font-bold text-text-strong">
                           1. Abre el menú del navegador
                         </p>
-                        <p className="text-[11px] text-text-muted">
+                        <p className="text-xs text-text-muted mt-0.5">
                           Toca el icono de tres puntos en la esquina superior o inferior.
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-surface-canvas border border-surface-border">
-                      <div className="p-1.5 rounded-xl bg-surface-card text-brand-primary shrink-0">
-                        <PlusSquare className="w-4 h-4" />
+                    <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-surface-canvas border border-surface-border">
+                      <div className="p-2 rounded-xl bg-surface-card text-brand-primary shrink-0">
+                        <PlusSquare className="w-5 h-5" />
                       </div>
                       <div>
                         <p className="font-bold text-text-strong">
                           2. Selecciona &quot;Instalar aplicación&quot;
                         </p>
-                        <p className="text-[11px] text-text-muted">
+                        <p className="text-xs text-text-muted mt-0.5">
                           También puede aparecer como &quot;Agregar a pantalla de inicio&quot;.
                         </p>
                       </div>
                     </div>
                   </div>
                 ) : (
-                  <div className="space-y-2.5 text-xs">
-                    <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-surface-canvas border border-surface-border">
-                      <div className="p-1.5 rounded-xl bg-surface-card text-brand-primary shrink-0">
-                        <MonitorDown className="w-4 h-4" />
+                  <div className="space-y-3 text-sm">
+                    <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-surface-canvas border border-surface-border">
+                      <div className="p-2 rounded-xl bg-surface-card text-brand-primary shrink-0">
+                        <MonitorDown className="w-5 h-5" />
                       </div>
                       <div>
                         <p className="font-bold text-text-strong">
                           1. Busca el icono de instalación
                         </p>
-                        <p className="text-[11px] text-text-muted">
+                        <p className="text-xs text-text-muted mt-0.5">
                           En la barra de direcciones de Chrome o Edge, o abre el menú del navegador.
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-surface-canvas border border-surface-border">
-                      <div className="p-1.5 rounded-xl bg-surface-card text-brand-primary shrink-0">
-                        <PlusSquare className="w-4 h-4" />
+                    <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-surface-canvas border border-surface-border">
+                      <div className="p-2 rounded-xl bg-surface-card text-brand-primary shrink-0">
+                        <PlusSquare className="w-5 h-5" />
                       </div>
                       <div>
                         <p className="font-bold text-text-strong">
                           2. Haz clic en &quot;Instalar&quot;
                         </p>
-                        <p className="text-[11px] text-text-muted">
+                        <p className="text-xs text-text-muted mt-0.5">
                           En Safari para Mac, ve a Archivo y selecciona &quot;Agregar al Dock&quot;.
                         </p>
                       </div>
@@ -225,7 +225,7 @@ export function FloatingPwaInstallButton() {
                         setTimeout(() => setIsSuccessFeedback(false), 3000);
                       }
                     }}
-                    className="w-full min-h-[44px] py-2.5 px-4 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-bold text-xs uppercase tracking-wider font-display transition-colors cursor-pointer"
+                    className="w-full min-h-[48px] py-3 px-4 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-bold text-sm uppercase tracking-wider font-display transition-colors cursor-pointer"
                   >
                     Instalar ahora
                   </button>
@@ -233,7 +233,7 @@ export function FloatingPwaInstallButton() {
                 <button
                   type="button"
                   onClick={() => setShowInstructionsModal(false)}
-                  className={`w-full min-h-[44px] py-2.5 px-4 rounded-full font-bold text-xs uppercase tracking-wider font-display transition-colors cursor-pointer ${
+                  className={`w-full min-h-[48px] py-3 px-4 rounded-full font-bold text-sm uppercase tracking-wider font-display transition-colors cursor-pointer ${
                     hasPrompt
                       ? "bg-surface-canvas hover:bg-surface-card-hover text-text-strong border border-surface-border"
                       : "bg-brand-primary hover:bg-brand-primary-hover text-white"
@@ -256,19 +256,19 @@ export function FloatingPwaInstallButton() {
           onClick={handleInstallClick}
           aria-label={`Instalar aplicación de ${appDisplayName}`}
           title={`Instalar aplicación de ${appDisplayName}`}
-          className="group flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 bg-surface-card/95 hover:bg-surface-card-hover text-text-strong hover:text-brand-primary rounded-full shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-300 focus:outline-hidden focus:ring-2 focus:ring-brand-primary/40 cursor-pointer shrink-0 border border-surface-border/90 hover:border-brand-primary/40 backdrop-blur-md"
+          className="group flex items-center justify-center w-11 h-11 bg-surface-card/95 hover:bg-surface-card-hover text-text-strong hover:text-brand-primary rounded-full shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-300 focus:outline-hidden focus:ring-2 focus:ring-brand-primary/40 cursor-pointer shrink-0 border border-surface-border/90 hover:border-brand-primary/40 backdrop-blur-md"
         >
           {isSuccessFeedback ? (
-            <CheckCircle2 className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-emerald-500 animate-scaleIn" />
+            <CheckCircle2 className="w-5 h-5 text-emerald-500 animate-scaleIn" />
           ) : (
-            <ArrowDownToLine className="w-4 h-4 sm:w-4.5 sm:h-4.5 transition-transform duration-200 group-hover:translate-y-0.5" />
+            <ArrowDownToLine className="w-5 h-5 transition-transform duration-200 group-hover:translate-y-0.5" />
           )}
         </button>
 
         {/* Tooltip flotante en hover para escritorio */}
         <div
           role="tooltip"
-          className="absolute right-full mr-2.5 top-1/2 -translate-y-1/2 hidden md:group-hover:flex items-center whitespace-nowrap px-2.5 py-1 rounded-lg bg-surface-card/95 backdrop-blur-md text-text-strong text-[11px] font-bold tracking-tight shadow-lg border border-surface-border pointer-events-none transition-opacity duration-200"
+          className="absolute right-full mr-2.5 top-1/2 -translate-y-1/2 hidden md:group-hover:flex items-center whitespace-nowrap px-3 py-1.5 rounded-lg bg-surface-card/95 backdrop-blur-md text-text-strong text-xs font-bold tracking-tight shadow-lg border border-surface-border pointer-events-none transition-opacity duration-200"
         >
           <span>Instalar App de {appDisplayName}</span>
           <div className="absolute left-full top-1/2 -translate-y-1/2 border-4 border-transparent border-l-surface-border" />

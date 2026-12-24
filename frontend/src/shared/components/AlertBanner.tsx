@@ -64,13 +64,13 @@ export function AlertBanner({
       role="alert"
       className={`flex items-start gap-3 p-3.5 sm:p-4 rounded-2xl border transition-colors duration-150 ${styles.container} ${className}`}
     >
-      <div className="flex-1 min-w-0 space-y-0.5">
+      <div className="flex-1 min-w-0 space-y-1">
         {title && (
-          <h4 className={`text-xs font-display uppercase tracking-wide ${styles.titleClass}`}>
+          <h4 className={`text-sm font-display uppercase tracking-wide ${styles.titleClass}`}>
             {title}
           </h4>
         )}
-        <div className={`text-xs leading-relaxed ${styles.textClass}`}>
+        <div className={`text-sm leading-relaxed ${styles.textClass}`}>
           {children}
         </div>
       </div>

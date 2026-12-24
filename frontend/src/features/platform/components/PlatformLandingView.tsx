@@ -44,14 +44,14 @@ export function PlatformLandingView() {
             PEDIDOS DIRECTOS A TU RESTAURANTE FAVORITO
           </h1>
 
-          <p className="text-white/90 text-xs sm:text-base leading-relaxed font-medium drop-shadow max-w-xl">
+          <p className="text-white/90 text-sm sm:text-base leading-relaxed font-medium drop-shadow max-w-xl">
             Selecciona tu restaurante o franquicia favorita, verifica cobertura satelital exacta y recibe tu orden recién preparada en casa o recógela en el local.
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
             <a
               href="#restaurantes"
-              className="inline-flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white font-black text-xs sm:text-sm uppercase tracking-wider font-display px-7 sm:px-8 py-3.5 sm:py-4 rounded-full shadow-2xl transition-all hover:scale-105 active:scale-95 text-center"
+              className="inline-flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white font-black text-base uppercase tracking-wider font-display px-7 sm:px-8 py-3.5 sm:py-4 min-h-[48px] rounded-full shadow-2xl transition-all hover:scale-105 active:scale-95 text-center"
             >
               <span>ELEGIR RESTAURANTE</span>
               <ArrowRight className="w-4 h-4 text-white" />
@@ -59,7 +59,7 @@ export function PlatformLandingView() {
 
             <a
               href="#afiliacion"
-              className="inline-flex items-center justify-center gap-2 bg-black/40 hover:bg-black/60 text-white font-bold text-xs uppercase tracking-wider px-5 sm:px-6 py-3.5 sm:py-4 rounded-full border border-white/30 transition-all backdrop-blur-md shadow-md active:scale-95 text-center"
+              className="inline-flex items-center justify-center gap-2 bg-black/40 hover:bg-black/60 text-white font-bold text-sm uppercase tracking-wider px-5 sm:px-6 py-3.5 sm:py-4 min-h-[48px] rounded-full border border-white/30 transition-all backdrop-blur-md shadow-md active:scale-95 text-center"
             >
               <MapPin className="w-4 h-4 text-amber-300" />
               <span>AFILIAR MI RESTAURANTE</span>
@@ -117,20 +117,20 @@ export function PlatformLandingView() {
         >
           <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-3 border-b border-surface-border gap-3">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-widest text-brand-primary block mb-1">
+              <span className="text-xs font-bold uppercase tracking-widest text-brand-primary block mb-1">
                 DIRECTORIO OFICIAL MULTI-TENANT
               </span>
               <h2 className="text-3xl sm:text-4xl font-black text-text-strong uppercase tracking-wide font-display">
                 ESTABLECIMIENTOS AFILIADOS ({tenants.length})
               </h2>
-              <p className="text-xs sm:text-sm text-text-muted mt-0.5">
+              <p className="text-sm text-text-muted mt-0.5">
                 Cada restaurante opera su propio menú en línea, precios, promociones, sucursales y cocina en tiempo real
               </p>
             </div>
 
             <a
               href="#afiliacion"
-              className="inline-flex items-center justify-center bg-surface-card hover:bg-surface-canvas text-text-strong border border-surface-border text-xs font-black uppercase tracking-wider font-display px-5 py-2.5 rounded-full transition-colors shrink-0"
+              className="inline-flex items-center justify-center bg-surface-card hover:bg-surface-canvas text-text-strong border border-surface-border text-sm font-black uppercase tracking-wider font-display px-5 py-2.5 min-h-[44px] rounded-full transition-colors shrink-0"
             >
               + AFILIAR NUEVO LOCAL
             </a>
@@ -160,12 +160,12 @@ export function PlatformLandingView() {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
 
                       <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-900 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full shadow-sm truncate">
+                        <span className="text-xs font-bold uppercase tracking-wider text-neutral-900 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full shadow-sm truncate">
                           {t.tagline}
                         </span>
                         <span
                           suppressHydrationWarning
-                          className="text-[10px] font-bold uppercase tracking-wider text-white bg-black/65 backdrop-blur-md px-2.5 py-1 rounded-full shadow-sm shrink-0 whitespace-nowrap"
+                          className="text-xs font-bold uppercase tracking-wider text-white bg-black/65 backdrop-blur-md px-2.5 py-1 rounded-full shadow-sm shrink-0 whitespace-nowrap"
                         >
                           {t.activeBranchesCount}{" "}
                           {t.activeBranchesCount === 1 ? "SUCURSAL" : "SUCURSALES"}
@@ -195,12 +195,12 @@ export function PlatformLandingView() {
                         </h3>
                       </div>
 
-                      <p className="text-xs text-text-muted line-clamp-2 leading-relaxed">
+                      <p className="text-sm text-text-muted line-clamp-2 leading-relaxed">
                         {t.description}
                       </p>
 
-                      <p className="text-[11px] text-text-muted font-medium flex items-center gap-1 pt-1 truncate">
-                        <MapPin className="w-3.5 h-3.5 text-brand-primary shrink-0" />
+                      <p className="text-sm text-text-muted font-medium flex items-center gap-1.5 pt-1 truncate">
+                        <MapPin className="w-4 h-4 text-brand-primary shrink-0" />
                         <span className="truncate">{t.primaryBranchAddress}</span>
                       </p>
                     </div>
@@ -209,7 +209,7 @@ export function PlatformLandingView() {
                   {/* Fila Inferior de Tarifa Base y Acción Comercial */}
                   <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-3 border-t border-surface-border flex items-center justify-between mt-auto">
                     <div>
-                      <span className="text-[10px] text-text-muted block uppercase font-bold tracking-wider">
+                      <span className="text-xs text-text-muted block uppercase font-bold tracking-wider">
                         ENVÍO BASE
                       </span>
                       <span className="text-2xl font-black text-text-strong tracking-tight tabular-nums font-mono">
@@ -220,7 +220,7 @@ export function PlatformLandingView() {
                     <Link
                       href={`/${t.slug}`}
                       onClick={() => setTenantSlug(t.slug)}
-                      className="inline-flex items-center justify-center bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-black uppercase tracking-wider font-display py-3 px-6 rounded-full shadow-md transition-all hover:scale-105 active:scale-95"
+                      className="inline-flex items-center justify-center bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black uppercase tracking-wider font-display py-3 px-6 min-h-[44px] rounded-full shadow-md transition-all hover:scale-105 active:scale-95"
                       style={{ backgroundColor: t.brandPrimaryColor }}
                     >
                       <span>VER TIENDA</span>
@@ -252,7 +252,7 @@ export function PlatformLandingView() {
                 <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight leading-tight text-white drop-shadow-md font-display">
                   IDENTIDAD Y CATÁLOGO INDEPENDIENTE POR MARCA
                 </h3>
-                <p className="text-xs sm:text-sm text-white/90 leading-relaxed font-medium drop-shadow">
+                <p className="text-sm text-white/90 leading-relaxed font-medium drop-shadow">
                   Cada establecimiento configura su logotipo, paleta de colores, fotos de productos, banners promocionales y cuentas bancarias de forma aislada.
                 </p>
               </div>
@@ -260,10 +260,10 @@ export function PlatformLandingView() {
               <div className="pt-6 relative z-10">
                 <a
                   href="#afiliacion"
-                  className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider font-display px-6 py-3 rounded-full transition-all shadow-md active:scale-95 hover:scale-105 bg-brand-primary hover:bg-brand-primary-hover text-white"
+                  className="inline-flex items-center gap-2 text-sm font-black uppercase tracking-wider font-display px-6 py-3 min-h-[44px] rounded-full transition-all shadow-md active:scale-95 hover:scale-105 bg-brand-primary hover:bg-brand-primary-hover text-white"
                 >
                   <span>CONOCER MÁS</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
             </div>
@@ -285,7 +285,7 @@ export function PlatformLandingView() {
                 <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight leading-tight text-white drop-shadow-md font-display">
                   TERMINALES KDS EN COCINA Y GEOCERCAS POSTGIS
                 </h3>
-                <p className="text-xs sm:text-sm text-white/90 leading-relaxed font-medium drop-shadow">
+                <p className="text-sm text-white/90 leading-relaxed font-medium drop-shadow">
                   Control de capacidad de cocina cada 20 minutos en Redis, recepción de comandas en tiempo real por SignalR y validación espacial de cobertura.
                 </p>
               </div>
@@ -293,10 +293,10 @@ export function PlatformLandingView() {
               <div className="pt-6 relative z-10">
                 <a
                   href="#restaurantes"
-                  className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider font-display px-6 py-3 rounded-full transition-all shadow-md active:scale-95 hover:scale-105 bg-white hover:bg-neutral-100 text-brand-primary"
+                  className="inline-flex items-center gap-2 text-sm font-black uppercase tracking-wider font-display px-6 py-3 min-h-[44px] rounded-full transition-all shadow-md active:scale-95 hover:scale-105 bg-white hover:bg-neutral-100 text-brand-primary"
                 >
                   <span>VER RESTAURANTES</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
             </div>

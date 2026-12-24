@@ -167,7 +167,7 @@ export function AddressSelector({
                     type="button"
                     onClick={handleUseCurrentLocation}
                     disabled={isLocating}
-                    className="absolute bottom-3 right-3 z-10 flex items-center gap-2 px-3.5 py-2 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-bold shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+                    className="absolute bottom-3 right-3 z-10 flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-bold shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
                 >
                     <Crosshair className={`w-4 h-4 text-white ${isLocating ? 'animate-spin' : ''}`} />
                     <span>{isLocating ? 'Activando GPS...' : 'Activar mi GPS'}</span>
@@ -177,7 +177,7 @@ export function AddressSelector({
             {gpsError && (
                 <div
                     role="alert"
-                    className="p-3 rounded-xl border border-surface-border bg-surface-canvas flex items-center justify-between gap-2 text-xs text-text-strong"
+                    className="p-3.5 rounded-xl border border-surface-border bg-surface-canvas flex items-center justify-between gap-2 text-sm text-text-strong"
                 >
                     <div className="flex items-start gap-2 min-w-0">
                         <AlertCircle className="w-4 h-4 text-brand-primary shrink-0 mt-0.5" />
@@ -187,7 +187,7 @@ export function AddressSelector({
                         type="button"
                         onClick={handleUseCurrentLocation}
                         disabled={isLocating}
-                        className="px-3 py-1.5 rounded-full bg-brand-primary text-white text-[11px] font-bold shrink-0 cursor-pointer active:scale-95"
+                        className="px-4 py-2 min-h-[38px] rounded-full bg-brand-primary text-white text-xs font-bold shrink-0 cursor-pointer active:scale-95"
                     >
                         Reintentar
                     </button>

@@ -151,7 +151,7 @@ export function StorefrontSocialSection({
         </div>
         {activeBranch?.socialLinks && activeBranch.socialLinks.length > 0 && (
           <p
-            className={`text-xs sm:text-sm font-semibold uppercase tracking-wider font-display ${
+            className={`text-sm font-semibold uppercase tracking-wider font-display ${
               isDark ? "text-neutral-400" : "text-text-muted"
             }`}
           >
@@ -194,7 +194,7 @@ export function StorefrontSocialSection({
                     {label}
                   </p>
                   <p
-                    className={`text-xs sm:text-[13px] truncate mt-0.5 ${
+                    className={`text-sm truncate mt-0.5 ${
                       isDark ? "text-neutral-400" : "text-text-muted"
                     }`}
                   >
@@ -204,7 +204,7 @@ export function StorefrontSocialSection({
               </div>
 
               <span
-                className={`inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wider font-display shrink-0 transition-all min-h-[40px] shadow-sm ${
+                className={`inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full text-sm font-black uppercase tracking-wider font-display shrink-0 transition-all min-h-[44px] shadow-sm ${
                   isDark
                     ? "bg-neutral-800 text-white group-hover:bg-emerald-600"
                     : "bg-brand-primary group-hover:bg-brand-primary-hover text-white"

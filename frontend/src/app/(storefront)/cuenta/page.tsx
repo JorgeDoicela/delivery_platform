@@ -13,7 +13,7 @@ export default function PlatformAccountPage() {
           fallback={
             <div className="flex flex-col items-center justify-center min-h-[50vh] text-neutral-500 gap-2">
               <Loader2 className="w-6 h-6 animate-spin text-neutral-900" />
-              <span className="text-xs font-semibold uppercase tracking-wider">
+              <span className="text-sm font-semibold uppercase tracking-wider">
                 Cargando cuenta...
               </span>
             </div>

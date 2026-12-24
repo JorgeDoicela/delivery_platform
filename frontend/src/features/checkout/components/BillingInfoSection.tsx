@@ -48,10 +48,10 @@ export function BillingInfoSection({
   return (
     <div className="space-y-4">
       <div>
-        <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-text-strong font-display">
+        <h3 className="text-base font-bold uppercase tracking-wider text-text-strong font-display">
           Facturación Electrónica SRI
         </h3>
-        <p className="text-[11px] text-text-muted">
+        <p className="text-sm text-text-muted">
           Comprobantes autorizados por el Servicio de Rentas Internas
         </p>
       </div>
@@ -61,17 +61,17 @@ export function BillingInfoSection({
         <button
           type="button"
           onClick={() => handleToggleCustomBilling(false)}
-          className={`py-2 px-2.5 sm:px-4 transition-colors flex flex-col items-center justify-center text-center gap-0.5 cursor-pointer border-r border-surface-border ${
+          className={`py-3 px-3 sm:px-4 min-h-[56px] transition-colors flex flex-col items-center justify-center text-center gap-0.5 cursor-pointer border-r border-surface-border ${
             !wantsCustomBilling
               ? "bg-brand-primary text-white"
               : "bg-surface-card text-text-strong hover:bg-surface-canvas"
           }`}
         >
-          <span className="flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-bold font-display uppercase tracking-wide">
-            <User className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${!wantsCustomBilling ? "text-white" : "text-text-muted"}`} />
+          <span className="flex items-center justify-center gap-1.5 text-sm sm:text-base font-bold font-display uppercase tracking-wide">
+            <User className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 ${!wantsCustomBilling ? "text-white" : "text-text-muted"}`} />
             <span className="truncate">Consumidor Final</span>
           </span>
-          <span className={`text-[10px] leading-tight ${!wantsCustomBilling ? "text-white/85" : "text-text-muted"}`}>
+          <span className={`text-xs leading-tight ${!wantsCustomBilling ? "text-white/85" : "text-text-muted"}`}>
             Sin datos adicionales
           </span>
         </button>
@@ -79,17 +79,17 @@ export function BillingInfoSection({
         <button
           type="button"
           onClick={() => handleToggleCustomBilling(true)}
-          className={`py-2 px-2.5 sm:px-4 transition-colors flex flex-col items-center justify-center text-center gap-0.5 cursor-pointer ${
+          className={`py-3 px-3 sm:px-4 min-h-[56px] transition-colors flex flex-col items-center justify-center text-center gap-0.5 cursor-pointer ${
             wantsCustomBilling
               ? "bg-brand-primary text-white"
               : "bg-surface-card text-text-strong hover:bg-surface-canvas"
           }`}
         >
-          <span className="flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-bold font-display uppercase tracking-wide">
-            <FileText className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${wantsCustomBilling ? "text-white" : "text-text-muted"}`} />
+          <span className="flex items-center justify-center gap-1.5 text-sm sm:text-base font-bold font-display uppercase tracking-wide">
+            <FileText className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 ${wantsCustomBilling ? "text-white" : "text-text-muted"}`} />
             <span className="truncate">Con Datos / RUC</span>
           </span>
-          <span className={`text-[10px] leading-tight ${wantsCustomBilling ? "text-white/85" : "text-text-muted"}`}>
+          <span className={`text-xs leading-tight ${wantsCustomBilling ? "text-white/85" : "text-text-muted"}`}>
             Para deducir gastos
           </span>
         </button>
@@ -112,16 +112,16 @@ export function BillingInfoSection({
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-text-base mb-1">
+            <label className="block text-sm font-bold text-text-base mb-1.5">
               Número de Identificación (Cédula o RUC) *
             </label>
             <input
               {...register("identificationNumber")}
               placeholder="Ej. 1712345678 o 1790012345001"
-              className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-surface-border bg-surface-card text-text-strong focus:outline-none focus:ring-1 focus:ring-brand-primary focus:border-brand-primary"
+              className="w-full text-base px-4 py-3 min-h-[48px] rounded-xl border border-surface-border bg-surface-card text-text-strong focus:outline-none focus:ring-1 focus:ring-brand-primary focus:border-brand-primary"
             />
             {errors.identificationNumber && (
-              <p className="text-[11px] text-status-danger mt-1 font-medium">
+              <p className="text-sm text-status-danger mt-1 font-medium">
                 {errors.identificationNumber.message}
               </p>
             )}

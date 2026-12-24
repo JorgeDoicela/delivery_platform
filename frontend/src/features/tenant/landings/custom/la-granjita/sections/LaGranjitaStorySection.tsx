@@ -143,7 +143,7 @@ function CinematicStoryBand({ band, menuHref }: CinematicStoryBandProps) {
             >
               <Link
                 href={menuHref}
-                className="inline-flex items-center justify-center min-h-[46px] px-8 py-3 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-display font-black text-xs sm:text-sm uppercase tracking-wider shadow-xl transition-all active:scale-95 focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
+                className="inline-flex items-center justify-center min-h-[46px] px-8 py-3 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-display font-black text-sm sm:text-base uppercase tracking-wider shadow-xl transition-all active:scale-95 focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
               >
                 {band.ctaLabel}
               </Link>

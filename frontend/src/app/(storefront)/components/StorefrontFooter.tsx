@@ -55,7 +55,7 @@ export function StorefrontFooter() {
   return (
     <footer
       id="footer-info"
-      className="bg-surface-card text-text-muted text-xs border-t border-surface-border mt-4 sm:mt-10 transition-colors duration-200"
+      className="bg-surface-card text-text-muted text-sm border-t border-surface-border mt-4 sm:mt-10 transition-colors duration-200"
     >
       <div
         className={`w-full px-4 sm:px-8 md:px-12 lg:px-16 ${
@@ -80,17 +80,17 @@ export function StorefrontFooter() {
                   {brandName}
                 </span>
               </div>
-              <p className="text-text-muted leading-relaxed text-xs">
+              <p className="text-text-muted leading-relaxed text-sm">
                 {brandDescription}
               </p>
             </div>
 
             {/* Columna 2: Clientes & Pedidos */}
             <div className="space-y-3">
-              <h4 className="font-bold text-text-strong uppercase tracking-wider text-[11px]">
+              <h4 className="font-bold text-text-strong uppercase tracking-wider text-xs">
                 Explorar & Pedidos
               </h4>
-              <ul className="space-y-2 text-xs">
+              <ul className="space-y-2.5 text-sm">
                 <li>
                   <Link
                     href="/#restaurantes"
@@ -128,16 +128,16 @@ export function StorefrontFooter() {
 
             {/* Columna 3: Para Restaurantes */}
             <div className="space-y-3">
-              <h4 className="font-bold text-text-strong uppercase tracking-wider text-[11px]">
+              <h4 className="font-bold text-text-strong uppercase tracking-wider text-xs">
                 Para Restaurantes
               </h4>
-              <p className="text-text-muted leading-relaxed text-xs">
+              <p className="text-text-muted leading-relaxed text-sm">
                 Gestión integral de pedidos en línea, comandas de cocina KDS, terminales de salón y delivery geolocalizado en tiempo real.
               </p>
               <div className="pt-1">
                 <a
                   href="#afiliacion"
-                  className="inline-flex items-center text-xs font-bold text-brand-primary hover:underline font-display uppercase tracking-wider"
+                  className="inline-flex items-center text-sm font-bold text-brand-primary hover:underline font-display uppercase tracking-wider"
                 >
                   Afiliar mi restaurante
                 </a>
@@ -163,8 +163,8 @@ export function StorefrontFooter() {
             </div>
 
             {/* 2. Mensaje Informativo Central */}
-            <div className="flex items-center justify-center gap-2 text-[11px] sm:text-xs text-text-muted text-center py-0">
-              <span className="font-semibold text-text-strong font-display uppercase tracking-wider">
+            <div className="flex items-center justify-center gap-2 text-sm text-text-muted text-center py-0">
+              <span className="font-semibold text-text-strong font-display uppercase tracking-wider text-base">
                 {tenant?.tagline || "Sabor Tradicional a la Brasa"}
               </span>
               <span className="text-text-subtle hidden sm:inline">&bull;</span>
@@ -174,14 +174,14 @@ export function StorefrontFooter() {
             </div>
 
             {/* 3. Contacto directo a la derecha */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-end gap-x-4 sm:gap-x-5 gap-y-1 text-[11px] sm:text-xs text-text-muted shrink-0">
+            <div className="flex flex-wrap items-center justify-center lg:justify-end gap-x-4 sm:gap-x-5 gap-y-1.5 text-sm text-text-muted shrink-0">
               {isMounted && tenant?.contactPhone && (
                 <a
                   href={`tel:${tenant.contactPhone}`}
                   className="flex items-center gap-1.5 hover:text-brand-primary transition-colors"
                   title="WhatsApp / Pedidos"
                 >
-                  <Phone className="w-3.5 h-3.5 text-brand-primary shrink-0" />
+                  <Phone className="w-4 h-4 text-brand-primary shrink-0" />
                   <span className="font-mono font-bold text-text-strong">
                     {tenant.contactPhone}
                   </span>
@@ -193,7 +193,7 @@ export function StorefrontFooter() {
                   className="flex items-center gap-1.5 hover:text-brand-primary transition-colors"
                   title="Correo de contacto"
                 >
-                  <Mail className="w-3.5 h-3.5 text-brand-primary shrink-0" />
+                  <Mail className="w-4 h-4 text-brand-primary shrink-0" />
                   <span>{tenant.contactEmail}</span>
                 </a>
               )}
@@ -202,7 +202,7 @@ export function StorefrontFooter() {
         )}
 
         {/* Sub-footer unificado */}
-        <div className="mt-2 sm:mt-3 pt-2 sm:pt-2.5 border-t border-surface-border/40 flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-2.5 text-[10px] sm:text-[11px] text-text-subtle">
+        <div className="mt-3 sm:mt-4 pt-3 border-t border-surface-border/40 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-text-subtle">
           <div className="text-center sm:text-left">
             <span>
               © {currentYear} {brandName}.

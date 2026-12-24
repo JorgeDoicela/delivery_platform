@@ -123,20 +123,20 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
         <div className="w-12 h-12 rounded-2xl bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center text-brand-primary mx-auto">
           <AlertTriangle className="w-6 h-6" />
         </div>
-        <div className="space-y-1">
-          <h3 className="font-bold text-text-strong text-base font-display uppercase tracking-wide">
+        <div className="space-y-1.5">
+          <h3 className="font-bold text-text-strong text-lg font-display uppercase tracking-wide">
             No se pudo sincronizar el menú en vivo
           </h3>
-          <p className="text-xs text-text-muted max-w-md mx-auto leading-relaxed">
+          <p className="text-sm text-text-muted max-w-md mx-auto leading-relaxed">
             Verifica que los servicios de catálogo y backend se encuentren activos.
           </p>
         </div>
         <button
           type="button"
           onClick={() => refetch()}
-          className="inline-flex items-center gap-2 bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-full transition-all active:scale-95 shadow-sm cursor-pointer"
+          className="inline-flex items-center gap-2 bg-neutral-900 hover:bg-neutral-800 text-white text-sm font-bold uppercase tracking-wider px-6 py-3 min-h-[46px] rounded-full transition-all active:scale-95 shadow-sm cursor-pointer"
         >
-          <RefreshCw className="w-3.5 h-3.5" />
+          <RefreshCw className="w-4 h-4" />
           <span>Reintentar Conexión</span>
         </button>
       </div>
@@ -164,7 +164,7 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
       >
         {/* Fila Superior: Buscador Gastronómico en Tiempo Real */}
         <div className="relative w-full max-w-md">
-          <Search className="w-3.5 h-3.5 text-text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 sm:w-5 sm:h-5 text-text-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
@@ -173,23 +173,23 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
               if (e.key === "Escape") setSearchQuery("");
             }}
             placeholder="Buscar por plato, combo o bebida..."
-            className="w-full pl-9 pr-9 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm bg-surface-card border border-surface-border focus:ring-2 focus:ring-brand-primary text-text-strong placeholder:text-text-muted transition-all outline-hidden"
+            className="w-full pl-11 pr-11 py-2.5 sm:py-3 min-h-[46px] rounded-full text-sm sm:text-base bg-surface-card border border-surface-border focus:ring-2 focus:ring-brand-primary text-text-strong placeholder:text-text-muted transition-all outline-hidden"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery("")}
               aria-label="Limpiar búsqueda"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-text-muted hover:text-text-strong hover:bg-surface-card-hover transition-colors cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-text-muted hover:text-text-strong hover:bg-surface-card-hover transition-colors cursor-pointer"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-4 h-4" />
             </button>
           )}
         </div>
 
         {/* Píldoras de Categorías en PC / Escritorio (>= sm); en móvil se navega con el carril táctil derecho */}
         {!searchQuery && (
-          <div className="hidden sm:flex items-center gap-2 overflow-x-auto pb-0.5 scrollbar-none w-full">
+          <div className="hidden sm:flex items-center gap-2.5 overflow-x-auto pb-1 scrollbar-none w-full">
             {allCategories.map((cat) => {
               const isSelected = selectedCategory === cat.name;
 
@@ -205,7 +205,7 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
                   }}
                   type="button"
                   onClick={() => setSelectedCategory(cat.name)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wider font-display transition-all whitespace-nowrap cursor-pointer shrink-0 ${
+                  className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 min-h-[40px] rounded-full text-sm sm:text-base font-black uppercase tracking-wider font-display transition-all whitespace-nowrap cursor-pointer shrink-0 ${
                     isSelected
                       ? "bg-brand-primary text-white scale-[1.02]"
                       : "bg-surface-card text-text-strong hover:bg-surface-card-hover border border-surface-border"
@@ -223,10 +223,10 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
       {searchQuery && searchResults ? (
         <div className="space-y-6">
           <div className="flex items-center justify-between pb-2">
-            <h3 className="text-sm sm:text-base font-bold text-text-strong font-display uppercase tracking-wide">
+            <h3 className="text-base sm:text-lg font-bold text-text-strong font-display uppercase tracking-wide">
               Resultados para &ldquo;<span className="text-brand-primary">{searchQuery}</span>&rdquo;
             </h3>
-            <span className="text-xs text-text-muted font-mono font-bold">
+            <span className="text-sm text-text-muted font-mono font-bold">
               {searchResults.length} {searchResults.length === 1 ? "resultado" : "resultados"}
             </span>
           </div>
@@ -236,23 +236,23 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
               <div className="w-12 h-12 rounded-2xl bg-surface-canvas border border-surface-border flex items-center justify-center text-text-muted mx-auto">
                 <Utensils className="w-6 h-6 stroke-1 text-text-muted" />
               </div>
-              <div className="space-y-1">
-                <p className="text-sm font-bold text-text-strong">
+              <div className="space-y-1.5">
+                <p className="text-base font-bold text-text-strong">
                   No encontramos platos que coincidan con &ldquo;{searchQuery}&rdquo;
                 </p>
-                <p className="text-xs text-text-muted max-w-sm mx-auto">
+                <p className="text-sm text-text-muted max-w-sm mx-auto">
                   Prueba buscando por tipo de comida o selecciona una sugerencia rápida:
                 </p>
               </div>
 
               {/* Sugerencias Rápidas Clickeables */}
-              <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1">
+              <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
                 {POPULAR_SEARCH_SUGGESTIONS.map((tag) => (
                   <button
                     key={tag}
                     type="button"
                     onClick={() => setSearchQuery(tag)}
-                    className="px-3 py-1 rounded-full text-xs font-display font-bold uppercase tracking-wider bg-surface-canvas hover:bg-surface-card-hover border border-surface-border text-text-strong transition-all cursor-pointer"
+                    className="px-4 py-2 min-h-[38px] rounded-full text-sm font-display font-bold uppercase tracking-wider bg-surface-canvas hover:bg-surface-card-hover border border-surface-border text-text-strong transition-all cursor-pointer"
                   >
                     {tag}
                   </button>
@@ -263,7 +263,7 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="inline-flex items-center gap-2 bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-bold font-display uppercase tracking-wider px-5 py-2.5 rounded-full transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 bg-neutral-900 hover:bg-neutral-800 text-white text-sm font-bold font-display uppercase tracking-wider px-6 py-3 min-h-[46px] rounded-full transition-all cursor-pointer"
                 >
                   Ver Todo el Menú
                 </button>
@@ -324,12 +324,12 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
 
             if (products.length === 0) {
               return (
-                <div className="bg-surface-card border border-surface-border rounded-2xl p-8 text-center text-text-muted text-xs font-medium space-y-3">
+                <div className="bg-surface-card border border-surface-border rounded-2xl p-8 text-center text-text-muted text-sm font-medium space-y-3">
                   <p>No hay productos disponibles en esta categoría en este momento.</p>
                   <button
                     type="button"
                     onClick={() => setSelectedCategory("TODOS")}
-                    className="inline-flex items-center gap-2 bg-surface-canvas hover:bg-surface-card-hover border border-surface-border text-text-strong text-xs font-bold font-display uppercase tracking-wider px-4 py-2 rounded-full transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 bg-surface-canvas hover:bg-surface-card-hover border border-surface-border text-text-strong text-sm font-bold font-display uppercase tracking-wider px-5 py-2.5 min-h-[44px] rounded-full transition-all cursor-pointer"
                   >
                     Ver Todo el Menú
                   </button>
@@ -346,7 +346,7 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
                   <button
                     type="button"
                     onClick={() => setSelectedCategory("TODOS")}
-                    className="sm:absolute sm:right-0 text-xs font-bold text-text-muted hover:text-brand-primary uppercase tracking-wider font-display transition-colors cursor-pointer mt-1 sm:mt-0"
+                    className="sm:absolute sm:right-0 text-sm font-bold text-text-muted hover:text-brand-primary uppercase tracking-wider font-display transition-colors cursor-pointer mt-1.5 sm:mt-0"
                   >
                     Ver Todo el Menú
                   </button>

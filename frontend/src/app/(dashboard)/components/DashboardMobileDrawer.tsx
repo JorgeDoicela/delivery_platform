@@ -73,10 +73,10 @@ export function DashboardMobileDrawer({
                 />
               </div>
               <div className="min-w-0">
-                <span className="font-display font-black text-lg uppercase tracking-tight text-text-strong block leading-none truncate">
+                <span className="font-display font-black text-xl uppercase tracking-tight text-text-strong block leading-none truncate">
                   {brandName}
                 </span>
-                <span className="text-[9px] tracking-widest text-brand-primary font-bold uppercase block mt-0.5 truncate">
+                <span className="text-xs tracking-wider text-brand-primary font-bold uppercase block mt-0.5 truncate">
                   Ajustes Operativos
                 </span>
               </div>
@@ -85,7 +85,7 @@ export function DashboardMobileDrawer({
             <button
               type="button"
               onClick={onClose}
-              className="w-9 h-9 rounded-full flex items-center justify-center text-text-muted hover:text-text-strong hover:bg-surface-card-hover transition-colors cursor-pointer shrink-0"
+              className="w-11 h-11 rounded-full flex items-center justify-center text-text-muted hover:text-text-strong hover:bg-surface-card-hover transition-colors cursor-pointer shrink-0"
               aria-label="Cerrar menú"
             >
               <X className="w-5 h-5" />
@@ -94,12 +94,12 @@ export function DashboardMobileDrawer({
 
           {/* Selector de Tenant en Móvil (exclusivo para SuperAdmin) */}
           {isSuperAdmin && (
-            <div className="p-3.5 bg-surface-canvas rounded-2xl border border-surface-border space-y-2">
-              <div className="flex items-center gap-2 text-text-strong text-xs font-bold uppercase tracking-wider font-display">
+            <div className="p-4 bg-surface-canvas rounded-2xl border border-surface-border space-y-2">
+              <div className="flex items-center gap-2 text-text-strong text-sm font-bold uppercase tracking-wider font-display">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
                 <span>Cambiar Marca Activa:</span>
               </div>
-              <p className="text-[11px] text-text-muted">
+              <p className="text-xs text-text-muted">
                 Selecciona la marca para filtrar pedidos, inventarios y sucursales.
               </p>
               <TenantSwitcher variant="auto" />
@@ -108,32 +108,32 @@ export function DashboardMobileDrawer({
 
           {/* Opciones y Configuración Operativa (Sin duplicar la barra inferior de módulos KDS/Stock/Locales) */}
           <div className="space-y-3">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-text-muted block px-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-text-muted block px-1">
               Preferencias del Terminal
             </span>
 
-            <div className="p-3.5 bg-surface-canvas rounded-2xl border border-surface-border flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <Volume2 className="w-4 h-4 text-brand-accent shrink-0" />
+            <div className="p-4 bg-surface-canvas rounded-2xl border border-surface-border flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Volume2 className="w-5 h-5 text-brand-accent shrink-0" />
                 <div>
-                  <span className="text-xs font-bold text-text-strong block">Alerta Sonora KDS</span>
-                  <span className="text-[10px] text-text-muted block">Aviso automático de comandas</span>
+                  <span className="text-sm font-bold text-text-strong block">Alerta Sonora KDS</span>
+                  <span className="text-xs text-text-muted block">Aviso automático de comandas</span>
                 </div>
               </div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-status-success font-mono">
+              <span className="text-xs font-bold uppercase tracking-wider text-status-success font-mono">
                 Activa
               </span>
             </div>
 
-            <div className="p-3.5 bg-surface-canvas rounded-2xl border border-surface-border flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <Settings2 className="w-4 h-4 text-text-muted shrink-0" />
+            <div className="p-4 bg-surface-canvas rounded-2xl border border-surface-border flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Settings2 className="w-5 h-5 text-text-muted shrink-0" />
                 <div>
-                  <span className="text-xs font-bold text-text-strong block">Modo Pantalla Completa</span>
-                  <span className="text-[10px] text-text-muted block">Optimizado para tablet / KDS</span>
+                  <span className="text-sm font-bold text-text-strong block">Modo Pantalla Completa</span>
+                  <span className="text-xs text-text-muted block">Optimizado para tablet / KDS</span>
                 </div>
               </div>
-              <span className="text-[10px] font-mono text-text-muted">
+              <span className="text-xs font-mono text-text-muted">
                 F11
               </span>
             </div>
@@ -145,18 +145,18 @@ export function DashboardMobileDrawer({
             <Link
               href={storefrontHref}
               onClick={onClose}
-              className="flex items-center justify-between px-4 py-3 rounded-2xl bg-surface-canvas hover:bg-surface-card-hover border border-surface-border text-text-strong text-xs font-bold uppercase tracking-wider font-display transition-colors min-h-[44px]"
+              className="flex items-center justify-between px-4 py-3.5 rounded-2xl bg-surface-canvas hover:bg-surface-card-hover border border-surface-border text-text-strong text-sm font-bold uppercase tracking-wider font-display transition-colors min-h-[48px]"
             >
               <div className="flex items-center gap-2.5">
-                <Store className="w-4 h-4 text-brand-primary" />
+                <Store className="w-5 h-5 text-brand-primary" />
                 <span>Ver Tienda Pública</span>
               </div>
-              <ExternalLink className="w-3.5 h-3.5 text-text-muted" />
+              <ExternalLink className="w-4 h-4 text-text-muted" />
             </Link>
           )}
 
           <div className="flex items-center justify-between px-2 pt-1">
-            <span className="text-[11px] text-text-muted font-medium">Tema:</span>
+            <span className="text-sm text-text-muted font-medium">Tema:</span>
             <ThemeToggle />
           </div>
         </div>

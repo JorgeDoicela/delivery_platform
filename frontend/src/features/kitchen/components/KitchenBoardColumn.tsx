@@ -41,16 +41,16 @@ export function KitchenBoardColumn({
 }: KitchenBoardColumnProps) {
   return (
     <section className={`flex flex-col min-w-0 ${visibleOnMobile ? 'flex' : 'hidden md:flex'}`}>
-      <div className="flex items-center justify-between pb-2.5 border-b border-surface-border text-xs font-black uppercase tracking-wider font-display">
+      <div className="flex items-center justify-between pb-2.5 border-b border-surface-border text-sm font-black uppercase tracking-wider font-display">
         <span className={titleColorClass}>{title}</span>
-        <span className="font-mono text-sm font-black tabular-nums text-text-strong">
+        <span className="font-mono text-base font-black tabular-nums text-text-strong">
           {orders.length}
         </span>
       </div>
 
       <div className="flex-1 mt-3 space-y-3 overflow-y-auto max-h-[calc(100vh-250px)] md:max-h-[calc(100vh-220px)] pr-1">
         {orders.length === 0 ? (
-          <div className="h-36 flex items-center justify-center text-xs text-text-muted font-medium rounded-2xl border border-dashed border-surface-border">
+          <div className="h-36 flex items-center justify-center text-sm text-text-muted font-medium rounded-2xl border border-dashed border-surface-border">
             {emptyLabel}
           </div>
         ) : (

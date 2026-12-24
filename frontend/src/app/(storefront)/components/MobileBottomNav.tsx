@@ -80,46 +80,47 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Navegación móvil inferior"
-      className={`fixed bottom-0 left-0 right-0 z-30 bg-surface-card/95 backdrop-blur-md border-t border-surface-border h-[52px] px-1.5 flex items-center justify-around xl:hidden shadow-lg select-none transition-all duration-300 ease-in-out ${
+      className={`fixed bottom-0 left-0 right-0 z-30 bg-surface-card/95 backdrop-blur-md border-t border-surface-border min-h-[64px] px-2 py-1.5 flex items-center justify-around xl:hidden shadow-lg select-none transition-all duration-300 ease-in-out ${
         isVisible
           ? "translate-y-0 opacity-100 pointer-events-auto"
           : "translate-y-full opacity-0 pointer-events-none"
       }`}
+      style={{ paddingBottom: "max(0.45rem, env(safe-area-inset-bottom))" }}
     >
       <Link
         href={homeHref}
-        className={`h-full flex flex-col items-center justify-center py-1 px-2 rounded-lg text-[9px] font-bold font-display uppercase tracking-wider transition-colors min-w-[48px] ${
+        className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[56px] min-h-[48px] ${
           isHomeActive
             ? "text-brand-primary"
             : "text-text-muted hover:text-text-strong"
         }`}
       >
-        <Home className="w-[18px] h-[18px] mb-0.5" />
+        <Home className="w-5 h-5 mb-0.5" />
         <span>Inicio</span>
       </Link>
 
       <Link
         href={catalogHref}
-        className={`h-full flex flex-col items-center justify-center py-1 px-2 rounded-lg text-[9px] font-bold font-display uppercase tracking-wider transition-colors min-w-[48px] ${
+        className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[56px] min-h-[48px] ${
           isCatalogActive
             ? "text-brand-primary"
             : "text-text-muted hover:text-text-strong"
         }`}
       >
-        <Utensils className="w-[18px] h-[18px] mb-0.5" />
+        <Utensils className="w-5 h-5 mb-0.5" />
         <span>{routes.isPlatformRoot ? "Marcas" : "Menú"}</span>
       </Link>
 
       {hasMultipleBranches && (
         <Link
           href={sucursalesHref}
-          className={`h-full flex flex-col items-center justify-center py-1 px-2 rounded-lg text-[9px] font-bold font-display uppercase tracking-wider transition-colors min-w-[48px] ${
+          className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[56px] min-h-[48px] ${
             isSucursalesActive
               ? "text-brand-primary"
               : "text-text-muted hover:text-text-strong"
           }`}
         >
-          <MapPin className="w-[18px] h-[18px] mb-0.5" />
+          <MapPin className="w-5 h-5 mb-0.5" />
           <span>Locales</span>
         </Link>
       )}
@@ -127,26 +128,26 @@ export function MobileBottomNav() {
       {isAuthenticated && (
         <Link
           href={pedidosHref}
-          className={`h-full flex flex-col items-center justify-center py-1 px-2 rounded-lg text-[9px] font-bold font-display uppercase tracking-wider transition-colors min-w-[48px] ${
+          className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[56px] min-h-[48px] ${
             isPedidosActive
               ? "text-brand-primary"
               : "text-text-muted hover:text-text-strong"
           }`}
         >
-          <Clock className="w-[18px] h-[18px] mb-0.5" />
+          <Clock className="w-5 h-5 mb-0.5" />
           <span>Pedidos</span>
         </Link>
       )}
 
       <Link
         href={profileHref}
-        className={`h-full flex flex-col items-center justify-center py-1 px-2 rounded-lg text-[9px] font-bold font-display uppercase tracking-wider transition-colors min-w-[48px] ${
+        className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[56px] min-h-[48px] ${
           isProfileActive
             ? "text-brand-primary"
             : "text-text-muted hover:text-text-strong"
         }`}
       >
-        <User className="w-[18px] h-[18px] mb-0.5" />
+        <User className="w-5 h-5 mb-0.5" />
         <span suppressHydrationWarning>{isAuthenticated ? "Cuenta" : "Perfil"}</span>
       </Link>
     </nav>

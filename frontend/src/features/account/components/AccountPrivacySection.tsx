@@ -31,7 +31,7 @@ export function AccountPrivacySection() {
         <h2 className="text-lg font-black text-text-strong font-display uppercase tracking-tight">
           Privacidad y Protección de Datos Personales (LOPDP)
         </h2>
-        <p className="text-xs sm:text-[13px] text-text-muted mt-1">
+        <p className="text-sm text-text-muted mt-1">
           Gestiona el tratamiento de tus datos personales y los canales de comunicación automatizados con pleno derecho de revocatoria.
         </p>
       </div>
@@ -54,10 +54,10 @@ export function AccountPrivacySection() {
           <div className="flex items-start gap-3">
             <MessageSquare className="w-5 h-5 text-brand-primary shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <h3 className="text-sm font-black text-text-strong font-display uppercase tracking-tight">
+              <h3 className="text-base font-black text-text-strong font-display uppercase tracking-tight">
                 Notificaciones y Asistente en WhatsApp
               </h3>
-              <p className="text-xs sm:text-[13px] text-text-muted leading-relaxed max-w-2xl">
+              <p className="text-sm text-text-muted leading-relaxed max-w-2xl">
                 Autorizo expresamente a la plataforma y a sus establecimientos gastronómicos a tratar mi número telefónico para enviarme actualizaciones en tiempo real del estado de mis pedidos, confirmaciones de despacho y asistencia operativa mediante mensajería instantánea.
               </p>
             </div>
@@ -83,12 +83,12 @@ export function AccountPrivacySection() {
         </div>
 
         {!profile?.phone && (
-          <p className="text-xs text-brand-primary font-semibold pl-8">
+          <p className="text-sm text-brand-primary font-semibold pl-8">
             Debes registrar un número de teléfono en tu perfil para habilitar este canal.
           </p>
         )}
 
-        <div className="flex items-center gap-2 text-xs text-text-muted pl-8">
+        <div className="flex items-center gap-2 text-sm text-text-muted pl-8">
           <ShieldCheck className="w-4 h-4 text-text-subtle shrink-0" />
           <span>
             Estado de consentimiento:{" "}
@@ -100,8 +100,8 @@ export function AccountPrivacySection() {
       </div>
 
       {/* Términos y Marco Legal LOPDP */}
-      <div className="pt-6 border-t border-surface-border space-y-2 text-xs sm:text-[13px] text-text-muted leading-relaxed">
-        <h4 className="font-bold text-text-strong uppercase tracking-wider text-[11px]">
+      <div className="pt-6 border-t border-surface-border space-y-2 text-sm text-text-muted leading-relaxed">
+        <h4 className="font-bold text-text-strong uppercase tracking-wider text-xs">
           Marco Normativo y Ejercicio de Derechos ARCO
         </h4>
         <p className="max-w-3xl">

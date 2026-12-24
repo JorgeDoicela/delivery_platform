@@ -76,31 +76,31 @@ export function HeroSlidesEditor({ slides, onChange }: HeroSlidesEditorProps) {
   };
 
   const inputClass =
-    "w-full px-3 py-2 rounded-xl bg-surface-canvas border border-surface-border text-text-strong focus:outline-none focus:border-brand-primary focus:bg-surface-card transition-colors placeholder:text-text-muted";
+    "w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-canvas border border-surface-border text-sm sm:text-base text-text-strong focus:outline-none focus:border-brand-primary focus:bg-surface-card transition-colors placeholder:text-text-muted";
 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-base font-black uppercase tracking-wide text-text-strong font-display">
+          <h3 className="text-lg font-black uppercase tracking-wide text-text-strong font-display">
             Slides del Carrusel Hero Principal ({slides.length})
           </h3>
-          <p className="text-xs text-text-muted">
+          <p className="text-sm text-text-muted">
             Configura las imágenes panorámicas, titulares y botones de llamada a la acción de la portada.
           </p>
         </div>
         <button
           type="button"
           onClick={handleAddSlide}
-          className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-black uppercase tracking-wider font-display transition-all active:scale-95 cursor-pointer"
+          className="flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black uppercase tracking-wider font-display transition-all active:scale-95 cursor-pointer shrink-0"
         >
-          <Plus className="w-3.5 h-3.5" />
+          <Plus className="w-4 h-4" />
           <span>Añadir Slide</span>
         </button>
       </div>
 
       {slides.length === 0 ? (
-        <div className="p-8 rounded-2xl border border-dashed border-surface-border text-center text-xs text-text-muted">
+        <div className="p-8 rounded-2xl border border-dashed border-surface-border text-center text-sm text-text-muted">
           No hay slides configurados. Añade un slide para personalizar el carrusel principal.
         </div>
       ) : (
@@ -112,17 +112,17 @@ export function HeroSlidesEditor({ slides, onChange }: HeroSlidesEditorProps) {
             >
               <div className="flex items-center justify-between border-b border-surface-border pb-3">
                 <div className="flex items-center gap-3">
-                  <span className="px-2.5 py-0.5 rounded-full bg-surface-canvas text-[10px] font-mono font-bold text-brand-accent border border-surface-border">
+                  <span className="px-2.5 py-0.5 rounded-full bg-surface-canvas text-xs font-mono font-bold text-brand-accent border border-surface-border">
                     Slide #{idx + 1}
                   </span>
-                  <label className="flex items-center gap-2 text-xs text-text-strong cursor-pointer">
+                  <label className="flex items-center gap-2 text-sm text-text-strong cursor-pointer">
                     <input
                       type="checkbox"
                       checked={slide.isActive}
                       onChange={(e) =>
                         handleUpdateSlide(idx, { isActive: e.target.checked })
                       }
-                      className="rounded border-surface-border"
+                      className="w-4 h-4 rounded border-surface-border shrink-0"
                     />
                     <span>Visible en portada</span>
                   </label>
@@ -132,15 +132,15 @@ export function HeroSlidesEditor({ slides, onChange }: HeroSlidesEditorProps) {
                   type="button"
                   onClick={() => handleRemoveSlide(idx)}
                   aria-label={`Eliminar slide ${idx + 1}`}
-                  className="text-status-danger hover:bg-status-danger/15 p-2 rounded-full transition-colors cursor-pointer"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-status-danger hover:bg-status-danger/15 p-2 rounded-full transition-colors cursor-pointer"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                  <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                     Badge Superior
                   </label>
                   <input
@@ -154,7 +154,7 @@ export function HeroSlidesEditor({ slides, onChange }: HeroSlidesEditorProps) {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                  <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                     Titular de Impacto (H1)
                   </label>
                   <input
@@ -168,7 +168,7 @@ export function HeroSlidesEditor({ slides, onChange }: HeroSlidesEditorProps) {
                 </div>
 
                 <div className="sm:col-span-3">
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                  <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                     Subtítulo Descriptivo
                   </label>
                   <input
@@ -182,7 +182,7 @@ export function HeroSlidesEditor({ slides, onChange }: HeroSlidesEditorProps) {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                  <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                     Texto Botón CTA
                   </label>
                   <input
@@ -196,7 +196,7 @@ export function HeroSlidesEditor({ slides, onChange }: HeroSlidesEditorProps) {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                  <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                     Ruta Destino CTA
                   </label>
                   <input
@@ -228,7 +228,7 @@ export function HeroSlidesEditor({ slides, onChange }: HeroSlidesEditorProps) {
                 </div>
 
                 <div className="sm:col-span-3">
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                  <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                     URL o Ruta de Imagen Panorámica (admite cualquier URL https:// o /images/...)
                   </label>
                   <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">

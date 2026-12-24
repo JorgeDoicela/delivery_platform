@@ -19,17 +19,17 @@ export function StorefrontOperationsSection({
   onFieldChange,
 }: StorefrontOperationsSectionProps) {
   const inputClass =
-    "w-full px-3.5 py-2.5 rounded-xl bg-surface-canvas border border-surface-border text-text-strong focus:outline-none focus:border-brand-primary focus:bg-surface-card transition-colors placeholder:text-text-muted";
+    "w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-canvas border border-surface-border text-sm sm:text-base text-text-strong focus:outline-none focus:border-brand-primary focus:bg-surface-card transition-colors placeholder:text-text-muted";
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-sm">
       <div className="bg-surface-card border border-surface-border rounded-3xl p-6 space-y-4 shadow-xs transition-colors duration-200">
-        <h3 className="text-base font-black uppercase tracking-wide text-text-strong font-display border-b border-surface-border pb-2">
+        <h3 className="text-lg font-black uppercase tracking-wide text-text-strong font-display border-b border-surface-border pb-2">
           Tarifa de Envío y Modalidades de Pedido
         </h3>
 
         <div>
-          <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+          <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
             Tarifa Base de Envío a Domicilio (USD)
           </label>
           <input
@@ -46,7 +46,7 @@ export function StorefrontOperationsSection({
 
         {/* Motor de Tarifa Dinámica por Distancia */}
         <div className="pt-3 border-t border-surface-border space-y-3">
-          <span className="block text-[11px] font-bold uppercase tracking-wider text-text-muted">
+          <span className="block text-sm font-bold uppercase tracking-wider text-text-muted">
             Cálculo Dinámico por Distancia
           </span>
 
@@ -57,13 +57,13 @@ export function StorefrontOperationsSection({
               onChange={(e) =>
                 onFieldChange("enableDynamicDistanceFee", e.target.checked)
               }
-              className="rounded border-surface-border mt-0.5"
+              className="w-4 h-4 rounded border-surface-border mt-0.5 shrink-0"
             />
             <div className="space-y-0.5">
               <span className="font-semibold block">
                 Calcular envío dinámicamente según distancia del cliente
               </span>
-              <p className="text-[11px] text-text-muted leading-tight">
+              <p className="text-sm text-text-muted leading-relaxed">
                 Usa la distancia vial estimada (Haversine × 1.25) desde la sucursal más cercana y redondea a múltiplos de $0.05.
               </p>
             </div>
@@ -72,7 +72,7 @@ export function StorefrontOperationsSection({
           {formState.enableDynamicDistanceFee && (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-2xl bg-surface-canvas/50 border border-surface-border">
               <div>
-                <label className="block text-[10px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                   Km incluidos en base
                 </label>
                 <input
@@ -88,7 +88,7 @@ export function StorefrontOperationsSection({
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                   Extra por km (USD)
                 </label>
                 <input
@@ -104,7 +104,7 @@ export function StorefrontOperationsSection({
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                   Tope máximo (USD)
                 </label>
                 <input
@@ -121,7 +121,7 @@ export function StorefrontOperationsSection({
                 />
               </div>
 
-              <p className="sm:col-span-3 text-[11px] text-text-muted">
+              <p className="sm:col-span-3 text-sm text-text-muted">
                 Simulación a <strong className="text-text-strong">4 km</strong> de recorrido:{" "}
                 <strong className="font-mono text-brand-primary">
                   $
@@ -142,7 +142,7 @@ export function StorefrontOperationsSection({
           )}
 
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+            <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
               Envío gratis en pedidos desde (USD, opcional)
             </label>
             <input
@@ -164,7 +164,7 @@ export function StorefrontOperationsSection({
         </div>
 
         <div className="space-y-2.5 pt-2">
-          <span className="block text-[11px] font-bold uppercase tracking-wider text-text-muted">
+          <span className="block text-sm font-bold uppercase tracking-wider text-text-muted">
             Modalidades y Métodos de Pago Activos
           </span>
           <label className="flex items-center gap-2.5 cursor-pointer text-text-strong">
@@ -172,7 +172,7 @@ export function StorefrontOperationsSection({
               type="checkbox"
               checked={formState.enableDelivery}
               onChange={(e) => onFieldChange("enableDelivery", e.target.checked)}
-              className="rounded border-surface-border"
+              className="w-4 h-4 rounded border-surface-border shrink-0"
             />
             <span>Habilitar Entrega a Domicilio</span>
           </label>
@@ -181,7 +181,7 @@ export function StorefrontOperationsSection({
               type="checkbox"
               checked={formState.enableTakeout}
               onChange={(e) => onFieldChange("enableTakeout", e.target.checked)}
-              className="rounded border-surface-border"
+              className="w-4 h-4 rounded border-surface-border shrink-0"
             />
             <span>Habilitar Retiro en Restaurante</span>
           </label>
@@ -190,7 +190,7 @@ export function StorefrontOperationsSection({
               type="checkbox"
               checked={formState.acceptsCash}
               onChange={(e) => onFieldChange("acceptsCash", e.target.checked)}
-              className="rounded border-surface-border"
+              className="w-4 h-4 rounded border-surface-border shrink-0"
             />
             <span>Aceptar Efectivo contra Entrega</span>
           </label>
@@ -201,14 +201,14 @@ export function StorefrontOperationsSection({
               onChange={(e) =>
                 onFieldChange("acceptsBankTransfer", e.target.checked)
               }
-              className="rounded border-surface-border"
+              className="w-4 h-4 rounded border-surface-border shrink-0"
             />
             <span>Aceptar Transferencia Bancaria / Deuna</span>
           </label>
         </div>
 
         <div className="pt-3 border-t border-surface-border space-y-2">
-          <span className="block text-[11px] font-bold uppercase tracking-wider text-text-muted">
+          <span className="block text-sm font-bold uppercase tracking-wider text-text-muted">
             Facturación y Datos Fiscales
           </span>
           <label className="flex items-start gap-2.5 cursor-pointer text-text-strong">
@@ -218,11 +218,11 @@ export function StorefrontOperationsSection({
               onChange={(e) =>
                 onFieldChange("allowCustomBilling", e.target.checked)
               }
-              className="rounded border-surface-border mt-0.5"
+              className="w-4 h-4 rounded border-surface-border mt-0.5 shrink-0"
             />
             <div className="space-y-0.5">
               <span className="font-semibold block">Permitir factura con datos (Cédula / RUC)</span>
-              <p className="text-[11px] text-text-muted leading-tight">
+              <p className="text-sm text-text-muted leading-relaxed">
                 Si se desactiva, todos los pedidos se registran como Consumidor Final y se ocultan los campos de facturación (Cédula / RUC) en el checkout y en el perfil del cliente.
               </p>
             </div>
@@ -230,7 +230,7 @@ export function StorefrontOperationsSection({
         </div>
 
         <div className="pt-3 border-t border-surface-border space-y-2">
-          <span className="block text-[11px] font-bold uppercase tracking-wider text-text-muted">
+          <span className="block text-sm font-bold uppercase tracking-wider text-text-muted">
             Validación de Cobertura Geográfica
           </span>
           <label className="flex items-start gap-2.5 cursor-pointer text-text-strong">
@@ -240,11 +240,11 @@ export function StorefrontOperationsSection({
               onChange={(e) =>
                 onFieldChange("requireCoverageValidation", e.target.checked)
               }
-              className="rounded border-surface-border mt-0.5"
+              className="w-4 h-4 rounded border-surface-border mt-0.5 shrink-0"
             />
             <div className="space-y-0.5">
               <span className="font-semibold block">Exigir cobertura geográfica estricta</span>
-              <p className="text-[11px] text-text-muted leading-tight">
+              <p className="text-sm text-text-muted leading-relaxed">
                 Si se desactiva, los clientes pueden pedir desde cualquier ubicación y se les asignará la sucursal más cercana mediante cálculo geodésico Haversine.
               </p>
             </div>
@@ -252,7 +252,7 @@ export function StorefrontOperationsSection({
         </div>
 
         <div className="pt-3 border-t border-surface-border space-y-3">
-          <span className="block text-[11px] font-bold uppercase tracking-wider text-text-muted">
+          <span className="block text-sm font-bold uppercase tracking-wider text-text-muted">
             Flujo Operativo de Cocina (KDS) y Mostrador
           </span>
 
@@ -263,13 +263,13 @@ export function StorefrontOperationsSection({
               onChange={(e) =>
                 onFieldChange("enableKitchenWorkflow", e.target.checked)
               }
-              className="rounded border-surface-border mt-0.5"
+              className="w-4 h-4 rounded border-surface-border mt-0.5 shrink-0"
             />
             <div className="space-y-0.5">
               <span className="font-semibold block">
                 Usar pantalla y rol de Cocina (KDS)
               </span>
-              <p className="text-[11px] text-text-muted leading-tight">
+              <p className="text-sm text-text-muted leading-relaxed">
                 Activado: los pedidos pasan por Confirmado &rarr; En Cocina &rarr; Listo. Desactivado: flujo directo en Mostrador sin etapa intermedia de cocina (cada sucursal puede sobrescribir esta regla en /admin/sucursales).
               </p>
             </div>
@@ -287,13 +287,13 @@ export function StorefrontOperationsSection({
                       e.target.checked
                     )
                   }
-                  className="rounded border-surface-border mt-0.5"
+                  className="w-4 h-4 rounded border-surface-border mt-0.5 shrink-0"
                 />
                 <div className="space-y-0.5">
                   <span className="font-semibold block">
                     Permitir entrega directa en mostrador (Takeout)
                   </span>
-                  <p className="text-[11px] text-text-muted leading-tight">
+                  <p className="text-sm text-text-muted leading-relaxed">
                     Si está activo, el cajero puede entregar pedidos para llevar en un clic o marcarlos como listos. Si se desactiva, siempre deberá marcar Listo en Mostrador antes de entregar.
                   </p>
                 </div>
@@ -309,13 +309,13 @@ export function StorefrontOperationsSection({
                       e.target.checked
                     )
                   }
-                  className="rounded border-surface-border mt-0.5"
+                  className="w-4 h-4 rounded border-surface-border mt-0.5 shrink-0"
                 />
                 <div className="space-y-0.5">
                   <span className="font-semibold block">
                     Permitir despacho directo a domicilio en un clic
                   </span>
-                  <p className="text-[11px] text-text-muted leading-tight">
+                  <p className="text-sm text-text-muted leading-relaxed">
                     Permite despachar pedidos Delivery directamente desde Recibido a En Camino sin paso intermedio de Listo para Reparto.
                   </p>
                 </div>
@@ -324,7 +324,7 @@ export function StorefrontOperationsSection({
           )}
 
           <div className="pt-2 space-y-1.5">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted">
+            <label className="block text-sm font-bold uppercase tracking-wider text-text-muted">
               Modo de Despacho y Asignación de Repartidores
             </label>
             <select
@@ -347,7 +347,7 @@ export function StorefrontOperationsSection({
                 Caja asigna manualmente el repartidor al despachar
               </option>
             </select>
-            <p className="text-[11px] text-text-muted leading-tight">
+            <p className="text-sm text-text-muted leading-relaxed">
               Define cómo se vinculan los motorizados a los pedidos Delivery. Cada sucursal puede sobrescribir esta regla en /admin/sucursales.
             </p>
           </div>
@@ -357,10 +357,10 @@ export function StorefrontOperationsSection({
       <div className="bg-surface-card border border-surface-border rounded-3xl p-6 space-y-4 shadow-xs transition-colors duration-200">
         <div className="flex items-center justify-between gap-3 border-b border-surface-border pb-2">
           <div>
-            <h3 className="text-base font-black uppercase tracking-wide text-text-strong font-display">
+            <h3 className="text-lg font-black uppercase tracking-wide text-text-strong font-display">
               Cuentas Bancarias para Transferencias
             </h3>
-            <p className="text-[11px] text-text-muted mt-0.5">
+            <p className="text-sm text-text-muted mt-0.5">
               Agrega una o varias cuentas bancarias o billeteras digitales (ej. Banco Pichincha, Guayaquil, Deuna).
             </p>
           </div>
@@ -386,9 +386,9 @@ export function StorefrontOperationsSection({
               onFieldChange("bankAccounts", nextAccounts);
               onFieldChange("bankDetails", nextAccounts[0]);
             }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-bold text-[11px] uppercase tracking-wider font-display cursor-pointer shrink-0 transition-colors"
+            className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-bold text-sm uppercase tracking-wider font-display cursor-pointer shrink-0 transition-colors"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="w-4 h-4" />
             <span>Agregar Cuenta</span>
           </button>
         </div>
@@ -417,7 +417,7 @@ export function StorefrontOperationsSection({
 
           if (accounts.length === 0) {
             return (
-              <div className="py-6 text-center text-xs text-text-muted space-y-1">
+              <div className="py-6 text-center text-sm text-text-muted space-y-1">
                 <p className="font-semibold text-text-strong">Sin cuentas bancarias registradas</p>
                 <p>Haz clic en &ldquo;Agregar Cuenta&rdquo; para configurar tus datos de transferencia.</p>
               </div>
@@ -432,23 +432,23 @@ export function StorefrontOperationsSection({
                   className="p-4 rounded-2xl bg-surface-canvas/50 border border-surface-border space-y-3"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-text-strong">
+                    <span className="text-sm font-bold uppercase tracking-wider text-text-strong">
                       Cuenta #{index + 1} {index === 0 ? "(Principal)" : ""}
                     </span>
                     <button
                       type="button"
                       onClick={() => syncAccounts(accounts.filter((_, i) => i !== index))}
                       title="Eliminar cuenta"
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-text-muted hover:text-brand-primary cursor-pointer transition-colors"
+                      className="inline-flex items-center gap-1.5 min-h-[44px] px-2 text-sm font-semibold text-text-muted hover:text-brand-primary cursor-pointer transition-colors"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-4 h-4" />
                       <span>Eliminar</span>
                     </button>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                      <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                         Entidad Bancaria
                       </label>
                       <input
@@ -466,7 +466,7 @@ export function StorefrontOperationsSection({
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                      <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                         Tipo de Cuenta
                       </label>
                       <input
@@ -484,7 +484,7 @@ export function StorefrontOperationsSection({
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                      <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                         Número de Cuenta
                       </label>
                       <input
@@ -502,7 +502,7 @@ export function StorefrontOperationsSection({
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                      <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                         RUC / Cédula del Titular
                       </label>
                       <input
@@ -520,7 +520,7 @@ export function StorefrontOperationsSection({
                     </div>
 
                     <div className="sm:col-span-2">
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+                      <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                         Nombre del Titular de la Cuenta
                       </label>
                       <input

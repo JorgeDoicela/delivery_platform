@@ -135,7 +135,7 @@ export function RegisterForm({
             >
               {brandName}
             </h1>
-            <span className="text-[11px] font-bold text-text-subtle uppercase tracking-widest block mt-1 font-mono">
+            <span className="text-xs font-bold text-text-subtle uppercase tracking-widest block mt-1 font-mono">
               {brandTagline} • Registro de Cuenta
             </span>
           </div>
@@ -147,7 +147,7 @@ export function RegisterForm({
         <div
           role="alert"
           aria-live="polite"
-          className="bg-surface-canvas border border-surface-border text-text-strong text-xs p-3.5 rounded-2xl flex items-start gap-2.5 animate-fadeIn"
+          className="bg-surface-canvas border border-surface-border text-text-strong text-sm p-3.5 rounded-2xl flex items-start gap-2.5 animate-fadeIn"
         >
           <AlertCircle className="w-4 h-4 shrink-0 text-brand-primary mt-0.5" />
           <div className="leading-relaxed font-medium">{formError}</div>
@@ -158,7 +158,7 @@ export function RegisterForm({
       <div className="space-y-1.5">
         <label
           htmlFor="reg-email"
-          className="block text-[11px] font-bold text-text-base uppercase tracking-wider"
+          className="block text-sm font-bold text-text-base uppercase tracking-wider"
         >
           Correo Electrónico <span className="text-brand-primary">*</span>
         </label>
@@ -171,10 +171,10 @@ export function RegisterForm({
           aria-describedby={errors.email ? "reg-email-error" : undefined}
           {...register("email")}
           placeholder="usuario@dominio.com"
-          className="w-full min-h-[46px] px-4 py-2 bg-surface-canvas border border-surface-border hover:border-surface-border/80 focus:bg-surface-card focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:outline-none rounded-xl text-sm text-text-strong placeholder:text-text-subtle transition-all disabled:opacity-50 shadow-2xs outline-none"
+          className="w-full min-h-[48px] px-4 py-2.5 bg-surface-canvas border border-surface-border hover:border-surface-border/80 focus:bg-surface-card focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:outline-none rounded-xl text-base text-text-strong placeholder:text-text-subtle transition-all disabled:opacity-50 shadow-2xs outline-none"
         />
         {errors.email && (
-          <p id="reg-email-error" className="text-xs text-red-600 font-medium">
+          <p id="reg-email-error" className="text-sm text-red-600 font-medium">
             {errors.email.message}
           </p>
         )}
@@ -203,7 +203,7 @@ export function RegisterForm({
       <div className="space-y-1.5">
         <label
           htmlFor="reg-password"
-          className="block text-[11px] font-bold text-text-base uppercase tracking-wider"
+          className="block text-sm font-bold text-text-base uppercase tracking-wider"
         >
           Contraseña <span className="text-brand-primary">*</span>
         </label>
@@ -217,7 +217,7 @@ export function RegisterForm({
             aria-describedby={errors.password ? "reg-password-error" : undefined}
             {...register("password")}
             placeholder="Mínimo 6 caracteres"
-            className="w-full min-h-[46px] pl-4 pr-11 py-2 bg-surface-canvas border border-surface-border hover:border-surface-border/80 focus:bg-surface-card focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:outline-none rounded-xl text-sm text-text-strong placeholder:text-text-subtle transition-all disabled:opacity-50 shadow-2xs outline-none"
+            className="w-full min-h-[48px] pl-4 pr-11 py-2.5 bg-surface-canvas border border-surface-border hover:border-surface-border/80 focus:bg-surface-card focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:outline-none rounded-xl text-base text-text-strong placeholder:text-text-subtle transition-all disabled:opacity-50 shadow-2xs outline-none"
           />
           <button
             type="button"
@@ -226,14 +226,14 @@ export function RegisterForm({
             className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-text-subtle hover:text-text-strong hover:bg-surface-card-hover transition-colors cursor-pointer"
           >
             {showPassword ? (
-              <EyeOff className="w-4 h-4 stroke-[1.8]" />
+              <EyeOff className="w-5 h-5 stroke-[1.8]" />
             ) : (
-              <Eye className="w-4 h-4 stroke-[1.8]" />
+              <Eye className="w-5 h-5 stroke-[1.8]" />
             )}
           </button>
         </div>
         {errors.password && (
-          <p id="reg-password-error" className="text-xs text-red-600 font-medium">
+          <p id="reg-password-error" className="text-sm text-red-600 font-medium">
             {errors.password.message}
           </p>
         )}
@@ -243,7 +243,7 @@ export function RegisterForm({
       <div className="space-y-1.5">
         <label
           htmlFor="reg-confirmPassword"
-          className="block text-[11px] font-bold text-text-base uppercase tracking-wider"
+          className="block text-sm font-bold text-text-base uppercase tracking-wider"
         >
           Confirmar Contraseña <span className="text-brand-primary">*</span>
         </label>
@@ -257,7 +257,7 @@ export function RegisterForm({
             aria-describedby={errors.confirmPassword ? "reg-confirmPassword-error" : undefined}
             {...register("confirmPassword")}
             placeholder="Repite la contraseña"
-            className="w-full min-h-[46px] pl-4 pr-11 py-2 bg-surface-canvas border border-surface-border hover:border-surface-border/80 focus:bg-surface-card focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:outline-none rounded-xl text-sm text-text-strong placeholder:text-text-subtle transition-all disabled:opacity-50 shadow-2xs outline-none"
+            className="w-full min-h-[48px] pl-4 pr-11 py-2.5 bg-surface-canvas border border-surface-border hover:border-surface-border/80 focus:bg-surface-card focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:outline-none rounded-xl text-base text-text-strong placeholder:text-text-subtle transition-all disabled:opacity-50 shadow-2xs outline-none"
           />
           <button
             type="button"
@@ -266,14 +266,14 @@ export function RegisterForm({
             className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-text-subtle hover:text-text-strong hover:bg-surface-card-hover transition-colors cursor-pointer"
           >
             {showConfirmPassword ? (
-              <EyeOff className="w-4 h-4 stroke-[1.8]" />
+              <EyeOff className="w-5 h-5 stroke-[1.8]" />
             ) : (
-              <Eye className="w-4 h-4 stroke-[1.8]" />
+              <Eye className="w-5 h-5 stroke-[1.8]" />
             )}
           </button>
         </div>
         {errors.confirmPassword && (
-          <p id="reg-confirmPassword-error" className="text-xs text-red-600 font-medium">
+          <p id="reg-confirmPassword-error" className="text-sm text-red-600 font-medium">
             {errors.confirmPassword.message}
           </p>
         )}
@@ -283,7 +283,7 @@ export function RegisterForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full min-h-[48px] bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-black text-sm uppercase tracking-wider font-display rounded-full shadow-md shadow-brand-primary/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer pt-0.5 mt-2"
+        className="w-full min-h-[48px] bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-black text-base uppercase tracking-wider font-display rounded-full shadow-md shadow-brand-primary/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer pt-0.5 mt-2"
       >
         {isSubmitting ? (
           <>
@@ -298,7 +298,7 @@ export function RegisterForm({
       {/* Separador Visual de Métodos Rápidos */}
       <div className="relative flex items-center justify-center">
         <div className="border-t border-surface-border w-full" />
-        <span className="bg-surface-card px-3 text-[11px] font-bold text-text-subtle uppercase tracking-wider shrink-0">
+        <span className="bg-surface-card px-3 text-xs font-bold text-text-subtle uppercase tracking-wider shrink-0">
           O regístrate con
         </span>
         <div className="border-t border-surface-border w-full" />
@@ -313,7 +313,7 @@ export function RegisterForm({
 
       {/* Enlace alternativo para iniciar sesión */}
       <div className="pt-2 text-center">
-        <p className="text-xs text-text-muted font-sans">
+        <p className="text-sm text-text-muted font-sans">
           ¿Ya tienes una cuenta registrada?{" "}
           {onSwitchToLogin ? (
             <button

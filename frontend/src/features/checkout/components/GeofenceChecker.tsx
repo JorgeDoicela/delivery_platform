@@ -81,8 +81,8 @@ export function GeofenceChecker({ onLocationResolved }: GeofenceCheckerProps) {
             <MapPin className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-text-strong font-display">Validación de Cobertura</h3>
-            <p className="text-[11px] text-text-muted">
+            <h3 className="text-base font-bold uppercase tracking-wider text-text-strong font-display">Validación de Cobertura</h3>
+            <p className="text-xs text-text-muted">
               Verificamos con PostGIS la sucursal más cercana para tu entrega
             </p>
           </div>
@@ -91,12 +91,12 @@ export function GeofenceChecker({ onLocationResolved }: GeofenceCheckerProps) {
 
       {/* Botón GPS, Mapa y Zonas Predefinidas */}
       <div className="space-y-3">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <button
             type="button"
             onClick={handleGetCurrentLocation}
             disabled={isLoading}
-            className="flex items-center justify-center gap-2 bg-neutral-900 hover:bg-neutral-800 disabled:bg-surface-border text-white text-xs font-bold uppercase tracking-wider py-3 px-5 rounded-full shadow-sm transition-all active:scale-95"
+            className="flex items-center justify-center gap-2 bg-neutral-900 hover:bg-neutral-800 disabled:bg-surface-border text-white text-sm font-bold uppercase tracking-wider py-3 px-5 min-h-[46px] rounded-full shadow-sm transition-all active:scale-95"
           >
             {isLoading ? (
               <Loader2 className="w-4 h-4 animate-spin text-amber-300" />
@@ -109,7 +109,7 @@ export function GeofenceChecker({ onLocationResolved }: GeofenceCheckerProps) {
           <button
             type="button"
             onClick={() => setShowMap(!showMap)}
-            className={`flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider py-3 px-5 rounded-full border transition-all active:scale-95 ${
+            className={`flex items-center justify-center gap-2 text-sm font-bold uppercase tracking-wider py-3 px-5 min-h-[46px] rounded-full border transition-all active:scale-95 ${
               showMap
                 ? 'bg-brand-primary text-white border-brand-primary shadow-sm'
                 : 'bg-surface-card border-surface-border hover:bg-surface-card-hover text-text-strong'
@@ -127,7 +127,7 @@ export function GeofenceChecker({ onLocationResolved }: GeofenceCheckerProps) {
           </div>
         )}
 
-        <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-text-muted">
+        <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-text-muted">
           <span>O prueba cobertura en una sucursal de {tenant?.name}:</span>
           {tenantBranches.map((branch, idx) => (
             <span key={branch.id} className="inline-flex items-center gap-2">
@@ -147,17 +147,17 @@ export function GeofenceChecker({ onLocationResolved }: GeofenceCheckerProps) {
       {/* Resultado Exitoso */}
       {resolvedBranch && (
         <div className="space-y-2">
-          <div className="bg-status-success-bg border border-status-success-border rounded-xl p-3 flex items-start gap-2.5 text-xs text-status-success animate-in fade-in">
-            <CheckCircle2 className="w-4 h-4 text-status-success shrink-0 mt-0.5" />
+          <div className="bg-status-success-bg border border-status-success-border rounded-xl p-3.5 flex items-start gap-2.5 text-sm text-status-success animate-in fade-in">
+            <CheckCircle2 className="w-5 h-5 text-status-success shrink-0 mt-0.5" />
             <div>
               <p className="font-bold">{resolvedBranch.branchName} asignada</p>
-              <p className="text-status-success/80 text-[11px] mt-0.5">{resolvedBranch.address}</p>
+              <p className="text-status-success/80 text-xs mt-0.5">{resolvedBranch.address}</p>
             </div>
           </div>
 
           {capacity && (
             <div
-              className={`p-3 rounded-xl border text-xs flex items-center justify-between gap-3 animate-in fade-in ${
+              className={`p-3.5 rounded-xl border text-sm flex items-center justify-between gap-3 animate-in fade-in ${
                 capacity.isSaturated
                   ? "bg-status-danger-bg border-status-danger-border text-status-danger"
                   : capacity.isHighDemand
@@ -173,11 +173,11 @@ export function GeofenceChecker({ onLocationResolved }: GeofenceCheckerProps) {
                     ? "Alta demanda en cocina"
                     : "Tiempo de entrega estimado"}
                 </p>
-                <p className="text-[11px] text-text-muted mt-0.5 leading-relaxed">
+                <p className="text-xs text-text-muted mt-0.5 leading-relaxed">
                   {capacity.demandNotice || "Preparación y despacho en ritmo estándar"}
                 </p>
               </div>
-              <span className="font-mono font-extrabold text-xs px-2.5 py-1 rounded bg-surface-card border border-surface-border shadow-sm shrink-0">
+              <span className="font-mono font-extrabold text-sm px-3 py-1 rounded bg-surface-card border border-surface-border shadow-sm shrink-0">
                 {capacity.estimatedDeliveryTime}
               </span>
             </div>
@@ -187,11 +187,11 @@ export function GeofenceChecker({ onLocationResolved }: GeofenceCheckerProps) {
 
       {/* Alerta Fuera de Cobertura */}
       {error && (
-        <div className="bg-status-warning-bg border border-status-warning-border rounded-xl p-3 flex items-start gap-2.5 text-xs text-status-warning animate-in fade-in">
-          <AlertTriangle className="w-4 h-4 text-status-warning shrink-0 mt-0.5" />
+        <div className="bg-status-warning-bg border border-status-warning-border rounded-xl p-3.5 flex items-start gap-2.5 text-sm text-status-warning animate-in fade-in">
+          <AlertTriangle className="w-5 h-5 text-status-warning shrink-0 mt-0.5" />
           <div>
             <p className="font-bold">Fuera de Cobertura de Despacho</p>
-            <p className="text-status-warning/90 text-[11px] mt-0.5 leading-relaxed">{error}</p>
+            <p className="text-status-warning/90 text-xs mt-0.5 leading-relaxed">{error}</p>
           </div>
         </div>
       )}

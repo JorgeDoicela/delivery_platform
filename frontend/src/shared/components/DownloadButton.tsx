@@ -37,8 +37,8 @@ const VARIANT_CLASSES: Record<DownloadButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<DownloadButtonSize, string> = {
-  sm: "min-h-[34px] px-3.5 py-1 text-[11px] gap-1.5",
-  md: "min-h-[46px] px-5 py-2.5 text-xs gap-2",
+  sm: "min-h-[40px] px-4 py-2 text-xs gap-1.5",
+  md: "min-h-[48px] px-5 py-3 text-sm gap-2",
 };
 
 export function DownloadButton({

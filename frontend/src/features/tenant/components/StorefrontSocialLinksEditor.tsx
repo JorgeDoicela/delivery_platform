@@ -53,13 +53,13 @@ export function StorefrontSocialLinksEditor({
     <section className="bg-surface-dark-card border border-surface-dark-border rounded-3xl p-5 sm:p-6 space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-surface-dark-border">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-widest text-brand-accent block">
+          <span className="text-xs font-mono uppercase tracking-widest text-brand-accent block">
             Canales Digitales de Marca
           </span>
           <h2 className="text-lg sm:text-xl font-black uppercase tracking-wide text-text-inverse-strong font-display">
             Redes Sociales Oficiales
           </h2>
-          <p className="text-xs text-text-inverse-muted mt-0.5">
+          <p className="text-sm text-text-inverse-muted mt-0.5">
             Se muestran en una sección dedicada de la landing del restaurante (salvo que una sucursal defina un override propio).
           </p>
         </div>
@@ -67,7 +67,7 @@ export function StorefrontSocialLinksEditor({
         <button
           type="button"
           onClick={handleAdd}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-black uppercase tracking-wider font-display transition-colors cursor-pointer min-h-[44px] shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black uppercase tracking-wider font-display transition-colors cursor-pointer min-h-[44px] shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Agregar Red Social</span>
@@ -77,7 +77,7 @@ export function StorefrontSocialLinksEditor({
       {links.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-surface-dark-border p-6 text-center space-y-2">
           <Globe className="w-6 h-6 text-text-inverse-muted mx-auto" />
-          <p className="text-xs text-text-inverse-muted">
+          <p className="text-sm text-text-inverse-muted">
             No hay redes sociales configuradas para esta marca.
           </p>
         </div>
@@ -95,7 +95,7 @@ export function StorefrontSocialLinksEditor({
               >
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
                   <div className="sm:col-span-3 space-y-1">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-text-inverse-muted block">
+                    <label className="text-sm font-bold uppercase tracking-wider text-text-inverse-muted block">
                       Plataforma
                     </label>
                     <select
@@ -110,7 +110,7 @@ export function StorefrontSocialLinksEditor({
                           label: opt?.label ?? item.label,
                         });
                       }}
-                      className="w-full min-h-[44px] px-3 rounded-xl bg-surface-dark-card border border-surface-dark-border text-xs text-text-inverse-strong focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                      className="w-full min-h-[44px] px-3.5 rounded-xl bg-surface-dark-card border border-surface-dark-border text-sm sm:text-base text-text-inverse-strong focus:outline-none focus:ring-2 focus:ring-brand-primary"
                     >
                       {PLATFORM_OPTIONS.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -121,7 +121,7 @@ export function StorefrontSocialLinksEditor({
                   </div>
 
                   <div className="sm:col-span-3 space-y-1">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-text-inverse-muted block">
+                    <label className="text-sm font-bold uppercase tracking-wider text-text-inverse-muted block">
                       Usuario / Handle
                     </label>
                     <input
@@ -131,12 +131,12 @@ export function StorefrontSocialLinksEditor({
                         handleUpdate(index, { handle: e.target.value })
                       }
                       placeholder="@asaderolagranjita"
-                      className="w-full min-h-[44px] px-3 rounded-xl bg-surface-dark-card border border-surface-dark-border text-xs text-text-inverse-strong focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                      className="w-full min-h-[44px] px-3.5 rounded-xl bg-surface-dark-card border border-surface-dark-border text-sm sm:text-base text-text-inverse-strong focus:outline-none focus:ring-2 focus:ring-brand-primary"
                     />
                   </div>
 
                   <div className="sm:col-span-6 space-y-1">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-text-inverse-muted block">
+                    <label className="text-sm font-bold uppercase tracking-wider text-text-inverse-muted block">
                       URL Oficial (https://)
                     </label>
                     <input
@@ -146,20 +146,20 @@ export function StorefrontSocialLinksEditor({
                         handleUpdate(index, { url: e.target.value })
                       }
                       placeholder={meta.placeholder}
-                      className="w-full min-h-[44px] px-3 rounded-xl bg-surface-dark-card border border-surface-dark-border text-xs text-text-inverse-strong focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                      className="w-full min-h-[44px] px-3.5 rounded-xl bg-surface-dark-card border border-surface-dark-border text-sm sm:text-base text-text-inverse-strong focus:outline-none focus:ring-2 focus:ring-brand-primary"
                     />
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between pt-2 border-t border-surface-dark-border/60">
-                  <label className="inline-flex items-center gap-2 text-xs text-text-inverse-base cursor-pointer">
+                  <label className="inline-flex items-center gap-2 text-sm text-text-inverse-base cursor-pointer">
                     <input
                       type="checkbox"
                       checked={item.isActive}
                       onChange={(e) =>
                         handleUpdate(index, { isActive: e.target.checked })
                       }
-                      className="rounded border-surface-dark-border text-brand-primary focus:ring-brand-primary"
+                      className="w-4 h-4 rounded border-surface-dark-border text-brand-primary focus:ring-brand-primary shrink-0"
                     />
                     <span>Visible en Landing</span>
                   </label>
@@ -167,9 +167,9 @@ export function StorefrontSocialLinksEditor({
                   <button
                     type="button"
                     onClick={() => handleRemove(index)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-status-danger hover:bg-surface-dark-hover transition-colors cursor-pointer min-h-[36px]"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-bold text-status-danger hover:bg-surface-dark-hover transition-colors cursor-pointer min-h-[44px]"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="w-4 h-4" />
                     <span>Eliminar</span>
                   </button>
                 </div>

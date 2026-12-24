@@ -331,7 +331,7 @@ export function OrderMap({ origin, destination, driverLocation, className = '' }
       {/* Indicador de transmisión GPS únicamente cuando el repartidor está en ruta */}
       {driverLocation && (
         <div className="absolute top-3 left-3 z-10">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-primary text-white border border-brand-primary-hover text-[10px] font-bold uppercase tracking-wider shadow-md">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-primary text-white border border-brand-primary-hover text-xs font-bold uppercase tracking-wider shadow-md">
             <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
             En vivo
           </span>
@@ -341,8 +341,8 @@ export function OrderMap({ origin, destination, driverLocation, className = '' }
       {/* Resumen limpio de distancia vial y tiempo estimado */}
       {deliveryRoute && deliveryRoute.distanceKm > 0 && (
         <div className="absolute bottom-3 left-3 z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-card/95 backdrop-blur-md border border-surface-border text-text-strong shadow-lg text-xs">
-            <Route className="w-3.5 h-3.5 text-brand-primary shrink-0" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-card/95 backdrop-blur-md border border-surface-border text-text-strong shadow-lg text-sm">
+            <Route className="w-4 h-4 text-brand-primary shrink-0" />
             <span className="font-mono font-bold tabular-nums">
               {deliveryRoute.distanceKm.toFixed(1)} km
             </span>
@@ -360,7 +360,7 @@ export function OrderMap({ origin, destination, driverLocation, className = '' }
         onClick={handleRecenter}
         title="Centrar mapa"
         aria-label="Centrar mapa"
-        className="absolute top-3 right-3 z-10 p-2.5 rounded-full bg-surface-card/90 hover:bg-surface-card-hover backdrop-blur-md border border-surface-border text-text-strong shadow-lg transition-all active:scale-95 cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
+        className="absolute top-3 right-3 z-10 p-2.5 rounded-full bg-surface-card/90 hover:bg-surface-card-hover backdrop-blur-md border border-surface-border text-text-strong shadow-lg transition-all active:scale-95 cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
       >
         <Navigation className="h-4 w-4 text-brand-primary" />
       </button>

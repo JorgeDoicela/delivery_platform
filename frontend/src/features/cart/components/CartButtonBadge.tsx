@@ -66,7 +66,7 @@ export function CartButtonBadge() {
           }`}
         />
         <span
-          className={`absolute -top-1.5 -right-2 min-w-[18px] h-[18px] px-1 bg-brand-primary text-white font-black text-[10px] rounded-full flex items-center justify-center shadow-sm leading-none transition-transform duration-200 ${
+          className={`absolute -top-1.5 -right-2 min-w-[20px] h-[20px] px-1.5 bg-brand-primary text-white font-black text-xs rounded-full flex items-center justify-center shadow-sm leading-none transition-transform duration-200 ${
             isPulsing ? "scale-125" : "scale-100"
           }`}
         >
@@ -75,7 +75,7 @@ export function CartButtonBadge() {
       </div>
       {isClient && subtotal > 0 && (
         <span
-          className={`font-bold text-xs ml-1.5 tabular-nums font-mono hidden xl:inline transition-colors ${
+          className={`font-bold text-sm ml-2 tabular-nums font-mono hidden xl:inline transition-colors ${
             isCartActive ? "text-brand-primary" : "text-text-strong"
           }`}
         >

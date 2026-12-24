@@ -117,7 +117,7 @@ export function AuthGuard({ children, allowedRoles }: AuthGuardProps) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-3">
         <Loader2 className="w-8 h-8 animate-spin text-brand-primary" />
-        <p className="text-xs font-semibold text-text-muted uppercase tracking-wider">
+        <p className="text-sm font-semibold text-text-muted uppercase tracking-wider">
           Verificando credenciales de acceso...
         </p>
       </div>
@@ -153,14 +153,14 @@ export function AuthGuard({ children, allowedRoles }: AuthGuardProps) {
           <h2 className="text-lg font-bold text-text-strong uppercase tracking-tight">
             Comercio no autorizado
           </h2>
-          <p className="text-xs text-text-muted mt-2 max-w-md">
+          <p className="text-sm text-text-muted mt-2 max-w-md leading-relaxed">
             Tu cuenta operativa está asignada a &quot;{user.tenantSlug}&quot; y no
             tienes autorización para acceder o gestionar la consola de &quot;
             {routeResolution.activeTenantSlug}&quot;.
           </p>
           <Link
             href={`/${user.tenantSlug}`}
-            className="mt-5 px-5 py-2.5 bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-bold uppercase tracking-wider rounded-full transition-colors cursor-pointer shadow-sm"
+            className="mt-5 min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-bold uppercase tracking-wider font-display rounded-full transition-colors cursor-pointer shadow-sm"
           >
             Ir a mi restaurante
           </Link>
@@ -182,7 +182,7 @@ export function AuthGuard({ children, allowedRoles }: AuthGuardProps) {
           <h2 className="text-lg font-bold text-text-strong uppercase tracking-tight">
             Acceso no autorizado
           </h2>
-          <p className="text-xs text-text-muted mt-2 max-w-md">
+          <p className="text-sm text-text-muted mt-2 max-w-md leading-relaxed">
             Tu rol operativo actual no cuenta con los privilegios necesarios para
             acceder a esta vista. Contacta a un administrador.
           </p>

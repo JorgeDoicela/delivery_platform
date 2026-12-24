@@ -157,12 +157,12 @@ public static partial class DatabaseSeeder
                 Description = "Pollo asado tradicional ecuatoriano en Guamaní, Quito Sur. Combos familiares, medios, cuartos, personales y extras con pedido directo sin intermediarios.",
                 HeroSubtitle = "Combos completos con consomé, arroz, menestra, papas fritas, ensalada fresca y salsas",
                 BusinessName = "Asadero La Granjita Cia. Ltda.",
-                TaxId = "1754455341001",
+                TaxId = string.Empty,
                 BrandPrimaryColor = "#E4002B",
                 BrandPrimaryHoverColor = "#C40024",
                 BrandAccentColor = "#F59E0B",
                 ContactPhone = "+593981772784",
-                ContactEmail = "pedidos@lagranjita.com",
+                ContactEmail = null,
                 LogoUrl = "/images/tenants/la-granjita/identidad/logo.png",
                 IsActive = true,
                 CreatedAt = DateTime.UtcNow
@@ -184,7 +184,10 @@ public static partial class DatabaseSeeder
                 tenant.ContactPhone == "0987654321" ||
                 tenant.ContactPhone == "+593999773825")
                 tenant.ContactPhone = "+593981772784";
-            if (string.IsNullOrWhiteSpace(tenant.ContactEmail)) tenant.ContactEmail = "pedidos@lagranjita.com";
+            if (tenant.TaxId == "1754455341001")
+                tenant.TaxId = string.Empty;
+            if (string.Equals(tenant.ContactEmail, "pedidos@lagranjita.com", StringComparison.OrdinalIgnoreCase))
+                tenant.ContactEmail = null;
             if (string.IsNullOrWhiteSpace(tenant.LogoUrl) || tenant.LogoUrl.StartsWith("/images/identidad/", StringComparison.OrdinalIgnoreCase))
                 tenant.LogoUrl = "/images/tenants/la-granjita/identidad/logo.png";
             await context.SaveChangesAsync();
@@ -246,7 +249,7 @@ public static partial class DatabaseSeeder
                 BankAccountType = "Cuenta Corriente",
                 BankAccountNumber = "2100456789",
                 BankAccountHolder = "Asadero La Granjita Cia. Ltda.",
-                BankAccountTaxId = "1754455341001",
+                BankAccountTaxId = null,
                 LandingLayoutTemplate = "asadero-clasico",
                 QuickLinksEnabled = true,
                 MetaPixelId = "1045576508586548",
@@ -307,6 +310,12 @@ public static partial class DatabaseSeeder
             if (settings.AllowCustomBilling)
             {
                 settings.AllowCustomBilling = false;
+                needsSave = true;
+            }
+
+            if (settings.BankAccountTaxId == "1754455341001")
+            {
+                settings.BankAccountTaxId = null;
                 needsSave = true;
             }
 

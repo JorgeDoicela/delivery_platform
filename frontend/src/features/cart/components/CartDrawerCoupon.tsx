@@ -32,14 +32,14 @@ export function CartDrawerCoupon() {
 
   if (couponCode) {
     return (
-      <div className="p-3 rounded-2xl bg-brand-primary/10 border border-brand-primary/30 flex items-center justify-between text-xs">
-        <div className="flex items-center gap-2">
+      <div className="p-3.5 rounded-2xl bg-brand-primary/10 border border-brand-primary/30 flex items-center justify-between text-sm">
+        <div className="flex items-center gap-2.5">
           <Check className="w-4 h-4 text-brand-primary stroke-[2.5] shrink-0" />
           <div>
             <span className="font-bold text-text-strong font-mono uppercase block">
               {couponCode}
             </span>
-            <span className="text-[11px] text-brand-primary font-semibold">
+            <span className="text-xs text-brand-primary font-semibold">
               Descuento aplicado: -${discountAmount.toFixed(2)}
             </span>
           </div>
@@ -48,7 +48,7 @@ export function CartDrawerCoupon() {
         <button
           type="button"
           onClick={removeCoupon}
-          className="text-text-muted hover:text-status-danger p-1 transition-colors cursor-pointer"
+          className="text-text-muted hover:text-status-danger p-1.5 transition-colors cursor-pointer"
           title="Remover código"
         >
           <X className="w-4 h-4" />
@@ -63,15 +63,15 @@ export function CartDrawerCoupon() {
         <button
           type="button"
           onClick={() => setIsInputOpen(true)}
-          className="w-full px-4 py-2.5 rounded-full bg-neutral-900 text-white dark:bg-neutral-800 flex items-center justify-between text-xs transition-colors hover:bg-neutral-800 dark:hover:bg-neutral-700 cursor-pointer"
+          className="w-full px-4 py-3 min-h-[46px] rounded-full bg-neutral-900 text-white dark:bg-neutral-800 flex items-center justify-between text-sm transition-colors hover:bg-neutral-800 dark:hover:bg-neutral-700 cursor-pointer"
         >
           <div className="flex items-center gap-2">
             <Tag className="w-4 h-4 text-brand-primary shrink-0" />
-            <span className="font-semibold text-[11px] tracking-wide">¿Tienes un código?</span>
+            <span className="font-semibold text-sm tracking-wide">¿Tienes un código?</span>
           </div>
-          <div className="flex items-center gap-1 text-[11px] text-neutral-300 font-bold font-display uppercase tracking-wider">
+          <div className="flex items-center gap-1 text-xs text-neutral-300 font-bold font-display uppercase tracking-wider">
             <span>Mi billetera</span>
-            <ChevronRight className="w-3.5 h-3.5" />
+            <ChevronRight className="w-4 h-4" />
           </div>
         </button>
       ) : (
@@ -81,7 +81,7 @@ export function CartDrawerCoupon() {
               <label htmlFor={inputId} className="sr-only">
                 Código de descuento
               </label>
-              <Tag className="w-3.5 h-3.5 text-text-muted absolute left-3 top-1/2 -translate-y-1/2" />
+              <Tag className="w-4 h-4 text-text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 id={inputId}
                 type="text"
@@ -89,13 +89,13 @@ export function CartDrawerCoupon() {
                 onChange={(e) => setCode(e.target.value)}
                 placeholder="Ingresa cupón (ej. MESAFY10)"
                 autoFocus
-                className="w-full pl-9 pr-3 py-2 bg-surface-canvas border border-surface-border rounded-full text-xs font-mono uppercase text-text-strong focus:outline-none focus:ring-1 focus:ring-brand-primary"
+                className="w-full pl-10 pr-3 py-2.5 min-h-[44px] bg-surface-canvas border border-surface-border rounded-full text-sm font-mono uppercase text-text-strong focus:outline-none focus:ring-1 focus:ring-brand-primary"
               />
             </div>
 
             <button
               type="submit"
-              className="px-4 py-2 bg-brand-primary text-white text-xs font-bold font-display uppercase tracking-wider rounded-full hover:bg-brand-primary-hover transition-colors cursor-pointer"
+              className="px-5 py-2.5 min-h-[44px] bg-brand-primary text-white text-sm font-bold font-display uppercase tracking-wider rounded-full hover:bg-brand-primary-hover transition-colors cursor-pointer"
             >
               Aplicar
             </button>
@@ -106,14 +106,14 @@ export function CartDrawerCoupon() {
                 setIsInputOpen(false);
                 setError(null);
               }}
-              className="p-2 text-text-muted hover:text-text-strong transition-colors cursor-pointer"
+              className="p-2.5 text-text-muted hover:text-text-strong transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           {error && (
-            <p className="text-[11px] text-status-danger pl-3">{error}</p>
+            <p className="text-xs text-status-danger pl-3">{error}</p>
           )}
         </form>
       )}

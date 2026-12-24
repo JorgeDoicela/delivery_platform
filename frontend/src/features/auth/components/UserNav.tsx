@@ -137,7 +137,7 @@ export function UserNav({ tenantSlug, showGuestLogin = true }: UserNavProps = {}
         aria-expanded={isOpen}
         aria-haspopup="menu"
         title={`Cuenta (${user.fullName})`}
-        className={`flex items-center gap-2 px-2.5 py-1.5 rounded-full text-xs transition-colors cursor-pointer ${
+        className={`flex items-center gap-2 px-2.5 py-1.5 rounded-full text-sm transition-colors cursor-pointer ${
           isOpen
             ? "bg-surface-card-hover text-brand-primary"
             : isAccountActive
@@ -145,7 +145,7 @@ export function UserNav({ tenantSlug, showGuestLogin = true }: UserNavProps = {}
               : "text-text-base hover:text-text-strong hover:bg-surface-card-hover"
         }`}
       >
-        <div className="w-6 h-6 rounded-full bg-neutral-900 text-white flex items-center justify-center font-bold text-[10px] overflow-hidden shrink-0">
+        <div className="w-7 h-7 rounded-full bg-neutral-900 text-white flex items-center justify-center font-bold text-xs overflow-hidden shrink-0">
           {avatarSrc ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img
@@ -154,7 +154,7 @@ export function UserNav({ tenantSlug, showGuestLogin = true }: UserNavProps = {}
               className="w-full h-full object-cover"
             />
           ) : (
-            <span className="text-[10px] font-black tracking-tight text-white">
+            <span className="text-xs font-black tracking-tight text-white">
               {initials}
             </span>
           )}
@@ -167,7 +167,7 @@ export function UserNav({ tenantSlug, showGuestLogin = true }: UserNavProps = {}
           {user.fullName}
         </span>
         <ChevronDown
-          className={`w-3.5 h-3.5 text-text-muted transition-transform duration-200 ${
+          className={`w-4 h-4 text-text-muted transition-transform duration-200 ${
             isOpen ? "rotate-180" : ""
           }`}
         />
@@ -176,14 +176,14 @@ export function UserNav({ tenantSlug, showGuestLogin = true }: UserNavProps = {}
       {isOpen && (
         <div
           role="menu"
-          className="absolute right-0 mt-2 w-56 rounded-2xl bg-surface-card border border-surface-border shadow-xl p-1.5 z-50 space-y-0.5"
+          className="absolute right-0 mt-2 w-60 rounded-2xl bg-surface-card border border-surface-border shadow-xl p-1.5 z-50 space-y-0.5"
         >
           <div className="px-3 py-2">
-            <p className="text-xs font-bold text-text-strong truncate">
+            <p className="text-sm font-bold text-text-strong truncate">
               {user.fullName}
             </p>
             {user.email && (
-              <p className="text-[11px] text-text-muted truncate mt-0.5">
+              <p className="text-xs text-text-muted truncate mt-0.5">
                 {user.email}
               </p>
             )}
@@ -193,13 +193,13 @@ export function UserNav({ tenantSlug, showGuestLogin = true }: UserNavProps = {}
             href={routes.getAccountHref()}
             role="menuitem"
             onClick={() => setIsOpen(false)}
-            className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
+            className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
               isAccountActive
                 ? "text-brand-primary bg-surface-canvas font-bold"
                 : "text-text-strong hover:bg-surface-canvas hover:text-brand-primary"
             }`}
           >
-            <UserIcon className="w-3.5 h-3.5 text-brand-primary shrink-0" />
+            <UserIcon className="w-4 h-4 text-brand-primary shrink-0" />
             <span>Mi Perfil</span>
           </Link>
 
@@ -208,9 +208,9 @@ export function UserNav({ tenantSlug, showGuestLogin = true }: UserNavProps = {}
               href={routes.getHomeHref()}
               role="menuitem"
               onClick={() => setIsOpen(false)}
-              className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-text-strong hover:bg-surface-canvas hover:text-brand-primary transition-colors"
+              className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold text-text-strong hover:bg-surface-canvas hover:text-brand-primary transition-colors"
             >
-              <Store className="w-3.5 h-3.5 text-text-muted shrink-0" />
+              <Store className="w-4 h-4 text-text-muted shrink-0" />
               <span>Ver Tienda</span>
             </Link>
           )}
@@ -219,9 +219,9 @@ export function UserNav({ tenantSlug, showGuestLogin = true }: UserNavProps = {}
             type="button"
             role="menuitem"
             onClick={handleLogout}
-            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-text-muted hover:text-red-500 hover:bg-surface-canvas transition-colors cursor-pointer"
+            className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold text-text-muted hover:text-red-500 hover:bg-surface-canvas transition-colors cursor-pointer"
           >
-            <LogOut className="w-3.5 h-3.5 shrink-0" />
+            <LogOut className="w-4 h-4 shrink-0" />
             <span>Cerrar Sesión</span>
           </button>
         </div>

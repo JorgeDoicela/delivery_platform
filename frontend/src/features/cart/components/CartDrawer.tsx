@@ -96,11 +96,11 @@ export function CartDrawer() {
               <div>
                 <h2
                   id="cart-drawer-title"
-                  className="font-display font-black text-xl uppercase tracking-wider text-text-strong leading-none"
+                  className="font-display font-black text-2xl uppercase tracking-wider text-text-strong leading-none"
                 >
                   Tu Carrito
                 </h2>
-                <span className="text-xs font-semibold text-text-muted mt-0.5 block">
+                <span className="text-sm font-semibold text-text-muted mt-0.5 block">
                   {itemCount} {itemCount === 1 ? "producto añadido" : "productos añadidos"}
                 </span>
               </div>
@@ -129,12 +129,12 @@ export function CartDrawer() {
                     <div className="flex items-center justify-between bg-surface-canvas p-3 sm:p-3.5 rounded-2xl shadow-2xs">
                       <div className="flex items-center gap-2.5 min-w-0">
                         <Store className="w-4 h-4 text-brand-primary shrink-0" />
-                        <span className="font-display font-black text-sm uppercase tracking-wide text-text-strong truncate">
+                        <span className="font-display font-black text-base uppercase tracking-wide text-text-strong truncate">
                           {branchTitle}
                         </span>
                       </div>
                       <span
-                        className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full shrink-0 ${
+                        className={`text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full shrink-0 ${
                           opStatus.isOpen
                             ? "bg-status-success-bg text-status-success"
                             : "bg-status-warning-bg text-status-warning"
@@ -159,8 +159,8 @@ export function CartDrawer() {
                 <div className={`space-y-3 ${hasSubheaderContent ? "pt-1" : "pt-4 sm:pt-6"}`}>
                   {/* Aviso cuando la cocina está cerrada: se mantiene arriba dentro del scroll para no tapar la lista */}
                   {!opStatus.isOpen && (
-                    <div className="p-3 rounded-2xl text-xs leading-relaxed flex items-center gap-2.5 shadow-2xs bg-brand-primary text-white">
-                      <span className="text-[11px] leading-relaxed">
+                    <div className="p-3.5 rounded-2xl text-sm leading-relaxed flex items-center gap-2.5 shadow-2xs bg-brand-primary text-white">
+                      <span className="leading-relaxed">
                         Arma tu pedido y sé el primero en ordenar cuando abramos. Nuestro horario es {openingTime} a {closingTime}.
                       </span>
                     </div>

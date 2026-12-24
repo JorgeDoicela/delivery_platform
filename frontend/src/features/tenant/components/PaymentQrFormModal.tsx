@@ -140,7 +140,7 @@ export function PaymentQrFormModal({
   };
 
   const inputClass =
-    "w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-canvas border border-surface-border text-sm text-text-strong focus:outline-none focus:border-brand-primary focus:bg-surface-card transition-colors placeholder:text-text-muted";
+    "w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-canvas border border-surface-border text-sm sm:text-base text-text-strong focus:outline-none focus:border-brand-primary focus:bg-surface-card transition-colors placeholder:text-text-muted";
 
   const activeError = validationError || serverError;
 
@@ -173,7 +173,7 @@ export function PaymentQrFormModal({
             onClick={onClose}
             disabled={isSubmitting}
             aria-label="Cerrar"
-            className="w-10 h-10 -mr-2 rounded-full flex items-center justify-center text-text-muted hover:text-text-strong hover:bg-surface-card-hover transition-colors cursor-pointer disabled:opacity-40"
+            className="w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-text-muted hover:text-text-strong hover:bg-surface-card-hover transition-colors cursor-pointer disabled:opacity-40"
           >
             <X className="w-5 h-5" />
           </button>
@@ -184,7 +184,7 @@ export function PaymentQrFormModal({
           {activeError && (
             <div
               role="alert"
-              className="p-3.5 rounded-2xl bg-surface-canvas border border-surface-border text-xs text-text-strong flex items-start gap-2.5"
+              className="p-3.5 rounded-2xl bg-surface-canvas border border-surface-border text-sm text-text-strong flex items-start gap-2.5"
             >
               <AlertCircle className="w-4 h-4 text-brand-primary shrink-0 mt-0.5" />
               <span className="font-medium leading-relaxed">{activeError}</span>
@@ -193,7 +193,7 @@ export function PaymentQrFormModal({
 
           {/* Imagen QR */}
           <div className="space-y-2">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted">
+            <label className="block text-sm font-bold uppercase tracking-wider text-text-muted">
               Imagen del Código QR {!editingQr && <span className="text-brand-primary">*</span>}
             </label>
 
@@ -220,16 +220,16 @@ export function PaymentQrFormModal({
               </div>
 
               <div className="flex-1 text-center sm:text-left space-y-2">
-                <p className="text-xs text-text-muted leading-relaxed">
+                <p className="text-sm text-text-muted leading-relaxed">
                   Sube el QR original de Deuna o tu banco (PNG, JPG o WebP, máx. 5 MB). Se conserva sin recortes para garantizar escaneo nítido.
                 </p>
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={isSubmitting}
-                  className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-full bg-surface-card hover:bg-surface-card-hover border border-surface-border text-xs font-bold text-text-strong transition-colors cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-surface-card hover:bg-surface-card-hover border border-surface-border text-sm font-bold text-text-strong transition-colors cursor-pointer disabled:opacity-50"
                 >
-                  <Upload className="w-3.5 h-3.5 text-brand-primary" />
+                  <Upload className="w-4 h-4 text-brand-primary" />
                   <span>{previewUrl ? "Cambiar imagen QR" : "Seleccionar imagen QR"}</span>
                 </button>
               </div>
@@ -240,7 +240,7 @@ export function PaymentQrFormModal({
           <div className="space-y-2">
             <label
               htmlFor="qr-provider"
-              className="block text-[11px] font-bold uppercase tracking-wider text-text-muted"
+              className="block text-sm font-bold uppercase tracking-wider text-text-muted"
             >
               Proveedor / Entidad <span className="text-brand-primary">*</span>
             </label>
@@ -255,7 +255,7 @@ export function PaymentQrFormModal({
                       setLabel(item);
                     }
                   }}
-                  className={`px-3 py-1.5 rounded-full text-[11px] font-bold transition-colors cursor-pointer ${
+                  className={`min-h-[38px] px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                     provider.trim().toLowerCase() === item.toLowerCase()
                       ? "bg-brand-primary text-white"
                       : "bg-surface-canvas border border-surface-border text-text-muted hover:text-text-strong"
@@ -282,7 +282,7 @@ export function PaymentQrFormModal({
             <div className="space-y-1.5">
               <label
                 htmlFor="qr-label"
-                className="block text-[11px] font-bold uppercase tracking-wider text-text-muted"
+                className="block text-sm font-bold uppercase tracking-wider text-text-muted"
               >
                 Nombre visible <span className="text-brand-primary">*</span>
               </label>
@@ -301,7 +301,7 @@ export function PaymentQrFormModal({
             <div className="space-y-1.5">
               <label
                 htmlFor="qr-branch"
-                className="block text-[11px] font-bold uppercase tracking-wider text-text-muted"
+                className="block text-sm font-bold uppercase tracking-wider text-text-muted"
               >
                 Sucursal asignada
               </label>
@@ -331,7 +331,7 @@ export function PaymentQrFormModal({
           <div className="space-y-1.5">
             <label
               htmlFor="qr-holder"
-              className="block text-[11px] font-bold uppercase tracking-wider text-text-muted"
+              className="block text-sm font-bold uppercase tracking-wider text-text-muted"
             >
               Titular de la cuenta (opcional)
             </label>
@@ -350,7 +350,7 @@ export function PaymentQrFormModal({
           <div className="space-y-1.5">
             <label
               htmlFor="qr-instructions"
-              className="block text-[11px] font-bold uppercase tracking-wider text-text-muted"
+              className="block text-sm font-bold uppercase tracking-wider text-text-muted"
             >
               Nota para el cliente (opcional)
             </label>
@@ -366,7 +366,7 @@ export function PaymentQrFormModal({
           </div>
 
           {/* Estado activo */}
-          <label className="flex items-center gap-2.5 cursor-pointer text-xs text-text-strong pt-1">
+          <label className="flex items-center gap-2.5 cursor-pointer text-sm text-text-strong pt-1">
             <input
               type="checkbox"
               checked={isActive}
@@ -382,14 +382,14 @@ export function PaymentQrFormModal({
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="min-h-[44px] px-5 py-2.5 rounded-full bg-surface-canvas hover:bg-surface-card-hover border border-surface-border text-xs font-bold text-text-strong transition-colors cursor-pointer disabled:opacity-50"
+              className="min-h-[44px] px-5 py-2.5 rounded-full bg-surface-canvas hover:bg-surface-card-hover border border-surface-border text-sm font-bold text-text-strong transition-colors cursor-pointer disabled:opacity-50"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="min-h-[44px] px-6 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-display font-black text-xs uppercase tracking-wider shadow-md transition-all inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+              className="min-h-[44px] px-6 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-display font-black text-sm uppercase tracking-wider shadow-md transition-all inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
             >
               {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
               <span>{editingQr ? "Guardar cambios" : "Guardar código QR"}</span>

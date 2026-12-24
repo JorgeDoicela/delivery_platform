@@ -354,7 +354,7 @@ export function CheckoutForm() {
           )}
 
           {submitError && (
-            <div className="p-3.5 rounded-2xl bg-status-danger-bg border border-status-danger-border text-xs text-status-danger font-medium leading-relaxed animate-in fade-in">
+            <div className="p-4 rounded-2xl bg-status-danger-bg border border-status-danger-border text-sm text-status-danger font-medium leading-relaxed animate-in fade-in">
               {submitError}
             </div>
           )}
@@ -363,7 +363,7 @@ export function CheckoutForm() {
             <button
               type="submit"
               disabled={isSubmitting || items.length === 0}
-              className="w-full hidden lg:flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover disabled:bg-surface-border disabled:text-text-muted text-white font-black text-sm uppercase tracking-wider py-4 px-8 rounded-full shadow-xl transition-all hover:scale-[1.01] active:scale-95 disabled:active:scale-100 disabled:hover:scale-100 cursor-pointer font-display"
+              className="w-full hidden lg:flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover disabled:bg-surface-border disabled:text-text-muted text-white font-black text-base uppercase tracking-wider py-4 px-8 min-h-[54px] rounded-full shadow-xl transition-all hover:scale-[1.01] active:scale-95 disabled:active:scale-100 disabled:hover:scale-100 cursor-pointer font-display"
             >
               {isSubmitting ? (
                 <>
@@ -384,10 +384,10 @@ export function CheckoutForm() {
         style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
       >
         <div className="min-w-0">
-          <span className="text-[10px] uppercase tracking-wider font-bold text-text-muted block font-display" suppressHydrationWarning>
+          <span className="text-xs uppercase tracking-wider font-bold text-text-muted block font-display" suppressHydrationWarning>
             Total ({items.reduce((acc, i) => acc + i.quantity, 0)} {items.reduce((acc, i) => acc + i.quantity, 0) === 1 ? "artículo" : "artículos"})
           </span>
-          <span className="text-xl font-black text-brand-primary font-mono tabular-nums leading-none" suppressHydrationWarning>
+          <span className="text-2xl font-black text-brand-primary font-mono tabular-nums leading-none" suppressHydrationWarning>
             {formatCurrency(total)}
           </span>
         </div>
@@ -396,11 +396,11 @@ export function CheckoutForm() {
           <button
             type="submit"
             disabled={isSubmitting || items.length === 0}
-            className="flex-1 max-w-[240px] flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover disabled:bg-surface-border disabled:text-text-muted text-white font-black text-xs uppercase tracking-wider py-3.5 px-4 rounded-full shadow-lg transition-all active:scale-95 disabled:active:scale-100 cursor-pointer font-display min-h-[44px]"
+            className="flex-1 max-w-[250px] flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover disabled:bg-surface-border disabled:text-text-muted text-white font-black text-base uppercase tracking-wider py-3.5 px-5 rounded-full shadow-lg transition-all active:scale-95 disabled:active:scale-100 cursor-pointer font-display min-h-[48px]"
           >
             {isSubmitting ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <Loader2 className="w-5 h-5 animate-spin" />
                 <span>Enviando...</span>
               </>
             ) : (
@@ -413,9 +413,9 @@ export function CheckoutForm() {
             onClick={() => {
               document.getElementById("checkout-auth-section")?.scrollIntoView({ behavior: "smooth" });
             }}
-            className="flex-1 max-w-[240px] flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white font-black text-xs uppercase tracking-wider py-3.5 px-4 rounded-full shadow-lg transition-all active:scale-95 cursor-pointer font-display min-h-[44px]"
+            className="flex-1 max-w-[250px] flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white font-black text-base uppercase tracking-wider py-3.5 px-5 rounded-full shadow-lg transition-all active:scale-95 cursor-pointer font-display min-h-[48px]"
           >
-            <LogIn className="w-4 h-4" />
+            <LogIn className="w-5 h-5" />
             <span>Iniciar Sesión</span>
           </button>
         )}

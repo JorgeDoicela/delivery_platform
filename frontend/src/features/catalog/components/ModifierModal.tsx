@@ -207,34 +207,34 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                     type="button"
                     onClick={onClose}
                     aria-label="Cerrar modal"
-                    className="absolute top-2.5 right-3 z-40 p-1.5 flex items-center justify-center text-text-muted hover:text-text-strong transition-colors cursor-pointer active:scale-90"
+                    className="absolute top-2.5 right-3 z-40 p-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-text-muted hover:text-text-strong transition-colors cursor-pointer active:scale-90"
                 >
-                    <X className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.5]" />
+                    <X className="w-6 h-6 stroke-[2.5]" />
                 </button>
 
                 {/* 2. Barra Sticky Superior Flotante (completamente absolute, cero layout shifts) */}
                 <div
-                    className={`absolute top-0 left-0 right-0 h-12 bg-surface-card/95 backdrop-blur-md border-b border-surface-border px-4 flex items-center justify-between gap-3 z-30 transition-all duration-200 ease-out ${
+                    className={`absolute top-0 left-0 right-0 h-14 bg-surface-card/95 backdrop-blur-md border-b border-surface-border px-4 flex items-center justify-between gap-3 z-30 transition-all duration-200 ease-out ${
                         showStickyBar
                             ? "translate-y-0 opacity-100 pointer-events-auto shadow-xs"
                             : "-translate-y-full opacity-0 pointer-events-none"
                     }`}
                 >
-                    <div className="flex items-center gap-2.5 min-w-0 pr-9">
-                        <div className="relative w-7 h-7 rounded-lg overflow-hidden bg-neutral-900 shrink-0">
+                    <div className="flex items-center gap-2.5 min-w-0 pr-10">
+                        <div className="relative w-8 h-8 rounded-lg overflow-hidden bg-neutral-900 shrink-0">
                             <Image
                                 src={product.imageUrl || "/images/shared/placeholders/dish-default.webp"}
                                 alt=""
                                 fill
-                                sizes="28px"
+                                sizes="32px"
                                 className="object-cover"
                             />
                         </div>
                         <div className="min-w-0">
-                            <p className="font-bold text-xs text-text-strong truncate uppercase font-display leading-tight">
+                            <p className="font-bold text-sm text-text-strong truncate uppercase font-display leading-tight">
                                 {product.name}
                             </p>
-                            <p className="text-[11px] font-mono font-bold text-brand-primary">
+                            <p className="text-xs font-mono font-bold text-brand-primary">
                                 {formatCurrency(unitTotal)}
                             </p>
                         </div>
@@ -260,24 +260,24 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                             />
                         </div>
 
-                        <span className="absolute top-3.5 left-4 z-10 text-[11px] font-black uppercase tracking-wider text-text-muted font-display select-none">
+                        <span className="absolute top-3.5 left-4 z-10 text-xs sm:text-sm font-black uppercase tracking-wider text-text-muted font-display select-none">
                             {product.category}
                         </span>
                     </div>
 
                     {/* Contenido Interior del Producto */}
-                    <div className="p-4 sm:p-6 space-y-4">
-                        <div className="space-y-1 pb-1">
+                    <div className="p-4 sm:p-6 space-y-5">
+                        <div className="space-y-1.5 pb-1">
                             <div className="flex items-start justify-between gap-3">
-                                <h2 id="modifier-modal-title" className="text-lg sm:text-2xl font-black text-text-strong uppercase tracking-tight font-display leading-tight">
+                                <h2 id="modifier-modal-title" className="text-2xl sm:text-3xl font-black text-text-strong uppercase tracking-tight font-display leading-tight">
                                     {product.name}
                                 </h2>
-                                <span className="text-lg sm:text-2xl font-black text-text-strong font-mono tabular-nums shrink-0">
+                                <span className="text-xl sm:text-2xl font-black text-text-strong font-mono tabular-nums shrink-0">
                                     {formatCurrency(product.basePrice)}
                                 </span>
                             </div>
                             {product.description && (
-                                <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
+                                <p className="text-sm sm:text-base text-text-muted leading-relaxed">
                                     {product.description}
                                 </p>
                             )}
@@ -304,11 +304,11 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                                             className="space-y-1.5 scroll-mt-14"
                                         >
                                             <div className="flex items-baseline justify-between gap-2">
-                                                <h3 className="text-xs sm:text-sm font-black text-text-strong font-display uppercase tracking-wide">
+                                                <h3 className="text-base sm:text-lg font-black text-text-strong font-display uppercase tracking-wide">
                                                     {group.name}
                                                 </h3>
                                                 <span
-                                                    className={`text-[11px] font-bold uppercase tracking-wider shrink-0 ${
+                                                    className={`text-xs sm:text-sm font-bold uppercase tracking-wider shrink-0 ${
                                                         isInvalid
                                                             ? "text-red-600"
                                                             : isSatisfied
@@ -326,7 +326,7 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                                                 </span>
                                             </div>
 
-                                            <div className="space-y-1.5">
+                                            <div className="space-y-2">
                                                 {group.visibleOptions.map((option) => {
                                                     const isSelected = selectedIds.includes(option.id);
                                                     const isUnavailable = option.isAvailable === false;
@@ -340,7 +340,7 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                                                             role={isSingleSelect ? "radio" : "checkbox"}
                                                             aria-checked={isSelected}
                                                             onClick={() => handleToggleOption(group, option.id)}
-                                                            className={`w-full flex items-center justify-between px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl border text-left text-xs sm:text-sm transition-all duration-150 min-h-[44px] ${
+                                                            className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border text-left text-sm sm:text-base transition-all duration-150 min-h-[50px] ${
                                                                 isDisabled
                                                                     ? "border-surface-border bg-surface-canvas text-text-muted opacity-55 cursor-not-allowed"
                                                                     : isSelected
@@ -350,9 +350,9 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                                                                     : "border-surface-border hover:border-surface-border-subtle bg-surface-card hover:bg-surface-canvas/50 cursor-pointer"
                                                             }`}
                                                         >
-                                                            <div className="flex items-center gap-2.5 min-w-0 pr-2">
+                                                            <div className="flex items-center gap-3 min-w-0 pr-2">
                                                                 <div
-                                                                    className={`w-4 h-4 ${
+                                                                    className={`w-5 h-5 ${
                                                                         isSingleSelect ? "rounded-full" : "rounded-sm"
                                                                     } border-2 flex items-center justify-center transition-all shrink-0 ${
                                                                         isSelected
@@ -360,7 +360,7 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                                                                             : "border-neutral-300 dark:border-neutral-600 bg-surface-card"
                                                                     }`}
                                                                 >
-                                                                    {isSelected && <Check className="w-2.5 h-2.5 stroke-[3]" />}
+                                                                    {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
                                                                 </div>
                                                                 <span
                                                                     className={`truncate ${
@@ -372,7 +372,7 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                                                             </div>
 
                                                             <span
-                                                                className={`text-xs sm:text-sm font-bold tabular-nums font-mono shrink-0 ${
+                                                                className={`text-sm sm:text-base font-bold tabular-nums font-mono shrink-0 ${
                                                                     isUnavailable
                                                                         ? "text-text-muted"
                                                                         : option.additionalPrice > 0
@@ -410,20 +410,20 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                             disabled={quantity <= 1}
                             aria-label="Disminuir cantidad"
-                            className="w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-text-base hover:bg-surface-card hover:shadow-xs disabled:opacity-30 disabled:hover:bg-transparent transition-all cursor-pointer active:scale-90"
+                            className="w-10 h-10 rounded-full flex items-center justify-center text-text-base hover:bg-surface-card hover:shadow-xs disabled:opacity-30 disabled:hover:bg-transparent transition-all cursor-pointer active:scale-90"
                         >
-                            <Minus className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
+                            <Minus className="w-4 h-4 stroke-[2.5]" />
                         </button>
-                        <span className="w-6 sm:w-7 text-center text-xs sm:text-base font-black text-text-strong font-mono tabular-nums">
+                        <span className="w-7 text-center text-base sm:text-lg font-black text-text-strong font-mono tabular-nums">
                             {quantity}
                         </span>
                         <button
                             type="button"
                             onClick={() => setQuantity((q) => Math.min(20, q + 1))}
                             aria-label="Aumentar cantidad"
-                            className="w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-text-base hover:bg-surface-card hover:shadow-xs transition-all cursor-pointer active:scale-90"
+                            className="w-10 h-10 rounded-full flex items-center justify-center text-text-base hover:bg-surface-card hover:shadow-xs transition-all cursor-pointer active:scale-90"
                         >
-                            <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
+                            <Plus className="w-4 h-4 stroke-[2.5]" />
                         </button>
                     </div>
 
@@ -431,10 +431,10 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                     <button
                         type="button"
                         onClick={handleAddToCart}
-                        className="flex-1 min-w-0 h-11 sm:h-12 flex items-center justify-between text-xs sm:text-sm font-black uppercase tracking-wider px-4 sm:px-6 rounded-full shadow-md transition-all font-display gap-2 cursor-pointer bg-brand-primary hover:bg-brand-primary-hover text-white active:scale-95 shadow-brand-primary/20 hover:shadow-lg"
+                        className="flex-1 min-w-0 h-12 sm:h-14 flex items-center justify-between text-base sm:text-lg font-black uppercase tracking-wider px-5 sm:px-6 rounded-full shadow-md transition-all font-display gap-2 cursor-pointer bg-brand-primary hover:bg-brand-primary-hover text-white active:scale-95 shadow-brand-primary/20 hover:shadow-lg"
                     >
                         <span className="truncate">Agregar al Pedido</span>
-                        <span className="text-xs sm:text-sm font-black tracking-tight font-mono tabular-nums shrink-0">
+                        <span className="text-base sm:text-lg font-black tracking-tight font-mono tabular-nums shrink-0">
                             {formatCurrency(lineTotal)}
                         </span>
                     </button>

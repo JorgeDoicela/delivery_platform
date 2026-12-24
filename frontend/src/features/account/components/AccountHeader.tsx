@@ -145,7 +145,7 @@ export function AccountHeader({ profile, isLoading }: AccountHeaderProps) {
             aria-label="Cambiar foto de perfil"
             className="absolute -bottom-0.5 -right-0.5 p-1.5 rounded-full bg-surface-card hover:border-brand-primary hover:text-brand-primary text-text-strong shadow-xs border border-surface-border transition-colors active:scale-95 cursor-pointer disabled:opacity-50"
           >
-            <Camera className="w-3.5 h-3.5" />
+            <Camera className="w-4 h-4" />
           </button>
 
           {/* Botón para eliminar foto si ya existe */}
@@ -156,7 +156,7 @@ export function AccountHeader({ profile, isLoading }: AccountHeaderProps) {
               title="Eliminar foto de perfil"
               className="absolute -top-1 -right-1 p-1.5 rounded-full bg-surface-card hover:bg-red-50 dark:hover:bg-red-950/40 text-text-muted hover:text-red-500 shadow-sm border border-surface-border transition-all active:scale-95 cursor-pointer opacity-0 group-hover:opacity-100"
             >
-              <Trash2 className="w-3 h-3" />
+              <Trash2 className="w-4 h-4" />
             </button>
           )}
 
@@ -177,14 +177,14 @@ export function AccountHeader({ profile, isLoading }: AccountHeaderProps) {
             {isWhatsAppSyntheticEmail ? (
               <span
                 title="Cuenta verificada mediante WhatsApp"
-                className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 shrink-0"
+                className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 shrink-0"
               >
                 Verificado por WhatsApp
               </span>
             ) : profile.isEmailVerified ? (
               <span
                 title="Cuenta de correo verificada"
-                className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 shrink-0"
+                className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 shrink-0"
               >
                 Verificada
               </span>
@@ -192,7 +192,7 @@ export function AccountHeader({ profile, isLoading }: AccountHeaderProps) {
               <div className="inline-flex items-center gap-2">
                 <span
                   title="Cuenta de correo pendiente de confirmación"
-                  className="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 shrink-0"
+                  className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 shrink-0"
                 >
                   No verificada
                 </span>
@@ -201,11 +201,11 @@ export function AccountHeader({ profile, isLoading }: AccountHeaderProps) {
                   type="button"
                   onClick={handleResendEmail}
                   disabled={isResending}
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-primary hover:underline disabled:opacity-50 transition-opacity cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-primary hover:underline disabled:opacity-50 transition-opacity cursor-pointer"
                 >
                   {isResending ? (
                     <>
-                      <Loader2 className="w-3 h-3 animate-spin" />
+                      <Loader2 className="w-4 h-4 animate-spin" />
                       <span>Enviando enlace...</span>
                     </>
                   ) : (
@@ -215,16 +215,16 @@ export function AccountHeader({ profile, isLoading }: AccountHeaderProps) {
               </div>
             )}
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-xs text-text-muted break-all sm:break-normal">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-sm text-text-muted break-all sm:break-normal">
             {!isWhatsAppSyntheticEmail && (
-              <span className="flex items-center gap-1">
-                <Mail className="w-3.5 h-3.5 text-text-subtle shrink-0" />
+              <span className="flex items-center gap-1.5">
+                <Mail className="w-4 h-4 text-text-subtle shrink-0" />
                 <span>{profile.email}</span>
               </span>
             )}
             {profile.phone && (
-              <span className="flex items-center gap-1">
-                <Phone className="w-3.5 h-3.5 text-text-subtle shrink-0" />
+              <span className="flex items-center gap-1.5">
+                <Phone className="w-4 h-4 text-text-subtle shrink-0" />
                 <span>{profile.phone}</span>
               </span>
             )}
@@ -235,7 +235,7 @@ export function AccountHeader({ profile, isLoading }: AccountHeaderProps) {
       {/* Mensaje de estado al reenviar correo de verificación */}
       {resendStatus && (
         <div
-          className={`p-3 rounded-2xl text-xs flex items-center justify-between gap-2 border ${
+          className={`p-3 rounded-2xl text-sm flex items-center justify-between gap-2 border ${
             resendStatus.success
               ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300"
               : "bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-800/60 text-red-800 dark:text-red-300"
@@ -252,7 +252,7 @@ export function AccountHeader({ profile, isLoading }: AccountHeaderProps) {
           <button
             type="button"
             onClick={() => setResendStatus(null)}
-            className="text-[11px] font-bold underline hover:opacity-80 cursor-pointer shrink-0"
+            className="text-sm font-bold underline hover:opacity-80 cursor-pointer shrink-0"
           >
             Cerrar
           </button>
@@ -261,7 +261,7 @@ export function AccountHeader({ profile, isLoading }: AccountHeaderProps) {
 
       {/* Alertas de error de subida si ocurren */}
       {(previewError || avatarError) && (
-        <div className="p-3 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 text-red-800 dark:text-red-300 rounded-2xl text-xs flex items-center gap-2">
+        <div className="p-3 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 text-red-800 dark:text-red-300 rounded-2xl text-sm flex items-center gap-2">
           <AlertCircle className="w-4 h-4 text-brand-primary shrink-0" />
           <span>{previewError || avatarError}</span>
         </div>

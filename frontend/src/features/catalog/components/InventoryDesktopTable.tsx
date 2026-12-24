@@ -21,8 +21,8 @@ export function InventoryDesktopTable({
 }: InventoryDesktopTableProps) {
   return (
     <div className="hidden md:block overflow-x-auto">
-      <table className="w-full text-left text-xs">
-        <thead className="bg-surface-canvas text-text-muted uppercase font-mono tracking-wider text-[11px] border-b border-surface-border">
+      <table className="w-full text-left text-sm">
+        <thead className="bg-surface-canvas text-text-muted uppercase font-mono tracking-wider text-xs border-b border-surface-border">
           <tr>
             <th className="px-5 py-3.5">Producto</th>
             <th className="px-4 py-3.5">Categoría</th>
@@ -43,7 +43,7 @@ export function InventoryDesktopTable({
               >
                 <td className="px-5 py-4">
                   <div className="flex items-center gap-3">
-                    <div className="relative w-10 h-10 rounded-xl overflow-hidden bg-surface-canvas shrink-0 border border-surface-border">
+                    <div className="relative w-11 h-11 rounded-xl overflow-hidden bg-surface-canvas shrink-0 border border-surface-border">
                       <Image
                         src={
                           product.imageUrl ||
@@ -51,15 +51,15 @@ export function InventoryDesktopTable({
                         }
                         alt={product.name}
                         fill
-                        sizes="40px"
+                        sizes="44px"
                         className="object-cover"
                       />
                     </div>
                     <div>
-                      <p className="font-bold text-text-strong text-sm">
+                      <p className="font-bold text-text-strong text-base">
                         {product.name}
                       </p>
-                      <p className="text-text-muted text-[11px] line-clamp-1 mt-0.5">
+                      <p className="text-text-muted text-sm line-clamp-1 mt-0.5">
                         {product.description}
                       </p>
                     </div>
@@ -67,16 +67,16 @@ export function InventoryDesktopTable({
                 </td>
 
                 <td className="px-4 py-4">
-                  <span className="bg-surface-canvas text-text-muted font-mono text-[10px] px-2 py-0.5 rounded border border-surface-border">
+                  <span className="bg-surface-canvas text-text-muted font-mono text-xs px-2.5 py-1 rounded border border-surface-border">
                     {product.categoryName}
                   </span>
                 </td>
 
-                <td className="px-4 py-4 font-mono font-bold text-brand-accent">
+                <td className="px-4 py-4 font-mono font-bold text-base text-brand-accent">
                   {formatCurrency(product.basePrice)}
                 </td>
 
-                <td className="px-4 py-4 text-text-muted text-[11px]">
+                <td className="px-4 py-4 text-text-muted text-sm">
                   {product.modifierGroups.length > 0 ? (
                     <span>{product.modifierGroups.length} grupos</span>
                   ) : (
@@ -86,7 +86,7 @@ export function InventoryDesktopTable({
 
                 <td className="px-4 py-4">
                   <span
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold ${
                       product.isActive
                         ? "bg-status-success/20 text-status-success border border-status-success/40"
                         : "bg-status-danger/20 text-status-danger border border-status-danger/40"
@@ -111,7 +111,7 @@ export function InventoryDesktopTable({
                     <button
                       type="button"
                       onClick={() => onEditProduct(product)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-surface-canvas hover:bg-surface-card-hover text-text-strong border border-surface-border transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-surface-canvas hover:bg-surface-card-hover text-text-strong border border-surface-border transition-colors cursor-pointer"
                     >
                       <Pencil className="w-3.5 h-3.5 text-brand-accent" />
                       <span>Editar / Imagen</span>
@@ -123,7 +123,7 @@ export function InventoryDesktopTable({
                         onToggleStatus(product.id, product.isActive)
                       }
                       disabled={isPending}
-                      className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all active:scale-95 disabled:opacity-50 cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all active:scale-95 disabled:opacity-50 cursor-pointer ${
                         product.isActive
                           ? "bg-status-danger/15 hover:bg-status-danger/25 text-status-danger border border-status-danger/40"
                           : "bg-status-success/15 hover:bg-status-success/25 text-status-success border border-status-success/40"

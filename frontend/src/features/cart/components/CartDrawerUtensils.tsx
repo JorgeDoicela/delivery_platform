@@ -16,10 +16,10 @@ export function CartDrawerUtensils() {
       {/* Fila principal con toggle */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5 text-text-strong">
-          <Utensils className="w-4 h-4 text-brand-primary stroke-[2.2] shrink-0" />
+          <Utensils className="w-5 h-5 text-brand-primary stroke-[2.2] shrink-0" />
           <label
             htmlFor={switchId}
-            className="text-xs font-black font-display uppercase tracking-wider cursor-pointer"
+            className="text-sm font-black font-display uppercase tracking-wider cursor-pointer"
           >
             ¿Quieres añadir utensilios?
           </label>
@@ -46,7 +46,7 @@ export function CartDrawerUtensils() {
       {/* Opciones desplegables cuando el switch está activo */}
       {utensils.enabled && (
         <div className="pt-2 space-y-2">
-          <label className="flex items-center justify-between p-2 rounded-xl hover:bg-surface-card transition-colors text-xs text-text-strong font-medium cursor-pointer">
+          <label className="flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-card transition-colors text-sm text-text-strong font-medium cursor-pointer">
             <span>Salsas y aderezos</span>
             <input
               type="checkbox"
@@ -65,7 +65,7 @@ export function CartDrawerUtensils() {
             </span>
           </label>
 
-          <label className="flex items-center justify-between p-2 rounded-xl hover:bg-surface-card transition-colors text-xs text-text-strong font-medium cursor-pointer">
+          <label className="flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-card transition-colors text-sm text-text-strong font-medium cursor-pointer">
             <span>Cubiertos desechables</span>
             <input
               type="checkbox"
@@ -84,7 +84,7 @@ export function CartDrawerUtensils() {
             </span>
           </label>
 
-          <label className="flex items-center justify-between p-2 rounded-xl hover:bg-surface-card transition-colors text-xs text-text-strong font-medium cursor-pointer">
+          <label className="flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-card transition-colors text-sm text-text-strong font-medium cursor-pointer">
             <span>Servilletas</span>
             <input
               type="checkbox"

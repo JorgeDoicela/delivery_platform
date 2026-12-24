@@ -31,7 +31,7 @@ export function StorefrontCustomizerView() {
     return (
       <div className="flex flex-col items-center justify-center h-64 gap-3 text-text-muted">
         <Loader2 className="w-6 h-6 animate-spin text-brand-primary" />
-        <span className="text-xs font-bold uppercase tracking-wider font-mono">
+        <span className="text-sm font-bold uppercase tracking-wider font-mono">
           Cargando configuración del Storefront...
         </span>
       </div>
@@ -128,13 +128,13 @@ function StorefrontCustomizerForm({
       {/* Cabecera de Personalización */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-surface-border gap-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-widest text-brand-accent block">
+          <span className="text-xs font-mono uppercase tracking-widest text-brand-accent block">
             Motor SaaS Multi-Tenant • Slug: {tenant?.slug}
           </span>
           <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-wide text-text-strong font-display mt-0.5">
             Personalización de Marca & Landing Page
           </h1>
-          <p className="text-xs text-text-muted mt-1 leading-relaxed">
+          <p className="text-sm text-text-muted mt-1 leading-relaxed">
             Configura colores, logotipo, carrusel Hero, tarjetas promocionales, tarifas y cuenta bancaria de {formState.name}.
           </p>
         </div>
@@ -142,7 +142,7 @@ function StorefrontCustomizerForm({
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
           <Link
             href={`/${tenant.slug}`}
-            className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-surface-card hover:bg-surface-card-hover border border-surface-border text-xs font-bold uppercase tracking-wider text-text-strong transition-colors cursor-pointer min-h-[44px] text-center"
+            className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-surface-card hover:bg-surface-card-hover border border-surface-border text-sm font-bold uppercase tracking-wider text-text-strong transition-colors cursor-pointer min-h-[44px] text-center"
           >
             Ver Landing en Vivo
           </Link>
@@ -150,7 +150,7 @@ function StorefrontCustomizerForm({
           <button
             type="submit"
             disabled={updateMutation.isPending}
-            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-black uppercase tracking-wider font-display shadow-lg transition-all active:scale-95 disabled:opacity-50 cursor-pointer min-h-[44px]"
+            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black uppercase tracking-wider font-display shadow-lg transition-all active:scale-95 disabled:opacity-50 cursor-pointer min-h-[44px]"
           >
             {updateMutation.isPending && (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -162,14 +162,14 @@ function StorefrontCustomizerForm({
 
       {/* Alertas de Estado */}
       {saveSuccessMessage && (
-        <div className="p-4 rounded-2xl bg-status-success/15 border border-status-success/40 text-status-success text-xs flex items-center gap-2.5">
+        <div className="p-4 rounded-2xl bg-status-success/15 border border-status-success/40 text-status-success text-sm flex items-center gap-2.5">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span className="font-bold">{saveSuccessMessage}</span>
         </div>
       )}
 
       {updateMutation.isError && (
-        <div className="p-4 rounded-2xl bg-status-danger/15 border border-status-danger/40 text-status-danger text-xs flex items-center gap-2.5">
+        <div className="p-4 rounded-2xl bg-status-danger/15 border border-status-danger/40 text-status-danger text-sm flex items-center gap-2.5">
           <AlertTriangle className="w-4 h-4 shrink-0" />
           <span>
             {updateMutation.error instanceof Error
@@ -194,7 +194,7 @@ function StorefrontCustomizerForm({
             key={key}
             type="button"
             onClick={() => setActiveTab(key)}
-            className={`px-4 py-2.5 rounded-full text-xs font-black uppercase tracking-wider font-display transition-all cursor-pointer shrink-0 whitespace-nowrap min-h-[40px] ${
+            className={`px-4 py-2.5 rounded-full text-sm font-black uppercase tracking-wider font-display transition-all cursor-pointer shrink-0 whitespace-nowrap min-h-[44px] ${
               activeTab === key
                 ? "bg-brand-primary text-white shadow-md"
                 : "bg-surface-card text-text-muted hover:text-text-strong hover:bg-surface-card-hover border border-surface-border"

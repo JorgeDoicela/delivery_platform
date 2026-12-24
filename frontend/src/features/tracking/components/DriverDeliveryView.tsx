@@ -70,11 +70,11 @@ export function DriverDeliveryView({ initialOrderId }: DriverDeliveryViewProps) 
       />
 
       {/* Barra de Navegación por Pestañas (Visible en tablet/escritorio; en móvil gobierna el DriverBottomNav) */}
-      <div className="hidden sm:flex bg-surface-card border border-surface-border rounded-full p-1.5 items-center justify-between gap-1 shadow-xs text-xs font-bold uppercase tracking-wider">
+      <div className="hidden sm:flex bg-surface-card border border-surface-border rounded-full p-1.5 items-center justify-between gap-1 shadow-xs text-sm font-bold uppercase tracking-wider">
         <button
           type="button"
           onClick={() => setActiveTab('active')}
-          className={`flex-1 flex items-center justify-center gap-1.5 py-3 px-3 sm:px-4 rounded-full transition-all cursor-pointer ${
+          className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-full transition-all cursor-pointer ${
             activeTab === 'active'
               ? 'bg-brand-primary text-white shadow-xs'
               : 'text-text-muted hover:text-text-strong'
@@ -84,7 +84,7 @@ export function DriverDeliveryView({ initialOrderId }: DriverDeliveryViewProps) 
           <span className="truncate">En Curso</span>
           {activeCount > 0 && (
             <span
-              className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold ${
+              className={`px-2 py-0.5 rounded-full text-xs font-mono font-bold ${
                 activeTab === 'active' ? 'bg-white text-brand-primary' : 'bg-brand-primary text-white'
               }`}
             >
@@ -96,7 +96,7 @@ export function DriverDeliveryView({ initialOrderId }: DriverDeliveryViewProps) 
         <button
           type="button"
           onClick={() => setActiveTab('available')}
-          className={`flex-1 flex items-center justify-center gap-1.5 py-3 px-3 sm:px-4 rounded-full transition-all cursor-pointer ${
+          className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-full transition-all cursor-pointer ${
             activeTab === 'available'
               ? 'bg-brand-primary text-white shadow-xs'
               : 'text-text-muted hover:text-text-strong'
@@ -106,7 +106,7 @@ export function DriverDeliveryView({ initialOrderId }: DriverDeliveryViewProps) 
           <span className="truncate">Cocina</span>
           {availableCount > 0 && (
             <span
-              className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold ${
+              className={`px-2 py-0.5 rounded-full text-xs font-mono font-bold ${
                 activeTab === 'available' ? 'bg-white text-brand-primary' : 'bg-status-warning text-white'
               }`}
             >
@@ -118,7 +118,7 @@ export function DriverDeliveryView({ initialOrderId }: DriverDeliveryViewProps) 
         <button
           type="button"
           onClick={() => setActiveTab('shift')}
-          className={`flex-1 flex items-center justify-center gap-1.5 py-3 px-3 sm:px-4 rounded-full transition-all cursor-pointer ${
+          className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-full transition-all cursor-pointer ${
             activeTab === 'shift'
               ? 'bg-brand-primary text-white shadow-xs'
               : 'text-text-muted hover:text-text-strong'
@@ -131,15 +131,15 @@ export function DriverDeliveryView({ initialOrderId }: DriverDeliveryViewProps) 
 
       {/* Manejo de Error de Conexión */}
       {error && (
-        <div className="bg-status-danger/15 border border-status-danger/30 text-status-danger rounded-2xl p-4 flex items-center justify-between text-xs">
+        <div className="bg-status-danger/15 border border-status-danger/30 text-status-danger rounded-2xl p-4 flex items-center justify-between text-sm">
           <div className="flex items-center gap-2.5">
-            <AlertCircle className="w-4 h-4 shrink-0" />
+            <AlertCircle className="w-5 h-5 shrink-0" />
             <span>{error}</span>
           </div>
           <button
             type="button"
             onClick={() => fetchDashboard()}
-            className="underline font-bold uppercase tracking-wider text-[11px] cursor-pointer"
+            className="underline font-bold uppercase tracking-wider text-xs cursor-pointer"
           >
             Reintentar
           </button>
@@ -150,7 +150,7 @@ export function DriverDeliveryView({ initialOrderId }: DriverDeliveryViewProps) 
       {loading && !profile ? (
         <div className="flex flex-col items-center justify-center py-20 text-text-muted space-y-3">
           <RefreshCw className="h-8 w-8 animate-spin text-brand-primary" />
-          <p className="text-xs">Sincronizando hoja de ruta del repartidor...</p>
+          <p className="text-sm">Sincronizando hoja de ruta del repartidor...</p>
         </div>
       ) : (
         <div>

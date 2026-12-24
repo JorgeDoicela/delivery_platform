@@ -83,13 +83,13 @@ export function CheckoutAuthGate() {
           <Lock className="w-5 h-5" />
         </div>
         <div>
-          <span className="text-[10px] font-black uppercase tracking-wider text-brand-primary font-display block">
+          <span className="text-xs font-black uppercase tracking-wider text-brand-primary font-display block">
             Paso Requerido para Despacho
           </span>
-          <h3 className="text-lg sm:text-xl font-black uppercase tracking-wide text-text-strong font-display">
+          <h3 className="text-xl sm:text-2xl font-black uppercase tracking-wide text-text-strong font-display">
             Autenticación de Cuenta
           </h3>
-          <p className="text-xs text-text-muted mt-1 leading-relaxed">
+          <p className="text-sm text-text-muted mt-1 leading-relaxed">
             Para confirmar tu pedido y habilitar el rastreo satelital en vivo con mapa en tiempo real, inicia sesión o crea tu cuenta. Tus artículos seleccionados se conservan.
           </p>
         </div>
@@ -103,13 +103,13 @@ export function CheckoutAuthGate() {
             setTab("login");
             setLocalError(null);
           }}
-          className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-full transition-all cursor-pointer ${
+          className={`flex-1 flex items-center justify-center gap-1.5 py-3 min-h-[44px] text-sm font-bold uppercase tracking-wider rounded-full transition-all cursor-pointer ${
             tab === "login"
               ? "bg-brand-primary text-white shadow-sm"
               : "text-text-muted hover:text-text-strong"
           }`}
         >
-          <LogIn className="w-3.5 h-3.5" />
+          <LogIn className="w-4 h-4" />
           <span>Ya tengo cuenta</span>
         </button>
 
@@ -119,19 +119,19 @@ export function CheckoutAuthGate() {
             setTab("register");
             setLocalError(null);
           }}
-          className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-full transition-all cursor-pointer ${
+          className={`flex-1 flex items-center justify-center gap-1.5 py-3 min-h-[44px] text-sm font-bold uppercase tracking-wider rounded-full transition-all cursor-pointer ${
             tab === "register"
               ? "bg-brand-primary text-white shadow-sm"
               : "text-text-muted hover:text-text-strong"
           }`}
         >
-          <UserPlus className="w-3.5 h-3.5" />
+          <UserPlus className="w-4 h-4" />
           <span>Crear Cuenta Rápida</span>
         </button>
       </div>
 
       {localError && (
-        <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-status-danger-bg border border-status-danger-border text-xs text-status-danger">
+        <div className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-status-danger-bg border border-status-danger-border text-sm text-status-danger">
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>{localError}</span>
         </div>
@@ -141,7 +141,7 @@ export function CheckoutAuthGate() {
       {tab === "login" ? (
         <div className="space-y-4">
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold uppercase tracking-wider text-text-strong">
+            <label className="block text-sm font-bold uppercase tracking-wider text-text-strong">
               Correo Electrónico
             </label>
             <input
@@ -149,12 +149,12 @@ export function CheckoutAuthGate() {
               value={loginEmail}
               onChange={(e) => setLoginEmail(e.target.value)}
               placeholder="tu@correo.com"
-              className="w-full text-xs px-4 py-3 rounded-full border border-surface-border bg-surface-card text-text-strong focus:outline-none focus:ring-1 focus:ring-brand-primary"
+              className="w-full text-base px-4 py-3 min-h-[48px] rounded-full border border-surface-border bg-surface-card text-text-strong focus:outline-none focus:ring-1 focus:ring-brand-primary"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold uppercase tracking-wider text-text-strong">
+            <label className="block text-sm font-bold uppercase tracking-wider text-text-strong">
               Contraseña
             </label>
             <input
@@ -162,7 +162,7 @@ export function CheckoutAuthGate() {
               value={loginPassword}
               onChange={(e) => setLoginPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full text-xs px-4 py-3 rounded-full border border-surface-border bg-surface-card text-text-strong focus:outline-none focus:ring-1 focus:ring-brand-primary"
+              className="w-full text-base px-4 py-3 min-h-[48px] rounded-full border border-surface-border bg-surface-card text-text-strong focus:outline-none focus:ring-1 focus:ring-brand-primary"
             />
           </div>
 
@@ -170,7 +170,7 @@ export function CheckoutAuthGate() {
             type="button"
             onClick={handleLoginSubmit}
             disabled={authLoading}
-            className="w-full flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover disabled:bg-surface-border text-white font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-full shadow-md transition-all active:scale-95 cursor-pointer font-display min-h-[44px]"
+            className="w-full flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover disabled:bg-surface-border text-white font-black text-base uppercase tracking-wider py-3.5 px-6 rounded-full shadow-md transition-all active:scale-95 cursor-pointer font-display min-h-[50px]"
           >
             {authLoading ? (
               <>
@@ -187,7 +187,7 @@ export function CheckoutAuthGate() {
         <div className="space-y-3.5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="block text-xs font-bold uppercase tracking-wider text-text-strong">
+              <label className="block text-sm font-bold uppercase tracking-wider text-text-strong">
                 Nombre Completo
               </label>
               <input
@@ -195,12 +195,12 @@ export function CheckoutAuthGate() {
                 value={registerName}
                 onChange={(e) => setRegisterName(e.target.value)}
                 placeholder="Juan Pérez"
-                className="w-full text-xs px-4 py-3 rounded-full border border-surface-border bg-surface-card text-text-strong focus:outline-none focus:ring-1 focus:ring-brand-primary"
+                className="w-full text-base px-4 py-3 min-h-[48px] rounded-full border border-surface-border bg-surface-card text-text-strong focus:outline-none focus:ring-1 focus:ring-brand-primary"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-bold uppercase tracking-wider text-text-strong">
+              <label className="block text-sm font-bold uppercase tracking-wider text-text-strong">
                 Teléfono Celular
               </label>
               <input
@@ -208,13 +208,13 @@ export function CheckoutAuthGate() {
                 value={registerPhone}
                 onChange={(e) => setRegisterPhone(e.target.value)}
                 placeholder="0991234567"
-                className="w-full text-xs px-4 py-3 rounded-full border border-surface-border bg-surface-card text-text-strong focus:outline-none focus:ring-1 focus:ring-brand-primary font-mono"
+                className="w-full text-base px-4 py-3 min-h-[48px] rounded-full border border-surface-border bg-surface-card text-text-strong focus:outline-none focus:ring-1 focus:ring-brand-primary font-mono"
               />
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold uppercase tracking-wider text-text-strong">
+            <label className="block text-sm font-bold uppercase tracking-wider text-text-strong">
               Correo Electrónico
             </label>
             <input
@@ -222,12 +222,12 @@ export function CheckoutAuthGate() {
               value={registerEmail}
               onChange={(e) => setRegisterEmail(e.target.value)}
               placeholder="tu@correo.com"
-              className="w-full text-xs px-4 py-3 rounded-full border border-surface-border bg-surface-card text-text-strong focus:outline-none focus:ring-1 focus:ring-brand-primary"
+              className="w-full text-base px-4 py-3 min-h-[48px] rounded-full border border-surface-border bg-surface-card text-text-strong focus:outline-none focus:ring-1 focus:ring-brand-primary"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold uppercase tracking-wider text-text-strong">
+            <label className="block text-sm font-bold uppercase tracking-wider text-text-strong">
               Contraseña Segura
             </label>
             <input
@@ -235,7 +235,7 @@ export function CheckoutAuthGate() {
               value={registerPassword}
               onChange={(e) => setRegisterPassword(e.target.value)}
               placeholder="Al menos 6 caracteres"
-              className="w-full text-xs px-4 py-3 rounded-full border border-surface-border bg-surface-card text-text-strong focus:outline-none focus:ring-1 focus:ring-brand-primary"
+              className="w-full text-base px-4 py-3 min-h-[48px] rounded-full border border-surface-border bg-surface-card text-text-strong focus:outline-none focus:ring-1 focus:ring-brand-primary"
             />
           </div>
 
@@ -243,7 +243,7 @@ export function CheckoutAuthGate() {
             type="button"
             onClick={handleRegisterSubmit}
             disabled={authLoading}
-            className="w-full flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover disabled:bg-surface-border text-white font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-full shadow-md transition-all active:scale-95 cursor-pointer font-display min-h-[44px]"
+            className="w-full flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover disabled:bg-surface-border text-white font-black text-base uppercase tracking-wider py-3.5 px-6 rounded-full shadow-md transition-all active:scale-95 cursor-pointer font-display min-h-[50px]"
           >
             {authLoading ? (
               <>
@@ -262,7 +262,7 @@ export function CheckoutAuthGate() {
         <div className="absolute inset-0 flex items-center">
           <div className="w-full border-t border-surface-border" />
         </div>
-        <div className="relative flex justify-center text-[10px] uppercase font-bold tracking-wider">
+        <div className="relative flex justify-center text-xs uppercase font-bold tracking-wider">
           <span className="bg-surface-card px-3 text-text-muted">O accede al instante con</span>
         </div>
       </div>

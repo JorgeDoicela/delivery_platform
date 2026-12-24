@@ -136,7 +136,7 @@ export function SelectDropdown<T extends string = string>({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-label={triggerAriaLabel}
-        className={`inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wider font-display transition-all cursor-pointer select-none active:scale-95 ${
+        className={`inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[40px] rounded-full text-sm font-black uppercase tracking-wider font-display transition-all cursor-pointer select-none active:scale-95 ${
           isSelectedWithin
             ? "bg-brand-primary text-white scale-[1.02]"
             : "bg-surface-card text-text-strong hover:bg-surface-card-hover border border-surface-border"
@@ -180,7 +180,7 @@ export function SelectDropdown<T extends string = string>({
                   role="option"
                   aria-selected={isItemActive}
                   onClick={() => handleSelect(option.value)}
-                  className={`w-full flex items-center justify-between gap-3 px-3.5 py-2 rounded-xl text-xs font-display font-bold uppercase tracking-wider text-left transition-colors cursor-pointer ${
+                  className={`w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl text-sm font-display font-bold uppercase tracking-wider text-left transition-colors cursor-pointer ${
                     isItemActive
                       ? "bg-brand-primary text-white"
                       : "text-text-strong hover:bg-surface-canvas hover:text-brand-primary"

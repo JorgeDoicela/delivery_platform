@@ -101,7 +101,7 @@ function LoginContent({ initialSlug }: LoginPageProps) {
                 {!isMounted ? (
                     <div className="flex flex-col items-center justify-center p-8 text-text-muted gap-2">
                         <Loader2 className="w-6 h-6 animate-spin text-brand-primary" />
-                        <span className="text-xs font-semibold uppercase tracking-wider">
+                        <span className="text-sm font-semibold uppercase tracking-wider">
                             Verificando sesión...
                         </span>
                     </div>
@@ -111,7 +111,7 @@ function LoginContent({ initialSlug }: LoginPageProps) {
                         <p className="text-base font-bold text-text-strong font-display uppercase tracking-wider">
                             Iniciando sesión...
                         </p>
-                        <p className="text-xs text-text-muted">
+                        <p className="text-sm text-text-muted">
                             Redirigiendo a tu espacio personal
                         </p>
                     </div>
@@ -131,7 +131,7 @@ function LoginContent({ initialSlug }: LoginPageProps) {
                                                 : "Verificar Correo Electrónico"}
                             </h2>
                             {authMode !== "login" && authMode !== "register" && (
-                                <p className="text-xs text-text-muted mt-1">
+                                <p className="text-sm text-text-muted mt-1">
                                     {authMode === "forgot-password"
                                         ? "Ingresa tu correo electrónico registrado y te enviaremos un enlace seguro con instrucciones."
                                         : authMode === "reset-password"
@@ -196,7 +196,7 @@ export default function LoginPage({ initialSlug }: LoginPageProps = {}) {
             fallback={
                 <div className="flex flex-col items-center justify-center min-h-[100dvh] text-neutral-500 gap-2 mb-16 sm:mb-24">
                     <Loader2 className="w-6 h-6 animate-spin text-brand-primary" />
-                    <span className="text-xs font-semibold uppercase tracking-wider">
+                    <span className="text-sm font-semibold uppercase tracking-wider">
                         Cargando portal...
                     </span>
                 </div>

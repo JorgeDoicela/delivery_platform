@@ -130,7 +130,7 @@ export const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberIn
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-[11px] font-bold text-text-base uppercase tracking-wider"
+            className="block text-sm font-bold text-text-base uppercase tracking-wider"
           >
             {label} {required && <span className="text-brand-primary">*</span>}
           </label>
@@ -150,11 +150,11 @@ export const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberIn
             disabled={disabled}
             onClick={() => setIsDropdownOpen((prev) => !prev)}
             aria-label={`Seleccionar prefijo de país, actual: ${selectedCountry.name} (${selectedCountry.dialCode})`}
-            className="h-[46px] px-3.5 flex items-center gap-1.5 border-r border-surface-border/70 hover:bg-surface-card-hover rounded-l-xl transition-colors cursor-pointer shrink-0 outline-none text-text-strong font-medium text-xs select-none"
+            className="h-[50px] px-3.5 flex items-center gap-1.5 border-r border-surface-border/70 hover:bg-surface-card-hover rounded-l-xl transition-colors cursor-pointer shrink-0 outline-none text-text-strong font-medium text-sm select-none"
           >
-            <span className="font-mono text-text-strong font-bold text-sm tracking-tight">{selectedCountry.dialCode}</span>
+            <span className="font-mono text-text-strong font-bold text-base tracking-tight">{selectedCountry.dialCode}</span>
             <ChevronDown
-              className={`w-3.5 h-3.5 text-text-subtle transition-transform duration-200 ${
+              className={`w-4 h-4 text-text-subtle transition-transform duration-200 ${
                 isDropdownOpen ? "rotate-180 text-brand-primary" : ""
               }`}
             />
@@ -174,7 +174,7 @@ export const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberIn
             onChange={handleLocalNumberChange}
             onBlur={onBlur}
             placeholder={placeholder || selectedCountry.placeholder}
-            className="w-full h-[46px] px-3.5 bg-transparent text-sm text-text-strong placeholder:text-text-subtle outline-none font-sans font-medium"
+            className="w-full h-[50px] px-4 bg-transparent text-base text-text-strong placeholder:text-text-subtle outline-none font-sans font-medium"
           />
 
           {/* Menú Desplegable con Búsqueda de Países */}
@@ -182,14 +182,14 @@ export const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberIn
             <div className="absolute top-[calc(100%+6px)] left-0 z-50 w-72 bg-surface-card border border-surface-border rounded-2xl shadow-2xl p-2 animate-fadeIn space-y-1.5">
               {/* Buscador interno */}
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-text-subtle absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-text-subtle absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   ref={searchInputRef}
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Buscar país o prefijo..."
-                  className="w-full pl-8 pr-3 py-1.5 text-xs bg-surface-canvas border border-surface-border rounded-xl text-text-strong placeholder:text-text-subtle outline-none focus:border-brand-primary"
+                  className="w-full pl-9 pr-3 py-2 text-sm bg-surface-canvas border border-surface-border rounded-xl text-text-strong placeholder:text-text-subtle outline-none focus:border-brand-primary"
                 />
               </div>
 
@@ -203,22 +203,22 @@ export const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberIn
                         key={c.code}
                         type="button"
                         onClick={() => handleCountrySelect(c)}
-                        className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs transition-colors cursor-pointer text-left ${
+                        className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm transition-colors cursor-pointer text-left ${
                           isSelected
                             ? "bg-brand-primary/10 text-brand-primary font-bold"
                             : "hover:bg-surface-card-hover text-text-strong"
                         }`}
                       >
                         <span className="truncate pr-2 font-medium">{c.name}</span>
-                        <div className="flex items-center gap-1.5 shrink-0 font-mono text-[11px] text-text-subtle">
+                        <div className="flex items-center gap-1.5 shrink-0 font-mono text-xs text-text-subtle">
                           <span>{c.dialCode}</span>
-                          {isSelected && <Check className="w-3.5 h-3.5 text-brand-primary" />}
+                          {isSelected && <Check className="w-4 h-4 text-brand-primary" />}
                         </div>
                       </button>
                     );
                   })
                 ) : (
-                  <div className="p-3 text-center text-xs text-text-muted">
+                  <div className="p-3 text-center text-sm text-text-muted">
                     No se encontraron países
                   </div>
                 )}
@@ -228,7 +228,7 @@ export const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberIn
         </div>
 
         {error && (
-          <p className="text-xs text-brand-primary font-semibold leading-tight pt-0.5">
+          <p className="text-sm text-brand-primary font-semibold leading-tight pt-0.5">
             {error}
           </p>
         )}

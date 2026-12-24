@@ -125,7 +125,7 @@ export const ProductCard = React.memo(function ProductCard({
             {isInCart && hasModifiers && (
               <span
                 aria-label={`${totalQuantity} en tu pedido`}
-                className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-10 min-w-6 h-6 px-1.5 rounded-full bg-brand-primary text-white text-[11px] font-black font-mono tabular-nums flex items-center justify-center shadow-sm"
+                className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-10 min-w-7 h-7 px-2 rounded-full bg-brand-primary text-white text-xs font-black font-mono tabular-nums flex items-center justify-center shadow-sm"
               >
                 {totalQuantity}
               </span>
@@ -145,27 +145,27 @@ export const ProductCard = React.memo(function ProductCard({
           </div>
 
           {/* Información del Producto */}
-          <div className="p-3 sm:p-5 pt-2 sm:pt-3 space-y-1 sm:space-y-1.5">
-            <h3 className="text-xs sm:text-lg font-black text-text-strong group-hover:text-brand-primary transition-colors uppercase tracking-tight leading-snug font-display line-clamp-2 min-h-[2.2rem] sm:min-h-0">
+          <div className="p-3 sm:p-5 pt-2 sm:pt-3 space-y-1.5">
+            <h3 className="text-base sm:text-xl lg:text-[22px] font-black text-text-strong group-hover:text-brand-primary transition-colors uppercase tracking-tight leading-snug font-display line-clamp-2 min-h-[2.6rem] sm:min-h-0">
               {product.name}
             </h3>
 
-            <p className="text-[11px] sm:text-xs text-text-muted line-clamp-1 sm:line-clamp-2 leading-relaxed">
+            <p className="text-xs sm:text-sm text-text-muted line-clamp-2 leading-relaxed">
               {product.description}
             </p>
           </div>
         </div>
 
         {/* Fila Inferior de Precio y Control Inteligente (Stepper inline o Botón Pedir) */}
-        <div className="px-3 pb-3 sm:px-5 sm:pb-5 pt-1.5 flex items-center justify-between mt-auto gap-1.5">
-          <span className="text-sm sm:text-xl font-black text-text-strong tracking-tight tabular-nums font-mono">
+        <div className="px-3 pb-3.5 sm:px-5 sm:pb-5 pt-2 flex items-center justify-between mt-auto gap-2">
+          <span className="text-base sm:text-2xl font-black text-text-strong tracking-tight tabular-nums font-mono">
             {formatCurrency(product.basePrice)}
           </span>
 
           {!hasModifiers && plainQuantity > 0 ? (
             <div
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center h-9 sm:h-10 bg-brand-primary text-white rounded-full shadow-xs sm:shadow-sm px-1 gap-0.5 sm:gap-1 shrink-0"
+              className="inline-flex items-center h-10 sm:h-11 bg-brand-primary text-white rounded-full shadow-xs sm:shadow-sm px-1 gap-0.5 sm:gap-1 shrink-0"
             >
               <button
                 type="button"
@@ -175,18 +175,18 @@ export const ProductCard = React.memo(function ProductCard({
                     ? `Quitar ${product.name} del pedido`
                     : `Disminuir cantidad de ${product.name}`
                 }
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center hover:bg-black/15 transition-colors cursor-pointer active:scale-90"
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center hover:bg-black/15 transition-colors cursor-pointer active:scale-90"
               >
                 {plainQuantity === 1 ? (
-                  <Trash2 className="w-3.5 h-3.5 stroke-[2.5]" />
+                  <Trash2 className="w-4 h-4 stroke-[2.5]" />
                 ) : (
-                  <Minus className="w-3.5 h-3.5 stroke-[3]" />
+                  <Minus className="w-4 h-4 stroke-[3]" />
                 )}
               </button>
 
               <span
                 data-testid={`product-qty-${product.id}`}
-                className="min-w-5 sm:min-w-6 text-center text-xs sm:text-sm font-black font-mono tabular-nums select-none"
+                className="min-w-6 text-center text-sm sm:text-base font-black font-mono tabular-nums select-none"
               >
                 {plainQuantity}
               </span>
@@ -196,9 +196,9 @@ export const ProductCard = React.memo(function ProductCard({
                 onClick={handleIncrement}
                 disabled={plainQuantity >= MAX_INLINE_QUANTITY}
                 aria-label={`Aumentar cantidad de ${product.name}`}
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center hover:bg-black/15 disabled:opacity-40 transition-colors cursor-pointer active:scale-90"
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center hover:bg-black/15 disabled:opacity-40 transition-colors cursor-pointer active:scale-90"
               >
-                <Plus className="w-3.5 h-3.5 stroke-[3]" />
+                <Plus className="w-4 h-4 stroke-[3]" />
               </button>
             </div>
           ) : (
@@ -210,9 +210,9 @@ export const ProductCard = React.memo(function ProductCard({
                   ? `Personalizar y pedir ${product.name}`
                   : `Agregar ${product.name} al pedido`
               }
-              className="inline-flex items-center justify-center gap-1 sm:gap-1.5 h-9 sm:h-10 px-3.5 sm:px-4 bg-brand-primary hover:bg-brand-primary-hover text-white text-[11px] sm:text-xs font-black uppercase tracking-wider rounded-full shadow-xs sm:shadow-sm transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center gap-1 sm:gap-1.5 h-10 sm:h-11 px-4 sm:px-5 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm sm:text-base font-black font-display uppercase tracking-wider rounded-full shadow-xs sm:shadow-sm transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0"
             >
-              <Plus className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[3]" />
+              <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[3]" />
               <span>{hasModifiers && isInCart ? "Otro" : "Pedir"}</span>
             </button>
           )}

@@ -139,9 +139,9 @@ export function StorefrontMobileDrawer({
         }`}
       >
         {/* Cabecera del Drawer */}
-        <div className="h-[52px] sm:h-[76px] px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0">
-          <div className="flex items-center gap-2 sm:gap-2.5 group min-w-0 shrink">
-            <div className="relative w-7 h-7 sm:w-10 sm:h-10 shrink-0">
+        <div className="h-16 sm:h-[76px] px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 group min-w-0 shrink">
+            <div className="relative w-9 h-9 sm:w-10 sm:h-10 shrink-0">
               <Image
                 src={brandLogo}
                 alt={`Logo ${brandName}`}
@@ -153,13 +153,13 @@ export function StorefrontMobileDrawer({
             <div className="min-w-0">
               <span
                 data-display-brand
-                className="font-black text-lg sm:text-[26px] tracking-tight text-brand-primary block leading-none uppercase font-display truncate max-w-[150px] sm:max-w-none"
+                className="font-black text-xl sm:text-[26px] tracking-tight text-brand-primary block leading-none uppercase font-display truncate max-w-[170px] sm:max-w-none"
                 suppressHydrationWarning
               >
                 {brandName}
               </span>
               <span
-                className="text-[9px] sm:text-[10px] tracking-widest text-text-muted font-bold uppercase mt-0.5 truncate hidden sm:block"
+                className="text-xs tracking-wider text-text-muted font-semibold uppercase mt-0.5 truncate hidden sm:block"
                 suppressHydrationWarning
               >
                 {brandTagline}
@@ -170,10 +170,10 @@ export function StorefrontMobileDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 -mr-1 sm:-mr-2 rounded-full text-text-strong hover:bg-surface-card-hover cursor-pointer shrink-0 transition-colors"
+            className="p-2 -mr-1 sm:-mr-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-text-strong hover:bg-surface-card-hover cursor-pointer shrink-0 transition-colors"
             aria-label="Cerrar menú"
           >
-            <X className="w-5 h-5 sm:w-6 sm:h-6" />
+            <X className="w-6 h-6" />
           </button>
         </div>
 
@@ -182,7 +182,7 @@ export function StorefrontMobileDrawer({
           {/* Selector de Comercio o Sucursal en Móvil (solo si hay más de 1 sucursal o en raíz de plataforma) */}
           {hasMultipleBranches && (
             <div className="sm:hidden">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-text-muted block mb-1.5">
+              <span className="text-xs font-bold uppercase tracking-wider text-text-muted block mb-1.5">
                 {isPlatformRoot ? "Directorio de Marcas:" : "Sucursal Activa:"}
               </span>
               {isPlatformRoot ? (
@@ -196,7 +196,7 @@ export function StorefrontMobileDrawer({
           {/* Enlaces de Mi Cuenta (Solo visible cuando el usuario está autenticado) */}
           {isAuthenticated && (
             <nav className="space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-text-muted block px-3 py-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-text-muted block px-3 py-1">
                 Mi Cuenta
               </span>
               {visibleAccountItems.map((item) => {
@@ -209,9 +209,9 @@ export function StorefrontMobileDrawer({
                       useAccountStore.getState().setActiveTab(item.id);
                       onClose();
                     }}
-                    className="flex items-center gap-3 px-3.5 py-3 rounded-2xl hover:bg-surface-canvas text-text-strong hover:text-brand-primary font-display font-black text-sm uppercase tracking-wide transition-colors"
+                    className="flex items-center gap-3 px-4 py-3.5 min-h-[48px] rounded-2xl hover:bg-surface-canvas text-text-strong hover:text-brand-primary font-display font-black text-base uppercase tracking-wide transition-colors"
                   >
-                    <Icon className="w-4 h-4 text-brand-primary shrink-0" />
+                    <Icon className="w-5 h-5 text-brand-primary shrink-0" />
                     <span>{item.label}</span>
                   </Link>
                 );
@@ -225,17 +225,17 @@ export function StorefrontMobileDrawer({
               <Link
                 href={operationalHref}
                 onClick={onClose}
-                className="flex items-center justify-between px-4 py-2.5 rounded-full bg-brand-primary text-white text-xs font-black uppercase tracking-wider font-display hover:bg-brand-primary-hover transition-colors shadow-xs"
+                className="flex items-center justify-between px-5 py-3 min-h-[48px] rounded-full bg-brand-primary text-white text-sm font-black uppercase tracking-wider font-display hover:bg-brand-primary-hover transition-colors shadow-xs"
               >
                 <span>Ir a {operationalLabel}</span>
-                <span className="text-xs">&rarr;</span>
+                <span className="text-sm">&rarr;</span>
               </Link>
             </div>
           )}
 
           {/* Enlaces de Información y Soporte (Sin duplicar la barra fija inferior) */}
           <nav className="space-y-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-text-muted block px-3 py-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-text-muted block px-3 py-1">
               {hasMultipleBranches ? "Información & Locales" : "Información"}
             </span>
 
@@ -243,13 +243,13 @@ export function StorefrontMobileDrawer({
               <Link
                 href={routes.getSucursalesHref()}
                 onClick={onClose}
-                className={`flex items-center gap-3 px-3.5 py-3 rounded-2xl hover:bg-surface-canvas font-display font-black text-sm uppercase tracking-wide transition-colors ${
+                className={`flex items-center gap-3 px-4 py-3.5 min-h-[48px] rounded-2xl hover:bg-surface-canvas font-display font-black text-base uppercase tracking-wide transition-colors ${
                   isSucursalesActive
                     ? "text-brand-primary"
                     : "text-text-strong hover:text-brand-primary"
                 }`}
               >
-                <Building2 className="w-4 h-4 text-brand-primary shrink-0" />
+                <Building2 className="w-5 h-5 text-brand-primary shrink-0" />
                 <span>Sucursales & Cobertura</span>
               </Link>
             )}
@@ -257,26 +257,26 @@ export function StorefrontMobileDrawer({
             <Link
               href={routes.getTermsHref()}
               onClick={onClose}
-              className={`flex items-center gap-3 px-3.5 py-3 rounded-2xl hover:bg-surface-canvas font-display font-black text-sm uppercase tracking-wide transition-colors ${
+              className={`flex items-center gap-3 px-4 py-3.5 min-h-[48px] rounded-2xl hover:bg-surface-canvas font-display font-black text-base uppercase tracking-wide transition-colors ${
                 isTermsActive
                   ? "text-brand-primary"
                   : "text-text-strong hover:text-brand-primary"
               }`}
             >
-              <FileText className="w-4 h-4 text-brand-primary shrink-0" />
+              <FileText className="w-5 h-5 text-brand-primary shrink-0" />
               <span>Términos y Condiciones</span>
             </Link>
 
             <Link
               href={routes.getPrivacyHref()}
               onClick={onClose}
-              className={`flex items-center gap-3 px-3.5 py-3 rounded-2xl hover:bg-surface-canvas font-display font-black text-sm uppercase tracking-wide transition-colors ${
+              className={`flex items-center gap-3 px-4 py-3.5 min-h-[48px] rounded-2xl hover:bg-surface-canvas font-display font-black text-base uppercase tracking-wide transition-colors ${
                 isPrivacyActive
                   ? "text-brand-primary"
                   : "text-text-strong hover:text-brand-primary"
               }`}
             >
-              <ShieldCheck className="w-4 h-4 text-brand-primary shrink-0" />
+              <ShieldCheck className="w-5 h-5 text-brand-primary shrink-0" />
               <span>Aviso de Privacidad</span>
             </Link>
           </nav>
@@ -291,22 +291,22 @@ export function StorefrontMobileDrawer({
                 await onLogout();
                 onClose();
               }}
-              className="w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl hover:bg-surface-canvas text-text-strong hover:text-brand-primary font-display font-black text-sm uppercase tracking-wide transition-colors cursor-pointer"
+              className="w-full flex items-center gap-3 px-4 py-3.5 min-h-[48px] rounded-2xl hover:bg-surface-canvas text-text-strong hover:text-brand-primary font-display font-black text-base uppercase tracking-wide transition-colors cursor-pointer"
             >
-              <LogOut className="w-4 h-4 text-brand-primary shrink-0" />
+              <LogOut className="w-5 h-5 text-brand-primary shrink-0" />
               <span>Cerrar Sesión</span>
             </button>
           ) : (
             <Link
               href={routes.getLoginHref()}
               onClick={onClose}
-              className={`flex items-center gap-3 px-3.5 py-3 rounded-2xl hover:bg-surface-canvas font-display font-black text-sm uppercase tracking-wide transition-colors ${
+              className={`flex items-center gap-3 px-4 py-3.5 min-h-[48px] rounded-2xl hover:bg-surface-canvas font-display font-black text-base uppercase tracking-wide transition-colors ${
                 isLoginActive
                   ? "text-brand-primary"
                   : "text-text-strong hover:text-brand-primary"
               }`}
             >
-              <UserIcon className="w-4 h-4 text-brand-primary shrink-0" />
+              <UserIcon className="w-5 h-5 text-brand-primary shrink-0" />
               <span>Mi Perfil / Iniciar Sesión</span>
             </Link>
           )}

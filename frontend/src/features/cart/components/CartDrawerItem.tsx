@@ -38,28 +38,28 @@ export function CartDrawerItem({ item }: CartDrawerItemProps) {
       {/* Contenido descriptivo */}
       <div className="flex-1 min-w-0 space-y-1.5">
         <div className="flex items-start justify-between gap-3">
-          <h4 className="font-display font-black text-sm sm:text-base uppercase tracking-wide text-text-strong leading-snug">
+          <h4 className="font-display font-black text-base sm:text-lg uppercase tracking-wide text-text-strong leading-snug">
             {item.name}
           </h4>
-          <span className="font-mono font-black text-sm sm:text-base text-text-strong shrink-0 tabular-nums">
+          <span className="font-mono font-black text-base sm:text-lg text-text-strong shrink-0 tabular-nums">
             ${itemTotal.toFixed(2)}
           </span>
         </div>
 
         {modifiersText && (
-          <p className="text-xs text-text-muted leading-relaxed line-clamp-2">
+          <p className="text-sm text-text-muted leading-relaxed line-clamp-2">
             {modifiersText}
           </p>
         )}
 
         {/* Acciones y selector de cantidad */}
-        <div className="flex items-center justify-between pt-1.5">
+        <div className="flex items-center justify-between pt-2">
           <button
             type="button"
             onClick={() => removeItem(item.cartItemId)}
-            className="text-xs font-semibold text-text-muted hover:text-status-danger transition-colors cursor-pointer flex items-center gap-1.5 active:scale-95"
+            className="text-sm font-semibold text-text-muted hover:text-status-danger transition-colors cursor-pointer flex items-center gap-1.5 active:scale-95 py-1"
           >
-            <Trash2 className="w-3.5 h-3.5" />
+            <Trash2 className="w-4 h-4" />
             <span>Eliminar</span>
           </button>
 
@@ -74,12 +74,12 @@ export function CartDrawerItem({ item }: CartDrawerItemProps) {
                 }
               }}
               aria-label={`Disminuir cantidad de ${item.name}`}
-              className="w-7 h-7 rounded-full hover:bg-surface-canvas flex items-center justify-center text-text-strong transition-all active:scale-90 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:active:scale-100"
+              className="w-9 h-9 rounded-full hover:bg-surface-canvas flex items-center justify-center text-text-strong transition-all active:scale-90 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:active:scale-100"
             >
-              <Minus className="w-3.5 h-3.5 stroke-[2.5]" />
+              <Minus className="w-4 h-4 stroke-[2.5]" />
             </button>
 
-            <span className="font-mono font-black text-xs sm:text-sm text-text-strong min-w-[20px] text-center tabular-nums">
+            <span className="font-mono font-black text-sm sm:text-base text-text-strong min-w-[24px] text-center tabular-nums">
               {item.quantity}
             </span>
 
@@ -87,9 +87,9 @@ export function CartDrawerItem({ item }: CartDrawerItemProps) {
               type="button"
               onClick={() => updateQuantity(item.cartItemId, 1)}
               aria-label={`Aumentar cantidad de ${item.name}`}
-              className="w-7 h-7 rounded-full hover:bg-surface-canvas flex items-center justify-center text-text-strong transition-all active:scale-90 cursor-pointer"
+              className="w-9 h-9 rounded-full hover:bg-surface-canvas flex items-center justify-center text-text-strong transition-all active:scale-90 cursor-pointer"
             >
-              <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
+              <Plus className="w-4 h-4 stroke-[2.5]" />
             </button>
           </div>
         </div>

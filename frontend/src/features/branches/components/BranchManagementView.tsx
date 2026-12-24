@@ -67,19 +67,19 @@ export function BranchManagementView() {
                             Sucursales y Capacidad • {tenant?.name}
                         </h1>
                     </div>
-                    <p className="text-xs text-text-muted mt-1 leading-relaxed">
+                    <p className="text-sm text-text-muted mt-1 leading-relaxed">
                         Supervisión de cobertura PostGIS y capacidad por ranuras de 20 min en Redis.
                     </p>
                 </div>
 
                 <div className="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto">
-                    <div className="flex items-center gap-2 bg-surface-card border border-surface-border px-3.5 py-1.5 rounded-full shadow-xs">
+                    <div className="flex items-center gap-2 bg-surface-card border border-surface-border px-3.5 py-2 rounded-full shadow-xs">
                         <span className="w-2 h-2 rounded-full bg-status-success animate-pulse" />
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-text-strong font-display">
+                        <span className="text-xs font-bold uppercase tracking-wider text-text-strong font-display">
                             Monitoreo en Vivo
                         </span>
                         {dataUpdatedAt ? (
-                            <span className="text-[10px] text-text-muted font-mono pl-1 border-l border-surface-border">
+                            <span className="text-xs text-text-muted font-mono pl-1 border-l border-surface-border">
                                 {new Date(dataUpdatedAt).toLocaleTimeString()}
                             </span>
                         ) : null}
@@ -100,12 +100,12 @@ export function BranchManagementView() {
                             <div className="space-y-4">
                                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                                     <div className="min-w-0">
-                                        <div className="flex items-center gap-2">
-                                            <span className="text-[10px] font-bold uppercase tracking-wider text-text-strong bg-surface-canvas border border-surface-border px-2.5 py-0.5 rounded-full font-mono">
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <span className="text-xs font-bold uppercase tracking-wider text-text-strong bg-surface-canvas border border-surface-border px-2.5 py-0.5 rounded-full font-mono">
                                                 ID #{branch.id}
                                             </span>
                                             <span
-                                                className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full font-mono ${
+                                                className={`text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full font-mono ${
                                                     !branch.isActive
                                                         ? "bg-neutral-200 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
                                                         : opStatus.isOpen
@@ -116,7 +116,7 @@ export function BranchManagementView() {
                                                 {!branch.isActive ? "Pausada" : opStatus.statusLabel}
                                             </span>
                                             <span
-                                                className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full font-mono ${
+                                                className={`text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full font-mono ${
                                                     (branch.useKitchenWorkflow ?? tenant?.enableKitchenWorkflow ?? true)
                                                         ? "bg-status-info/15 text-status-info border border-status-info/30"
                                                         : "bg-brand-accent/15 text-brand-accent border border-brand-accent/30"
@@ -127,10 +127,10 @@ export function BranchManagementView() {
                                                     : "Solo Mostrador"}
                                             </span>
                                         </div>
-                                        <h3 className="text-lg sm:text-xl font-black uppercase tracking-tight text-text-strong font-display mt-2 truncate">
+                                        <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-text-strong font-display mt-2 truncate">
                                             {branch.name}
                                         </h3>
-                                        <p className="text-xs text-text-muted mt-0.5">
+                                        <p className="text-sm text-text-muted mt-0.5">
                                             Horario: <strong className="text-text-strong font-mono">{branch.openingTime} - {branch.closingTime}</strong>
                                             {" • "}{opStatus.detailLabel}
                                         </p>
@@ -139,15 +139,15 @@ export function BranchManagementView() {
                                     <button
                                         type="button"
                                         onClick={() => setEditingBranch(branch as BranchDetailDto)}
-                                        className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-surface-canvas hover:bg-surface-card-hover border border-surface-border rounded-full text-xs font-bold font-display uppercase tracking-wider text-brand-primary transition-all active:scale-95 cursor-pointer shrink-0 w-full sm:w-auto"
+                                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 bg-surface-canvas hover:bg-surface-card-hover border border-surface-border rounded-full text-sm font-bold font-display uppercase tracking-wider text-brand-primary transition-all active:scale-95 cursor-pointer shrink-0 w-full sm:w-auto"
                                         title="Modificar horario y disponibilidad de la sucursal"
                                     >
-                                        <CalendarClock className="w-3.5 h-3.5" />
+                                        <CalendarClock className="w-4 h-4" />
                                         <span>Editar Horario</span>
                                     </button>
                                 </div>
 
-                                <div className="space-y-2 text-xs text-text-base bg-surface-canvas border border-surface-border rounded-2xl p-4">
+                                <div className="space-y-2 text-sm text-text-base bg-surface-canvas border border-surface-border rounded-2xl p-4">
                                     <div className="flex items-start gap-2">
                                         <MapPin className="w-4 h-4 text-brand-primary shrink-0 mt-0.5" />
                                         <span>{branch.address}</span>
@@ -156,7 +156,7 @@ export function BranchManagementView() {
                                         <Phone className="w-4 h-4 text-text-muted shrink-0" />
                                         <span className="font-mono">{branch.phone}</span>
                                     </div>
-                                    <div className="flex items-center gap-2 font-mono text-[11px] text-text-muted pt-1 border-t border-surface-border">
+                                    <div className="flex items-center gap-2 font-mono text-xs text-text-muted pt-1.5 border-t border-surface-border">
                                         <Layers className="w-3.5 h-3.5" />
                                         <span>
                                             Geo Centro: {branch.latitude.toFixed(4)}, {branch.longitude.toFixed(4)}
@@ -165,7 +165,7 @@ export function BranchManagementView() {
                                 </div>
 
                                 <div className="space-y-2">
-                                    <div className="flex items-center justify-between text-xs">
+                                    <div className="flex items-center justify-between text-sm">
                                         <span className="text-text-muted font-medium">
                                             Carga en Cocina (Ranura 20 min):
                                         </span>
@@ -194,7 +194,7 @@ export function BranchManagementView() {
 
                                     {cap && (
                                         <div
-                                            className={`p-3 rounded-xl border text-xs flex items-center justify-between gap-2 ${cap.isSaturated
+                                            className={`p-3 rounded-xl border text-sm flex items-center justify-between gap-2 ${cap.isSaturated
                                                     ? "bg-status-danger/20 border-status-danger/40 text-status-danger"
                                                     : cap.isHighDemand
                                                         ? "bg-status-warning/20 border-status-warning/40 text-status-warning"
@@ -209,7 +209,7 @@ export function BranchManagementView() {
                                                 )}
                                                 <span>{cap.demandNotice || "Ritmo de despacho normal"}</span>
                                             </div>
-                                            <span className="font-mono font-extrabold text-[11px] px-2 py-0.5 rounded bg-surface-card border border-surface-border text-text-strong shrink-0">
+                                            <span className="font-mono font-extrabold text-xs px-2.5 py-0.5 rounded bg-surface-card border border-surface-border text-text-strong shrink-0">
                                                 {cap.estimatedDeliveryTime}
                                             </span>
                                         </div>
@@ -217,7 +217,7 @@ export function BranchManagementView() {
                                 </div>
                             </div>
 
-                            <div className="pt-3 border-t border-surface-border text-[11px] text-text-muted flex justify-between items-center">
+                            <div className="pt-3 border-t border-surface-border text-xs text-text-muted flex justify-between items-center">
                                 <span>
                                     {branch.deliveryRadiusKm
                                         ? `Cobertura Haversine: ${branch.deliveryRadiusKm} km`

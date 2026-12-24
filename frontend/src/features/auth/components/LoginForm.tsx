@@ -153,10 +153,10 @@ export function LoginForm({
             >
               {brandName}
             </h1>
-            <span className="text-[11px] font-bold text-text-subtle uppercase tracking-widest block mt-1 font-mono">
+            <span className="text-xs font-bold text-text-subtle uppercase tracking-widest block mt-1 font-mono">
               {brandTagline} • Acceso al Sistema
             </span>
-            <p className="text-xs text-text-muted mt-2 leading-relaxed">
+            <p className="text-sm text-text-muted mt-2 leading-relaxed">
               Ingresa tus credenciales para acceder a cocina KDS, pedidos y administración.
             </p>
           </div>
@@ -169,7 +169,7 @@ export function LoginForm({
         <div
           role="alert"
           aria-live="polite"
-          className="bg-surface-canvas border border-surface-border text-text-strong text-xs p-3.5 rounded-2xl flex items-start gap-2.5 animate-fadeIn"
+          className="bg-surface-canvas border border-surface-border text-text-strong text-sm p-3.5 rounded-2xl flex items-start gap-2.5 animate-fadeIn"
         >
           <AlertCircle className="w-4 h-4 shrink-0 text-brand-primary mt-0.5" />
           <div className="leading-relaxed font-medium">{formError}</div>
@@ -180,7 +180,7 @@ export function LoginForm({
       <div className="space-y-1.5">
         <label
           htmlFor="email"
-          className="block text-[11px] font-bold text-text-base uppercase tracking-wider"
+          className="block text-sm font-bold text-text-base uppercase tracking-wider"
         >
           Correo Electrónico <span className="text-brand-primary">*</span>
         </label>
@@ -193,10 +193,10 @@ export function LoginForm({
           aria-describedby={errors.email ? "email-error" : undefined}
           {...register("email")}
           placeholder="usuario@dominio.com"
-          className="w-full min-h-[48px] px-4 py-2.5 bg-surface-canvas border border-surface-border hover:border-surface-border/80 focus:bg-surface-card focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:outline-none rounded-xl text-sm text-text-strong placeholder:text-text-subtle transition-all disabled:opacity-50 shadow-2xs outline-none"
+          className="w-full min-h-[48px] px-4 py-2.5 bg-surface-canvas border border-surface-border hover:border-surface-border/80 focus:bg-surface-card focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:outline-none rounded-xl text-base text-text-strong placeholder:text-text-subtle transition-all disabled:opacity-50 shadow-2xs outline-none"
         />
         {errors.email && (
-          <p id="email-error" className="text-xs text-red-600 font-medium">
+          <p id="email-error" className="text-sm text-red-600 font-medium">
             {errors.email.message}
           </p>
         )}
@@ -207,7 +207,7 @@ export function LoginForm({
         <div className="flex items-center justify-between">
           <label
             htmlFor="password"
-            className="block text-[11px] font-bold text-text-base uppercase tracking-wider"
+            className="block text-sm font-bold text-text-base uppercase tracking-wider"
           >
             Contraseña <span className="text-brand-primary">*</span>
           </label>
@@ -215,14 +215,14 @@ export function LoginForm({
             <button
               type="button"
               onClick={onSwitchToForgotPassword}
-              className="text-[11px] font-bold text-brand-primary hover:underline cursor-pointer"
+              className="text-sm font-bold text-brand-primary hover:underline cursor-pointer"
             >
               ¿Olvidaste tu contraseña?
             </button>
           ) : (
             <Link
               href={routes.getLoginHref({ tab: "forgot-password", redirect: redirectUrl })}
-              className="text-[11px] font-bold text-brand-primary hover:underline"
+              className="text-sm font-bold text-brand-primary hover:underline"
             >
               ¿Olvidaste tu contraseña?
             </Link>
@@ -238,7 +238,7 @@ export function LoginForm({
             aria-describedby={errors.password ? "password-error" : undefined}
             {...register("password")}
             placeholder="••••••••"
-            className="w-full min-h-[48px] pl-4 pr-11 py-2.5 bg-surface-canvas border border-surface-border hover:border-surface-border/80 focus:bg-surface-card focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:outline-none rounded-xl text-sm text-text-strong placeholder:text-text-subtle transition-all disabled:opacity-50 shadow-2xs outline-none"
+            className="w-full min-h-[48px] pl-4 pr-11 py-2.5 bg-surface-canvas border border-surface-border hover:border-surface-border/80 focus:bg-surface-card focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:outline-none rounded-xl text-base text-text-strong placeholder:text-text-subtle transition-all disabled:opacity-50 shadow-2xs outline-none"
           />
           <button
             type="button"
@@ -247,14 +247,14 @@ export function LoginForm({
             className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-text-subtle hover:text-text-strong hover:bg-surface-card-hover transition-colors cursor-pointer"
           >
             {showPassword ? (
-              <EyeOff className="w-4 h-4 stroke-[1.8]" />
+              <EyeOff className="w-5 h-5 stroke-[1.8]" />
             ) : (
-              <Eye className="w-4 h-4 stroke-[1.8]" />
+              <Eye className="w-5 h-5 stroke-[1.8]" />
             )}
           </button>
         </div>
         {errors.password && (
-          <p id="password-error" className="text-xs text-red-600 font-medium">
+          <p id="password-error" className="text-sm text-red-600 font-medium">
             {errors.password.message}
           </p>
         )}
@@ -264,7 +264,7 @@ export function LoginForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full min-h-[48px] px-4 py-2.5 bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-sm uppercase tracking-wider font-display rounded-full shadow-md shadow-brand-primary/20 transition-all flex items-center justify-center gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+        className="w-full min-h-[48px] px-4 py-2.5 bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-base uppercase tracking-wider font-display rounded-full shadow-md shadow-brand-primary/20 transition-all flex items-center justify-center gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
       >
         {isSubmitting ? (
           <>
@@ -279,7 +279,7 @@ export function LoginForm({
       {/* Separador Visual de Métodos Rápidos */}
       <div className="relative flex items-center justify-center">
         <div className="border-t border-surface-border w-full" />
-        <span className="bg-surface-card px-3 text-[11px] font-bold text-text-subtle uppercase tracking-wider shrink-0">
+        <span className="bg-surface-card px-3 text-xs font-bold text-text-subtle uppercase tracking-wider shrink-0">
           O continúa con
         </span>
         <div className="border-t border-surface-border w-full" />
@@ -296,7 +296,7 @@ export function LoginForm({
 
       {/* Enlace alternativo para crear cuenta */}
       <div className="pt-2 text-center">
-        <p className="text-xs text-text-muted font-sans">
+        <p className="text-sm text-text-muted font-sans">
           ¿No tienes una cuenta aún?{" "}
           {onSwitchToRegister ? (
             <button

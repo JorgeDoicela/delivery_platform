@@ -22,7 +22,7 @@ function SucursalesContent() {
         <h1 className="text-3xl sm:text-4xl font-black text-text-strong uppercase tracking-wide font-display">
           Sucursales de {tenant?.name || "Nuestro Negocio"}
         </h1>
-        <p className="text-xs sm:text-sm text-text-muted mt-1 leading-relaxed">
+        <p className="text-sm text-text-muted mt-1 leading-relaxed">
           Puntos de atención, cobertura directa a domicilio y horarios de servicio en tiempo real
         </p>
       </div>
@@ -49,11 +49,11 @@ function SucursalesContent() {
                 <div className="flex items-start justify-between">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-text-strong bg-surface-canvas border border-surface-border px-2.5 py-0.5 rounded-full font-mono">
+                      <span className="text-xs font-bold uppercase tracking-wider text-text-strong bg-surface-canvas border border-surface-border px-2.5 py-0.5 rounded-full font-mono">
                         Sucursal #{idx + 1}
                       </span>
                       <span
-                        className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full font-mono ${
+                        className={`text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full font-mono ${
                           !branch.isActive
                             ? "bg-neutral-200 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
                             : opStatus.isOpen
@@ -67,13 +67,13 @@ function SucursalesContent() {
                     <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-text-strong font-display mt-2 truncate">
                       {branch.name}
                     </h2>
-                    <p className="text-xs text-text-muted mt-0.5">
+                    <p className="text-sm text-text-muted mt-0.5">
                       Capacidad máxima: {branch.maxOrdersPerSlot} órdenes por ventana de 20 min
                     </p>
                   </div>
                 </div>
 
-                <div className="space-y-3 text-xs text-text-base bg-surface-canvas border border-surface-border rounded-2xl p-4">
+                <div className="space-y-3 text-sm text-text-base bg-surface-canvas border border-surface-border rounded-2xl p-4">
                   <div className="flex items-start gap-2.5">
                     <MapPin className="w-4 h-4 text-brand-primary shrink-0 mt-0.5" />
                     <span>{branch.address}</span>
@@ -93,7 +93,7 @@ function SucursalesContent() {
                 <Link
                   href={routes.getCatalogHref(branch.id)}
                   onClick={() => setBranch(branch.id, branch.name)}
-                  className="inline-flex items-center justify-center w-full bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-bold uppercase tracking-wider py-3.5 px-6 rounded-full shadow-md transition-all active:scale-95 min-h-[44px]"
+                  className="inline-flex items-center justify-center w-full bg-brand-primary hover:bg-brand-primary-hover text-white text-base font-black uppercase tracking-wider font-display py-3.5 px-6 rounded-full shadow-md transition-all active:scale-95 min-h-[48px]"
                 >
                   {opStatus.isOpen ? "Ordenar en esta sucursal" : "Ver Menú de esta sucursal"}
                 </Link>
@@ -112,7 +112,7 @@ export default function SucursalesPage() {
       fallback={
         <div className="flex flex-col items-center justify-center min-h-[40vh] text-text-muted gap-2">
           <Loader2 className="w-6 h-6 animate-spin text-brand-primary" />
-          <span className="text-xs font-semibold uppercase tracking-wider">
+          <span className="text-sm font-semibold uppercase tracking-wider">
             Cargando sucursales...
           </span>
         </div>

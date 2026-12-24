@@ -340,7 +340,7 @@ export function BiometricEnrollmentModal() {
                 <div
                   role="alert"
                   aria-live="polite"
-                  className="bg-surface-canvas border border-surface-border text-text-strong text-xs sm:text-sm p-3.5 rounded-2xl flex items-start gap-2.5"
+                  className="bg-surface-canvas border border-surface-border text-text-strong text-sm p-3.5 rounded-2xl flex items-start gap-2.5"
                 >
                   <AlertCircle className="w-4 h-4 shrink-0 text-brand-primary mt-0.5" />
                   <span className="leading-relaxed font-medium">{effectiveError}</span>
@@ -353,7 +353,7 @@ export function BiometricEnrollmentModal() {
                   type="button"
                   onClick={handleActivate}
                   disabled={effectiveLoading}
-                  className="w-full min-h-[50px] px-6 py-3 bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-display font-black text-sm uppercase tracking-wider rounded-full shadow-md transition-all flex items-center justify-center gap-2.5 focus-visible:ring-2 focus-visible:ring-brand-primary focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                  className="w-full min-h-[50px] px-6 py-3 bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-display font-black text-base uppercase tracking-wider rounded-full shadow-md transition-all flex items-center justify-center gap-2.5 focus-visible:ring-2 focus-visible:ring-brand-primary focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {effectiveLoading ? (
                     <>
@@ -379,7 +379,7 @@ export function BiometricEnrollmentModal() {
                     type="button"
                     onClick={handleOptOut}
                     disabled={effectiveLoading}
-                    className="text-xs font-medium text-text-muted hover:text-text-strong underline underline-offset-4 transition-colors focus-visible:ring-2 focus-visible:ring-brand-primary focus:outline-none disabled:opacity-50 cursor-pointer py-1 px-2"
+                    className="text-sm font-medium text-text-muted hover:text-text-strong underline underline-offset-4 transition-colors focus-visible:ring-2 focus-visible:ring-brand-primary focus:outline-none disabled:opacity-50 cursor-pointer py-1 px-2"
                   >
                     No volver a preguntar
                   </button>

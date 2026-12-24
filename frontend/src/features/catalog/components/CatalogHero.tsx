@@ -147,18 +147,18 @@ export function CatalogHero({ tenant: tenantProp }: CatalogHeroProps = {}) {
             type="button"
             onClick={handlePrev}
             aria-label="Anterior promoción"
-            className="hidden sm:flex absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/30 hover:bg-black/60 text-white/90 hover:text-white items-center justify-center transition-all duration-200 backdrop-blur-sm z-20 hover:scale-105 active:scale-95 cursor-pointer shadow-md"
+            className="hidden sm:flex absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/35 hover:bg-black/65 text-white/90 hover:text-white items-center justify-center transition-all duration-200 backdrop-blur-sm z-20 hover:scale-105 active:scale-95 cursor-pointer shadow-md"
           >
-            <ChevronLeft className="w-5 h-5" />
+            <ChevronLeft className="w-6 h-6" />
           </button>
 
           <button
             type="button"
             onClick={handleNext}
             aria-label="Siguiente promoción"
-            className="hidden sm:flex absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/30 hover:bg-black/60 text-white/90 hover:text-white items-center justify-center transition-all duration-200 backdrop-blur-sm z-20 hover:scale-105 active:scale-95 cursor-pointer shadow-md"
+            className="hidden sm:flex absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/35 hover:bg-black/65 text-white/90 hover:text-white items-center justify-center transition-all duration-200 backdrop-blur-sm z-20 hover:scale-105 active:scale-95 cursor-pointer shadow-md"
           >
-            <ChevronRight className="w-5 h-5" />
+            <ChevronRight className="w-6 h-6" />
           </button>
         </>
       )}
@@ -174,11 +174,11 @@ export function CatalogHero({ tenant: tenantProp }: CatalogHeroProps = {}) {
                 isActive ? "opacity-100 z-10" : "opacity-0 pointer-events-none z-0"
               }`}
             >
-              <h1 className="text-2xl xs:text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-[1] text-white drop-shadow-lg font-display max-w-[270px] xs:max-w-xs sm:max-w-xl">
+              <h1 className="text-3xl xs:text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight leading-[1] text-white drop-shadow-lg font-display max-w-[300px] xs:max-w-sm sm:max-w-xl">
                 {s.title}
               </h1>
 
-              <p className="text-white/90 text-xs sm:text-sm md:text-base leading-relaxed font-medium drop-shadow max-w-[260px] xs:max-w-xs sm:max-w-lg line-clamp-3 sm:line-clamp-none">
+              <p className="text-white/90 text-sm sm:text-base md:text-lg leading-relaxed font-medium drop-shadow max-w-[290px] xs:max-w-sm sm:max-w-lg line-clamp-3 sm:line-clamp-none">
                 {s.subtitle}
               </p>
 
@@ -192,10 +192,10 @@ export function CatalogHero({ tenant: tenantProp }: CatalogHeroProps = {}) {
                       e.preventDefault();
                     }
                   }}
-                  className="inline-flex items-center justify-center gap-2 sm:gap-2.5 bg-brand-primary hover:bg-brand-primary-hover text-white font-black text-xs sm:text-sm uppercase tracking-wider px-7 sm:px-10 py-3 sm:py-4 rounded-full shadow-lg transition-all hover:scale-105 active:scale-95 text-center font-display"
+                  className="inline-flex items-center justify-center gap-2 sm:gap-2.5 bg-brand-primary hover:bg-brand-primary-hover text-white font-black text-base sm:text-lg uppercase tracking-wider px-8 sm:px-10 py-3.5 sm:py-4 min-h-[48px] rounded-full shadow-lg transition-all hover:scale-105 active:scale-95 text-center font-display"
                 >
                   <span>{s.ctaText || "ORDENA AQUÍ"}</span>
-                  <ArrowRight className="w-4 h-4 text-white" />
+                  <ArrowRight className="w-5 h-5 text-white" />
                 </Link>
               </div>
             </div>

@@ -50,7 +50,7 @@ export function KitchenTicketActions({
             type="button"
             onClick={() => onApprove(false)}
             disabled={isSubmitting}
-            className="flex-1 min-h-[44px] py-2.5 px-3 bg-surface-card hover:bg-surface-card-hover text-status-danger border border-status-danger/40 text-xs font-black uppercase tracking-wider font-display rounded-full transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+            className="flex-1 min-h-[48px] py-2.5 px-3 bg-surface-card hover:bg-surface-card-hover text-status-danger border border-status-danger/40 text-sm font-black uppercase tracking-wider font-display rounded-full transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
           >
             Rechazar
           </button>
@@ -58,7 +58,7 @@ export function KitchenTicketActions({
             type="button"
             onClick={() => onApprove(true)}
             disabled={isSubmitting}
-            className="flex-1 min-h-[44px] py-2.5 px-3 bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+            className="flex-1 min-h-[48px] py-2.5 px-3 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
           >
             Confirmar
           </button>
@@ -71,7 +71,7 @@ export function KitchenTicketActions({
             type="button"
             onClick={() => onAdvance(OrderStatus.InKitchen)}
             disabled={isSubmitting}
-            className="w-full min-h-[44px] py-2.5 px-4 bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+            className="w-full min-h-[48px] py-2.5 px-4 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm sm:text-base font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
           >
             {isSubmitting ? 'Iniciando...' : 'Iniciar en Cocina'}
           </button>
@@ -81,7 +81,7 @@ export function KitchenTicketActions({
               type="button"
               onClick={() => onAdvance(OrderStatus.ReadyForDelivery)}
               disabled={isSubmitting}
-              className="flex-1 min-h-[44px] py-2.5 px-3 bg-surface-card hover:bg-surface-card-hover text-text-strong border border-surface-border text-xs font-black uppercase tracking-wider font-display rounded-full transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+              className="flex-1 min-h-[48px] py-2.5 px-3 bg-surface-card hover:bg-surface-card-hover text-text-strong border border-surface-border text-sm font-black uppercase tracking-wider font-display rounded-full transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? 'Guardando...' : 'Marcar Listo'}
             </button>
@@ -89,7 +89,7 @@ export function KitchenTicketActions({
               type="button"
               onClick={() => onAdvance(OrderStatus.Delivered)}
               disabled={isSubmitting}
-              className="flex-1 min-h-[44px] py-2.5 px-3 bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+              className="flex-1 min-h-[48px] py-2.5 px-3 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? 'Entregando...' : 'Entregar'}
             </button>
@@ -102,7 +102,7 @@ export function KitchenTicketActions({
               type="button"
               onClick={() => onAdvance(OrderStatus.ReadyForDelivery)}
               disabled={isSubmitting}
-              className="flex-1 min-h-[44px] py-2.5 px-3 bg-surface-card hover:bg-surface-card-hover text-text-strong border border-surface-border text-xs font-black uppercase tracking-wider font-display rounded-full transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+              className="flex-1 min-h-[48px] py-2.5 px-3 bg-surface-card hover:bg-surface-card-hover text-text-strong border border-surface-border text-sm font-black uppercase tracking-wider font-display rounded-full transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? 'Guardando...' : 'Marcar Listo'}
             </button>
@@ -110,7 +110,7 @@ export function KitchenTicketActions({
               type="button"
               onClick={() => onAdvance(OrderStatus.OnTheWay)}
               disabled={isSubmitting}
-              className="flex-1 min-h-[44px] py-2.5 px-3 bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+              className="flex-1 min-h-[48px] py-2.5 px-3 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? 'Despachando...' : 'Despachar'}
             </button>
@@ -120,7 +120,7 @@ export function KitchenTicketActions({
             type="button"
             onClick={() => onAdvance(OrderStatus.ReadyForDelivery)}
             disabled={isSubmitting}
-            className="w-full min-h-[44px] py-2.5 px-4 bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+            className="w-full min-h-[48px] py-2.5 px-4 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm sm:text-base font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
           >
             {isSubmitting ? 'Guardando...' : isTakeout ? 'Listo en Mostrador' : 'Listo para Reparto'}
           </button>
@@ -132,7 +132,7 @@ export function KitchenTicketActions({
           type="button"
           onClick={() => onAdvance(OrderStatus.ReadyForDelivery)}
           disabled={isSubmitting}
-          className="w-full min-h-[44px] py-2.5 px-4 bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+          className="w-full min-h-[48px] py-2.5 px-4 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm sm:text-base font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
         >
           {isSubmitting ? 'Guardando...' : isTakeout ? 'Listo en Mostrador' : 'Listo para Reparto'}
         </button>
@@ -144,7 +144,7 @@ export function KitchenTicketActions({
             type="button"
             onClick={() => onAdvance(OrderStatus.Delivered)}
             disabled={isSubmitting}
-            className="w-full min-h-[44px] py-2.5 px-4 bg-status-success hover:bg-status-success/85 text-white text-xs font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+            className="w-full min-h-[48px] py-2.5 px-4 bg-status-success hover:bg-status-success/85 text-white text-sm sm:text-base font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
           >
             {isSubmitting ? 'Entregando...' : 'Entregar en Mostrador'}
           </button>
@@ -155,7 +155,7 @@ export function KitchenTicketActions({
                 aria-label="Seleccionar repartidor"
                 value={effectiveDriverId}
                 onChange={(e) => setSelectedDriverId(e.target.value)}
-                className="w-full min-h-[40px] px-3 py-2 bg-surface-canvas border border-surface-border rounded-xl text-xs font-semibold text-text-strong focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                className="w-full min-h-[44px] px-3.5 py-2 bg-surface-canvas border border-surface-border rounded-xl text-sm font-semibold text-text-strong focus:outline-none focus:ring-2 focus:ring-brand-primary"
               >
                 {branchDrivers.map((d) => (
                   <option key={d.driverId} value={d.driverId}>
@@ -170,21 +170,21 @@ export function KitchenTicketActions({
               type="button"
               onClick={() => onAdvance(OrderStatus.OnTheWay, effectiveDriverId || null)}
               disabled={isSubmitting || (branchDrivers.length > 0 && !effectiveDriverId)}
-              className="w-full min-h-[44px] py-2.5 px-4 bg-status-success hover:bg-status-success/85 text-white text-xs font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+              className="w-full min-h-[48px] py-2.5 px-4 bg-status-success hover:bg-status-success/85 text-white text-sm sm:text-base font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? 'Asignando...' : 'Asignar y Despachar'}
             </button>
           </div>
         ) : driverDispatchMode === DriverDispatchMode.DriverSelfClaim ? (
           <div className="space-y-2">
-            <p className="text-[11px] text-text-muted text-center">
+            <p className="text-xs text-text-muted text-center">
               Visible en la app de repartidores para toma manual
             </p>
             <button
               type="button"
               onClick={() => onAdvance(OrderStatus.OnTheWay)}
               disabled={isSubmitting}
-              className="w-full min-h-[44px] py-2.5 px-4 bg-surface-card hover:bg-surface-card-hover text-text-strong border border-surface-border text-xs font-black uppercase tracking-wider font-display rounded-full transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+              className="w-full min-h-[48px] py-2.5 px-4 bg-surface-card hover:bg-surface-card-hover text-text-strong border border-surface-border text-sm sm:text-base font-black uppercase tracking-wider font-display rounded-full transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? 'Despachando...' : 'Despachar manualmente'}
             </button>
@@ -194,7 +194,7 @@ export function KitchenTicketActions({
             type="button"
             onClick={() => onAdvance(OrderStatus.OnTheWay)}
             disabled={isSubmitting}
-            className="w-full min-h-[44px] py-2.5 px-4 bg-status-success hover:bg-status-success/85 text-white text-xs font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+            className="w-full min-h-[48px] py-2.5 px-4 bg-status-success hover:bg-status-success/85 text-white text-sm sm:text-base font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
           >
             {isSubmitting ? 'Despachando...' : 'Despachar a Repartidor'}
           </button>

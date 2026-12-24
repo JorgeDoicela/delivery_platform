@@ -131,7 +131,7 @@ export function VerifyEmailView({
           <h3 className="text-lg font-black uppercase tracking-tight text-text-strong font-display">
             Confirmando cuenta
           </h3>
-          <p className="text-xs text-text-muted">
+          <p className="text-sm text-text-muted">
             Validando tu correo electrónico...
           </p>
         </div>
@@ -151,11 +151,11 @@ export function VerifyEmailView({
           <h3 className="text-2xl font-black uppercase tracking-tight text-text-strong font-display">
             ¡Correo Confirmado!
           </h3>
-          <p className="text-xs text-text-muted max-w-sm mx-auto leading-relaxed">
+          <p className="text-sm text-text-muted max-w-sm mx-auto leading-relaxed">
             {autoVerifySuccess}
           </p>
           {verifiedEmail && (
-            <p className="text-xs font-mono font-bold text-text-strong">
+            <p className="text-sm font-mono font-bold text-text-strong">
               {verifiedEmail}
             </p>
           )}
@@ -166,24 +166,24 @@ export function VerifyEmailView({
             <button
               type="button"
               onClick={onSwitchToLogin}
-              className="w-full sm:w-auto bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-black text-xs uppercase tracking-wider font-display px-6 py-3 rounded-full shadow-md transition-all inline-flex items-center justify-center gap-2 min-h-[44px] cursor-pointer"
+              className="w-full sm:w-auto bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-black text-base uppercase tracking-wider font-display px-6 py-3 rounded-full shadow-md transition-all inline-flex items-center justify-center gap-2 min-h-[48px] cursor-pointer"
             >
               <span>Acceder al Portal</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-4 h-4" />
             </button>
           ) : (
             <Link
               href={routes.getLoginHref()}
-              className="w-full sm:w-auto bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-black text-xs uppercase tracking-wider font-display px-6 py-3 rounded-full shadow-md transition-all inline-flex items-center justify-center gap-2 min-h-[44px]"
+              className="w-full sm:w-auto bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-black text-base uppercase tracking-wider font-display px-6 py-3 rounded-full shadow-md transition-all inline-flex items-center justify-center gap-2 min-h-[48px]"
             >
               <span>Acceder al Portal</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-4 h-4" />
             </Link>
           )}
 
           <Link
             href={routes.getCatalogHref()}
-            className="w-full sm:w-auto bg-surface-canvas hover:bg-surface-card-hover border border-surface-border active:scale-95 text-text-strong font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-full transition-colors inline-flex items-center justify-center min-h-[44px]"
+            className="w-full sm:w-auto bg-surface-canvas hover:bg-surface-card-hover border border-surface-border active:scale-95 text-text-strong font-bold text-sm uppercase tracking-wider px-6 py-3 rounded-full transition-colors inline-flex items-center justify-center min-h-[44px]"
           >
             Ver Menú
           </Link>
@@ -197,7 +197,7 @@ export function VerifyEmailView({
     <div className="space-y-5">
       {/* Alerta de error si el enlace previo expiró o fue inválido */}
       {autoVerifyError && (
-        <div className="flex items-start gap-3 p-3.5 bg-surface-canvas border border-surface-border rounded-2xl text-xs text-text-strong">
+        <div className="flex items-start gap-3 p-3.5 bg-surface-canvas border border-surface-border rounded-2xl text-sm text-text-strong">
           <AlertCircle className="w-4 h-4 text-brand-primary shrink-0 mt-0.5" />
           <div className="space-y-1">
             <p className="font-bold">Enlace no válido o expirado</p>
@@ -209,14 +209,14 @@ export function VerifyEmailView({
       {/* Formulario de Reenvío de Enlace */}
       <form onSubmit={handleSubmitResend(onResendSubmit)} className="space-y-4">
         {resendSuccessMessage && (
-          <div className="flex items-start gap-3 p-3.5 bg-neutral-900 border border-neutral-800 rounded-2xl text-xs text-white">
+          <div className="flex items-start gap-3 p-3.5 bg-neutral-900 border border-neutral-800 rounded-2xl text-sm text-white">
             <Mail className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
             <p className="font-medium">{resendSuccessMessage}</p>
           </div>
         )}
 
         {resendErrorMessage && (
-          <div className="flex items-start gap-3 p-3.5 bg-surface-canvas border border-surface-border rounded-2xl text-xs text-text-strong">
+          <div className="flex items-start gap-3 p-3.5 bg-surface-canvas border border-surface-border rounded-2xl text-sm text-text-strong">
             <AlertCircle className="w-4 h-4 text-brand-primary shrink-0 mt-0.5" />
             <p className="font-medium">{resendErrorMessage}</p>
           </div>
@@ -225,7 +225,7 @@ export function VerifyEmailView({
         <div className="space-y-1.5">
           <label
             htmlFor="resend-email-input"
-            className="block text-xs font-bold text-text-base uppercase tracking-wider"
+            className="block text-sm font-bold text-text-base uppercase tracking-wider"
           >
             Correo Electrónico Registrado
           </label>
@@ -234,10 +234,10 @@ export function VerifyEmailView({
             type="email"
             {...registerResend("email")}
             placeholder="tu-correo@dominio.com"
-            className="w-full px-4 py-3 rounded-2xl bg-surface-canvas border border-surface-border focus:bg-surface-card focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary text-text-strong placeholder:text-text-subtle text-xs transition-all"
+            className="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-surface-canvas border border-surface-border focus:bg-surface-card focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary text-text-strong placeholder:text-text-subtle text-base transition-all"
           />
           {resendErrors.email && (
-            <p className="text-xs text-brand-primary font-semibold mt-1">
+            <p className="text-sm text-brand-primary font-semibold mt-1">
               {resendErrors.email.message}
             </p>
           )}
@@ -246,7 +246,7 @@ export function VerifyEmailView({
         <button
           type="submit"
           disabled={isSubmittingResend || isPending || resendCooldown > 0}
-          className="w-full bg-brand-primary hover:bg-brand-primary-hover active:scale-[0.98] disabled:opacity-50 text-white font-black text-xs uppercase tracking-wider font-display py-3.5 rounded-full shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
+          className="w-full bg-brand-primary hover:bg-brand-primary-hover active:scale-[0.98] disabled:opacity-50 text-white font-black text-base uppercase tracking-wider font-display py-3.5 rounded-full shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[48px]"
         >
           {isSubmittingResend || isPending ? (
             <>
@@ -273,14 +273,14 @@ export function VerifyEmailView({
           <button
             type="button"
             onClick={onSwitchToLogin}
-            className="text-xs text-text-muted hover:text-text-strong font-bold uppercase tracking-wider transition-colors cursor-pointer"
+            className="text-sm text-text-muted hover:text-text-strong font-bold uppercase tracking-wider transition-colors cursor-pointer"
           >
             {isAuthenticated ? "Volver a mi cuenta" : "Volver a Iniciar Sesión"}
           </button>
         ) : (
           <Link
             href={routes.getLoginHref()}
-            className="text-xs text-text-muted hover:text-text-strong font-bold uppercase tracking-wider transition-colors"
+            className="text-sm text-text-muted hover:text-text-strong font-bold uppercase tracking-wider transition-colors"
           >
             {isAuthenticated ? "Volver a mi cuenta" : "Volver a Iniciar Sesión"}
           </Link>

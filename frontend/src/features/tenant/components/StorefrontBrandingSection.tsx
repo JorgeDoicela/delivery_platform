@@ -70,18 +70,18 @@ export function StorefrontBrandingSection({
   };
 
   const inputClass =
-    "w-full px-3.5 py-2.5 rounded-xl bg-surface-canvas border border-surface-border text-text-strong focus:outline-none focus:border-brand-primary focus:bg-surface-card transition-colors placeholder:text-text-muted";
+    "w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-canvas border border-surface-border text-sm sm:text-base text-text-strong focus:outline-none focus:border-brand-primary focus:bg-surface-card transition-colors placeholder:text-text-muted";
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <div className="lg:col-span-2 bg-surface-card border border-surface-border rounded-3xl p-6 space-y-4 text-xs shadow-xs transition-colors duration-200">
-        <h3 className="text-base font-black uppercase tracking-wide text-text-strong font-display border-b border-surface-border pb-2">
+      <div className="lg:col-span-2 bg-surface-card border border-surface-border rounded-3xl p-6 space-y-4 text-sm shadow-xs transition-colors duration-200">
+        <h3 className="text-lg font-black uppercase tracking-wide text-text-strong font-display border-b border-surface-border pb-2">
           Datos de Marca y Textos de Landing
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+            <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
               Nombre Comercial (Storefront)
             </label>
             <input
@@ -94,7 +94,7 @@ export function StorefrontBrandingSection({
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+            <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
               Subtítulo / Tagline
             </label>
             <input
@@ -107,7 +107,7 @@ export function StorefrontBrandingSection({
           </div>
 
           <div className="sm:col-span-2">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+            <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
               Subtítulo de la Vitrina de Menú
             </label>
             <input
@@ -119,7 +119,7 @@ export function StorefrontBrandingSection({
           </div>
 
           <div className="sm:col-span-2">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+            <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
               Descripción Institucional (Pie de Página y SEO)
             </label>
             <textarea
@@ -132,7 +132,7 @@ export function StorefrontBrandingSection({
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+            <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
               Razón Social Legal (SRI)
             </label>
             <input
@@ -144,7 +144,7 @@ export function StorefrontBrandingSection({
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+            <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
               RUC / Identificación Tributaria
             </label>
             <input
@@ -156,7 +156,7 @@ export function StorefrontBrandingSection({
           </div>
 
           <div className="sm:col-span-2">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+            <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
               Dominio Propio Personalizado (Opcional)
             </label>
             <input
@@ -164,15 +164,15 @@ export function StorefrontBrandingSection({
               value={formState.customDomain || ""}
               onChange={(e) => onFieldChange("customDomain", e.target.value || null)}
               placeholder="pedidos.mirestaurante.com o elbrasero.com"
-              className={`${inputClass} font-mono text-xs`}
+              className={`${inputClass} font-mono`}
             />
-            <p className="text-[11px] text-text-muted mt-1">
+            <p className="text-sm text-text-muted mt-1">
               Permite que tus clientes ingresen directo a tu tienda desde tu propio dominio mediante un registro CNAME en tu DNS.
             </p>
           </div>
 
           <div className="sm:col-span-2">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1">
+            <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
               ID de Meta Pixel — Facebook / Instagram Ads (Opcional)
             </label>
             <input
@@ -184,15 +184,15 @@ export function StorefrontBrandingSection({
                 onFieldChange("metaPixelId", digitsOnly || null);
               }}
               placeholder="Ej. 1045576508586548"
-              className={`${inputClass} font-mono text-xs`}
+              className={`${inputClass} font-mono`}
             />
-            <p className="text-[11px] text-text-muted mt-1">
+            <p className="text-sm text-text-muted mt-1">
               Mide automáticamente visitas (PageView), carrito (AddToCart), checkout, pedidos confirmados (Purchase) y clics a WhatsApp (Contact) exclusivamente en tu tienda.
             </p>
           </div>
 
           <div className="sm:col-span-2 pt-2 border-t border-surface-border">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1.5">
+            <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1.5">
               URL o Ruta del Logotipo de Marca (PNG / SVG / WebP)
             </label>
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
@@ -212,7 +212,7 @@ export function StorefrontBrandingSection({
                     value={formState.logoUrl || ""}
                     onChange={(e) => onFieldChange("logoUrl", e.target.value)}
                     placeholder="/images/shared/placeholders/logo-default.png"
-                    className={`${inputClass} font-mono text-xs flex-1`}
+                    className={`${inputClass} font-mono flex-1`}
                   />
 
                   <input
@@ -227,20 +227,20 @@ export function StorefrontBrandingSection({
                     type="button"
                     disabled={isUploading}
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-surface-border bg-surface-canvas hover:bg-surface-card-hover text-text-strong font-bold text-xs uppercase tracking-wider transition-colors shrink-0 cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl border border-surface-border bg-surface-canvas hover:bg-surface-card-hover text-text-strong font-bold text-sm uppercase tracking-wider transition-colors shrink-0 cursor-pointer disabled:opacity-50"
                   >
                     {isUploading ? (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <Loader2 className="w-4 h-4 animate-spin" />
                     ) : (
-                      <Upload className="w-3.5 h-3.5 text-brand-primary" />
+                      <Upload className="w-4 h-4 text-brand-primary" />
                     )}
                     <span>Subir Logotipo Local</span>
                   </button>
                 </div>
                 {uploadError && (
-                  <p className="text-[11px] text-red-500 font-semibold">{uploadError}</p>
+                  <p className="text-sm text-red-500 font-semibold">{uploadError}</p>
                 )}
-                <p className="text-[11px] text-text-muted">
+                <p className="text-sm text-text-muted">
                   Puedes ingresar cualquier URL externa (HTTPS) o una ruta local dentro de <code className="text-brand-accent">/images/</code>.
                 </p>
               </div>
@@ -250,14 +250,14 @@ export function StorefrontBrandingSection({
       </div>
 
       {/* Panel de Paleta de Colores Dinámica */}
-      <div className="bg-surface-card border border-surface-border rounded-3xl p-6 space-y-5 text-xs shadow-xs transition-colors duration-200">
-        <h3 className="text-base font-black uppercase tracking-wide text-text-strong font-display border-b border-surface-border pb-2">
+      <div className="bg-surface-card border border-surface-border rounded-3xl p-6 space-y-5 text-sm shadow-xs transition-colors duration-200">
+        <h3 className="text-lg font-black uppercase tracking-wide text-text-strong font-display border-b border-surface-border pb-2">
           Tokens de Color de Marca
         </h3>
 
         <div className="space-y-4">
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1.5">
+            <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1.5">
               Color Primario (--brand-primary)
             </label>
             <div className="flex items-center gap-3">
@@ -267,7 +267,7 @@ export function StorefrontBrandingSection({
                 onChange={(e) =>
                   onFieldChange("brandPrimaryColor", e.target.value)
                 }
-                className="w-11 h-10 rounded-xl bg-transparent border border-surface-border cursor-pointer"
+                className="w-11 h-11 rounded-xl bg-transparent border border-surface-border cursor-pointer"
               />
               <input
                 type="text"
@@ -275,13 +275,13 @@ export function StorefrontBrandingSection({
                 onChange={(e) =>
                   onFieldChange("brandPrimaryColor", e.target.value)
                 }
-                className="flex-1 px-3 py-2 rounded-xl bg-surface-canvas border border-surface-border text-text-strong font-mono uppercase"
+                className="flex-1 min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-canvas border border-surface-border text-sm sm:text-base text-text-strong font-mono uppercase"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1.5">
+            <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1.5">
               Color Hover (--brand-primary-hover)
             </label>
             <div className="flex items-center gap-3">
@@ -291,7 +291,7 @@ export function StorefrontBrandingSection({
                 onChange={(e) =>
                   onFieldChange("brandPrimaryHoverColor", e.target.value)
                 }
-                className="w-11 h-10 rounded-xl bg-transparent border border-surface-border cursor-pointer"
+                className="w-11 h-11 rounded-xl bg-transparent border border-surface-border cursor-pointer"
               />
               <input
                 type="text"
@@ -299,13 +299,13 @@ export function StorefrontBrandingSection({
                 onChange={(e) =>
                   onFieldChange("brandPrimaryHoverColor", e.target.value)
                 }
-                className="flex-1 px-3 py-2 rounded-xl bg-surface-canvas border border-surface-border text-text-strong font-mono uppercase"
+                className="flex-1 min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-canvas border border-surface-border text-sm sm:text-base text-text-strong font-mono uppercase"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-text-muted mb-1.5">
+            <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1.5">
               Color Acento (--brand-accent)
             </label>
             <div className="flex items-center gap-3">
@@ -315,7 +315,7 @@ export function StorefrontBrandingSection({
                 onChange={(e) =>
                   onFieldChange("brandAccentColor", e.target.value)
                 }
-                className="w-11 h-10 rounded-xl bg-transparent border border-surface-border cursor-pointer"
+                className="w-11 h-11 rounded-xl bg-transparent border border-surface-border cursor-pointer"
               />
               <input
                 type="text"
@@ -323,7 +323,7 @@ export function StorefrontBrandingSection({
                 onChange={(e) =>
                   onFieldChange("brandAccentColor", e.target.value)
                 }
-                className="flex-1 px-3 py-2 rounded-xl bg-surface-canvas border border-surface-border text-text-strong font-mono uppercase"
+                className="flex-1 min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-canvas border border-surface-border text-sm sm:text-base text-text-strong font-mono uppercase"
               />
             </div>
           </div>
@@ -348,7 +348,7 @@ export function StorefrontBrandingSection({
                 onChange={(e) =>
                   onFieldChange("quickLinksEnabled", e.target.checked)
                 }
-                className="rounded border-surface-border"
+                className="w-4 h-4 rounded border-surface-border shrink-0"
               />
               <span>Mostrar panel de accesos rápidos en la landing</span>
             </label>

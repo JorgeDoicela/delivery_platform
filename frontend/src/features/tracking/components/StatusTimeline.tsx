@@ -22,7 +22,7 @@ export function StatusTimeline({
 }: StatusTimelineProps) {
   if (status === OrderStatus.Cancelled) {
     return (
-      <div className="p-4 bg-status-danger/20 border border-status-danger/40 rounded-xl text-center text-xs text-status-danger font-semibold">
+      <div className="p-4 bg-status-danger/20 border border-status-danger/40 rounded-xl text-center text-sm text-status-danger font-semibold">
         Esta orden ha sido cancelada.
       </div>
     );
@@ -89,7 +89,7 @@ export function StatusTimeline({
           return (
             <div key={s.key} className="flex flex-col items-center text-center">
               <div
-                className={`h-8 w-8 sm:h-9 sm:w-9 rounded-full flex items-center justify-center font-bold text-xs mb-1.5 sm:mb-2 transition-all shadow-sm ${
+                className={`h-9 w-9 sm:h-10 sm:w-10 rounded-full flex items-center justify-center font-bold text-sm mb-2 transition-all shadow-sm ${
                   isCompleted
                     ? 'bg-status-success text-white'
                     : isCurrent
@@ -97,10 +97,10 @@ export function StatusTimeline({
                     : 'bg-surface-canvas border border-surface-border text-text-muted'
                 }`}
               >
-                {isCompleted ? <CheckCircle2 className="h-4 w-4" /> : idx + 1}
+                {isCompleted ? <CheckCircle2 className="h-5 w-5" /> : idx + 1}
               </div>
               <span
-                className={`text-[9px] sm:text-[10px] uppercase tracking-wider leading-tight max-w-full break-words ${
+                className={`text-xs uppercase tracking-wide leading-tight max-w-full break-words ${
                   isCurrent ? 'text-brand-primary font-black' : isCompleted ? 'text-text-strong font-bold' : 'text-text-muted font-medium'
                 }`}
               >

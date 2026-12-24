@@ -138,7 +138,7 @@ export function PasskeySettingsSection() {
               Acceso Rápido con Huella o Rostro
             </h3>
           </div>
-          <p className="text-xs sm:text-[13px] text-text-muted mt-1 max-w-xl">
+          <p className="text-sm text-text-muted mt-1 max-w-xl">
             Entra a tu cuenta en un segundo usando la huella o el reconocimiento facial de tu celular o computadora, sin tener que escribir tu contraseña.
           </p>
         </div>
@@ -148,16 +148,16 @@ export function PasskeySettingsSection() {
             type="button"
             onClick={handleRegisterNewPasskey}
             disabled={isRegistering}
-            className="self-start sm:self-auto inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-xs uppercase tracking-wider font-display px-5 py-2.5 rounded-full shadow-xs transition-all disabled:opacity-50 cursor-pointer shrink-0"
+            className="self-start sm:self-auto inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-sm uppercase tracking-wider font-display px-5 py-2.5 min-h-[44px] rounded-full shadow-xs transition-all disabled:opacity-50 cursor-pointer shrink-0"
           >
             {isRegistering ? (
               <>
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <Loader2 className="w-4 h-4 animate-spin" />
                 <span>Activando...</span>
               </>
             ) : (
               <>
-                <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
+                <Plus className="w-4 h-4 stroke-[2.5]" />
                 <span>Activar en este equipo</span>
               </>
             )}
@@ -198,10 +198,10 @@ export function PasskeySettingsSection() {
       ) : credentials.length === 0 ? (
         <div className="text-center py-6 px-4 space-y-2">
           <KeyRound className="w-7 h-7 text-text-subtle mx-auto stroke-[1.5]" />
-          <p className="text-xs font-bold text-text-strong font-display uppercase tracking-wide">
+          <p className="text-base font-bold text-text-strong font-display uppercase tracking-wide">
             No tienes dispositivos activados todavía
           </p>
-          <p className="text-xs text-text-muted max-w-sm mx-auto">
+          <p className="text-sm text-text-muted max-w-sm mx-auto">
             Activa tu teléfono o computadora actual para entrar a tu cuenta de forma más rápida y segura.
           </p>
         </div>
@@ -227,43 +227,43 @@ export function PasskeySettingsSection() {
                           value={editingName}
                           onChange={(e) => setEditingName(e.target.value)}
                           disabled={isUpdating}
-                          className="px-2.5 py-1 text-xs rounded-lg border border-surface-border bg-surface-canvas text-text-strong focus:outline-none focus:border-brand-primary"
+                          className="min-h-[48px] px-3 py-2 text-base rounded-lg border border-surface-border bg-surface-canvas text-text-strong focus:outline-none focus:border-brand-primary"
                         />
                         <button
                           type="button"
                           onClick={() => handleSaveEdit(cred.id)}
                           disabled={isUpdating}
                           aria-label="Guardar nombre"
-                          className="p-1 text-emerald-500 hover:text-emerald-400 cursor-pointer"
+                          className="p-2 text-emerald-500 hover:text-emerald-400 cursor-pointer"
                         >
-                          <Check className="w-3.5 h-3.5" />
+                          <Check className="w-4 h-4" />
                         </button>
                         <button
                           type="button"
                           onClick={handleCancelEdit}
                           aria-label="Cancelar"
-                          className="p-1 text-text-subtle hover:text-text-strong cursor-pointer"
+                          className="p-2 text-text-subtle hover:text-text-strong cursor-pointer"
                         >
-                          <X className="w-3.5 h-3.5" />
+                          <X className="w-4 h-4" />
                         </button>
                       </div>
                     ) : (
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-text-strong truncate">
+                        <span className="text-sm font-bold text-text-strong truncate">
                           {cred.friendlyName}
                         </span>
                         <button
                           type="button"
                           onClick={() => handleStartEdit(cred)}
                           aria-label="Editar nombre de llave"
-                          className="p-1 text-text-subtle hover:text-text-strong rounded transition-colors cursor-pointer"
+                          className="p-1.5 text-text-subtle hover:text-text-strong rounded transition-colors cursor-pointer"
                         >
-                          <Edit2 className="w-3 h-3 stroke-[2]" />
+                          <Edit2 className="w-4 h-4 stroke-[2]" />
                         </button>
                       </div>
                     )}
 
-                    <div className="flex items-center gap-2 mt-0.5 text-[10px] text-text-muted">
+                    <div className="flex items-center gap-2 mt-0.5 text-xs text-text-muted">
                       <span>
                         Creada:{" "}
                         {new Date(cred.createdAt).toLocaleDateString("es-ES", {
