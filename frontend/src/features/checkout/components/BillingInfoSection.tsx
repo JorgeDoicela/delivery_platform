@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
+import { useTranslations } from "next-intl";
 import { useWatch, type UseFormRegister, type UseFormSetValue, type Control, type FieldErrors } from "react-hook-form";
 import type { CheckoutFormData } from "../schemas/checkoutSchema";
 import { Select, type SelectOption } from "@/shared/components";
@@ -13,17 +14,20 @@ interface BillingInfoSectionProps {
   errors: FieldErrors<CheckoutFormData>;
 }
 
-const BILLING_OPTIONS: SelectOption[] = [
-  { value: "CEDULA", label: "Cédula de Identidad" },
-  { value: "RUC", label: "R.U.C. (Persona Natural / Empresa)", badge: "SRI" },
-];
-
 export function BillingInfoSection({
   register,
   setValue,
   control,
   errors,
 }: BillingInfoSectionProps) {
+  const t = useTranslations("checkout.billing");
+  const billingOptions: SelectOption[] = useMemo(
+    () => [
+      { value: "CEDULA", label: t("idTypeCedula") },
+      { value: "RUC", label: t("idTypeRuc"), badge: "SRI" },
+    ],
+    [t]
+  );
   const currentIdentificationType = useWatch({
     control,
     name: "identificationType",
@@ -49,10 +53,10 @@ export function BillingInfoSection({
     <div className="space-y-4">
       <div>
         <h3 className="text-base font-bold uppercase tracking-wider text-text-strong font-display">
-          Facturación Electrónica SRI
+          {t("title")}
         </h3>
         <p className="text-sm text-text-muted">
-          Comprobantes autorizados por el Servicio de Rentas Internas
+          {t("subtitle")}
         </p>
       </div>
 
@@ -69,10 +73,10 @@ export function BillingInfoSection({
         >
           <span className="flex items-center justify-center gap-1.5 text-sm sm:text-base font-bold font-display uppercase tracking-wide">
             <User className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 ${!wantsCustomBilling ? "text-white" : "text-text-muted"}`} />
-            <span className="truncate">Consumidor Final</span>
+            <span className="truncate">{t("finalConsumer")}</span>
           </span>
           <span className={`text-xs leading-tight ${!wantsCustomBilling ? "text-white/85" : "text-text-muted"}`}>
-            Sin datos adicionales
+            {t("finalConsumerHint")}
           </span>
         </button>
 
@@ -87,10 +91,10 @@ export function BillingInfoSection({
         >
           <span className="flex items-center justify-center gap-1.5 text-sm sm:text-base font-bold font-display uppercase tracking-wide">
             <FileText className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 ${wantsCustomBilling ? "text-white" : "text-text-muted"}`} />
-            <span className="truncate">Con Datos / RUC</span>
+            <span className="truncate">{t("withTaxId")}</span>
           </span>
           <span className={`text-xs leading-tight ${wantsCustomBilling ? "text-white/85" : "text-text-muted"}`}>
-            Para deducir gastos
+            {t("withTaxIdHint")}
           </span>
         </button>
       </div>
@@ -100,8 +104,8 @@ export function BillingInfoSection({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1 animate-in fade-in duration-200">
           <div>
             <Select
-              label="Tipo de Identificación"
-              options={BILLING_OPTIONS}
+              label={t("idTypeLabel")}
+              options={billingOptions}
               value={currentIdentificationType === "CONSUMIDOR_FINAL" ? "CEDULA" : currentIdentificationType}
               onChange={(val) => {
                 const value = val as "CEDULA" | "RUC";
@@ -113,11 +117,11 @@ export function BillingInfoSection({
 
           <div>
             <label className="block text-sm font-bold text-text-base mb-1.5">
-              Número de Identificación (Cédula o RUC) *
+              {t("idNumberLabel")}
             </label>
             <input
               {...register("identificationNumber")}
-              placeholder="Ej. 1712345678 o 1790012345001"
+              placeholder={t("idNumberPlaceholder")}
               className="w-full text-base px-4 py-3 min-h-[48px] rounded-xl border border-surface-border bg-surface-card text-text-strong focus:outline-none focus:ring-1 focus:ring-brand-primary focus:border-brand-primary"
             />
             {errors.identificationNumber && (

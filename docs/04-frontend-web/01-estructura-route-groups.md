@@ -180,6 +180,21 @@ Para activar la experiencia nativa de instalacion en Android (Bottom Sheet modal
 
 ---
 
+## 8. Arquitectura Internacionalizada Bilingue (`next-intl` y `[locale]`)
+
+Todos los Route Groups (`(storefront)`, `(dashboard)`, `(driver)`) residen bajo el segmento dinamico `frontend/src/app/[locale]/` gestionado por `next-intl` v4 con estrategia `localePrefix: "as-needed"`:
+
+| Idioma | Codigo | Prefijo URL | Etiqueta `hreflang` | Comportamiento |
+| :--- | :--- | :--- | :--- | :--- |
+| **Espanol (Por defecto)** | `es` | Ninguno (`/`, `/[slug]`) | `es` y `x-default` | Preserva rutas canonicas limpias sin prefijo |
+| **Ingles** | `en` | `/en` (`/en`, `/en/[slug]`) | `en` | Prefijo explicito SEO-indexable en todas las rutas |
+
+* **Diccionarios sincronizados (`frontend/src/i18n/messages/{es,en}/`):** 15 namespaces (`common`, `navigation`, `metadata`, `errors`, `storefront`, `platform`, `catalog`, `cart`, `checkout`, `tracking`, `auth`, `account`, `kitchen`, `driver`, `admin`) validados mediante pruebas de paridad estricta (`i18n-parity.test.ts`).
+* **Proteccion de Slugs Reservados:** `es`, `en`, `pt` y `fr` estan bloqueados tanto en `RESERVED_TENANT_SLUGS` (frontend) como en `CreateTenantValidator` (backend).
+* **Propagacion a API y Cache:** `apiClient` inyecta automaticamente la cabecera `Accept-Language`, y las consultas TanStack Query (`useCurrentTenantQuery`, `useMenuQuery`) incluyen `locale` en su `queryKey` para refresco inmediato al alternar idioma mediante `LanguageSwitcher`.
+
+---
+
 ## Navegacion de Documentacion
 * **Anterior:** [02. Especificacion de Redis: GEO, Cache e Idempotencia](../03-base-de-datos/02-redis-geo-cache.md)
 * **Siguiente:** [02. Pantalla de Cocina y Kitchen Display System (KDS)](./02-pantalla-cocina-kds.md)

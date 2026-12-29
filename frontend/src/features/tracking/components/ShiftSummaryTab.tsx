@@ -1,6 +1,8 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { useLocale, useTranslations } from 'next-intl';
+import { toIntlLocale } from '@/i18n/format';
 import {
   DollarSign,
   Clock,
@@ -25,6 +27,9 @@ export function ShiftSummaryTab({
   shiftSummary,
   deliveredToday,
 }: ShiftSummaryTabProps) {
+  const t = useTranslations('driver.shiftTab');
+  const locale = useLocale();
+  const intlLocale = toIntlLocale(locale);
   const router = useRouter();
   const logout = useAuthStore((s) => s.logout);
   const routes = useTenantRoutes();
@@ -35,57 +40,54 @@ export function ShiftSummaryTab({
   };
   return (
     <div className="space-y-4 w-full">
-      {/* Balance y Rendición del Turno (Formato limpio sin marcos ni cajas) */}
       <div className="space-y-1.5 pb-3 border-b border-surface-border text-sm">
         <div className="flex items-center justify-between py-1.5">
-          <span className="text-text-muted">Entregas completadas hoy</span>
-          <span className="font-mono font-bold text-text-strong text-base">{shiftSummary.completedCount} pedidos</span>
+          <span className="text-text-muted">{t('completedToday')}</span>
+          <span className="font-mono font-bold text-text-strong text-base">{t('ordersCount', { count: shiftSummary.completedCount })}</span>
         </div>
         <div className="flex items-center justify-between py-1.5">
-          <span className="text-text-muted">Efectivo cobrado para rendir en caja</span>
+          <span className="text-text-muted">{t('cashToSettle')}</span>
           <span className="font-mono font-bold text-status-success text-base">${shiftSummary.cashCollected.toFixed(2)}</span>
         </div>
         <div className="flex items-center justify-between py-1.5">
-          <span className="text-text-muted">Tarifa de flete acumulada</span>
+          <span className="text-text-muted">{t('freightEarnings')}</span>
           <span className="font-mono font-bold text-brand-accent text-base">${shiftSummary.totalEarnings.toFixed(2)}</span>
         </div>
       </div>
 
-      {/* Alerta de Liquidación de Efectivo */}
       {shiftSummary.cashCollected > 0 && (
         <div className="bg-surface-canvas border border-surface-border rounded-2xl p-4 flex items-start gap-3 text-sm">
           <AlertCircle className="w-5 h-5 text-status-warning shrink-0 mt-0.5" />
           <div>
-            <p className="font-bold text-text-strong">Liquidación de Caja Requerida</p>
+            <p className="font-bold text-text-strong">{t('settlementTitle')}</p>
             <p className="text-text-muted mt-0.5 leading-relaxed">
-              Tienes <span className="font-mono font-bold text-status-success">${shiftSummary.cashCollected.toFixed(2)}</span> en efectivo recaudado. Entrega este valor al cajero de turno al finalizar la jornada.
+              {t('settlementBody', { amount: shiftSummary.cashCollected.toFixed(2) })}
             </p>
           </div>
         </div>
       )}
 
-      {/* Historial de Entregas Realizadas Hoy */}
       <div className="border-0 sm:border sm:border-surface-border rounded-none sm:rounded-3xl bg-transparent sm:bg-surface-card p-0 sm:p-6 shadow-none sm:shadow-xs space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-surface-border">
           <h3 className="font-display font-black text-lg sm:text-xl uppercase tracking-tight text-text-strong">
-            Historial de Hoy ({deliveredToday.length})
+            {t('todayHistory', { count: deliveredToday.length })}
           </h3>
           <span className="text-xs font-bold uppercase tracking-wider text-text-muted">
-            {new Date().toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })}
+            {new Date().toLocaleDateString(intlLocale, { weekday: 'short', day: 'numeric', month: 'short' })}
           </span>
         </div>
 
         {deliveredToday.length === 0 ? (
           <div className="py-6 sm:py-8 text-center text-text-muted text-sm">
-            Aún no has completado pedidos en este turno.
+            {t('noCompletedYet')}
           </div>
         ) : (
           <div className="space-y-3">
             {deliveredToday.map((order) => {
               const isCash = Number(order.paymentMethod) === PaymentMethod.Cash;
               const deliveryTime = order.deliveredAt
-                ? new Date(order.deliveredAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-                : 'Hoy';
+                ? new Date(order.deliveredAt).toLocaleTimeString(intlLocale, { hour: '2-digit', minute: '2-digit' })
+                : t('todayFallback');
 
               return (
                 <div
@@ -117,12 +119,12 @@ export function ShiftSummaryTab({
                     {isCash ? (
                       <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-status-warning/15 text-status-warning border border-status-warning/30 flex items-center gap-1">
                         <DollarSign className="w-3 h-3" />
-                        Efectivo
+                        {t('cashLabel')}
                       </span>
                     ) : (
                       <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-status-info/15 text-status-info border border-status-info/30 flex items-center gap-1">
                         <CreditCard className="w-3 h-3" />
-                        Digital
+                        {t('digitalLabel')}
                       </span>
                     )}
                   </div>
@@ -133,47 +135,45 @@ export function ShiftSummaryTab({
         )}
       </div>
 
-      {/* Ficha del Repartidor y Vehículo */}
       {profile && (
         <div className="border-0 sm:border sm:border-surface-border rounded-none sm:rounded-2xl bg-transparent sm:bg-surface-card p-0 sm:p-5 shadow-none sm:shadow-xs space-y-3 text-sm">
           <div className="flex items-center gap-2 pb-2 border-b border-surface-border">
             <ShieldCheck className="w-5 h-5 text-brand-primary" />
             <h4 className="font-bold text-text-strong uppercase tracking-wider text-sm">
-              Ficha Operativa de Repartidor
+              {t('profileHeading')}
             </h4>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-text-muted">
             <div>
-              <span className="text-xs block">Nombre Completo:</span>
+              <span className="text-xs block">{t('fullName')}</span>
               <span className="font-bold text-text-strong">{profile.fullName}</span>
             </div>
             <div>
-              <span className="text-xs block">Vehículo Registrado:</span>
+              <span className="text-xs block">{t('vehicle')}</span>
               <span className="font-bold text-text-strong">
                 {profile.vehicleType} {profile.licensePlate ? `(${profile.licensePlate})` : ''}
               </span>
             </div>
             <div>
-              <span className="text-xs block">Teléfono de Contacto:</span>
-              <span className="font-mono font-bold text-text-strong">{profile.phone || 'Sin registrar'}</span>
+              <span className="text-xs block">{t('phone')}</span>
+              <span className="font-mono font-bold text-text-strong">{profile.phone || t('unregistered')}</span>
             </div>
             <div>
-              <span className="text-xs block">Sucursal de Asignación:</span>
-              <span className="font-bold text-text-strong">{profile.branchName || 'Multisucursal'}</span>
+              <span className="text-xs block">{t('branch')}</span>
+              <span className="font-bold text-text-strong">{profile.branchName || t('multiBranch')}</span>
             </div>
           </div>
         </div>
       )}
 
-      {/* Acción de Fin de Turno y Salida */}
       <button
         type="button"
         onClick={handleLogout}
         className="w-full flex items-center justify-center gap-2 py-3.5 px-5 min-h-[48px] rounded-full border border-surface-border bg-surface-card hover:bg-surface-card-hover text-text-muted hover:text-red-600 text-sm font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-xs"
       >
         <LogOut className="w-4 h-4" />
-        <span>Finalizar Turno y Cerrar Sesión</span>
+        <span>{t('endShiftCta')}</span>
       </button>
     </div>
   );

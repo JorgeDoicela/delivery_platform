@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Loader2 } from "lucide-react";
 import { useTenantStore } from "../store/useTenantStore";
 import { useAuthStore, UserRole } from "@/features/auth";
@@ -12,6 +13,7 @@ import {
 import { CreateTenantModal } from "./CreateTenantModal";
 
 export function PlatformTenantsGovernanceView() {
+  const t = useTranslations("admin.superadmin");
   const user = useAuthStore((s) => s.user);
   const { data, isLoading, isError, error, refetch } = usePlatformTenantsQuery();
   const toggleStatusMutation = useToggleTenantStatusMutation();
@@ -116,7 +118,7 @@ export function PlatformTenantsGovernanceView() {
             CONSOLA SUPERADMIN • GOBERNANZA MULTI-MARCA
           </span>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black uppercase tracking-tight text-text-strong font-display">
-            Restaurantes & Franquicias Afiliadas
+            {t("title")}
           </h1>
           <p className="text-sm text-text-muted mt-1.5 max-w-2xl font-sans leading-relaxed">
             Administra el ciclo de vida de cada restaurante en la plataforma: afilia nuevos comercios con su propia sucursal matriz, catálogo independiente, colores corporativos y cuenta de administración.

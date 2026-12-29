@@ -33,6 +33,7 @@ public class Order : IMustHaveTenant
     public string CustomerName { get; set; } = string.Empty;
     public string CustomerPhone { get; set; } = string.Empty;
     public string? CustomerEmail { get; set; }
+    public string Locale { get; set; } = "es";
 
     // Datos de Facturación (Consumidor Final o datos SRI)
     public string IdentificationType { get; set; } = "CONSUMIDOR_FINAL";

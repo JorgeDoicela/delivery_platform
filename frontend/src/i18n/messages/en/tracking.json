@@ -1,0 +1,71 @@
+{
+  "timeline": {
+    "cancelled": "This order has been cancelled.",
+    "received": "Received",
+    "kitchen": "In Kitchen",
+    "readyTakeout": "Ready for Pickup",
+    "readyDelivery": "Packed",
+    "onTheWay": "On the Way",
+    "delivered": "Delivered"
+  },
+  "orders": {
+    "title": "My Orders",
+    "activeHeading": "Your Active Orders",
+    "syncing": "Syncing your orders with your account...",
+    "orderNumber": "Order #{number}",
+    "registeredAt": "Placed: {date}",
+    "itemsCount": "Items ({count})",
+    "total": "Total",
+    "trackLive": "Track Live",
+    "noActiveTitle": "No active orders in progress",
+    "noActiveSubtitle": "All your previous orders have been delivered. When you place a new order online, in the app, or via WhatsApp, it will appear here automatically.",
+    "viewRestaurantMenu": "View Restaurant Menu",
+    "guestEyebrow": "Automatic Sync",
+    "guestTitle": "Your Orders Linked to Your Account & Phone",
+    "guestSubtitle": "Every order placed on the web or via WhatsApp is automatically linked to your phone number and email. Sign in to track your order in real time without manual tracking codes.",
+    "signIn": "Sign In",
+    "registerAccount": "Register Phone / Account"
+  },
+  "detail": {
+    "loading": "Loading order status...",
+    "authTitle": "Authentication Required",
+    "authBody": "This order belongs to a registered account. Please sign in with the corresponding account to view real-time tracking.",
+    "backToMyOrders": "Back to My Orders",
+    "forbiddenTitle": "Access Denied",
+    "forbiddenBody": "This order belongs to another user account. For security and privacy reasons, only the order owner or restaurant staff can view the dispatch map.",
+    "errorTitle": "Unable to Load Order",
+    "errorNotFound": "This order does not exist or was cancelled.",
+    "retry": "Retry",
+    "backToMenu": "Back to Menu",
+    "customerLabel": "Customer:",
+    "statusFallback": "Status {status}",
+    "liveRouteTitle": "Live Route & Tracking",
+    "itemsSummaryTitle": "Order Items",
+    "subtotal": "Subtotal",
+    "deliveryFee": "Delivery Fee",
+    "total": "Total",
+    "cashSummary": "Paying with: {paid}. Change due: {change}.",
+    "statusLabels": {
+      "created": "Received",
+      "pendingValidation": "Verifying Payment",
+      "confirmed": "Confirmed",
+      "inKitchen": "Preparing",
+      "ready": "Ready",
+      "onTheWay": "On the Way",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "statusMessages": {
+      "created": "We received your order and will start preparing it shortly.",
+      "pendingValidation": "We are verifying your bank transfer receipt.",
+      "confirmed": "We received your order and are already preparing it.",
+      "inKitchen": "Your order is being freshly prepared right now.",
+      "readyTakeout": "Your order is ready for pickup at the restaurant.",
+      "readyDelivery": "Your order is ready and waiting for the driver.",
+      "onTheWay": "Your driver is on the way to your location.",
+      "deliveredTakeout": "Your order was picked up at the restaurant.",
+      "deliveredDelivery": "Your order has been delivered to your location.",
+      "cancelled": "This order was cancelled."
+    }
+  }
+}

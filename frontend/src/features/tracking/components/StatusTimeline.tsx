@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { DeliveryType, OrderStatus } from '@/shared/types/api';
 import { CheckCircle2 } from 'lucide-react';
 
@@ -20,10 +21,12 @@ export function StatusTimeline({
   useKitchenWorkflow = true,
   deliveryType = DeliveryType.Delivery,
 }: StatusTimelineProps) {
+  const t = useTranslations('tracking.timeline');
+
   if (status === OrderStatus.Cancelled) {
     return (
       <div className="p-4 bg-status-danger/20 border border-status-danger/40 rounded-xl text-center text-sm text-status-danger font-semibold">
-        Esta orden ha sido cancelada.
+        {t('cancelled')}
       </div>
     );
   }
@@ -34,35 +37,35 @@ export function StatusTimeline({
   const steps: TimelineStep[] = [
     {
       key: 'received',
-      label: 'Recibido',
+      label: t('received'),
       statuses: [OrderStatus.Created, OrderStatus.PendingValidation, OrderStatus.Confirmed],
     },
     ...(showKitchenStep
       ? [
           {
             key: 'kitchen',
-            label: 'En Cocina',
+            label: t('kitchen'),
             statuses: [OrderStatus.InKitchen],
           },
         ]
       : []),
     {
       key: 'ready',
-      label: isTakeout ? 'Listo en Local' : 'Empacado',
+      label: isTakeout ? t('readyTakeout') : t('readyDelivery'),
       statuses: [OrderStatus.ReadyForDelivery],
     },
     ...(!isTakeout
       ? [
           {
             key: 'way',
-            label: 'En Camino',
+            label: t('onTheWay'),
             statuses: [OrderStatus.OnTheWay],
           },
         ]
       : []),
     {
       key: 'delivered',
-      label: 'Entregado',
+      label: t('delivered'),
       statuses: [OrderStatus.Delivered],
     },
   ];

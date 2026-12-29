@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useRef, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { useMenuQuery } from "../hooks/useMenuQuery";
 import { ProductCard } from "./ProductCard";
 import { CategoryVerticalDotsNav } from "./CategoryVerticalDotsNav";
@@ -11,11 +12,13 @@ interface CatalogSectionProps {
   tenantSlug?: string;
 }
 
-const POPULAR_SEARCH_SUGGESTIONS = ["Pollo", "Combos", "Bebidas", "Papas", "Alitas"];
+const ALL_CATEGORY_KEY = "__ALL__";
 
 export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
+  const t = useTranslations("catalog.catalog");
+  const popularSuggestions = t.raw("suggestions") as string[];
   const { data, isLoading, isError, refetch } = useMenuQuery(false, tenantSlug);
-  const [selectedCategory, setSelectedCategory] = useState<string>("TODOS");
+  const [selectedCategory, setSelectedCategory] = useState<string>(ALL_CATEGORY_KEY);
   const [searchQuery, setSearchQuery] = useState<string>("" );
   const pillRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
 
@@ -28,8 +31,8 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
   }, [selectedCategory]);
 
   const handleSelectQuickCategory = (catName: string, isInstant = false) => {
-    if (catName === "TODOS") {
-      setSelectedCategory("TODOS");
+    if (catName === ALL_CATEGORY_KEY || catName === "TODOS") {
+      setSelectedCategory(ALL_CATEGORY_KEY);
       const target = document.getElementById("catalog-section");
       if (target) {
         target.scrollIntoView({
@@ -40,7 +43,7 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
       return;
     }
 
-    if (selectedCategory === "TODOS") {
+    if (selectedCategory === ALL_CATEGORY_KEY) {
       const isFirst =
         data?.categories &&
         data.categories.length > 0 &&
@@ -84,12 +87,13 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
   const allCategories = useMemo(() => {
     if (!data?.categories) return [];
     return [
-      { name: "TODOS" },
+      { key: ALL_CATEGORY_KEY, label: t("allCategory") },
       ...data.categories.map((c) => ({
-        name: c.categoryName,
+        key: c.categoryName,
+        label: c.categoryName,
       })),
     ];
-  }, [data]);
+  }, [data, t]);
 
 
   if (isLoading) {
@@ -125,10 +129,10 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
         </div>
         <div className="space-y-1.5">
           <h3 className="font-bold text-text-strong text-lg font-display uppercase tracking-wide">
-            No se pudo sincronizar el menú en vivo
+            {t("errorTitle")}
           </h3>
           <p className="text-sm text-text-muted max-w-md mx-auto leading-relaxed">
-            Verifica que los servicios de catálogo y backend se encuentren activos.
+            {t("errorSubtitle")}
           </p>
         </div>
         <button
@@ -137,7 +141,7 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
           className="inline-flex items-center gap-2 bg-neutral-900 hover:bg-neutral-800 text-white text-sm font-bold uppercase tracking-wider px-6 py-3 min-h-[46px] rounded-full transition-all active:scale-95 shadow-sm cursor-pointer"
         >
           <RefreshCw className="w-4 h-4" />
-          <span>Reintentar Conexión</span>
+          <span>{t("retryConnection")}</span>
         </button>
       </div>
     );
@@ -152,7 +156,7 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
       {!searchQuery && data?.categories && (
         <CategoryVerticalDotsNav
           categories={data.categories.map((c) => ({ name: c.categoryName }))}
-          activeCategory={selectedCategory === "TODOS" ? undefined : selectedCategory}
+          activeCategory={selectedCategory === ALL_CATEGORY_KEY ? undefined : selectedCategory}
           onSelectCategory={handleSelectQuickCategory}
         />
       )}
@@ -172,14 +176,14 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
             onKeyDown={(e) => {
               if (e.key === "Escape") setSearchQuery("");
             }}
-            placeholder="Buscar por plato, combo o bebida..."
+            placeholder={t("searchPlaceholder")}
             className="w-full pl-11 pr-11 py-2.5 sm:py-3 min-h-[46px] rounded-full text-sm sm:text-base bg-surface-card border border-surface-border focus:ring-2 focus:ring-brand-primary text-text-strong placeholder:text-text-muted transition-all outline-hidden"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery("")}
-              aria-label="Limpiar búsqueda"
+              aria-label={t("clearSearchAria")}
               className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-text-muted hover:text-text-strong hover:bg-surface-card-hover transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
@@ -191,27 +195,27 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
         {!searchQuery && (
           <div className="hidden sm:flex items-center gap-2.5 overflow-x-auto pb-1 scrollbar-none w-full">
             {allCategories.map((cat) => {
-              const isSelected = selectedCategory === cat.name;
+              const isSelected = selectedCategory === cat.key;
 
               return (
                 <button
-                  key={cat.name}
+                  key={cat.key}
                   ref={(el) => {
                     if (el) {
-                      pillRefs.current.set(cat.name, el);
+                      pillRefs.current.set(cat.key, el);
                     } else {
-                      pillRefs.current.delete(cat.name);
+                      pillRefs.current.delete(cat.key);
                     }
                   }}
                   type="button"
-                  onClick={() => setSelectedCategory(cat.name)}
+                  onClick={() => setSelectedCategory(cat.key)}
                   className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 min-h-[40px] rounded-full text-sm sm:text-base font-black uppercase tracking-wider font-display transition-all whitespace-nowrap cursor-pointer shrink-0 ${
                     isSelected
                       ? "bg-brand-primary text-white scale-[1.02]"
                       : "bg-surface-card text-text-strong hover:bg-surface-card-hover border border-surface-border"
                   }`}
                 >
-                  <span>{cat.name}</span>
+                  <span>{cat.label}</span>
                 </button>
               );
             })}
@@ -224,10 +228,11 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
         <div className="space-y-6">
           <div className="flex items-center justify-between pb-2">
             <h3 className="text-base sm:text-lg font-bold text-text-strong font-display uppercase tracking-wide">
-              Resultados para &ldquo;<span className="text-brand-primary">{searchQuery}</span>&rdquo;
+              {t("resultsFor")} &ldquo;<span className="text-brand-primary">{searchQuery}</span>&rdquo;
             </h3>
             <span className="text-sm text-text-muted font-mono font-bold">
-              {searchResults.length} {searchResults.length === 1 ? "resultado" : "resultados"}
+              {searchResults.length}{" "}
+              {searchResults.length === 1 ? t("resultSingular") : t("resultPlural")}
             </span>
           </div>
 
@@ -238,16 +243,16 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
               </div>
               <div className="space-y-1.5">
                 <p className="text-base font-bold text-text-strong">
-                  No encontramos platos que coincidan con &ldquo;{searchQuery}&rdquo;
+                  {t("noResultsTitle")} &ldquo;{searchQuery}&rdquo;
                 </p>
                 <p className="text-sm text-text-muted max-w-sm mx-auto">
-                  Prueba buscando por tipo de comida o selecciona una sugerencia rápida:
+                  {t("noResultsHint")}
                 </p>
               </div>
 
               {/* Sugerencias Rápidas Clickeables */}
               <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-                {POPULAR_SEARCH_SUGGESTIONS.map((tag) => (
+                {popularSuggestions.map((tag) => (
                   <button
                     key={tag}
                     type="button"
@@ -265,7 +270,7 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
                   onClick={() => setSearchQuery("")}
                   className="inline-flex items-center gap-2 bg-neutral-900 hover:bg-neutral-800 text-white text-sm font-bold font-display uppercase tracking-wider px-6 py-3 min-h-[46px] rounded-full transition-all cursor-pointer"
                 >
-                  Ver Todo el Menú
+                  {t("viewAllMenu")}
                 </button>
               </div>
             </div>
@@ -277,7 +282,7 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
             </div>
           )}
         </div>
-      ) : selectedCategory === "TODOS" ? (
+      ) : selectedCategory === ALL_CATEGORY_KEY ? (
         /* Caso 2: Modo TODOS -> Menú Estructurado por Bloques Temáticos */
         <div className="space-y-12">
           {data.categories.map((category, catIdx) => {
@@ -325,13 +330,13 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
             if (products.length === 0) {
               return (
                 <div className="bg-surface-card border border-surface-border rounded-2xl p-8 text-center text-text-muted text-sm font-medium space-y-3">
-                  <p>No hay productos disponibles en esta categoría en este momento.</p>
+                  <p>{t("emptyCategory")}</p>
                   <button
                     type="button"
-                    onClick={() => setSelectedCategory("TODOS")}
+                    onClick={() => setSelectedCategory(ALL_CATEGORY_KEY)}
                     className="inline-flex items-center gap-2 bg-surface-canvas hover:bg-surface-card-hover border border-surface-border text-text-strong text-sm font-bold font-display uppercase tracking-wider px-5 py-2.5 min-h-[44px] rounded-full transition-all cursor-pointer"
                   >
-                    Ver Todo el Menú
+                    {t("viewAllMenu")}
                   </button>
                 </div>
               );
@@ -345,10 +350,10 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
                   </h3>
                   <button
                     type="button"
-                    onClick={() => setSelectedCategory("TODOS")}
+                    onClick={() => setSelectedCategory(ALL_CATEGORY_KEY)}
                     className="sm:absolute sm:right-0 text-sm font-bold text-text-muted hover:text-brand-primary uppercase tracking-wider font-display transition-colors cursor-pointer mt-1.5 sm:mt-0"
                   >
-                    Ver Todo el Menú
+                    {t("viewAllMenu")}
                   </button>
                 </div>
 

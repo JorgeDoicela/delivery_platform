@@ -10,9 +10,9 @@ public sealed class GetCurrentTenantEndpoint : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapGet("/api/tenants/current", async (GetCurrentTenantHandler handler, CancellationToken ct) =>
+        app.MapGet("/api/tenants/current", async (bool? raw, GetCurrentTenantHandler handler, CancellationToken ct) =>
         {
-            var result = await handler.Handle(new GetCurrentTenantQuery(), ct);
+            var result = await handler.Handle(new GetCurrentTenantQuery(raw ?? false), ct);
             return result.ToHttpResult();
         })
         .WithTags("Tenants")

@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { CheckCircle2, XCircle, Pencil, Loader2 } from "lucide-react";
 import { formatCurrency } from "@/shared/lib/utils";
 import type { MenuProductDto } from "@/shared/types/api";
@@ -19,17 +20,19 @@ export function InventoryDesktopTable({
   onToggleStatus,
   onEditProduct,
 }: InventoryDesktopTableProps) {
+  const t = useTranslations("admin.inventory");
+
   return (
     <div className="hidden md:block overflow-x-auto">
       <table className="w-full text-left text-sm">
         <thead className="bg-surface-canvas text-text-muted uppercase font-mono tracking-wider text-xs border-b border-surface-border">
           <tr>
-            <th className="px-5 py-3.5">Producto</th>
-            <th className="px-4 py-3.5">Categoría</th>
-            <th className="px-4 py-3.5">Precio</th>
-            <th className="px-4 py-3.5">Modificadores</th>
-            <th className="px-4 py-3.5">Estado</th>
-            <th className="px-5 py-3.5 text-right">Acción</th>
+            <th className="px-5 py-3.5">{t("colProduct")}</th>
+            <th className="px-4 py-3.5">{t("colCategory")}</th>
+            <th className="px-4 py-3.5">{t("colPrice")}</th>
+            <th className="px-4 py-3.5">{t("colModifiers")}</th>
+            <th className="px-4 py-3.5">{t("colStatus")}</th>
+            <th className="px-5 py-3.5 text-right">{t("colAction")}</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-surface-border">
@@ -78,9 +81,9 @@ export function InventoryDesktopTable({
 
                 <td className="px-4 py-4 text-text-muted text-sm">
                   {product.modifierGroups.length > 0 ? (
-                    <span>{product.modifierGroups.length} grupos</span>
+                    <span>{t("modifiersGroups", { count: product.modifierGroups.length })}</span>
                   ) : (
-                    <span className="text-text-subtle">Ninguno</span>
+                    <span className="text-text-subtle">{t("modifiersNone")}</span>
                   )}
                 </td>
 
@@ -95,12 +98,12 @@ export function InventoryDesktopTable({
                     {product.isActive ? (
                       <>
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>En Menú</span>
+                        <span>{t("inMenuBadge")}</span>
                       </>
                     ) : (
                       <>
                         <XCircle className="w-3.5 h-3.5" />
-                        <span>Agotado</span>
+                        <span>{t("soldOutBadge")}</span>
                       </>
                     )}
                   </span>
@@ -114,7 +117,7 @@ export function InventoryDesktopTable({
                       className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-surface-canvas hover:bg-surface-card-hover text-text-strong border border-surface-border transition-colors cursor-pointer"
                     >
                       <Pencil className="w-3.5 h-3.5 text-brand-accent" />
-                      <span>Editar / Imagen</span>
+                      <span>{t("editImageAction")}</span>
                     </button>
 
                     <button
@@ -132,12 +135,12 @@ export function InventoryDesktopTable({
                       {isPending ? (
                         <>
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                          <span>Actualizando...</span>
+                          <span>{t("updating")}</span>
                         </>
                       ) : product.isActive ? (
-                        <span>Pausar Venta</span>
+                        <span>{t("pauseSaleAction")}</span>
                       ) : (
-                        <span>Habilitar</span>
+                        <span>{t("enableAction")}</span>
                       )}
                     </button>
                   </div>

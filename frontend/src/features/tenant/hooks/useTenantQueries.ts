@@ -17,23 +17,28 @@ import {
   getFallbackTenantConfigByDomain,
   useTenantStore,
 } from "../store/useTenantStore";
-import { getApiClientTenantDomain } from "@/shared/lib/api-client";
+import { getApiClientLocale, getApiClientTenantDomain } from "@/shared/lib/api-client";
 import { useTenantHost } from "@/shared/lib/tenant-host-context";
 
-export function useCurrentTenantQuery(slugOverride?: string | null) {
+export function useCurrentTenantQuery(
+  slugOverride?: string | null,
+  options?: { raw?: boolean }
+) {
   const storeSlug = useTenantStore((s) => s.tenantSlug);
   const targetSlug = slugOverride !== undefined ? slugOverride : storeSlug;
   const normalizedSlug = targetSlug?.trim().toLowerCase() || null;
   const host = useTenantHost();
   const domain = getApiClientTenantDomain(host);
   const isCustomDomain = Boolean(domain);
+  const raw = options?.raw ?? false;
+  const locale = getApiClientLocale();
 
   return useQuery<TenantStorefrontConfigDto | null>({
-    queryKey: ["tenant", "current", normalizedSlug, domain],
+    queryKey: ["tenant", "current", normalizedSlug, domain, locale, raw ? "raw" : "localized"],
     queryFn: async () => {
       if (!normalizedSlug && !isCustomDomain) return null;
       try {
-        const result = await apiClient.getCurrentTenant(normalizedSlug ?? undefined);
+        const result = await apiClient.getCurrentTenant(normalizedSlug ?? undefined, raw);
         if (result?.slug && result.slug !== storeSlug) {
           useTenantStore.getState().setTenantSlug(result.slug);
         }

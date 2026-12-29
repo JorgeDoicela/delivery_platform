@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useCartStore } from "@/features/cart";
 import { formatCurrency } from "@/shared/lib/utils";
 import { ScrollArea } from "@/shared/components";
@@ -8,6 +9,7 @@ import Link from "next/link";
 import { useTenantRoutes } from "@/shared/lib/tenant-routing";
 
 export function OrderSummary() {
+  const t = useTranslations("checkout.summary");
   const routes = useTenantRoutes();
   const items = useCartStore((s) => s.items);
   const deliveryType = useCartStore((s) => s.deliveryType);
@@ -28,16 +30,18 @@ export function OrderSummary() {
           <ShoppingBag className="w-12 h-12 stroke-[1.5]" />
         </div>
         <div>
-          <h3 className="font-bold text-text-strong text-xl font-display uppercase tracking-wide">Tu pedido está vacío</h3>
+          <h3 className="font-bold text-text-strong text-xl font-display uppercase tracking-wide">
+            {t("emptyTitle")}
+          </h3>
           <p className="text-sm text-text-muted mt-1 leading-relaxed">
-            Agrega productos desde nuestro menú para continuar.
+            {t("emptySubtitle")}
           </p>
         </div>
         <Link
           href={routes.getCatalogHref()}
           className="inline-flex items-center justify-center bg-brand-primary hover:bg-brand-primary-hover text-white text-base font-black uppercase tracking-wider py-3.5 px-7 min-h-[48px] rounded-full shadow-md transition-all active:scale-95 cursor-pointer font-display"
         >
-          Explorar el Menú
+          {t("exploreMenu")}
         </Link>
       </div>
     );
@@ -47,18 +51,18 @@ export function OrderSummary() {
     <div className="bg-surface-card rounded-2xl sm:rounded-3xl border border-surface-border p-5 sm:p-6 space-y-5 shadow-sm">
       <div className="flex items-center justify-between pb-3 border-b border-surface-border-subtle">
         <h3 className="text-base sm:text-lg font-bold uppercase tracking-wider text-text-strong font-display">
-          Resumen del Pedido
+          {t("title")}
         </h3>
         <span className="inline-flex items-center gap-1.5 text-sm text-text-strong font-bold uppercase tracking-wider font-display">
           {deliveryType === "delivery" ? (
             <>
               <Truck className="w-4 h-4 text-brand-primary" />
-              <span>A Domicilio</span>
+              <span>{t("delivery")}</span>
             </>
           ) : (
             <>
               <Store className="w-4 h-4 text-status-success" />
-              <span>Retiro en Local</span>
+              <span>{t("takeout")}</span>
             </>
           )}
         </span>
@@ -94,7 +98,7 @@ export function OrderSummary() {
                 </p>
                 {item.quantity > 1 && (
                   <p className="text-xs text-text-subtle">
-                    {formatCurrency(item.itemPrice)} cada uno
+                    {t("each", { price: formatCurrency(item.itemPrice) })}
                   </p>
                 )}
               </div>
@@ -111,7 +115,7 @@ export function OrderSummary() {
                       updateQuantity(item.cartItemId, -1);
                     }
                   }}
-                  aria-label={`Disminuir cantidad de ${item.name}`}
+                  aria-label={t("decreaseAria", { name: item.name })}
                   className="w-8 h-8 rounded-full flex items-center justify-center text-text-base hover:bg-surface-card-hover cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-transparent"
                 >
                   <Minus className="w-4 h-4" />
@@ -122,7 +126,7 @@ export function OrderSummary() {
                 <button
                   type="button"
                   onClick={() => updateQuantity(item.cartItemId, 1)}
-                  aria-label={`Aumentar cantidad de ${item.name}`}
+                  aria-label={t("increaseAria", { name: item.name })}
                   className="w-8 h-8 rounded-full flex items-center justify-center text-text-base hover:bg-surface-card-hover cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
@@ -132,7 +136,7 @@ export function OrderSummary() {
               <button
                 type="button"
                 onClick={() => removeItem(item.cartItemId)}
-                aria-label={`Eliminar ${item.name}`}
+                aria-label={t("removeAria", { name: item.name })}
                 className="text-text-subtle hover:text-status-danger p-2 rounded-full transition-colors cursor-pointer"
               >
                 <Trash2 className="w-4 h-4" />
@@ -145,23 +149,23 @@ export function OrderSummary() {
       {/* Desglose de Totales */}
       <div className="pt-3.5 border-t border-surface-border-subtle space-y-2 text-sm sm:text-base">
         <div className="flex justify-between text-text-base">
-          <span>Subtotal de productos:</span>
+          <span>{t("productsSubtotal")}</span>
           <span className="font-semibold text-text-strong tabular-nums font-mono">{formatCurrency(subtotal)}</span>
         </div>
 
         <div className="flex justify-between text-text-base">
-          <span>Tarifa de entrega:</span>
+          <span>{t("deliveryFee")}</span>
           <span className="font-semibold text-text-strong tabular-nums font-mono">
             {deliveryFee > 0
               ? formatCurrency(deliveryFee)
               : deliveryType === "takeout"
-                ? "Gratis (Retiro)"
-                : "Gratis"}
+                ? t("freePickup")
+                : t("free")}
           </span>
         </div>
 
         <div className="pt-3 border-t border-surface-border flex justify-between items-center text-lg font-black text-text-strong font-display uppercase tracking-wide">
-          <span>Total a Pagar:</span>
+          <span>{t("totalToPay")}</span>
           <span className="text-2xl text-brand-primary font-mono tabular-nums">{formatCurrency(total)}</span>
         </div>
       </div>

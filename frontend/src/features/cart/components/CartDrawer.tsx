@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useCallback } from "react";
+import { useTranslations } from "next-intl";
 import { X, Store, ShoppingBag } from "lucide-react";
 import { useCartStore } from "../store/useCartStore";
 import { useCurrentTenantQuery } from "@/features/tenant";
@@ -12,6 +13,7 @@ import { CartDrawerCoupon } from "./CartDrawerCoupon";
 import { CartDrawerSummary } from "./CartDrawerSummary";
 
 export function CartDrawer() {
+  const t = useTranslations("cart");
   const isCartOpen = useCartStore((s) => s.isCartOpen);
   const closeCart = useCartStore((s) => s.closeCart);
   const items = useCartStore((s) => s.items);
@@ -65,10 +67,10 @@ export function CartDrawer() {
   const ENABLE_CART_COUPONS = false; // Desactivado temporalmente según solicitud
   const cleanBranchName = branchName
     ? branchName.replace(/^Sucursal\s*/i, "").replace(/^Matriz\s*/i, "").trim()
-    : "Principal";
+    : t("mainBranch");
   const branchTitle = branchName?.toLowerCase().startsWith("sucursal")
     ? branchName
-    : `Sucursal ${cleanBranchName}`;
+    : t("branchPrefix", { name: cleanBranchName });
   const itemCount = items.reduce((acc, it) => acc + it.quantity, 0);
   const hasSubheaderContent = hasMultipleBranches || ENABLE_CART_COUPONS;
 
@@ -98,10 +100,10 @@ export function CartDrawer() {
                   id="cart-drawer-title"
                   className="font-display font-black text-2xl uppercase tracking-wider text-text-strong leading-none"
                 >
-                  Tu Carrito
+                  {t("title")}
                 </h2>
                 <span className="text-sm font-semibold text-text-muted mt-0.5 block">
-                  {itemCount} {itemCount === 1 ? "producto añadido" : "productos añadidos"}
+                  {itemCount} {itemCount === 1 ? t("itemSingular") : t("itemPlural")}
                 </span>
               </div>
             </div>
@@ -110,7 +112,7 @@ export function CartDrawer() {
               type="button"
               onClick={closeCart}
               className="w-10 h-10 rounded-full flex items-center justify-center text-text-muted hover:text-text-strong bg-surface-canvas hover:bg-surface-card-hover shadow-2xs transition-colors cursor-pointer active:scale-95"
-              aria-label="Cerrar carrito"
+              aria-label={t("closeAria")}
             >
               <X className="w-5 h-5 stroke-[2.5]" />
             </button>
@@ -140,7 +142,7 @@ export function CartDrawer() {
                             : "bg-status-warning-bg text-status-warning"
                         }`}
                       >
-                        {opStatus.isOpen ? "Cocina Abierta" : "Cerrado"}
+                        {opStatus.isOpen ? t("kitchenOpen") : t("closed")}
                       </span>
                     </div>
                   )}
@@ -161,7 +163,7 @@ export function CartDrawer() {
                   {!opStatus.isOpen && (
                     <div className="p-3.5 rounded-2xl text-sm leading-relaxed flex items-center gap-2.5 shadow-2xs bg-brand-primary text-white">
                       <span className="leading-relaxed">
-                        Arma tu pedido y sé el primero en ordenar cuando abramos. Nuestro horario es {openingTime} a {closingTime}.
+                        {t("closedNotice", { opening: openingTime, closing: closingTime })}
                       </span>
                     </div>
                   )}

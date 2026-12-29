@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Bike, Car, CheckCircle2, PauseCircle, DollarSign, Package, Building2 } from 'lucide-react';
 import { DriverProfileResponse, DriverShiftSummaryDto } from '@/shared/types/api';
 import { Select, type SelectOption } from '@/shared/components/Select';
@@ -20,6 +21,7 @@ export function DriverHeader({
   shiftSummary,
   onToggleAvailability,
 }: DriverHeaderProps) {
+  const t = useTranslations('driver.header');
   const [isToggling, setIsToggling] = useState(false);
   const isAvailable = profile?.isAvailable ?? true;
 
@@ -41,7 +43,7 @@ export function DriverHeader({
   const setSelectedBranchId = useDriverStore((s) => s.setSelectedBranchId);
 
   const branchOptions: SelectOption<string>[] = [
-    { value: "", label: "Todas las sucursales" },
+    { value: "", label: t('allBranches') },
     ...branches.map((b) => ({
       value: String(b.id),
       label: b.name,
@@ -51,7 +53,6 @@ export function DriverHeader({
   return (
     <div className="bg-transparent sm:bg-surface-card border-b border-surface-border sm:border sm:border-surface-border rounded-none sm:rounded-3xl pb-3.5 pt-1 sm:p-5 shadow-none sm:shadow-xs transition-colors duration-200 space-y-3">
       <div className="flex items-center justify-between gap-3">
-        {/* Identidad del Repartidor */}
         <div className="flex items-center gap-3 min-w-0">
           <div className="text-brand-primary shrink-0">
             {isMotorcycle ? <Bike className="w-7 h-7" /> : <Car className="w-7 h-7" />}
@@ -59,7 +60,7 @@ export function DriverHeader({
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <h1 className="font-display font-black text-xl sm:text-2xl uppercase tracking-tight text-text-strong truncate">
-                {profile?.fullName || 'Repartidor'}
+                {profile?.fullName || t('defaultName')}
               </h1>
               {profile?.licensePlate && (
                 <span className="font-mono text-sm text-text-muted shrink-0 font-bold">
@@ -81,20 +82,19 @@ export function DriverHeader({
                   leftIcon={Building2}
                   className="w-auto min-w-[160px] max-w-[230px]"
                   triggerClassName="!min-h-[36px] !py-1 !px-3 !rounded-full !text-xs font-bold uppercase tracking-wider"
-                  aria-label="Filtrar pedidos por sucursal"
+                  aria-label={t('filterBranchAria')}
                 />
                 <span className="text-text-muted text-xs">•</span>
                 <span className="text-xs text-text-muted font-mono">{profile?.vehicleType || 'MOTO'}</span>
               </div>
             ) : (
               <p className="text-sm text-text-muted truncate mt-0.5">
-                {profile?.branchName || 'Todas las sucursales'} • {profile?.vehicleType || 'Motocicleta'}
+                {profile?.branchName || t('allBranches')} • {profile?.vehicleType || t('defaultVehicle')}
               </p>
             )}
           </div>
         </div>
 
-        {/* Acciones y Estado de Disponibilidad */}
         <div className="flex items-center shrink-0">
           <button
             type="button"
@@ -109,26 +109,25 @@ export function DriverHeader({
             {isAvailable ? (
               <>
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
-                <span>Disponible</span>
+                <span>{t('available')}</span>
               </>
             ) : (
               <>
                 <PauseCircle className="w-4 h-4 shrink-0" />
-                <span>En Pausa</span>
+                <span>{t('paused')}</span>
               </>
             )}
           </button>
         </div>
       </div>
 
-      {/* Resumen Rápido de Turno */}
       <div className="grid grid-cols-2 gap-2 pt-2.5 border-t border-surface-border text-sm">
         <div className="flex items-center gap-2.5 py-1">
           <Package className="w-5 h-5 text-brand-primary shrink-0" />
           <div className="min-w-0">
-            <span className="text-xs text-text-muted block leading-none">Entregados hoy</span>
+            <span className="text-xs text-text-muted block leading-none">{t('deliveredToday')}</span>
             <span className="font-mono font-bold text-text-strong text-base">
-              {shiftSummary.completedCount} pedidos
+              {t('ordersCount', { count: shiftSummary.completedCount })}
             </span>
           </div>
         </div>
@@ -136,7 +135,7 @@ export function DriverHeader({
         <div className="flex items-center gap-2.5 py-1">
           <DollarSign className="w-5 h-5 text-status-success shrink-0" />
           <div className="min-w-0">
-            <span className="text-xs text-text-muted block leading-none">Efectivo en mano</span>
+            <span className="text-xs text-text-muted block leading-none">{t('cashOnHand')}</span>
             <span className="font-mono font-bold text-status-success text-base">
               ${shiftSummary.cashCollected.toFixed(2)}
             </span>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import type { UseFormSetValue } from "react-hook-form";
 import type { CheckoutFormData } from "../schemas/checkoutSchema";
 import { Copy, Check, Banknote, ArrowLeftRight } from "lucide-react";
@@ -14,17 +15,17 @@ interface PaymentMethodSectionProps {
   selectedPaymentMethod: number;
 }
 
-function getTaxIdLabel(taxId?: string | null): string {
-  const digits = (taxId || "").replace(/\D/g, "");
-  if (digits.length === 10) return "Cédula";
-  if (digits.length === 13) return "RUC";
-  return "RUC / Cédula";
-}
-
 export function PaymentMethodSection({
   setValue,
   selectedPaymentMethod,
 }: PaymentMethodSectionProps) {
+  const t = useTranslations("checkout.payment");
+  const getTaxIdLabel = (taxId?: string | null): string => {
+    const digits = (taxId || "").replace(/\D/g, "");
+    if (digits.length === 10) return t("taxIdCedula");
+    if (digits.length === 13) return t("taxIdRuc");
+    return t("taxIdGeneric");
+  };
   const tenantSlug = useCartStore((s) => s.tenantSlug);
   const branchId = useCartStore((s) => s.branchId);
   const { data: tenant } = useCurrentTenantQuery(tenantSlug);
@@ -71,12 +72,12 @@ export function PaymentMethodSection({
     <div className="space-y-4">
       <div>
         <h3 className="text-base font-bold uppercase tracking-wider text-text-strong font-display">
-          {showSelector ? "Método de Pago" : "Pago por Transferencia / Deuna"}
+          {showSelector ? t("titleSelector") : t("titleTransferOnly")}
         </h3>
         <p className="text-sm text-text-muted">
           {showSelector
-            ? `Opciones habilitadas por ${tenant?.name || "el restaurante"}`
-            : `Realiza tu transferencia y valida el comprobante con ${tenant?.name || "el restaurante"}`}
+            ? t("subtitleSelector", { tenant: tenant?.name || t("restaurantFallback") })
+            : t("subtitleTransferOnly", { tenant: tenant?.name || t("restaurantFallback") })}
         </p>
       </div>
 
@@ -93,10 +94,10 @@ export function PaymentMethodSection({
           >
             <span className="flex items-center justify-center gap-1.5 text-sm sm:text-base font-bold font-display uppercase tracking-wide">
               <Banknote className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 ${selectedPaymentMethod === 1 ? "text-white" : "text-text-muted"}`} />
-              <span className="truncate">Efectivo</span>
+              <span className="truncate">{t("cash")}</span>
             </span>
             <span className={`text-xs leading-tight ${selectedPaymentMethod === 1 ? "text-white/85" : "text-text-muted"}`}>
-              Al recibir o en caja
+              {t("cashHint")}
             </span>
           </button>
 
@@ -111,10 +112,10 @@ export function PaymentMethodSection({
           >
             <span className="flex items-center justify-center gap-1.5 text-sm sm:text-base font-bold font-display uppercase tracking-wide">
               <ArrowLeftRight className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 ${selectedPaymentMethod === 2 ? "text-white" : "text-text-muted"}`} />
-              <span className="truncate">Transferencia / Deuna</span>
+              <span className="truncate">{t("transfer")}</span>
             </span>
             <span className={`text-xs leading-tight ${selectedPaymentMethod === 2 ? "text-white/85" : "text-text-muted"}`}>
-              Valida tu comprobante
+              {t("transferHint")}
             </span>
           </button>
         </div>
@@ -125,7 +126,7 @@ export function PaymentMethodSection({
         <div className="p-4 bg-surface-canvas border border-surface-border/80 rounded-xl space-y-3 text-sm animate-in fade-in duration-200">
           <div className="flex items-center justify-between gap-2">
             <p className="font-bold uppercase tracking-wide font-display text-base text-text-strong">
-              Datos Bancarios ({tenant?.name}):
+              {t("bankDetailsTitle", { tenant: tenant?.name || t("restaurantFallback") })}
             </p>
             {activeAccount?.accountNumber && (
               <button
@@ -134,7 +135,7 @@ export function PaymentMethodSection({
                 className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-primary hover:underline cursor-pointer shrink-0"
               >
                 {copiedAccount ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                <span>{copiedAccount ? "Copiado" : "Copiar Cuenta"}</span>
+                <span>{copiedAccount ? t("copied") : t("copyAccount")}</span>
               </button>
             )}
           </div>
@@ -157,7 +158,7 @@ export function PaymentMethodSection({
                         : "bg-surface-card border border-surface-border text-text-base hover:text-text-strong"
                     }`}
                   >
-                    {acc.bankName || `Cuenta ${idx + 1}`}
+                    {acc.bankName || t("accountFallback", { index: idx + 1 })}
                   </button>
                 );
               })}
@@ -168,18 +169,18 @@ export function PaymentMethodSection({
             <div className="space-y-1.5 text-sm leading-relaxed text-text-strong">
               {activeAccount.bankName && (
                 <p>
-                  <span className="font-semibold text-text-muted">Banco:</span> {activeAccount.bankName}
+                  <span className="font-semibold text-text-muted">{t("bankLabel")}</span> {activeAccount.bankName}
                 </p>
               )}
               {(activeAccount.accountType || activeAccount.accountNumber) && (
                 <p>
-                  <span className="font-semibold text-text-muted">Tipo & Número:</span>{" "}
+                  <span className="font-semibold text-text-muted">{t("accountTypeNumberLabel")}</span>{" "}
                   {[activeAccount.accountType, activeAccount.accountNumber].filter(Boolean).join(" • ")}
                 </p>
               )}
               {activeAccount.accountHolder && (
                 <p>
-                  <span className="font-semibold text-text-muted">Titular:</span> {activeAccount.accountHolder}
+                  <span className="font-semibold text-text-muted">{t("holderLabel")}</span> {activeAccount.accountHolder}
                 </p>
               )}
               {allowCustomBilling && activeAccount.taxId && (
@@ -191,7 +192,7 @@ export function PaymentMethodSection({
             </div>
           ) : applicableQrCodes.length === 0 ? (
             <p className="text-sm text-text-muted">
-              Solicita los datos bancarios directamente al comercio al confirmar tu pedido.
+              {t("requestBankDetailsFallback")}
             </p>
           ) : null}
 
@@ -202,7 +203,7 @@ export function PaymentMethodSection({
           />
 
           <p className="text-xs text-text-muted pt-2 border-t border-surface-border/70">
-            Comparte tu comprobante al repartidor o por WhatsApp al confirmar.
+            {t("shareReceiptNote")}
           </p>
         </div>
       )}

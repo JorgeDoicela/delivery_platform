@@ -1,0 +1,59 @@
+{
+  "orderMode": {
+    "title": "How would you like to order today?",
+    "restaurantFallback": "Restaurant",
+    "delivery": "Delivery",
+    "takeout": "Pickup"
+  },
+  "popular": {
+    "title": "Most Popular Dishes",
+    "viewAllAria": "View all dishes in the full menu",
+    "viewFullMenu": "View Full Menu",
+    "errorTitle": "Unable to load featured dishes",
+    "errorSubtitle": "Please check your connection to the restaurant server.",
+    "retry": "Retry"
+  },
+  "product": {
+    "viewDetailsAria": "View details for {name}",
+    "inCartAria": "{count} in your order",
+    "removeAria": "Remove {name} from order",
+    "decreaseAria": "Decrease quantity of {name}",
+    "increaseAria": "Increase quantity of {name}",
+    "customizeAria": "Customize and order {name}",
+    "addAria": "Add {name} to order",
+    "addAnother": "Add Another",
+    "order": "Order"
+  },
+  "catalog": {
+    "allCategory": "ALL",
+    "errorTitle": "Unable to sync the live menu",
+    "errorSubtitle": "Please verify that the catalog and backend services are available.",
+    "retryConnection": "Retry Connection",
+    "searchPlaceholder": "Search by dish, combo, or drink...",
+    "clearSearchAria": "Clear search",
+    "resultsFor": "Results for",
+    "resultSingular": "result",
+    "resultPlural": "results",
+    "noResultsTitle": "No dishes found matching",
+    "noResultsHint": "Try searching by dish type or pick a quick suggestion:",
+    "viewAllMenu": "View Full Menu",
+    "emptyCategory": "There are no available products in this category right now.",
+    "suggestions": ["Chicken", "Combos", "Drinks", "Fries", "Wings"]
+  },
+  "modifier": {
+    "closeModalAria": "Close modal",
+    "requiredChooseOne": "Required · Choose 1",
+    "requiredChooseRange": "Required · Choose {min} to {max}",
+    "requiredMin": "Required · Minimum {min}",
+    "optionalChooseOne": "Optional · Choose 1",
+    "optionalUpTo": "Optional · Up to {max}",
+    "optional": "Optional",
+    "selectAtLeast": "Select at least {min}",
+    "ready": "Ready",
+    "soldOut": "Sold Out",
+    "included": "Included",
+    "decreaseQtyAria": "Decrease quantity",
+    "increaseQtyAria": "Increase quantity",
+    "addToOrder": "Add to Order"
+  }
+}

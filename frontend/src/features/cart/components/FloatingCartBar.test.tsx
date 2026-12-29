@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { FloatingCartBar } from "./FloatingCartBar";
 import { useCartStore } from "../store/useCartStore";
+import { withIntlProvider } from "@/test/i18n-test-utils";
 
 const mockUsePathname = vi.fn<() => string>();
 const mockUseSmartScrollHeader = vi.fn<() => { isVisible: boolean; isScrolled: boolean }>();
@@ -46,7 +47,7 @@ describe("FloatingCartBar", () => {
 
   it("no se muestra cuando el carrito está vacío", () => {
     act(() => {
-      root.render(<FloatingCartBar />);
+      root.render(withIntlProvider(<FloatingCartBar />));
     });
     expect(container.querySelector("button")).toBeNull();
   });
@@ -63,7 +64,7 @@ describe("FloatingCartBar", () => {
     });
 
     act(() => {
-      root.render(<FloatingCartBar />);
+      root.render(withIntlProvider(<FloatingCartBar />));
     });
 
     expect(container.querySelector("button")).toBeNull();
@@ -80,7 +81,7 @@ describe("FloatingCartBar", () => {
     });
 
     act(() => {
-      root.render(<FloatingCartBar />);
+      root.render(withIntlProvider(<FloatingCartBar />));
     });
 
     const button = container.querySelector("button");
@@ -110,7 +111,7 @@ describe("FloatingCartBar", () => {
     });
 
     act(() => {
-      root.render(<FloatingCartBar />);
+      root.render(withIntlProvider(<FloatingCartBar />));
     });
 
     expect(container.querySelector("button")).toBeNull();
@@ -128,7 +129,7 @@ describe("FloatingCartBar", () => {
     });
 
     act(() => {
-      root.render(<FloatingCartBar />);
+      root.render(withIntlProvider(<FloatingCartBar />));
     });
 
     expect(container.querySelector("button")).toBeNull();

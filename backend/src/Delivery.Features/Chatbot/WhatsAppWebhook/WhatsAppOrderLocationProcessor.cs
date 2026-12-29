@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using Delivery.Core.Common.Spatial;
@@ -155,6 +154,9 @@ public partial class WhatsAppOrderLocationProcessor : IWhatsAppOrderLocationProc
         }
 
         var effectiveTenant = order?.Tenant ?? tenant;
+        var effectiveLocale = WhatsAppReplyTemplates.DetectLocale(
+            incoming.Text?.Body,
+            order?.Locale ?? effectiveTenant.Settings?.DefaultLocale);
         var clientPoint = GeometryFactory.CreatePoint(new Coordinate(location.Longitude, location.Latitude));
 
         // 4. Caso A: Se encontró una orden del comensal
@@ -165,11 +167,14 @@ public partial class WhatsAppOrderLocationProcessor : IWhatsAppOrderLocationProc
             {
                 await SaveCustomerDefaultLocationAsync(effectiveTenant.Id, senderPhone, contactName, clientPoint, location.Address, ct);
 
-                var statusName = order.Status == OrderStatus.Delivered ? "entregado" : "cancelado";
-                var closedMenuUrl = WhatsAppTenantUrlBuilder.BuildPathUrl(effectiveTenant, _options.PlatformDomain, "/menu");
-                var closedOrderReply = $"Hola{FormatContactName(contactName)}. Tu Pedido #{order.OrderNumber} ya se encuentra {statusName}. " +
-                    $"Hemos guardado tu ubicación para tu siguiente pedido a domicilio en '{effectiveTenant.Name}'.\n\n" +
-                    $"Si deseas realizar una nueva orden, visita nuestro menú oficial:\n{closedMenuUrl}";
+                var closedMenuUrl = WhatsAppTenantUrlBuilder.BuildPathUrl(effectiveTenant, _options.PlatformDomain, "/menu", locale: effectiveLocale);
+                var closedOrderReply = WhatsAppReplyTemplates.ClosedOrderLocationSaved(
+                    contactName,
+                    order.OrderNumber,
+                    order.Status,
+                    effectiveTenant.Name,
+                    closedMenuUrl,
+                    effectiveLocale);
 
                 await _whatsAppClient.SendTextMessageAsync(senderPhone, closedOrderReply, phoneId, ct);
                 return true;
@@ -208,12 +213,18 @@ public partial class WhatsAppOrderLocationProcessor : IWhatsAppOrderLocationProc
             {
                 var nearest = evaluatedBranches.OrderBy(x => x.DistanceKm).FirstOrDefault();
                 var nearestDistance = nearest?.DistanceKm ?? 0;
-                var branchContact = !string.IsNullOrWhiteSpace(effectiveTenant.ContactPhone) ? $" al {effectiveTenant.ContactPhone}" : "";
+                var nearestName = nearest?.Branch.Name ?? (effectiveLocale == "en" ? "Main Branch" : "Matriz");
 
-                var outOfCoverageMsg = $"Hola{FormatContactName(contactName)}. Hemos recibido tu ubicación ({location.Latitude:F5}, {location.Longitude:F5}) para el Pedido #{order.OrderNumber}, " +
-                    $"sin embargo se encuentra fuera de nuestra zona de cobertura de despacho para '{effectiveTenant.Name}'.\n\n" +
-                    $"Nuestra sucursal más cercana es {nearest?.Branch.Name ?? "Matriz"} a {nearestDistance:F1} km. " +
-                    $"Por favor comunícate directamente{branchContact} para coordinar la entrega o retiro en local.";
+                var outOfCoverageMsg = WhatsAppReplyTemplates.OutOfCoverage(
+                    contactName,
+                    location.Latitude,
+                    location.Longitude,
+                    order.OrderNumber,
+                    effectiveTenant.Name,
+                    nearestName,
+                    nearestDistance,
+                    effectiveTenant.ContactPhone,
+                    effectiveLocale);
 
                 await _whatsAppClient.SendTextMessageAsync(senderPhone, outOfCoverageMsg, phoneId, ct);
                 return true;
@@ -276,42 +287,34 @@ public partial class WhatsAppOrderLocationProcessor : IWhatsAppOrderLocationProc
             }
 
             // Confirmación personalizada por WhatsApp
-            var tipoDesc = location.IsLiveLocation
-                ? "en tiempo real (Live Location)"
-                : "actual fija";
+            var trackingUrl = WhatsAppTenantUrlBuilder.BuildPathUrl(effectiveTenant, _options.PlatformDomain, $"/pedidos/{order.Id}", locale: effectiveLocale);
+            var confirmationReply = WhatsAppReplyTemplates.OrderLocationUpdated(
+                order.OrderNumber,
+                order.Status,
+                coveringBranch.Branch.Name,
+                coveringBranch.DistanceKm,
+                location.Latitude,
+                location.Longitude,
+                order.AddressStreet,
+                location.IsLiveLocation,
+                trackingUrl,
+                effectiveLocale);
 
-            var trackingUrl = WhatsAppTenantUrlBuilder.BuildPathUrl(effectiveTenant, _options.PlatformDomain, $"/pedidos/{order.Id}");
-
-            var sb = new StringBuilder();
-            sb.AppendFormat(CultureInfo.InvariantCulture, "Ubicación {0} registrada exitosamente para tu Pedido #{1}.\n\n", tipoDesc, order.OrderNumber);
-            sb.AppendFormat(CultureInfo.InvariantCulture, "- Estado del pedido: {0}\n", GetStatusName(order.Status));
-            sb.AppendFormat(CultureInfo.InvariantCulture, "- Sucursal asignada: {0} ({1:F1} km)\n", coveringBranch.Branch.Name, coveringBranch.DistanceKm);
-            sb.AppendFormat(CultureInfo.InvariantCulture, "- Coordenadas satelitales: {0:F5}, {1:F5}\n", location.Latitude, location.Longitude);
-
-            if (!string.IsNullOrWhiteSpace(order.AddressStreet))
-            {
-                sb.AppendFormat(CultureInfo.InvariantCulture, "- Dirección: {0}\n", order.AddressStreet);
-            }
-
-            if (location.IsLiveLocation)
-            {
-                sb.AppendLine("- Telemetría: El repartidor recibirá tu posición en tiempo real durante el despacho.");
-            }
-
-            sb.AppendFormat(CultureInfo.InvariantCulture, "\nPuedes visualizar el avance de tu orden y el mapa en vivo aquí:\n{0}", trackingUrl);
-
-            await _whatsAppClient.SendTextMessageAsync(senderPhone, sb.ToString(), phoneId, ct);
+            await _whatsAppClient.SendTextMessageAsync(senderPhone, confirmationReply, phoneId, ct);
             return true;
         }
 
         // 5. Caso B: No se encontró orden activa previa -> Guardar en el directorio de clientes
         await SaveCustomerDefaultLocationAsync(effectiveTenant.Id, senderPhone, contactName, clientPoint, location.Address, ct);
 
-        var menuUrl = WhatsAppTenantUrlBuilder.BuildPathUrl(effectiveTenant, _options.PlatformDomain, "/menu");
-        var noOrderReply = $"Hola{FormatContactName(contactName)}. Hemos recibido tu ubicación ({location.Latitude:F5}, {location.Longitude:F5}) " +
-            $"y ha quedado guardada en nuestro sistema para tus próximos pedidos a domicilio en '{effectiveTenant.Name}'.\n\n" +
-            $"Actualmente no tienes un pedido activo en curso. Para consultar nuestro menú oficial o realizar un pedido, ingresa a:\n" +
-            menuUrl;
+        var menuUrl = WhatsAppTenantUrlBuilder.BuildPathUrl(effectiveTenant, _options.PlatformDomain, "/menu", locale: effectiveLocale);
+        var noOrderReply = WhatsAppReplyTemplates.DefaultLocationSavedNoOrder(
+            contactName,
+            location.Latitude,
+            location.Longitude,
+            effectiveTenant.Name,
+            menuUrl,
+            effectiveLocale);
 
         await _whatsAppClient.SendTextMessageAsync(senderPhone, noOrderReply, phoneId, ct);
         return true;
@@ -367,23 +370,7 @@ public partial class WhatsAppOrderLocationProcessor : IWhatsAppOrderLocationProc
         }
     }
 
-    private static string FormatContactName(string? contactName) =>
-        !string.IsNullOrWhiteSpace(contactName) ? $" {contactName.Trim()}" : "";
-
-    private static string GetStatusName(OrderStatus status) => status switch
-    {
-        OrderStatus.Created => "Recibido en espera de confirmación",
-        OrderStatus.PendingValidation => "Pendiente de validación de pago",
-        OrderStatus.Confirmed => "Confirmado por el restaurante",
-        OrderStatus.InKitchen => "En preparación en cocina",
-        OrderStatus.ReadyForDelivery => "Listo y empacado para despacho",
-        OrderStatus.OnTheWay => "En camino con el repartidor hacia tu dirección",
-        OrderStatus.Delivered => "Entregado exitosamente",
-        OrderStatus.Cancelled => "Cancelado",
-        _ => status.ToString()
-    };
-
-    [GeneratedRegex(@"(?:#|pedido\s*#?|orden\s*#?|ticket\s*#?|comanda\s*#?)\s*(\d{1,8})", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"(?:#|pedido\s*#?|orden\s*#?|order\s*#?|ticket\s*#?|comanda\s*#?)\s*(\d{1,8})", RegexOptions.IgnoreCase)]
     private static partial Regex OrderNumberRegex();
 
     [LoggerMessage(EventId = 1, Level = LogLevel.Information, Message = "Procesando ubicación de WhatsApp para {Phone} - Lat: {Lat}, Lng: {Lng}, EnTiempoReal: {IsLive}")]

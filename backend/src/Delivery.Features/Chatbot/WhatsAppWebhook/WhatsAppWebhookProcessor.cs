@@ -106,17 +106,17 @@ public partial class WhatsAppWebhookProcessor : IWhatsAppWebhookProcessor
 
         if (incoming.Type != "text" || incoming.Text == null || string.IsNullOrWhiteSpace(incoming.Text.Body))
         {
-            var politeMsg = "Hola" + (!string.IsNullOrWhiteSpace(contactName) ? $" {contactName}" : "") +
-                            ". En este momento solo puedo procesar mensajes de texto o ubicaciones satelitales para entrega. ¿En qué puedo ayudarte hoy?";
+            var politeMsg = WhatsAppReplyTemplates.UnsupportedMedia(contactName, "es");
             await _whatsAppClient.SendTextMessageAsync(senderPhone, politeMsg, phoneId, ct);
             return;
         }
 
         var userText = incoming.Text.Body.Trim();
+        var detectedLocale = WhatsAppReplyTemplates.DetectLocale(userText);
         LogMessageReceived(_logger, senderPhone, contactName ?? "Anónimo", userText);
 
         // 0. Intercepción de verificación de inicio de sesión Inbound ($0 Meta, sin bloqueo de ventana 24h)
-        if (_authChallengeStore != null && await TryHandleInboundLoginCodeAsync(userText, senderPhone, contactName, phoneId, ct))
+        if (_authChallengeStore != null && await TryHandleInboundLoginCodeAsync(userText, senderPhone, contactName, phoneId, detectedLocale, ct))
         {
             return;
         }
@@ -128,13 +128,13 @@ public partial class WhatsAppWebhookProcessor : IWhatsAppWebhookProcessor
             var tenant = tenantContext.Tenant;
             var tenantId = tenant.Id;
             var settings = tenant.Settings;
+            var effectiveLocale = WhatsAppReplyTemplates.DetectLocale(userText, settings?.DefaultLocale);
 
             // 1. Verificación de Feature Flag: ¿Está habilitado el bot de WhatsApp para este establecimiento?
             if (settings != null && !settings.EnableWhatsAppBot)
             {
-                var contactPhone = !string.IsNullOrWhiteSpace(tenant.ContactPhone) ? $" al {tenant.ContactPhone}" : "";
-                var menuUrl = WhatsAppTenantUrlBuilder.BuildPathUrl(tenant, _options.PlatformDomain, "/menu");
-                var disabledMsg = $"Estimado/a cliente, la atención automatizada por WhatsApp para '{tenant.Name}' no se encuentra disponible temporalmente. Puedes realizar tus pedidos en nuestra tienda web oficial: {menuUrl} o comunicarte directamente{contactPhone}.";
+                var menuUrl = WhatsAppTenantUrlBuilder.BuildPathUrl(tenant, _options.PlatformDomain, "/menu", locale: effectiveLocale);
+                var disabledMsg = WhatsAppReplyTemplates.BotDisabled(tenant.Name, menuUrl, tenant.ContactPhone, effectiveLocale);
                 await _whatsAppClient.SendTextMessageAsync(senderPhone, disabledMsg, phoneId, ct);
                 return;
             }
@@ -148,7 +148,7 @@ public partial class WhatsAppWebhookProcessor : IWhatsAppWebhookProcessor
                 {
                     await _consentTracker.RevokeConsentAsync(tenantId, senderPhone, ct);
 
-                    var revokeMsg = $"Tu consentimiento para el tratamiento de datos personales en '{tenant.Name}' ha sido revocado conforme a la LOPDP. Tus datos no serán procesados. Si en el futuro deseas consultar el menú o realizar pedidos por WhatsApp, deberás autorizarnos nuevamente respondiendo 'ACEPTO'.";
+                    var revokeMsg = WhatsAppReplyTemplates.ConsentRevoked(tenant.Name, effectiveLocale);
                     await _whatsAppClient.SendTextMessageAsync(senderPhone, revokeMsg, phoneId, ct);
                     return;
                 }
@@ -157,7 +157,7 @@ public partial class WhatsAppWebhookProcessor : IWhatsAppWebhookProcessor
 
                 if (!hasConsent)
                 {
-                    // B. ¿El usuario está respondiendo 'ACEPTO' al aviso legal previo?
+                    // B. ¿El usuario está respondiendo 'ACEPTO' / 'ACCEPT' al aviso legal previo?
                     if (ConsentAcceptanceRegex().IsMatch(userText))
                     {
                         await _consentTracker.RegisterConsentAsync(tenantId, senderPhone, messageId, ct);
@@ -165,7 +165,7 @@ public partial class WhatsAppWebhookProcessor : IWhatsAppWebhookProcessor
                         // Refrescar sesión para turnos inmediatos
                         await _conversationStore.SetActiveTenantSessionAsync(senderPhone, tenantId, ct);
 
-                        var acceptedMsg = $"Muchas gracias. Tu consentimiento para el tratamiento de datos personales en '{tenant.Name}' ha quedado registrado conforme a la Ley Orgánica de Protección de Datos Personales (LOPDP).\n\n¿En qué podemos ayudarte hoy? Puedes consultar nuestro menú oficial, combos, horarios de atención de nuestras sucursales o el estado de tus pedidos.";
+                        var acceptedMsg = WhatsAppReplyTemplates.ConsentAccepted(tenant.Name, effectiveLocale);
                         await _whatsAppClient.SendTextMessageAsync(senderPhone, acceptedMsg, phoneId, ct);
                         return;
                     }
@@ -173,9 +173,9 @@ public partial class WhatsAppWebhookProcessor : IWhatsAppWebhookProcessor
                     // C. El usuario aún no ha otorgado consentimiento: Enviar aviso legal y bloquear llamada a IA
                     var policyUrl = !string.IsNullOrWhiteSpace(settings?.CustomPrivacyPolicyUrl)
                         ? settings.CustomPrivacyPolicyUrl
-                        : WhatsAppTenantUrlBuilder.BuildPathUrl(tenant, _options.PlatformDomain, "/privacidad");
+                        : WhatsAppTenantUrlBuilder.BuildPathUrl(tenant, _options.PlatformDomain, "/privacidad", locale: effectiveLocale);
 
-                    var legalNoticeMsg = $"Bienvenido a '{tenant.Name}'. En cumplimiento de la Ley Orgánica de Protección de Datos Personales (LOPDP), requerimos tu autorización para tratar tu número telefónico y atender tus pedidos y consultas de forma segura.\n\nPuedes revisar nuestra política de privacidad oficial en:\n{policyUrl}\n\nPara continuar y acceder a nuestra atención, por favor responde con la palabra *ACEPTO*.";
+                    var legalNoticeMsg = WhatsAppReplyTemplates.ConsentPrompt(tenant.Name, policyUrl, effectiveLocale);
                     await _whatsAppClient.SendTextMessageAsync(senderPhone, legalNoticeMsg, phoneId, ct);
                     return;
                 }
@@ -196,8 +196,8 @@ public partial class WhatsAppWebhookProcessor : IWhatsAppWebhookProcessor
                     ct);
 
                 var directAccountUrl = WhatsAppTenantUrlBuilder.BuildPathUrl(
-                    tenant, _options.PlatformDomain, $"/auth/wa?t={accountMagicToken}&next=%2Fcuenta");
-                var magicReply = $"Aquí tienes tu enlace seguro de acceso directo a '{tenant.Name}' (válido por 15 minutos, un solo uso):\n{directAccountUrl}\n\nAl abrirlo ingresarás automáticamente a tu cuenta sin contraseñas.";
+                    tenant, _options.PlatformDomain, $"/auth/wa?t={accountMagicToken}&next=%2Fcuenta", locale: effectiveLocale);
+                var magicReply = WhatsAppReplyTemplates.AccountMagicLink(tenant.Name, directAccountUrl, effectiveLocale);
                 await _whatsAppClient.SendTextMessageAsync(senderPhone, magicReply, phoneId, ct);
                 return;
             }
@@ -220,7 +220,7 @@ public partial class WhatsAppWebhookProcessor : IWhatsAppWebhookProcessor
                         TimeSpan.FromMinutes(30),
                         ct);
                     var authenticatedMenuUrl = WhatsAppTenantUrlBuilder.BuildPathUrl(
-                        tenant, _options.PlatformDomain, $"/auth/wa?t={menuMagicToken}&next=%2Fmenu");
+                        tenant, _options.PlatformDomain, $"/auth/wa?t={menuMagicToken}&next=%2Fmenu", locale: effectiveLocale);
                     effectiveSystemPrompt = effectiveSystemPrompt.Replace(genericMenuUrl, authenticatedMenuUrl, StringComparison.OrdinalIgnoreCase);
                 }
             }
@@ -255,7 +255,7 @@ public partial class WhatsAppWebhookProcessor : IWhatsAppWebhookProcessor
         {
             LogProcessMessageError(_logger, ex, senderPhone);
 
-            var fallbackMsg = "Estimado/a cliente, ocurrió un inconveniente temporal procesando tu mensaje. Si deseas ordenar, visita nuestra tienda en línea o intenta nuevamente en unos instantes.";
+            var fallbackMsg = WhatsAppReplyTemplates.TemporaryError(detectedLocale);
             await _whatsAppClient.SendTextMessageAsync(senderPhone, fallbackMsg, phoneId, ct);
         }
     }
@@ -274,6 +274,7 @@ public partial class WhatsAppWebhookProcessor : IWhatsAppWebhookProcessor
         string senderPhone,
         string? contactName,
         string phoneId,
+        string locale,
         CancellationToken ct)
     {
         var match = InboundLoginCodeRegex().Match(userText);
@@ -287,7 +288,7 @@ public partial class WhatsAppWebhookProcessor : IWhatsAppWebhookProcessor
 
         if (verified is null)
         {
-            const string expiredMsg = "El código de acceso expiró o ya fue utilizado. Por favor genera un nuevo acceso desde la pantalla de inicio de sesión.";
+            var expiredMsg = WhatsAppReplyTemplates.InboundLoginExpired(locale);
             await _whatsAppClient.SendTextMessageAsync(senderPhone, expiredMsg, phoneId, ct);
             return true;
         }
@@ -312,24 +313,22 @@ public partial class WhatsAppWebhookProcessor : IWhatsAppWebhookProcessor
         }
 
         var magicUrl = WhatsAppTenantUrlBuilder.BuildPathUrl(
-            resolvedContext?.Tenant, _options.PlatformDomain, $"/auth/wa?t={magicToken}", verified.TenantSlug);
-        var greeting = !string.IsNullOrWhiteSpace(contactName) ? $" {contactName}" : "";
-
-        var confirmMsg = $"Listo{greeting}, tu identidad fue verificada.\n\nVuelve a la pestaña del navegador (iniciará sesión automáticamente) o ingresa directo aquí:\n{magicUrl}";
+            resolvedContext?.Tenant, _options.PlatformDomain, $"/auth/wa?t={magicToken}", verified.TenantSlug, locale);
+        var confirmMsg = WhatsAppReplyTemplates.InboundLoginConfirmed(contactName, magicUrl, locale);
         await _whatsAppClient.SendTextMessageAsync(senderPhone, confirmMsg, phoneId, ct);
         return true;
     }
 
-    [GeneratedRegex(@"^(?:acepto(?:\s+t[eé]rminos)?|aceptar|s[ií]|1|de\s+acuerdo|autorizo)$", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"^(?:acepto(?:\s+t[eé]rminos)?|aceptar|s[ií]|1|de\s+acuerdo|autorizo|accept|i\s+accept|agree|i\s+agree|yes)$", RegexOptions.IgnoreCase)]
     private static partial Regex ConsentAcceptanceRegex();
 
-    [GeneratedRegex(@"^(?:revocar(?:\s+consentimiento)?|eliminar\s+mis\s+datos|borrar\s+mis\s+datos|cancelar\s+consentimiento|no\s+autorizo)$", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"^(?:revocar(?:\s+consentimiento)?|eliminar\s+mis\s+datos|borrar\s+mis\s+datos|cancelar\s+consentimiento|no\s+autorizo|revoke(?:\s+consent)?|delete\s+my\s+data|remove\s+my\s+data|opt\s+out|do\s+not\s+authorize)$", RegexOptions.IgnoreCase)]
     private static partial Regex ConsentRevocationRegex();
 
-    [GeneratedRegex(@"(?:c[oó]digo|iniciar\s+sesi[oó]n|acceso)\s*[:#-]?\s*([A-Z0-9]{6})\b", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"(?:c[oó]digo|iniciar\s+sesi[oó]n|acceso|code|log\s*in|sign\s+in|access)\s*[:#-]?\s*([A-Z0-9]{6})\b", RegexOptions.IgnoreCase)]
     private static partial Regex InboundLoginCodeRegex();
 
-    [GeneratedRegex(@"(?:^|\b)(?:mi\s+cuenta|iniciar\s+sesi[oó]n|entrar\s+a\s+la\s+web|ingresar\s+a\s+mi\s+cuenta|link\s+de\s+acceso|enlace\s+de\s+acceso)(?:\b|$)", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"(?:^|\b)(?:mi\s+cuenta|iniciar\s+sesi[oó]n|entrar\s+a\s+la\s+web|ingresar\s+a\s+mi\s+cuenta|link\s+de\s+acceso|enlace\s+de\s+acceso|my\s+account|log\s*in|sign\s+in|login\s+link|access\s+link)(?:\b|$)", RegexOptions.IgnoreCase)]
     private static partial Regex MagicLinkRequestRegex();
 }
 

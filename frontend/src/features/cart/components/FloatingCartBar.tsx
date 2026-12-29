@@ -2,6 +2,7 @@
 
 import React from "react";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { ArrowRight, Check } from "lucide-react";
 import { useCartStore } from "../store/useCartStore";
 import { useAuthStore, UserRole, isUserInRole } from "@/features/auth";
@@ -14,6 +15,7 @@ const HIDDEN_ROUTE_PATTERN =
   /(?:^|\/)(?:checkout|finalizar-pedido|login|registro|pedidos|rastreo|track|mi-cuenta|cuenta)(?:\/|$)/i;
 
 export function FloatingCartBar() {
+  const t = useTranslations("cart");
   const pathname = usePathname() || "";
   const isMounted = useIsMounted();
   const routes = useTenantRoutes();
@@ -55,9 +57,11 @@ export function FloatingCartBar() {
       <button
         type="button"
         onClick={openCart}
-        aria-label={`Ver y confirmar pedido (${itemCount} ${
-          itemCount === 1 ? "producto" : "productos"
-        }, subtotal ${formatCurrency(subtotal)})`}
+        aria-label={t("floatingAria", {
+          count: itemCount,
+          unit: itemCount === 1 ? t("productSingular") : t("productPlural"),
+          subtotal: formatCurrency(subtotal),
+        })}
         className="pointer-events-auto inline-flex items-center justify-between gap-3 sm:gap-5 h-14 min-w-[250px] sm:min-w-[340px] max-w-[calc(100vw-2rem)] sm:max-w-md px-4 sm:px-6 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white shadow-xl shadow-brand-primary/25 transition-all duration-200 hover:scale-[1.02] active:scale-95 cursor-pointer animate-in fade-in slide-in-from-bottom-4"
       >
         <span className="flex items-center gap-2.5 min-w-0">
@@ -66,7 +70,7 @@ export function FloatingCartBar() {
           </span>
           <span className="inline-flex items-center gap-1.5 text-base sm:text-lg font-black uppercase tracking-wider font-display truncate">
             <Check className="w-4 h-4 stroke-[3] shrink-0" />
-            <span>Ver Pedido</span>
+            <span>{t("viewOrder")}</span>
           </span>
         </span>
 

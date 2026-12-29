@@ -6,7 +6,16 @@ import {
   RESERVED_TENANT_SLUGS,
 } from "@/shared/lib/tenant-context";
 import { FALLBACK_TENANT_CONFIGS } from "@/features/tenant/store/useTenantStore";
+import {
+  DEFAULT_LOCALE,
+  LOCALE_COOKIE_NAME,
+  normalizeLocale,
+  stripLocalePrefix,
+  withLocalePrefix,
+  type AppLocale,
+} from "@/i18n/routing";
 import type { TenantStorefrontConfigDto } from "@/shared/types/api";
+import { MANIFEST_COPY } from "./manifest-copy";
 
 function resolveImageMimeType(src: string, fallback = "image/png"): string {
   const cleanPath = src.split(/[?#]/)[0]?.toLowerCase() ?? "";
@@ -21,21 +30,26 @@ export async function GET(request: NextRequest) {
   const url = new URL(request.url);
   let slug = url.searchParams.get("slug")?.trim() || null;
   let branchParam = url.searchParams.get("branch")?.trim() || null;
+  const queryLocale = url.searchParams.get("locale")?.trim() || null;
+  let refererLocale: AppLocale | null = null;
 
-  // Fallback 1: Si no viene en searchParams, analizar la cabecera Referer
+  // Fallback 1: Si no viene en searchParams, analizar la cabecera Referer (eliminando prefijo [locale])
   const referer = request.headers.get("referer");
-  if (!slug && referer) {
+  if (referer) {
     try {
       const refUrl = new URL(referer);
+      const { locale: parsedRefLocale, pathnameWithoutLocale } = stripLocalePrefix(refUrl.pathname);
+      refererLocale = parsedRefLocale;
+
       if (!branchParam && refUrl.searchParams.has("branch")) {
         branchParam = refUrl.searchParams.get("branch")?.trim() || null;
       }
-      if (refUrl.searchParams.has("slug")) {
+      if (!slug && refUrl.searchParams.has("slug")) {
         slug = refUrl.searchParams.get("slug")?.trim() || null;
       }
 
       if (!slug) {
-        const segments = refUrl.pathname.split("/").filter(Boolean);
+        const segments = pathnameWithoutLocale.split("/").filter(Boolean);
         if (segments.length > 0 && !RESERVED_TENANT_SLUGS.has(segments[0].toLowerCase())) {
           slug = segments[0];
         }
@@ -50,6 +64,19 @@ export async function GET(request: NextRequest) {
       // Ignorar errores de referer invalido
     }
   }
+
+  const cookieLocale = request.cookies?.get?.(LOCALE_COOKIE_NAME)?.value ?? null;
+  const acceptLang = request.headers.get("accept-language")?.split(",")[0] ?? null;
+  const locale: AppLocale = queryLocale
+    ? normalizeLocale(queryLocale)
+    : refererLocale
+    ? refererLocale
+    : cookieLocale
+    ? normalizeLocale(cookieLocale)
+    : acceptLang
+    ? normalizeLocale(acceptLang)
+    : DEFAULT_LOCALE;
+  const copy = MANIFEST_COPY[locale];
 
   // Fallback 2: Inspeccionar el host para subdominios multi-tenant o dominios propios
   const host =
@@ -75,7 +102,9 @@ export async function GET(request: NextRequest) {
     const isCustomDomain = !isPlatformHost(host) || Boolean(getTenantSubdomain(host));
     let tenantConfig: TenantStorefrontConfigDto | null = null;
     try {
-      const headers: Record<string, string> = {};
+      const headers: Record<string, string> = {
+        "Accept-Language": locale,
+      };
       if (slug) {
         headers["X-Tenant-Slug"] = slug;
       } else if (host) {
@@ -109,8 +138,8 @@ export async function GET(request: NextRequest) {
           .split("-")
           .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
           .join(" "),
-        tagline: "Restaurante",
-        description: `Menú en línea, especialidades recién preparadas y despacho a domicilio en ${slug}.`,
+        tagline: copy.restaurantFallback,
+        description: copy.fallbackDescription(slug),
         heroSubtitle: "",
         businessName: slug,
         taxId: "",
@@ -151,7 +180,7 @@ export async function GET(request: NextRequest) {
         : null;
 
     const appName = matchedBranch
-      ? `${tenantConfig.name} • Sucursal ${matchedBranch.name}`
+      ? `${tenantConfig.name} • ${copy.branchPrefix} ${matchedBranch.name}`
       : tenantConfig.tagline
       ? `${tenantConfig.name} - ${tenantConfig.tagline}`
       : tenantConfig.name;
@@ -160,13 +189,14 @@ export async function GET(request: NextRequest) {
       ? `${tenantConfig.name} (${matchedBranch.name})`
       : tenantConfig.name;
 
-    const startUrl = isCustomDomain
+    const rawStartUrl = isCustomDomain
       ? matchedBranch
         ? `/?branch=${matchedBranch.id}`
         : "/"
       : matchedBranch
       ? `/${slug}?branch=${matchedBranch.id}`
       : `/${slug}`;
+    const startUrl = withLocalePrefix(rawStartUrl, locale);
 
     const scope = isCustomDomain ? "/" : `/${slug}`;
     const appId = isCustomDomain
@@ -194,7 +224,7 @@ export async function GET(request: NextRequest) {
             sizes: "1376x768",
             type: resolveImageMimeType(desktopBannerUrl, "image/webp"),
             form_factor: "wide",
-            label: `${appName} - Especialidades y Delivery`,
+            label: copy.screenshotLabel(appName),
           },
         ]
       : [];
@@ -204,8 +234,7 @@ export async function GET(request: NextRequest) {
       name: appName,
       short_name: shortName,
       description:
-        tenantConfig.description ||
-        `Menú digital, despacho a domicilio y atención en línea de ${tenantConfig.name}.`,
+        tenantConfig.description || copy.tenantDescription(tenantConfig.name),
       start_url: startUrl,
       scope,
       display: "standalone",
@@ -230,17 +259,17 @@ export async function GET(request: NextRequest) {
       ...(screenshots.length > 0 ? { screenshots } : {}),
       shortcuts: [
         {
-          name: "Ver Menú",
-          short_name: "Menú",
-          description: `Menú en línea de ${tenantConfig.name}`,
-          url: isCustomDomain ? "/menu" : `/${slug}/menu`,
+          name: copy.viewMenu,
+          short_name: copy.menuShort,
+          description: copy.menuDesc(tenantConfig.name),
+          url: withLocalePrefix(isCustomDomain ? "/menu" : `/${slug}/menu`, locale),
           icons: [{ src: logoUrl, sizes: "96x96", type: logoMimeType }],
         },
         {
-          name: "Mis Pedidos",
-          short_name: "Pedidos",
-          description: "Rastrea tus pedidos en curso",
-          url: isCustomDomain ? "/pedidos" : `/${slug}/pedidos`,
+          name: copy.myOrders,
+          short_name: copy.ordersShort,
+          description: copy.ordersDesc,
+          url: withLocalePrefix(isCustomDomain ? "/pedidos" : `/${slug}/pedidos`, locale),
           icons: [{ src: logoUrl, sizes: "96x96", type: logoMimeType }],
         },
       ],
@@ -258,11 +287,10 @@ export async function GET(request: NextRequest) {
   // CASO B: MANIFEST GLOBAL DE PLATAFORMA (Directorio Mesafy)
   const platformManifest = {
     id: "/",
-    name: "Mesafy | Plataforma Gastronómica",
+    name: copy.platformName,
     short_name: "Mesafy",
-    description:
-      "Gestión integral para restaurantes: pedidos en línea, cocina y delivery en tiempo real.",
-    start_url: "/",
+    description: copy.platformDesc,
+    start_url: withLocalePrefix("/", locale),
     scope: "/",
     display: "standalone",
     orientation: "portrait",
@@ -289,15 +317,15 @@ export async function GET(request: NextRequest) {
         sizes: "1376x768",
         type: "image/webp",
         form_factor: "wide",
-        label: "Mesafy - Directorio y Pedidos en Tiempo Real",
+        label: copy.platformScreenshotLabel,
       },
     ],
     shortcuts: [
       {
-        name: "Explorar Restaurantes",
-        short_name: "Restaurantes",
-        description: "Directorio de restaurantes afiliados",
-        url: "/",
+        name: copy.exploreRestaurants,
+        short_name: copy.restaurantsShort,
+        description: copy.restaurantsDesc,
+        url: withLocalePrefix("/", locale),
         icons: [{ src: "/images/platform/logo.png", sizes: "96x96", type: "image/png" }],
       },
     ],

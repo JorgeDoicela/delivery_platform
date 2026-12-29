@@ -1,0 +1,7 @@
+{
+  "unexpected": "Ha ocurrido un error inesperado al procesar la solicitud.",
+  "network": "No se pudo conectar con el servidor. Verifica tu conexión.",
+  "unauthorized": "Tu sesión ha expirado. Inicia sesión nuevamente.",
+  "forbidden": "No tienes permisos para realizar esta acción.",
+  "notFound": "El recurso solicitado no existe."
+}

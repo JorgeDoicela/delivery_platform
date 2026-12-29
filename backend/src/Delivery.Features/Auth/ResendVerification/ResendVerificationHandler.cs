@@ -56,7 +56,10 @@ public sealed class ResendVerificationHandler : IHandler<ResendVerificationReque
 
     public async Task<Result<ResendVerificationResponse>> Handle(ResendVerificationRequest request, CancellationToken cancellationToken = default)
     {
-        var genericMessage = "Si el correo electrónico corresponde a una cuenta registrada pendiente de activación, recibirás un nuevo enlace de verificación en breve.";
+        var requestLocale = LocaleHelper.ResolveCurrentRequestLocale();
+        var genericMessage = requestLocale == "en"
+            ? "If the email address belongs to an account pending activation, you will receive a new verification link shortly."
+            : "Si el correo electrónico corresponde a una cuenta registrada pendiente de activación, recibirás un nuevo enlace de verificación en breve.";
 
         var emailLower = request.Email.Trim().ToLowerInvariant();
 
@@ -98,7 +101,10 @@ public sealed class ResendVerificationHandler : IHandler<ResendVerificationReque
 
         if (user.IsEmailVerified)
         {
-            return Result.Success(new ResendVerificationResponse("Tu correo electrónico ya se encuentra verificado previamente en el sistema."));
+            var alreadyVerifiedMessage = requestLocale == "en"
+                ? "Your email address has already been verified."
+                : "Tu correo electrónico ya se encuentra verificado previamente en el sistema.";
+            return Result.Success(new ResendVerificationResponse(alreadyVerifiedMessage));
         }
 
         // 3. Invalidar tokens previos pendientes
@@ -131,38 +137,46 @@ public sealed class ResendVerificationHandler : IHandler<ResendVerificationReque
 
         // 5. Preparar contexto de marca y despachar correo
         var targetTenant = tenant ?? user.Tenant;
+        var resolvedLocale = LocaleHelper.ResolveCurrentRequestLocale(user.PreferredLocale ?? targetTenant?.Settings?.DefaultLocale);
         var brand = targetTenant != null
             ? new BrandEmailContext
             {
                 BrandName = targetTenant.Name,
-                BrandTagline = targetTenant.Tagline,
+                BrandTagline = LocalizedContentResolver.Resolve(targetTenant.TranslationsJson, "tagline", targetTenant.Tagline, resolvedLocale),
                 PrimaryColor = targetTenant.BrandPrimaryColor ?? "#E4002B",
                 LogoUrl = targetTenant.LogoUrl,
-                StoreUrl = TenantStorefrontUrlResolver.ResolveTenantBaseUrl(targetTenant.Slug, targetTenant.Settings?.CustomDomain),
+                StoreUrl = TenantStorefrontUrlResolver.ResolveTenantBaseUrl(targetTenant.Slug, targetTenant.Settings?.CustomDomain, locale: resolvedLocale),
                 SupportEmail = targetTenant.ContactEmail,
-                SupportPhone = targetTenant.ContactPhone
+                SupportPhone = targetTenant.ContactPhone,
+                Locale = resolvedLocale
             }
-            : BrandEmailContext.DefaultPlatform;
+            : BrandEmailContext.DefaultPlatform with { Locale = resolvedLocale };
 
         var verificationUrl = TenantStorefrontUrlResolver.BuildTenantUrl(
             targetTenant?.Slug,
             targetTenant?.Settings?.CustomDomain,
-            $"/login?tab=verify-email&token={rawToken}&email={Uri.EscapeDataString(user.Email)}");
+            $"/login?tab=verify-email&token={rawToken}&email={Uri.EscapeDataString(user.Email)}",
+            locale: resolvedLocale);
 
+        var defaultUserName = resolvedLocale == "en" ? "Valued customer" : "Estimado/a cliente";
         var emailModel = new EmailVerificationEmailModel
         {
             Brand = brand,
-            UserName = string.IsNullOrWhiteSpace(user.FullName) ? "Estimado/a cliente" : user.FullName,
+            UserName = string.IsNullOrWhiteSpace(user.FullName) ? defaultUserName : user.FullName,
             UserEmail = user.Email,
             VerificationUrl = verificationUrl,
             VerificationToken = rawToken,
             ExpirationMinutes = 1440
         };
 
+        var subject = resolvedLocale == "en"
+            ? $"Verify your email address - {brand.BrandName}"
+            : $"Verifica tu correo electrónico - {brand.BrandName}";
+
         _emailQueue.EnqueueTemplatedEmail(
             user.Email,
             user.FullName,
-            $"Verifica tu correo electrónico - {brand.BrandName}",
+            subject,
             EmailTemplateType.EmailVerification,
             emailModel,
             tenant?.Id

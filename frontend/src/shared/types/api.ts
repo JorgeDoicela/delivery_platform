@@ -26,6 +26,7 @@ export interface MenuProductDto {
   isActive: boolean;
   totalSold?: number;
   modifierGroups: MenuModifierGroupDto[];
+  translations?: Record<string, Record<string, string>> | null;
 }
 
 export interface MenuCategoryDto {

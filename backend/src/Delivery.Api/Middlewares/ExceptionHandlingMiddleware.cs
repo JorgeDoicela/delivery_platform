@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.Json;
+using Delivery.Core.Common;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Delivery.Api.Middlewares;
@@ -36,12 +37,19 @@ public partial class ExceptionHandlingMiddleware
         context.Response.ContentType = "application/problem+json";
         context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
 
+        var isEnglish = string.Equals(
+            LocaleHelper.ResolveCurrentRequestLocale(),
+            "en",
+            StringComparison.OrdinalIgnoreCase);
+
         var problemDetails = new ProblemDetails
         {
             Status = StatusCodes.Status500InternalServerError,
             Type = "https://datatracker.ietf.org/doc/html/rfc7231#section-6.6.1",
-            Title = "Error interno del servidor",
-            Detail = "Ha ocurrido un error inesperado al procesar la solicitud.",
+            Title = isEnglish ? "Internal Server Error" : "Error interno del servidor",
+            Detail = isEnglish
+                ? "An unexpected error occurred while processing the request."
+                : "Ha ocurrido un error inesperado al procesar la solicitud.",
             Instance = context.Request.Path
         };
 

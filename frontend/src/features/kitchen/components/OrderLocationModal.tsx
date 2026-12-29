@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import dynamic from 'next/dynamic';
+import { useTranslations } from 'next-intl';
 import { ExternalLink, MapPin, Phone, X } from 'lucide-react';
 import type { KitchenOrderTicketDto } from '@/shared/types/api';
 import {
@@ -42,6 +43,8 @@ export function OrderLocationModal({
   branchOrigin,
   onClose,
 }: OrderLocationModalProps) {
+  const t = useTranslations('kitchen.locationModal');
+
   useEffect(() => {
     if (!order) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -76,11 +79,10 @@ export function OrderLocationModal({
         className="w-full max-w-2xl max-h-[92vh] flex flex-col bg-surface-card border border-surface-border rounded-3xl shadow-xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Cabecera fija */}
         <div className="shrink-0 px-5 py-4 border-b border-surface-border flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="text-xs font-bold uppercase tracking-wider text-text-muted">
-              Ubicación de entrega · Pedido{' '}
+              {t('headerPrefix')}{' '}
               <span className="font-mono text-text-strong">
                 #{getOrderDisplayCode(order)}
               </span>
@@ -95,14 +97,13 @@ export function OrderLocationModal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Cerrar ubicación"
+            aria-label={t('closeAria')}
             className="h-11 w-11 shrink-0 rounded-full flex items-center justify-center text-text-muted hover:text-text-strong hover:bg-surface-card-hover transition-colors cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Cuerpo con mapa o aviso si no hay coordenadas */}
         <div className="flex-1 overflow-y-auto overscroll-contain">
           {hasCoordinates ? (
             <div className="h-[320px] sm:h-[380px] w-full relative">
@@ -119,24 +120,23 @@ export function OrderLocationModal({
             <div className="px-6 py-12 text-center space-y-2">
               <MapPin className="h-7 w-7 text-text-muted mx-auto" />
               <p className="text-base font-semibold text-text-strong">
-                Este pedido no tiene pin GPS registrado
+                {t('noPinTitle')}
               </p>
               <p className="text-sm text-text-muted max-w-md mx-auto">
-                Puedes consultar la dirección escrita directamente en Google Maps con el botón inferior.
+                {t('noPinDescription')}
               </p>
             </div>
           )}
         </div>
 
-        {/* Pie fijo con dirección y acción */}
         <div className="shrink-0 px-5 py-4 border-t border-surface-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="min-w-0 space-y-1">
             <p className="text-sm sm:text-base font-semibold text-text-strong break-words">
-              {order.addressStreet || 'Dirección sin especificar'}
+              {order.addressStreet || t('addressUnspecified')}
             </p>
             {order.addressReference && (
               <p className="text-sm text-text-muted break-words">
-                Referencia: {order.addressReference}
+                {t('referencePrefix', { reference: order.addressReference })}
               </p>
             )}
             {order.customerPhone && (
@@ -157,7 +157,7 @@ export function OrderLocationModal({
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 shrink-0"
             >
-              <span>Abrir en Google Maps</span>
+              <span>{t('openGoogleMaps')}</span>
               <ExternalLink className="h-4 w-4" />
             </a>
           )}

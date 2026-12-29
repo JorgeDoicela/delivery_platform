@@ -91,7 +91,10 @@ public sealed record UpdatedTenantStorefrontDto(
     DriverDispatchMode DriverDispatchMode = DriverDispatchMode.DriverSelfClaim,
     bool AllowDirectCounterDeliveryDispatch = true,
     List<TenantSocialLink>? SocialLinks = null,
-    string? MetaPixelId = null
+    string? MetaPixelId = null,
+    string DefaultLocale = "es",
+    List<string>? SupportedLocales = null,
+    Dictionary<string, Dictionary<string, string>>? Translations = null
 );
 
 public sealed record UpdateTenantStorefrontCommand(
@@ -136,7 +139,10 @@ public sealed record UpdateTenantStorefrontCommand(
     bool? AllowDirectCounterDeliveryDispatch = null,
     List<TenantSocialLink>? SocialLinks = null,
     string? MetaPixelId = null,
-    bool ApplyMetaPixelId = false
+    bool ApplyMetaPixelId = false,
+    string? DefaultLocale = null,
+    List<string>? SupportedLocales = null,
+    Dictionary<string, Dictionary<string, string>>? Translations = null
 );
 
 public sealed class UpdateTenantStorefrontHandler : IHandler<UpdateTenantStorefrontCommand, Result<UpdatedTenantStorefrontDto>>
@@ -236,6 +242,38 @@ public sealed class UpdateTenantStorefrontHandler : IHandler<UpdateTenantStorefr
             await _context.TenantSettings.AddAsync(settings, cancellationToken);
         }
 
+        if (command.Translations is not null)
+        {
+            var brandMap = new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
+            var legalMap = new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (var (locale, fields) in command.Translations)
+            {
+                if (fields is null) continue;
+                var brandFields = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                var legalFields = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+                foreach (var (key, value) in fields)
+                {
+                    if (string.Equals(key, "termsAndConditionsMarkdown", StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(key, "privacyPolicyMarkdown", StringComparison.OrdinalIgnoreCase))
+                    {
+                        legalFields[key] = value;
+                    }
+                    else
+                    {
+                        brandFields[key] = value;
+                    }
+                }
+
+                if (brandFields.Count > 0) brandMap[locale] = brandFields;
+                if (legalFields.Count > 0) legalMap[locale] = legalFields;
+            }
+
+            tenant.TranslationsJson = LocalizedContentResolver.Serialize(brandMap);
+            settings.TranslationsJson = LocalizedContentResolver.Serialize(legalMap);
+        }
+
         settings.BaseDeliveryFee = command.BaseDeliveryFee;
         settings.EnableDelivery = command.EnableDelivery;
         settings.EnableTakeout = command.EnableTakeout;
@@ -245,6 +283,26 @@ public sealed class UpdateTenantStorefrontHandler : IHandler<UpdateTenantStorefr
         settings.AcceptsCard = command.AcceptsCard;
         settings.QuickLinksEnabled = command.QuickLinksEnabled;
         settings.CustomDomain = normalizedCustomDomain;
+        if (!string.IsNullOrWhiteSpace(command.DefaultLocale))
+        {
+            settings.DefaultLocale = LocaleHelper.Normalize(command.DefaultLocale);
+        }
+
+        if (command.SupportedLocales is not null && command.SupportedLocales.Count > 0)
+        {
+            var normalizedLocales = command.SupportedLocales
+                .Where(LocaleHelper.IsSupported)
+                .Select(code => LocaleHelper.Normalize(code))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+
+            if (!normalizedLocales.Contains(settings.DefaultLocale, StringComparer.OrdinalIgnoreCase))
+            {
+                normalizedLocales.Insert(0, settings.DefaultLocale);
+            }
+
+            settings.SupportedLocalesJson = JsonSerializer.Serialize(normalizedLocales, JsonOptions);
+        }
         if (command.RequireCoverageValidation.HasValue)
         {
             settings.RequireCoverageValidation = command.RequireCoverageValidation.Value;
@@ -459,7 +517,10 @@ public sealed class UpdateTenantStorefrontHandler : IHandler<UpdateTenantStorefr
             settings.DriverDispatchMode,
             settings.AllowDirectCounterDeliveryDispatch,
             socialLinks.Where(s => s.IsActive && !string.IsNullOrWhiteSpace(s.Url)).ToList(),
-            settings.MetaPixelId
+            settings.MetaPixelId,
+            LocaleHelper.Normalize(settings.DefaultLocale),
+            LocaleHelper.ParseSupportedLocales(settings.SupportedLocalesJson, settings.DefaultLocale),
+            LocalizedContentResolver.Parse(tenant.TranslationsJson)
         );
 
         return Result.Success(dto);

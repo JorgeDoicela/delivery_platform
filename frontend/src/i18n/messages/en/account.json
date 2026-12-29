@@ -1,0 +1,27 @@
+{
+  "header": {
+    "resendSentFallback": "Verification link sent to your email.",
+    "resendErrorFallback": "Unable to resend the link. Please try again.",
+    "invalidImageType": "Only image files (JPG, PNG, or WebP) are allowed.",
+    "imageTooLarge": "The selected image exceeds the 5 MB limit.",
+    "confirmDeleteAvatar": "Do you want to remove your current profile photo?",
+    "changePhoto": "Change profile photo",
+    "deletePhoto": "Remove profile photo",
+    "customerFallback": "Platform Customer",
+    "verifiedWhatsAppTitle": "Account verified via WhatsApp",
+    "verifiedWhatsApp": "Verified via WhatsApp",
+    "verifiedEmailTitle": "Verified email account",
+    "verified": "Verified",
+    "unverifiedTitle": "Email address pending confirmation",
+    "unverified": "Unverified",
+    "sendingLink": "Sending link...",
+    "resendEmail": "Resend email",
+    "close": "Close"
+  },
+  "dashboard": {
+    "selectSectionPlaceholder": "Select section...",
+    "sectionsAria": "Account sections",
+    "navigationAria": "Account navigation",
+    "signOut": "Sign Out"
+  }
+}

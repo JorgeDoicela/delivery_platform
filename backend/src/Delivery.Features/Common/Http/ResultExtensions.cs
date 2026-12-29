@@ -28,11 +28,12 @@ public static class ResultExtensions
     private static IResult CreateProblemResult(Error error, int? overrideStatusCode)
     {
         int statusCode = overrideStatusCode ?? DetermineStatusCode(error.Code);
+        var locale = LocaleHelper.ResolveCurrentRequestLocale();
 
         return Results.Problem(
             statusCode: statusCode,
-            title: GetTitleForStatusCode(statusCode),
-            detail: error.Message,
+            title: DomainErrorLocalizer.ResolveStatusTitle(statusCode, locale),
+            detail: DomainErrorLocalizer.ResolveDetail(error, locale),
             extensions: new Dictionary<string, object?>
             {
                 ["code"] = error.Code
@@ -58,18 +59,6 @@ public static class ResultExtensions
         var code when code.Contains("NotPendingValidation", StringComparison.OrdinalIgnoreCase) => StatusCodes.Status400BadRequest,
         var code when code.Contains("InvalidTransition", StringComparison.OrdinalIgnoreCase) => StatusCodes.Status400BadRequest,
         _ => StatusCodes.Status400BadRequest
-    };
-
-    private static string GetTitleForStatusCode(int statusCode) => statusCode switch
-    {
-        StatusCodes.Status400BadRequest => "Bad Request",
-        StatusCodes.Status401Unauthorized => "Unauthorized",
-        StatusCodes.Status403Forbidden => "Forbidden",
-        StatusCodes.Status404NotFound => "Not Found",
-        StatusCodes.Status409Conflict => "Conflict",
-        StatusCodes.Status422UnprocessableEntity => "Unprocessable Entity",
-        StatusCodes.Status429TooManyRequests => "Too Many Requests",
-        _ => "An error occurred processing the request"
     };
 }
 

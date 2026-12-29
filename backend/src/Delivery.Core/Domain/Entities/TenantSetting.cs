@@ -11,6 +11,8 @@ public class TenantSetting : IMustHaveTenant
 
     public string? CustomDomain { get; set; }
     public string CurrencyCode { get; set; } = "USD";
+    public string DefaultLocale { get; set; } = "es";
+    public string SupportedLocalesJson { get; set; } = "[\"es\",\"en\"]";
     public string SriEnvironment { get; set; } = "PRUEBAS";
     public string? SriCertificatePath { get; set; }
     public string? SriCertificatePasswordHash { get; set; }
@@ -82,6 +84,7 @@ public class TenantSetting : IMustHaveTenant
     // Textos Legales y Políticas por Tenant
     public string? TermsAndConditionsMarkdown { get; set; }
     public string? PrivacyPolicyMarkdown { get; set; }
+    public string? TranslationsJson { get; set; }
 
     // Configuración Asistente WhatsApp e Inteligencia Artificial
     /// <summary>

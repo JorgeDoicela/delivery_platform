@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useAuthStore } from "../store/useAuthStore";
 import { UserRole, type UserRoleName } from "../types";
 import { ShieldAlert, Loader2, Store } from "lucide-react";
@@ -75,6 +76,7 @@ interface AuthGuardProps {
 }
 
 export function AuthGuard({ children, allowedRoles }: AuthGuardProps) {
+  const t = useTranslations("admin.guard");
   const router = useRouter();
   const pathname = usePathname();
   const isMounted = useIsMounted();
@@ -118,7 +120,7 @@ export function AuthGuard({ children, allowedRoles }: AuthGuardProps) {
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-3">
         <Loader2 className="w-8 h-8 animate-spin text-brand-primary" />
         <p className="text-sm font-semibold text-text-muted uppercase tracking-wider">
-          Verificando credenciales de acceso...
+          {t("verifying")}
         </p>
       </div>
     );
@@ -151,18 +153,19 @@ export function AuthGuard({ children, allowedRoles }: AuthGuardProps) {
             <Store className="w-6 h-6 text-amber-500" />
           </div>
           <h2 className="text-lg font-bold text-text-strong uppercase tracking-tight">
-            Comercio no autorizado
+            {t("unauthorizedTenantTitle")}
           </h2>
           <p className="text-sm text-text-muted mt-2 max-w-md leading-relaxed">
-            Tu cuenta operativa está asignada a &quot;{user.tenantSlug}&quot; y no
-            tienes autorización para acceder o gestionar la consola de &quot;
-            {routeResolution.activeTenantSlug}&quot;.
+            {t("unauthorizedTenantBody", {
+              userSlug: user.tenantSlug,
+              targetSlug: routeResolution.activeTenantSlug,
+            })}
           </p>
           <Link
-            href={`/${user.tenantSlug}`}
+            href={resolveTenantRouting({ pathname, explicitSlug: user.tenantSlug }).getHomeHref()}
             className="mt-5 min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-bold uppercase tracking-wider font-display rounded-full transition-colors cursor-pointer shadow-sm"
           >
-            Ir a mi restaurante
+            {t("goToMyRestaurant")}
           </Link>
         </div>
       );
@@ -180,11 +183,10 @@ export function AuthGuard({ children, allowedRoles }: AuthGuardProps) {
             <ShieldAlert className="w-6 h-6 text-red-500" />
           </div>
           <h2 className="text-lg font-bold text-text-strong uppercase tracking-tight">
-            Acceso no autorizado
+            {t("unauthorizedRoleTitle")}
           </h2>
           <p className="text-sm text-text-muted mt-2 max-w-md leading-relaxed">
-            Tu rol operativo actual no cuenta con los privilegios necesarios para
-            acceder a esta vista. Contacta a un administrador.
+            {t("unauthorizedRoleBody")}
           </p>
         </div>
       );

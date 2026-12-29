@@ -1,3 +1,6 @@
+import { stripLocalePrefix } from "@/i18n/routing";
+export { getApiClientLocale, setApiClientLocale } from "./locale-context";
+
 export const ACTIVE_TENANT_STORAGE_KEY = "delivery_active_tenant_slug";
 export const DEFAULT_TENANT_SLUG = "la-granjita";
 
@@ -93,6 +96,10 @@ export function getApiClientTenantDomain(hostname?: string): string | null {
 }
 
 export const RESERVED_TENANT_SLUGS = new Set([
+  "es",
+  "en",
+  "pt",
+  "fr",
   "admin",
   "superadmin",
   "api",
@@ -213,8 +220,9 @@ export function getApiClientTenantSlug(): string | null {
         return queryTenant;
       }
 
-      // 3. Segmento de ruta /[slug]/... (solo cuando estamos en host de plataforma y no es una palabra reservada)
-      const pathSegments = pathname
+      // 3. Segmento de ruta /[slug]/... (eliminando prefijo de idioma [locale] primero)
+      const { pathnameWithoutLocale } = stripLocalePrefix(pathname);
+      const pathSegments = pathnameWithoutLocale
         .split("/")
         .map((s) => s.trim().toLowerCase())
         .filter(Boolean);

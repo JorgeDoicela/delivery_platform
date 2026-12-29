@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { useTenantRoutes } from "@/shared/lib/tenant-routing";
 import {
   DriverDispatchMode,
   type TenantHeroSlide,
@@ -25,14 +27,15 @@ import { CheckCircle2, Loader2, AlertTriangle } from "lucide-react";
 type ActiveTab = "branding" | "hero" | "promos" | "operations" | "social";
 
 export function StorefrontCustomizerView() {
-  const { data: tenant, isLoading: isFetching } = useCurrentTenantQuery();
+  const t = useTranslations("admin.customizer");
+  const { data: tenant, isLoading: isFetching } = useCurrentTenantQuery(undefined, { raw: true });
 
   if (isFetching || !tenant) {
     return (
       <div className="flex flex-col items-center justify-center h-64 gap-3 text-text-muted">
         <Loader2 className="w-6 h-6 animate-spin text-brand-primary" />
         <span className="text-sm font-bold uppercase tracking-wider font-mono">
-          Cargando configuración del Storefront...
+          {t("loading")}
         </span>
       </div>
     );
@@ -46,6 +49,8 @@ function StorefrontCustomizerForm({
 }: {
   tenant: TenantStorefrontConfigDto;
 }) {
+  const t = useTranslations("admin.customizer");
+  const routes = useTenantRoutes(tenant.slug);
   const updateMutation = useUpdateTenantStorefrontMutation();
 
   const [activeTab, setActiveTab] = useState<ActiveTab>("branding");
@@ -85,6 +90,12 @@ function StorefrontCustomizerForm({
     customDomain: tenant.customDomain ?? null,
     metaPixelId: tenant.metaPixelId ?? null,
     applyMetaPixelId: true,
+    defaultLocale: tenant.defaultLocale ?? "es",
+    supportedLocales:
+      tenant.supportedLocales && tenant.supportedLocales.length > 0
+        ? [...tenant.supportedLocales]
+        : ["es", "en"],
+    translations: tenant.translations ? { ...tenant.translations } : {},
     bankDetails: { ...tenant.bankDetails },
     bankAccounts:
       tenant.bankAccounts && tenant.bankAccounts.length > 0
@@ -114,9 +125,7 @@ function StorefrontCustomizerForm({
 
     try {
       await updateMutation.mutateAsync(formState);
-      setSaveSuccessMessage(
-        "La identidad de marca y la landing page se han actualizado en vivo."
-      );
+      setSaveSuccessMessage(t("savedSuccess"));
     } catch {
       // El error queda expuesto en updateMutation.error
     }
@@ -125,26 +134,25 @@ function StorefrontCustomizerForm({
   return (
     <div className="space-y-6 w-full max-w-6xl mx-auto pb-12">
       <form onSubmit={handleSubmit} className="space-y-6">
-      {/* Cabecera de Personalización */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-surface-border gap-4">
         <div>
           <span className="text-xs font-mono uppercase tracking-widest text-brand-accent block">
-            Motor SaaS Multi-Tenant • Slug: {tenant?.slug}
+            {t("eyebrow", { slug: tenant.slug })}
           </span>
           <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-wide text-text-strong font-display mt-0.5">
-            Personalización de Marca & Landing Page
+            {t("title")}
           </h1>
           <p className="text-sm text-text-muted mt-1 leading-relaxed">
-            Configura colores, logotipo, carrusel Hero, tarjetas promocionales, tarifas y cuenta bancaria de {formState.name}.
+            {t("subtitle", { name: formState.name })}
           </p>
         </div>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
           <Link
-            href={`/${tenant.slug}`}
+            href={routes.getHomeHref()}
             className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-surface-card hover:bg-surface-card-hover border border-surface-border text-sm font-bold uppercase tracking-wider text-text-strong transition-colors cursor-pointer min-h-[44px] text-center"
           >
-            Ver Landing en Vivo
+            {t("viewLiveLanding")}
           </Link>
 
           <button
@@ -155,12 +163,11 @@ function StorefrontCustomizerForm({
             {updateMutation.isPending && (
               <Loader2 className="w-4 h-4 animate-spin" />
             )}
-            <span>Guardar Cambios</span>
+            <span>{updateMutation.isPending ? t("saving") : t("saveChanges")}</span>
           </button>
         </div>
       </div>
 
-      {/* Alertas de Estado */}
       {saveSuccessMessage && (
         <div className="p-4 rounded-2xl bg-status-success/15 border border-status-success/40 text-status-success text-sm flex items-center gap-2.5">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
@@ -174,20 +181,19 @@ function StorefrontCustomizerForm({
           <span>
             {updateMutation.error instanceof Error
               ? updateMutation.error.message
-              : "No se pudo guardar la configuración en el servidor."}
+              : t("saveError")}
           </span>
         </div>
       )}
 
-      {/* Pestañas de Secciones con scroll horizontal táctil */}
       <div className="flex items-center gap-2 border-b border-surface-border pb-3 overflow-x-auto scrollbar-none -mx-2 px-2 sm:mx-0 sm:px-0">
         {(
           [
-            ["branding", "1. Identidad & Paleta"],
-            ["hero", "2. Carrusel Hero"],
-            ["promos", "3. Tarjetas Promos"],
-            ["operations", "4. Tarifas & Pagos"],
-            ["social", "5. Redes Sociales"],
+            ["branding", t("tabBranding")],
+            ["hero", t("tabHero")],
+            ["promos", t("tabPromos")],
+            ["operations", t("tabOperations")],
+            ["social", t("tabSocial")],
           ] as const
         ).map(([key, label]) => (
           <button

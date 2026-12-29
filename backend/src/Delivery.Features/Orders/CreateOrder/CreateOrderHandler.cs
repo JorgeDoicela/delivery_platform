@@ -231,6 +231,7 @@ public sealed class CreateOrderHandler : IHandler<CreateOrderCommand, Result<Cre
             CustomerName = !string.IsNullOrWhiteSpace(command.CustomerName) ? command.CustomerName.Trim() : user.FullName,
             CustomerPhone = contactPhone,
             CustomerEmail = user.Email,
+            Locale = LocaleHelper.ResolveCurrentRequestLocale(user.PreferredLocale),
             IdentificationType = effectiveIdentificationType,
             IdentificationNumber = effectiveIdentificationNumber,
             AddressStreet = command.AddressStreet.Trim(),

@@ -104,6 +104,7 @@ public class RegisterHandler : IHandler<RegisterCommand, Result<RegisterResponse
             ? request.Phone.Trim()
             : string.Empty;
 
+        var resolvedLocale = LocaleHelper.ResolveCurrentRequestLocale(tenant?.Settings?.DefaultLocale);
         var newUser = new User
         {
             Id = Guid.NewGuid(),
@@ -111,6 +112,7 @@ public class RegisterHandler : IHandler<RegisterCommand, Result<RegisterResponse
             Email = emailLower,
             FullName = resolvedFullName,
             Phone = resolvedPhone,
+            PreferredLocale = resolvedLocale,
             PasswordHash = passwordHash,
             IsActive = true,
             CreatedAt = DateTime.UtcNow
@@ -209,19 +211,21 @@ public class RegisterHandler : IHandler<RegisterCommand, Result<RegisterResponse
                 ? new BrandEmailContext
                 {
                     BrandName = tenant.Name,
-                    BrandTagline = tenant.Tagline,
+                    BrandTagline = LocalizedContentResolver.Resolve(tenant.TranslationsJson, "tagline", tenant.Tagline, resolvedLocale),
                     PrimaryColor = tenant.BrandPrimaryColor ?? "#E4002B",
                     LogoUrl = tenant.LogoUrl,
-                    StoreUrl = TenantStorefrontUrlResolver.ResolveTenantBaseUrl(tenant.Slug, tenant.Settings?.CustomDomain),
+                    StoreUrl = TenantStorefrontUrlResolver.ResolveTenantBaseUrl(tenant.Slug, tenant.Settings?.CustomDomain, locale: resolvedLocale),
                     SupportEmail = tenant.ContactEmail,
-                    SupportPhone = tenant.ContactPhone
+                    SupportPhone = tenant.ContactPhone,
+                    Locale = resolvedLocale
                 }
-                : BrandEmailContext.DefaultPlatform;
+                : BrandEmailContext.DefaultPlatform with { Locale = resolvedLocale };
 
             var verificationUrl = TenantStorefrontUrlResolver.BuildTenantUrl(
                 tenant?.Slug,
                 tenant?.Settings?.CustomDomain,
-                $"/login?tab=verify-email&token={rawVerificationToken}&email={Uri.EscapeDataString(newUser.Email)}");
+                $"/login?tab=verify-email&token={rawVerificationToken}&email={Uri.EscapeDataString(newUser.Email)}",
+                locale: resolvedLocale);
 
             var emailModel = new EmailVerificationEmailModel
             {
@@ -233,10 +237,14 @@ public class RegisterHandler : IHandler<RegisterCommand, Result<RegisterResponse
                 ExpirationMinutes = 1440
             };
 
+            var subject = resolvedLocale == "en"
+                ? $"Verify your email address - {brand.BrandName}"
+                : $"Verifica tu correo electrónico - {brand.BrandName}";
+
             _emailQueue.EnqueueTemplatedEmail(
                 newUser.Email,
                 newUser.FullName,
-                $"Verifica tu correo electrónico - {brand.BrandName}",
+                subject,
                 EmailTemplateType.EmailVerification,
                 emailModel,
                 tenant?.Id

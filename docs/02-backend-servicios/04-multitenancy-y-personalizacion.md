@@ -164,6 +164,19 @@ flowchart LR
 | **Banco** | `BankName`, `BankAccountNumber`... | `varchar` | Datos de la cuenta bancaria donde el cliente transfiere fondos. |
 | **Legal** | `TermsAndConditionsMarkdown` | `text` | Contenido en Markdown renderizado en `/terminos`. |
 | **Privacidad**| `PrivacyPolicyMarkdown` | `text` | Contenido en Markdown renderizado en `/privacidad`. |
+| **Idiomas** | `DefaultLocale` / `SupportedLocalesJson` | `varchar(10)` / `jsonb` | Idioma base (`es`) y lista de idiomas habilitados (`["es","en"]`) para el comercio. |
+| **Traducciones** | `TranslationsJson` | `jsonb` | Mapa localizado `{ "en": { "tagline": "...", "description": "..." } }` presente en `Tenant`, `TenantSetting`, `Category`, `Product`, `ModifierGroup` y `ModifierOption`. |
+
+---
+
+## 6. Internacionalizacion Backend, Contenido Dinamico y Traduccion Asistida por IA
+
+El backend implementa soporte nativo bilingue (`es`/`en`) sin romper contratos ni introducir latencia de IA en trafico de clientes:
+
+* **Resolucion de Idioma (`LocaleHelper`):** `UseRequestLocalization()` negocia la cultura activa a partir de `Accept-Language` (`es`, `en`). Los pedidos persisten `Order.Locale` y los usuarios `User.PreferredLocale`.
+* **Contenido Dinamico en Base de Datos (`LocalizedContentResolver`):** Proyecta en lectura publica (`GET /api/catalog/menu`, `GET /api/tenants/current`, `GET /api/tenants/public`) los campos traducidos desde `TranslationsJson` con fallback determinista al valor base en espanol. La consola de administracion consulta `GET /api/tenants/current?raw=true` y `GET /api/catalog/menu?includeInactive=true` para editar siempre el contenido base junto al mapa `Translations`.
+* **Traduccion Asistida bajo Demanda (`POST /api/tenants/current/translate`):** Slice autonomo protegido por politica `TenantAdminOnly` que traduce campos bajo demanda desde el panel administrativo reutilizando el motor IA con resiliencia (DeepSeek primario + Gemini fallback). Cero llamadas a IA en peticiones de comensales.
+* **Errores RFC 7807, Correos y WhatsApp:** `DomainErrorLocalizer` + `ResultExtensions` y `ExceptionHandlingMiddleware` localizan `title` y `detail` manteniendo codigos estables (`Auth.*`, `Orders.*`, `Tenant.*`). `HtmlEmailTemplateEngine` y `WhatsAppWebhookProcessor` emiten correos, respuestas deterministas y enlaces `/en/...` segun el idioma efectivo del cliente.
 
 ---
 

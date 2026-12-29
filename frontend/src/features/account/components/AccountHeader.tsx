@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Mail, Phone, Camera, Trash2, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
 import { getApiBaseUrl } from "@/shared/lib/api-client";
 import { useAuthStore } from "@/features/auth";
@@ -21,6 +22,7 @@ export function resolveAvatarUrl(url?: string | null): string | null {
 }
 
 export function AccountHeader({ profile, isLoading }: AccountHeaderProps) {
+  const t = useTranslations("account.header");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const uploadAvatar = useAccountStore((s) => s.uploadAvatar);
   const deleteAvatar = useAccountStore((s) => s.deleteAvatar);
@@ -40,10 +42,10 @@ export function AccountHeader({ profile, isLoading }: AccountHeaderProps) {
       const response = await resendVerification({ email: profile.email });
       setResendStatus({
         success: true,
-        message: response.message || "Enlace de verificación enviado a tu correo.",
+        message: response.message || t("resendSentFallback"),
       });
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "No fue posible reenviar el enlace. Intenta nuevamente.";
+      const msg = err instanceof Error ? err.message : t("resendErrorFallback");
       setResendStatus({
         success: false,
         message: msg,
@@ -64,12 +66,12 @@ export function AccountHeader({ profile, isLoading }: AccountHeaderProps) {
 
     // Validación estricta en cliente: solo imágenes
     if (!file.type.startsWith("image/")) {
-      setPreviewError("Solo se permiten archivos de imagen (JPG, PNG o WebP).");
+      setPreviewError(t("invalidImageType"));
       return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
-      setPreviewError("La imagen seleccionada supera el límite máximo de 5 MB.");
+      setPreviewError(t("imageTooLarge"));
       return;
     }
 
@@ -81,7 +83,7 @@ export function AccountHeader({ profile, isLoading }: AccountHeaderProps) {
 
   const handleDeleteAvatar = async (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (confirm("¿Deseas eliminar tu foto de perfil actual?")) {
+    if (confirm(t("confirmDeleteAvatar"))) {
       await deleteAvatar();
     }
   };
@@ -141,8 +143,8 @@ export function AccountHeader({ profile, isLoading }: AccountHeaderProps) {
             type="button"
             onClick={handleTriggerUpload}
             disabled={isUploadingAvatar}
-            title="Cambiar foto de perfil"
-            aria-label="Cambiar foto de perfil"
+            title={t("changePhoto")}
+            aria-label={t("changePhoto")}
             className="absolute -bottom-0.5 -right-0.5 p-1.5 rounded-full bg-surface-card hover:border-brand-primary hover:text-brand-primary text-text-strong shadow-xs border border-surface-border transition-colors active:scale-95 cursor-pointer disabled:opacity-50"
           >
             <Camera className="w-4 h-4" />
@@ -153,7 +155,7 @@ export function AccountHeader({ profile, isLoading }: AccountHeaderProps) {
             <button
               type="button"
               onClick={handleDeleteAvatar}
-              title="Eliminar foto de perfil"
+              title={t("deletePhoto")}
               className="absolute -top-1 -right-1 p-1.5 rounded-full bg-surface-card hover:bg-red-50 dark:hover:bg-red-950/40 text-text-muted hover:text-red-500 shadow-sm border border-surface-border transition-all active:scale-95 cursor-pointer opacity-0 group-hover:opacity-100"
             >
               <Trash2 className="w-4 h-4" />
@@ -172,29 +174,29 @@ export function AccountHeader({ profile, isLoading }: AccountHeaderProps) {
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-xl sm:text-2xl font-black text-text-strong font-display uppercase tracking-tight break-words">
-              {profile.fullName || "Cliente de la Plataforma"}
+              {profile.fullName || t("customerFallback")}
             </h1>
             {isWhatsAppSyntheticEmail ? (
               <span
-                title="Cuenta verificada mediante WhatsApp"
+                title={t("verifiedWhatsAppTitle")}
                 className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 shrink-0"
               >
-                Verificado por WhatsApp
+                {t("verifiedWhatsApp")}
               </span>
             ) : profile.isEmailVerified ? (
               <span
-                title="Cuenta de correo verificada"
+                title={t("verifiedEmailTitle")}
                 className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 shrink-0"
               >
-                Verificada
+                {t("verified")}
               </span>
             ) : (
               <div className="inline-flex items-center gap-2">
                 <span
-                  title="Cuenta de correo pendiente de confirmación"
+                  title={t("unverifiedTitle")}
                   className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 shrink-0"
                 >
-                  No verificada
+                  {t("unverified")}
                 </span>
                 <span className="text-text-subtle text-xs">•</span>
                 <button
@@ -206,10 +208,10 @@ export function AccountHeader({ profile, isLoading }: AccountHeaderProps) {
                   {isResending ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Enviando enlace...</span>
+                      <span>{t("sendingLink")}</span>
                     </>
                   ) : (
-                    <span>Reenviar correo</span>
+                    <span>{t("resendEmail")}</span>
                   )}
                 </button>
               </div>
@@ -254,7 +256,7 @@ export function AccountHeader({ profile, isLoading }: AccountHeaderProps) {
             onClick={() => setResendStatus(null)}
             className="text-sm font-bold underline hover:opacity-80 cursor-pointer shrink-0"
           >
-            Cerrar
+            {t("close")}
           </button>
         </div>
       )}

@@ -9,6 +9,7 @@ public class Category : IMustHaveTenant
     public Tenant Tenant { get; set; } = null!;
 
     public string Name { get; set; } = string.Empty;
+    public string? TranslationsJson { get; set; }
     public int DisplayOrder { get; set; }
     public bool IsActive { get; set; } = true;
 

@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
+using Delivery.Core.Common;
 using Delivery.Core.Domain.Entities;
 using Delivery.Core.Domain.Enums;
 using Delivery.Core.Infrastructure.Persistence;
@@ -200,8 +201,11 @@ public partial class TenantKnowledgeProvider : ITenantKnowledgeProvider
             sb.AppendFormat(CultureInfo.InvariantCulture, "- Total: ${0:F2} USD\n", order.Total);
             sb.AppendFormat(CultureInfo.InvariantCulture, "- Fecha/Hora: {0:dd/MM/yyyy HH:mm}\n", order.CreatedAt);
 
+            var resolvedOrderLocale = WhatsAppReplyTemplates.DetectLocale(
+                userMessage,
+                order.Locale ?? order.Tenant?.Settings?.DefaultLocale);
             var trackingUrl = WhatsAppTenantUrlBuilder.BuildPathUrl(
-                order.Tenant, _options.PlatformDomain, $"/pedidos/{order.Id}", order.Tenant?.Slug ?? "la-granjita");
+                order.Tenant, _options.PlatformDomain, $"/pedidos/{order.Id}", order.Tenant?.Slug ?? "la-granjita", resolvedOrderLocale);
             sb.AppendFormat(CultureInfo.InvariantCulture, "- Enlace de seguimiento en vivo: {0}\n", trackingUrl);
 
             return sb.ToString();
@@ -223,7 +227,7 @@ public partial class TenantKnowledgeProvider : ITenantKnowledgeProvider
         sb.AppendFormat(CultureInfo.InvariantCulture, "Fecha y hora actual: {0:dddd, dd/MM/yyyy HH:mm} (Hora Ecuador).\n\n", nowEcuador);
         sb.AppendLine("Tu misión es brindar atención cordial, rápida, ejecutiva y precisa a los comensales.");
         sb.AppendLine("REGLAS ESTRICTAS DE COMPORTAMIENTO:");
-        sb.AppendLine("1. Responde siempre en español con tono amable, sobrio, formal y directo.");
+        sb.AppendLine("1. DETECCIÓN AUTOMÁTICA DE IDIOMA: Responde siempre en el mismo idioma en el que escribe el cliente (español o inglés). Si el cliente escribe en inglés, responde íntegramente en inglés natural, profesional y directo; si escribe en español, responde en español.");
         sb.AppendLine("2. Cero emojis en tus respuestas.");
         sb.AppendLine("3. Brinda únicamente precios y productos que existan en la lista oficial a continuación. Si el cliente pide algo que no está en la carta, infórmale cortésmente que no está disponible.");
         sb.AppendLine("4. Los precios son exactos en dólares estadounidenses (USD).");
@@ -259,8 +263,12 @@ public partial class TenantKnowledgeProvider : ITenantKnowledgeProvider
             sb.AppendFormat(CultureInfo.InvariantCulture, "[{0}]\n", group.Key.ToUpperInvariant());
             foreach (var prod in group)
             {
+                var enName = LocalizedContentResolver.Resolve(prod.TranslationsJson, "name", string.Empty, "en");
+                var enSuffix = !string.IsNullOrWhiteSpace(enName) && !string.Equals(enName, prod.Name, StringComparison.OrdinalIgnoreCase)
+                    ? $" (EN: {enName})"
+                    : string.Empty;
                 var desc = string.IsNullOrWhiteSpace(prod.Description) ? "" : $" - {prod.Description}";
-                sb.AppendFormat(CultureInfo.InvariantCulture, "* {0}: ${1:F2} USD{2}\n", prod.Name, prod.BasePrice, desc);
+                sb.AppendFormat(CultureInfo.InvariantCulture, "* {0}{1}: ${2:F2} USD{3}\n", prod.Name, enSuffix, prod.BasePrice, desc);
             }
             sb.AppendLine();
         }
@@ -268,10 +276,10 @@ public partial class TenantKnowledgeProvider : ITenantKnowledgeProvider
         return sb.ToString();
     }
 
-    [GeneratedRegex(@"(?:#|pedido\s*#?|orden\s*#?|ticket\s*#?|comanda\s*#?)\s*(\d{1,8})", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"(?:#|pedido\s*#?|orden\s*#?|order\s*#?|ticket\s*#?|comanda\s*#?)\s*(\d{1,8})", RegexOptions.IgnoreCase)]
     private static partial Regex OrderNumberRegex();
 
-    [GeneratedRegex(@"(?:estado|como va|cómo va|dónde está|donde esta|ya salió|ya salio|cuánto falta|cuanto falta|tiempo|repartidor|demora|pedido|orden|comanda)", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"(?:estado|como va|cómo va|dónde está|donde esta|ya salió|ya salio|cuánto falta|cuanto falta|tiempo|repartidor|demora|pedido|orden|comanda|status|where is|how long|driver|delivery|order|tracking)", RegexOptions.IgnoreCase)]
     private static partial Regex OrderStatusInquiryRegex();
 
     [LoggerMessage(EventId = 1, Level = LogLevel.Error, Message = "Error consultando estado de pedido para mensaje: {Message}")]

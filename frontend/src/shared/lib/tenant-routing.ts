@@ -1,4 +1,12 @@
 import { usePathname } from "next/navigation";
+import { useLocale } from "next-intl";
+import {
+  DEFAULT_LOCALE,
+  normalizeLocale,
+  stripLocalePrefix,
+  withLocalePrefix,
+  type AppLocale,
+} from "@/i18n/routing";
 import {
   isPlatformHost,
   getTenantSubdomain,
@@ -13,6 +21,7 @@ export { PLATFORM_BASE_DOMAINS };
 
 export interface TenantRoutingResolution {
   hostname: string;
+  locale: AppLocale;
   isCustomDomain: boolean;
   subdomain: string | null;
   isPlatformHost: boolean;
@@ -46,6 +55,7 @@ export interface ResolveRoutingOptions {
   hostname?: string;
   explicitSlug?: string | null;
   storeSlug?: string | null;
+  locale?: AppLocale | string | null;
 }
 
 /**
@@ -78,7 +88,13 @@ export function resolveTenantRouting(
   const isCustomDomain = !hostIsPlatform && !isPlatformSub;
 
   // Segmento inicial de ruta para identificar tenant ÚNICAMENTE en hosts de plataforma
-  const segments = pathname.split("/").filter(Boolean);
+  // Eliminamos primero el prefijo de idioma (/en, /es) para evitar colisiones
+  const { locale: urlLocale, pathnameWithoutLocale } = stripLocalePrefix(pathname);
+  const resolvedLocale: AppLocale = options.locale
+    ? normalizeLocale(options.locale)
+    : urlLocale ?? DEFAULT_LOCALE;
+
+  const segments = pathnameWithoutLocale.split("/").filter(Boolean);
   const firstSegment = segments[0]?.toLowerCase();
   const pathSlug =
     hostIsPlatform &&
@@ -111,7 +127,7 @@ export function resolveTenantRouting(
   // Si estamos en la raíz del host de plataforma ("/") sin subdominio ni slug en ruta,
   // es la landing global multimarca de la plataforma.
   const isPlatformRoot =
-    hostIsPlatform && !subdomain && (pathname === "/" || !pathSlug);
+    hostIsPlatform && !subdomain && (pathnameWithoutLocale === "/" || !pathSlug);
 
   // En dominios propios o subdominios, la vitrina vive en la raíz ("/") sin prefijos.
   // En host de plataforma (localhost, mesafy.com), si estamos dentro de un tenant,
@@ -129,27 +145,29 @@ export function resolveTenantRouting(
     return `${url}${separator}branch=${encodeURIComponent(String(branchId))}`;
   };
 
+  const localize = (href: string): string => withLocalePrefix(href, resolvedLocale);
+
   const getHomeHref = (branchId?: number | string | null): string => {
     if (isPlatformRoot && !pathSlug) {
-      return "/";
+      return localize("/");
     }
     const base = basePath || "/";
-    return appendBranchQuery(base, branchId);
+    return localize(appendBranchQuery(base, branchId));
   };
 
   const getCatalogHref = (branchId?: number | string | null): string => {
     if (isPlatformRoot && !pathSlug) {
-      return "/#restaurantes";
+      return localize("/#restaurantes");
     }
     const base = basePath ? `${basePath}/menu` : "/menu";
-    return appendBranchQuery(base, branchId);
+    return localize(appendBranchQuery(base, branchId));
   };
 
   const getLoginHref = (opts?: {
     tab?: "login" | "register" | "forgot-password" | "reset-password" | "verify-email";
     redirect?: string;
   }): string => {
-    const url = basePath ? `${basePath}/login` : "/login";
+    const url = localize(basePath ? `${basePath}/login` : "/login");
     const params = new URLSearchParams();
     if (opts?.tab && opts.tab !== "login") {
       params.set("tab", opts.tab);
@@ -166,15 +184,15 @@ export function resolveTenantRouting(
   };
 
   const getCheckoutHref = (): string => {
-    return basePath ? `${basePath}/checkout` : "/checkout";
+    return localize(basePath ? `${basePath}/checkout` : "/checkout");
   };
 
   const getPedidosHref = (orderId?: string): string => {
     if (orderId) {
       const cleanId = encodeURIComponent(orderId.trim());
-      return basePath ? `${basePath}/pedidos/${cleanId}` : `/pedidos/${cleanId}`;
+      return localize(basePath ? `${basePath}/pedidos/${cleanId}` : `/pedidos/${cleanId}`);
     }
-    return basePath ? `${basePath}/pedidos` : "/pedidos";
+    return localize(basePath ? `${basePath}/pedidos` : "/pedidos");
   };
 
   const getRastreoHref = (orderId?: string): string => {
@@ -184,19 +202,21 @@ export function resolveTenantRouting(
   const getSucursalesHref = (branchId?: number | string | null): string => {
     if (branchId !== undefined && branchId !== null && branchId !== "") {
       const cleanBranch = encodeURIComponent(String(branchId).trim());
-      return basePath
-        ? `${basePath}/sucursal/${cleanBranch}`
-        : `/sucursal/${cleanBranch}`;
+      return localize(
+        basePath
+          ? `${basePath}/sucursal/${cleanBranch}`
+          : `/sucursal/${cleanBranch}`
+      );
     }
-    return basePath ? `${basePath}/sucursales` : "/sucursales";
+    return localize(basePath ? `${basePath}/sucursales` : "/sucursales");
   };
 
   const getKitchenHref = (): string => {
-    return basePath ? `${basePath}/cocina` : "/cocina";
+    return localize(basePath ? `${basePath}/cocina` : "/cocina");
   };
 
   const getMostradorHref = (): string => {
-    return basePath ? `${basePath}/mostrador` : "/mostrador";
+    return localize(basePath ? `${basePath}/mostrador` : "/mostrador");
   };
 
   const getOperationsHref = (useKitchen?: boolean): string => {
@@ -204,33 +224,34 @@ export function resolveTenantRouting(
   };
 
   const getDriverHref = (): string => {
-    return basePath ? `${basePath}/repartidor` : "/repartidor";
+    return localize(basePath ? `${basePath}/repartidor` : "/repartidor");
   };
 
   const getAdminHref = (
     section: "personalizacion" | "inventario" | "sucursales" | "tenants" | "inventory" | "branches" = "personalizacion"
   ): string => {
-    return basePath ? `${basePath}/admin/${section}` : `/admin/${section}`;
+    return localize(basePath ? `${basePath}/admin/${section}` : `/admin/${section}`);
   };
 
   const getSuperAdminHref = (): string => {
-    return "/superadmin";
+    return localize("/superadmin");
   };
 
   const getTermsHref = (): string => {
-    return basePath ? `${basePath}/terminos` : "/terminos";
+    return localize(basePath ? `${basePath}/terminos` : "/terminos");
   };
 
   const getPrivacyHref = (): string => {
-    return basePath ? `${basePath}/privacidad` : "/privacidad";
+    return localize(basePath ? `${basePath}/privacidad` : "/privacidad");
   };
 
   const getAccountHref = (): string => {
-    return basePath ? `${basePath}/cuenta` : "/cuenta";
+    return localize(basePath ? `${basePath}/cuenta` : "/cuenta");
   };
 
   return {
     hostname: cleanHost,
+    locale: resolvedLocale,
     isCustomDomain,
     subdomain,
     isPlatformHost: hostIsPlatform,
@@ -264,11 +285,13 @@ export function useTenantRoutes(explicitSlug?: string | null): TenantRoutingReso
   const pathname = usePathname() || "/";
   const storeSlug = useTenantStore((s) => s.tenantSlug);
   const hostname = useTenantHost();
+  const locale = normalizeLocale(useLocale());
 
   return resolveTenantRouting({
     pathname,
     hostname,
     explicitSlug,
     storeSlug,
+    locale,
   });
 }

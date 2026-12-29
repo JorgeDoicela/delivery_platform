@@ -20,7 +20,9 @@ public sealed record PublicTenantSummaryDto(
     decimal BaseDeliveryFee,
     string? CustomDomain,
     int ActiveBranchesCount,
-    string PrimaryBranchAddress
+    string PrimaryBranchAddress,
+    string DefaultLocale = "es",
+    List<string>? SupportedLocales = null
 );
 
 public sealed record PublicTenantsResponse(
@@ -47,21 +49,30 @@ public sealed class GetPublicTenantsHandler : IHandler<GetPublicTenantsQuery, Re
             .OrderBy(t => t.CreatedAt)
             .ToListAsync(cancellationToken);
 
-        var dtos = tenants.Select(t => new PublicTenantSummaryDto(
-            t.Id,
-            t.Slug,
-            t.Name,
-            string.IsNullOrWhiteSpace(t.Tagline) ? "Restaurante & Delivery" : t.Tagline,
-            t.Description,
-            t.LogoUrl ?? "/images/shared/placeholders/logo-default.png",
-            t.BrandPrimaryColor ?? "#E4002B",
-            t.BrandPrimaryHoverColor ?? "#C40024",
-            t.BrandAccentColor ?? "#F59E0B",
-            t.Settings?.BaseDeliveryFee ?? 1.50m,
-            t.Settings?.CustomDomain,
-            t.Branches.Count,
-            t.Branches.OrderBy(b => b.Id).FirstOrDefault()?.Address ?? "Matriz Principal"
-        )).ToList();
+        var requestLocale = LocaleHelper.ResolveCurrentRequestLocale();
+
+        var dtos = tenants.Select(t =>
+        {
+            var defaultLocale = LocaleHelper.Normalize(t.Settings?.DefaultLocale);
+            var baseTagline = string.IsNullOrWhiteSpace(t.Tagline) ? "Restaurante & Delivery" : t.Tagline;
+            return new PublicTenantSummaryDto(
+                t.Id,
+                t.Slug,
+                t.Name,
+                LocalizedContentResolver.Resolve(t.TranslationsJson, "tagline", baseTagline, requestLocale, defaultLocale),
+                LocalizedContentResolver.Resolve(t.TranslationsJson, "description", t.Description, requestLocale, defaultLocale),
+                t.LogoUrl ?? "/images/shared/placeholders/logo-default.png",
+                t.BrandPrimaryColor ?? "#E4002B",
+                t.BrandPrimaryHoverColor ?? "#C40024",
+                t.BrandAccentColor ?? "#F59E0B",
+                t.Settings?.BaseDeliveryFee ?? 1.50m,
+                t.Settings?.CustomDomain,
+                t.Branches.Count,
+                t.Branches.OrderBy(b => b.Id).FirstOrDefault()?.Address ?? "Matriz Principal",
+                defaultLocale,
+                LocaleHelper.ParseSupportedLocales(t.Settings?.SupportedLocalesJson, defaultLocale)
+            );
+        }).ToList();
 
         return Result.Success(new PublicTenantsResponse(dtos));
     }

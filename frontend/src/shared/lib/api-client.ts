@@ -22,6 +22,8 @@ import type {
     UpdateTenantStorefrontCommand,
     UpsertProductCommand,
     UpsertProductResponse,
+    TranslateContentCommand,
+    TranslateContentResponse,
     DriverProfileResponse,
     DriverOrdersResponse,
     DriverOrderDto,
@@ -51,8 +53,10 @@ import {
     getApiClientTenantDomain,
     getApiClientAccessToken,
     getApiClientTenantSlug,
+    getApiClientLocale,
     setApiClientAccessToken,
     setApiClientTenantSlug,
+    setApiClientLocale,
     registerApiClientTokenRefresh,
     refreshApiClientAccessToken,
 } from "./tenant-context";
@@ -68,8 +72,10 @@ export {
     getApiClientTenantDomain,
     getApiClientAccessToken,
     getApiClientTenantSlug,
+    getApiClientLocale,
     setApiClientAccessToken,
     setApiClientTenantSlug,
+    setApiClientLocale,
     registerApiClientTokenRefresh,
     refreshApiClientAccessToken,
 };
@@ -81,9 +87,11 @@ function buildHeaders(
 ): Record<string, string> {
     const slug = tenantSlugOverride || getApiClientTenantSlug();
     const domain = getApiClientTenantDomain();
+    const locale = getApiClientLocale();
 
     const headers: Record<string, string> = {
         ...(includeJsonContentType ? { "Content-Type": "application/json" } : {}),
+        "Accept-Language": locale,
         ...(slug ? { "X-Tenant-Slug": slug } : {}),
         ...(domain ? { "X-Tenant-Domain": domain } : {}),
         ...extraHeaders,
@@ -235,9 +243,13 @@ export const apiClient = {
         return handleResponse<ToggleTenantStatusResponse>(res);
     },
 
-    async getCurrentTenant(tenantSlugOverride?: string): Promise<TenantStorefrontConfigDto> {
+    async getCurrentTenant(
+        tenantSlugOverride?: string,
+        rawBaseContent = false
+    ): Promise<TenantStorefrontConfigDto> {
+        const query = rawBaseContent ? "?raw=true" : "";
         const res = await fetchWithAuthRefresh(
-            `${getApiBaseUrl()}/api/tenants/current`,
+            `${getApiBaseUrl()}/api/tenants/current${query}`,
             {
                 method: "GET",
                 cache: "no-store",
@@ -499,6 +511,17 @@ export const apiClient = {
             body: JSON.stringify({ ...command, productId }),
         });
         return handleResponse<UpsertProductResponse>(res);
+    },
+
+    // 11.1 Traducción asistida por IA (DeepSeek / Gemini) bajo demanda para edición en Admin
+    async translateContent(
+        command: TranslateContentCommand
+    ): Promise<TranslateContentResponse> {
+        const res = await fetchWithAuthRefresh(`${getApiBaseUrl()}/api/tenants/current/translate`, {
+            method: "POST",
+            body: JSON.stringify(command),
+        });
+        return handleResponse<TranslateContentResponse>(res);
     },
 
     // 12. Repartidor: Perfil operativo y estado

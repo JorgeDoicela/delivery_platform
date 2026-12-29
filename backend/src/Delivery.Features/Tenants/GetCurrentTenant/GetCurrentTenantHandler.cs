@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Delivery.Features.Tenants.GetCurrentTenant;
 
-public sealed record GetCurrentTenantQuery;
+public sealed record GetCurrentTenantQuery(bool RawBaseContent = false);
 
 public sealed record TenantBankDetailsDto(
     string BankName,
@@ -95,7 +95,10 @@ public sealed record TenantStorefrontConfigDto(
     DriverDispatchMode DriverDispatchMode = DriverDispatchMode.DriverSelfClaim,
     bool AllowDirectCounterDeliveryDispatch = true,
     List<TenantSocialLink>? SocialLinks = null,
-    string? MetaPixelId = null
+    string? MetaPixelId = null,
+    string DefaultLocale = "es",
+    List<string>? SupportedLocales = null,
+    Dictionary<string, Dictionary<string, string>>? Translations = null
 );
 
 public sealed class GetCurrentTenantHandler : IHandler<GetCurrentTenantQuery, Result<TenantStorefrontConfigDto>>
@@ -215,15 +218,28 @@ public sealed class GetCurrentTenantHandler : IHandler<GetCurrentTenantQuery, Re
             ))
             .ToListAsync(cancellationToken);
 
+        var requestLocale = LocaleHelper.ResolveCurrentRequestLocale();
+        var defaultLocale = LocaleHelper.Normalize(settings?.DefaultLocale);
+        var baseTagline = string.IsNullOrWhiteSpace(tenant.Tagline) ? "Asadero" : tenant.Tagline;
+        var baseHeroSubtitle = string.IsNullOrWhiteSpace(tenant.HeroSubtitle)
+            ? "Combos completos, platos individuales y extras recién preparados"
+            : tenant.HeroSubtitle;
+
+        var mergedTranslations = MergeTranslations(tenant.TranslationsJson, settings?.TranslationsJson);
+
         var dto = new TenantStorefrontConfigDto(
             tenant.Id,
             tenant.Slug,
             tenant.Name,
-            string.IsNullOrWhiteSpace(tenant.Tagline) ? "Asadero" : tenant.Tagline,
-            tenant.Description,
-            string.IsNullOrWhiteSpace(tenant.HeroSubtitle)
-                ? "Combos completos, platos individuales y extras recién preparados"
-                : tenant.HeroSubtitle,
+            request.RawBaseContent
+                ? baseTagline
+                : LocalizedContentResolver.Resolve(tenant.TranslationsJson, "tagline", baseTagline, requestLocale, defaultLocale),
+            request.RawBaseContent
+                ? tenant.Description
+                : LocalizedContentResolver.Resolve(tenant.TranslationsJson, "description", tenant.Description, requestLocale, defaultLocale),
+            request.RawBaseContent
+                ? baseHeroSubtitle
+                : LocalizedContentResolver.Resolve(tenant.TranslationsJson, "heroSubtitle", baseHeroSubtitle, requestLocale, defaultLocale),
             tenant.BusinessName,
             tenant.TaxId,
             tenant.LogoUrl ?? "/images/shared/placeholders/logo-default.png",
@@ -243,8 +259,12 @@ public sealed class GetCurrentTenantHandler : IHandler<GetCurrentTenantQuery, Re
             settings?.QuickLinksEnabled ?? true,
             settings?.LandingLayoutTemplate ?? "asadero-clasico",
             settings?.CustomDomain,
-            settings?.TermsAndConditionsMarkdown,
-            settings?.PrivacyPolicyMarkdown,
+            request.RawBaseContent
+                ? settings?.TermsAndConditionsMarkdown
+                : LocalizedContentResolver.ResolveNullable(settings?.TranslationsJson, "termsAndConditionsMarkdown", settings?.TermsAndConditionsMarkdown, requestLocale, defaultLocale),
+            request.RawBaseContent
+                ? settings?.PrivacyPolicyMarkdown
+                : LocalizedContentResolver.ResolveNullable(settings?.TranslationsJson, "privacyPolicyMarkdown", settings?.PrivacyPolicyMarkdown, requestLocale, defaultLocale),
             ResolvePrimaryBankDetails(settings, tenant.BusinessName, tenant.TaxId),
             heroSlides,
             promos,
@@ -263,10 +283,37 @@ public sealed class GetCurrentTenantHandler : IHandler<GetCurrentTenantQuery, Re
             tenantDriverDispatchMode,
             tenantAllowDirectDelivery,
             tenantSocialLinks,
-            settings?.MetaPixelId
+            settings?.MetaPixelId,
+            LocaleHelper.Normalize(settings?.DefaultLocale),
+            LocaleHelper.ParseSupportedLocales(settings?.SupportedLocalesJson, settings?.DefaultLocale ?? LocaleHelper.DefaultLocale),
+            mergedTranslations
         );
 
         return Result.Success(dto);
+    }
+
+    private static Dictionary<string, Dictionary<string, string>> MergeTranslations(
+        string? tenantTranslationsJson,
+        string? settingsTranslationsJson)
+    {
+        var merged = LocalizedContentResolver.Parse(tenantTranslationsJson);
+        var settingsMap = LocalizedContentResolver.Parse(settingsTranslationsJson);
+
+        foreach (var (locale, fields) in settingsMap)
+        {
+            if (!merged.TryGetValue(locale, out var existing))
+            {
+                existing = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                merged[locale] = existing;
+            }
+
+            foreach (var (key, value) in fields)
+            {
+                existing[key] = value;
+            }
+        }
+
+        return merged;
     }
 
     private static List<TenantBankDetailsDto> ResolveBankAccounts(

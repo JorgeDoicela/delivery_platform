@@ -69,22 +69,26 @@ public sealed class SendTestEmailHandler : IHandler<SendTestEmailRequest, Result
             .AsNoTracking()
             .FirstOrDefaultAsync(cancellationToken);
 
+        var resolvedLocale = LocaleHelper.ResolveCurrentRequestLocale();
         var brand = tenant != null
             ? new BrandEmailContext
             {
                 BrandName = tenant.Name,
-                BrandTagline = tenant.Tagline,
+                BrandTagline = LocalizedContentResolver.Resolve(tenant.TranslationsJson, "tagline", tenant.Tagline, resolvedLocale),
                 PrimaryColor = tenant.BrandPrimaryColor ?? "#E4002B",
                 LogoUrl = tenant.LogoUrl,
                 SupportEmail = tenant.ContactEmail,
-                SupportPhone = tenant.ContactPhone
+                SupportPhone = tenant.ContactPhone,
+                Locale = resolvedLocale
             }
-            : BrandEmailContext.DefaultPlatform;
+            : BrandEmailContext.DefaultPlatform with { Locale = resolvedLocale };
 
         var model = new TestEmailModel
         {
             Brand = brand,
-            SmtpHost = string.IsNullOrWhiteSpace(_smtpOptions.Host) ? "localhost (Modo Simulación)" : _smtpOptions.Host,
+            SmtpHost = string.IsNullOrWhiteSpace(_smtpOptions.Host)
+                ? (resolvedLocale == "en" ? "localhost (Simulation Mode)" : "localhost (Modo Simulación)")
+                : _smtpOptions.Host,
             SmtpPort = _smtpOptions.Port,
             SslEnabled = _smtpOptions.EnableSsl,
             SenderEmail = _smtpOptions.SenderEmail,
@@ -92,10 +96,14 @@ public sealed class SendTestEmailHandler : IHandler<SendTestEmailRequest, Result
             EnvironmentName = _env.EnvironmentName
         };
 
+        var subject = resolvedLocale == "en"
+            ? $"[SMTP Test] Email Diagnostics - {brand.BrandName}"
+            : $"[Prueba SMTP] Diagnóstico de Correo - {brand.BrandName}";
+
         var sendResult = await _emailService.SendTemplatedEmailAsync(
             request.RecipientEmail,
-            request.RecipientName ?? "Administrador",
-            $"[Prueba SMTP] Diagnóstico de Correo - {brand.BrandName}",
+            request.RecipientName ?? (resolvedLocale == "en" ? "Administrator" : "Administrador"),
+            subject,
             EmailTemplateType.TestEmail,
             model,
             tenant?.Id,
@@ -107,11 +115,17 @@ public sealed class SendTestEmailHandler : IHandler<SendTestEmailRequest, Result
             return Result.Failure<SendTestEmailResponse>(sendResult.Error);
         }
 
+        var responseMessage = resolvedLocale == "en"
+            ? (_smtpOptions.IsConfigured
+                ? $"Diagnostic email dispatched via SMTP to '{request.RecipientEmail}'."
+                : $"SMTP server running in development simulation mode. Email logged for '{request.RecipientEmail}'.")
+            : (_smtpOptions.IsConfigured
+                ? $"Correo de diagnóstico despachado exitosamente mediante SMTP hacia '{request.RecipientEmail}'."
+                : $"Servidor SMTP en modo simulación de desarrollo. Correo registrado en logs estructurados para '{request.RecipientEmail}'.");
+
         return Result<SendTestEmailResponse>.Success(new SendTestEmailResponse(
             Success: true,
-            Message: _smtpOptions.IsConfigured
-                ? $"Correo de diagnóstico despachado exitosamente mediante SMTP hacia '{request.RecipientEmail}'."
-                : $"Servidor SMTP en modo simulación de desarrollo. Correo registrado en logs estructurados para '{request.RecipientEmail}'.",
+            Message: responseMessage,
             SmtpHost: _smtpOptions.Host,
             SmtpPort: _smtpOptions.Port,
             SslEnabled: _smtpOptions.EnableSsl,

@@ -1,0 +1,30 @@
+{
+  "platformBrandTagline": "RESTAURANT TECHNOLOGY & DIRECT ORDERING",
+  "partnerRestaurantFallback": "Partner Restaurant",
+  "restaurantDeliveryFallback": "Restaurant & Delivery",
+  "platformFooterDescription": "End-to-end restaurant management platform, commission-free direct ordering, and operational terminals for dining room, kitchen, and delivery.",
+  "tenantFooterDescription": "Direct commission-free ordering for dine-in, takeout, or local delivery.",
+  "exploreAndOrders": "Explore & Orders",
+  "restaurantDirectory": "Restaurant Directory",
+  "trackMyOrder": "Track My Order",
+  "forRestaurants": "For Restaurants",
+  "forRestaurantsDescription": "Complete online ordering, KDS kitchen displays, dining room terminals, and real-time geolocated delivery.",
+  "joinMyRestaurant": "List My Restaurant",
+  "traditionalFlavorFallback": "Crafted Fresh Daily",
+  "dailyHours": "Open daily {opening} – {closing}",
+  "whatsappOrdersTitle": "WhatsApp / Orders",
+  "contactEmailTitle": "Contact email",
+  "allRightsReserved": "All rights reserved.",
+  "poweredBy": "Powered by",
+  "brandDirectoryLabel": "Brand Directory:",
+  "activeBranchLabel": "Active Location:",
+  "infoAndLocations": "Information & Locations",
+  "info": "Information",
+  "accountTabs": {
+    "perfil": "Personal Details",
+    "pedidos": "Order History",
+    "direcciones": "Saved Addresses",
+    "privacidad": "Privacy (Data Protection)",
+    "seguridad": "Security & Password"
+  }
+}

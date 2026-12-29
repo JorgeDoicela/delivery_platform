@@ -31,7 +31,8 @@ public sealed record MenuProductDto(
     string ImageUrl,
     string Category,
     bool IsActive,
-    List<MenuModifierGroupDto> ModifierGroups
+    List<MenuModifierGroupDto> ModifierGroups,
+    Dictionary<string, Dictionary<string, string>>? Translations = null
 );
 
 public sealed record MenuCategoryDto(
@@ -81,6 +82,8 @@ public sealed class GetActiveMenuHandler : IHandler<GetActiveMenuQuery, Result<A
                 .ToDictionaryAsync(bp => bp.ProductId, cancellationToken);
         }
 
+        var requestLocale = LocaleHelper.ResolveCurrentRequestLocale();
+
         var productDtos = products
             .Where(p =>
                 query.IncludeInactive ||
@@ -94,27 +97,42 @@ public sealed class GetActiveMenuHandler : IHandler<GetActiveMenuQuery, Result<A
                     : p.BasePrice;
                 var effectiveActive = p.IsActive && (!hasOverride || bp!.IsAvailable);
 
+                var resolvedName = query.IncludeInactive
+                    ? p.Name
+                    : LocalizedContentResolver.Resolve(p.TranslationsJson, "name", p.Name, requestLocale);
+                var resolvedDescription = query.IncludeInactive
+                    ? p.Description
+                    : LocalizedContentResolver.Resolve(p.TranslationsJson, "description", p.Description, requestLocale);
+                var resolvedCategory = query.IncludeInactive
+                    ? p.Category
+                    : LocalizedContentResolver.Resolve(p.CategoryEntity?.TranslationsJson, "name", p.Category, requestLocale);
+
                 return new MenuProductDto(
                     p.Id,
-                    p.Name,
-                    p.Description,
+                    resolvedName,
+                    resolvedDescription,
                     effectivePrice,
                     p.ImageUrl,
-                    p.Category,
+                    resolvedCategory,
                     effectiveActive,
                     p.ProductModifierGroups.Select(pmg => new MenuModifierGroupDto(
                         pmg.ModifierGroup.Id,
-                        pmg.ModifierGroup.Name,
+                        query.IncludeInactive
+                            ? pmg.ModifierGroup.Name
+                            : LocalizedContentResolver.Resolve(pmg.ModifierGroup.TranslationsJson, "name", pmg.ModifierGroup.Name, requestLocale),
                         pmg.ModifierGroup.MinSelectable,
                         pmg.ModifierGroup.MaxSelectable,
                         pmg.ModifierGroup.IsRequired,
                         pmg.ModifierGroup.Options.Select(o => new MenuModifierOptionDto(
                             o.Id,
-                            o.Name,
+                            query.IncludeInactive
+                                ? o.Name
+                                : LocalizedContentResolver.Resolve(o.TranslationsJson, "name", o.Name, requestLocale),
                             o.AdditionalPrice,
                             o.IsAvailable
                         )).ToList()
-                    )).ToList()
+                    )).ToList(),
+                    query.IncludeInactive ? LocalizedContentResolver.Parse(p.TranslationsJson) : null
                 );
             })
             .ToList();

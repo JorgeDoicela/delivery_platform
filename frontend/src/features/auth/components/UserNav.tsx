@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import {
   ChevronDown,
   LogOut,
@@ -22,6 +23,7 @@ interface UserNavProps {
 }
 
 export function UserNav({ tenantSlug, showGuestLogin = true }: UserNavProps = {}) {
+  const t = useTranslations("auth.userNav");
   const router = useRouter();
   const pathname = usePathname();
   const isMounted = useIsMounted();
@@ -92,8 +94,8 @@ export function UserNav({ tenantSlug, showGuestLogin = true }: UserNavProps = {}
             ? "text-brand-primary"
             : "text-text-strong hover:text-brand-primary"
         }`}
-        title="Iniciar Sesión"
-        aria-label="Iniciar Sesión"
+        title={t("signIn")}
+        aria-label={t("signIn")}
       >
         <UserIcon
           className={`w-5 h-5 transition-colors stroke-[1.8] ${
@@ -136,7 +138,7 @@ export function UserNav({ tenantSlug, showGuestLogin = true }: UserNavProps = {}
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
         aria-haspopup="menu"
-        title={`Cuenta (${user.fullName})`}
+        title={t("accountTitle", { name: user.fullName })}
         className={`flex items-center gap-2 px-2.5 py-1.5 rounded-full text-sm transition-colors cursor-pointer ${
           isOpen
             ? "bg-surface-card-hover text-brand-primary"
@@ -200,7 +202,7 @@ export function UserNav({ tenantSlug, showGuestLogin = true }: UserNavProps = {}
             }`}
           >
             <UserIcon className="w-4 h-4 text-brand-primary shrink-0" />
-            <span>Mi Perfil</span>
+            <span>{t("myProfile")}</span>
           </Link>
 
           {isCashierOrKitchen && (
@@ -211,7 +213,7 @@ export function UserNav({ tenantSlug, showGuestLogin = true }: UserNavProps = {}
               className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold text-text-strong hover:bg-surface-canvas hover:text-brand-primary transition-colors"
             >
               <Store className="w-4 h-4 text-text-muted shrink-0" />
-              <span>Ver Tienda</span>
+              <span>{t("viewStore")}</span>
             </Link>
           )}
 
@@ -222,7 +224,7 @@ export function UserNav({ tenantSlug, showGuestLogin = true }: UserNavProps = {}
             className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold text-text-muted hover:text-red-500 hover:bg-surface-canvas transition-colors cursor-pointer"
           >
             <LogOut className="w-4 h-4 shrink-0" />
-            <span>Cerrar Sesión</span>
+            <span>{t("signOut")}</span>
           </button>
         </div>
       )}

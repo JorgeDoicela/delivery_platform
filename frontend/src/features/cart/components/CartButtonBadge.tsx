@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { ShoppingBag } from "lucide-react";
 import { useCartStore } from "../store/useCartStore";
 import { formatCurrency } from "@/shared/lib/utils";
@@ -9,6 +10,7 @@ import { formatCurrency } from "@/shared/lib/utils";
 const emptySubscribe = () => () => {};
 
 export function CartButtonBadge() {
+  const t = useTranslations("cart");
   const isClient = useSyncExternalStore(
     emptySubscribe,
     () => true,
@@ -53,7 +55,7 @@ export function CartButtonBadge() {
           ? "text-brand-primary"
           : "text-text-strong hover:text-brand-primary"
       }`}
-      aria-label={`Ver carrito de compras, ${isClient ? count : 0} productos`}
+      aria-label={t("badgeAria", { count: isClient ? count : 0 })}
     >
       <div className="relative">
         <ShoppingBag

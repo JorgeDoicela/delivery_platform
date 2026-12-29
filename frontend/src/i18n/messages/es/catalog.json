@@ -1,0 +1,59 @@
+{
+  "orderMode": {
+    "title": "¿Cómo te gustaría ordenar hoy?",
+    "restaurantFallback": "Restaurante",
+    "delivery": "A Domicilio",
+    "takeout": "Recoge en Local"
+  },
+  "popular": {
+    "title": "Platos Más Populares",
+    "viewAllAria": "Ver todos los platos en el menú completo",
+    "viewFullMenu": "Ver Menú Completo",
+    "errorTitle": "No se pudieron cargar los platos destacados",
+    "errorSubtitle": "Verifica la conexión con el servidor gastronómico.",
+    "retry": "Reintentar"
+  },
+  "product": {
+    "viewDetailsAria": "Ver detalles de {name}",
+    "inCartAria": "{count} en tu pedido",
+    "removeAria": "Quitar {name} del pedido",
+    "decreaseAria": "Disminuir cantidad de {name}",
+    "increaseAria": "Aumentar cantidad de {name}",
+    "customizeAria": "Personalizar y pedir {name}",
+    "addAria": "Agregar {name} al pedido",
+    "addAnother": "Otro",
+    "order": "Pedir"
+  },
+  "catalog": {
+    "allCategory": "TODOS",
+    "errorTitle": "No se pudo sincronizar el menú en vivo",
+    "errorSubtitle": "Verifica que los servicios de catálogo y backend se encuentren activos.",
+    "retryConnection": "Reintentar Conexión",
+    "searchPlaceholder": "Buscar por plato, combo o bebida...",
+    "clearSearchAria": "Limpiar búsqueda",
+    "resultsFor": "Resultados para",
+    "resultSingular": "resultado",
+    "resultPlural": "resultados",
+    "noResultsTitle": "No encontramos platos que coincidan con",
+    "noResultsHint": "Prueba buscando por tipo de comida o selecciona una sugerencia rápida:",
+    "viewAllMenu": "Ver Todo el Menú",
+    "emptyCategory": "No hay productos disponibles en esta categoría en este momento.",
+    "suggestions": ["Pollo", "Combos", "Bebidas", "Papas", "Alitas"]
+  },
+  "modifier": {
+    "closeModalAria": "Cerrar modal",
+    "requiredChooseOne": "Obligatorio · Elige 1",
+    "requiredChooseRange": "Obligatorio · Elige entre {min} y {max}",
+    "requiredMin": "Obligatorio · Mínimo {min}",
+    "optionalChooseOne": "Opcional · Elige 1",
+    "optionalUpTo": "Opcional · Hasta {max}",
+    "optional": "Opcional",
+    "selectAtLeast": "Selecciona al menos {min}",
+    "ready": "Listo",
+    "soldOut": "Agotado",
+    "included": "Incluido",
+    "decreaseQtyAria": "Disminuir cantidad",
+    "increaseQtyAria": "Aumentar cantidad",
+    "addToOrder": "Agregar al Pedido"
+  }
+}

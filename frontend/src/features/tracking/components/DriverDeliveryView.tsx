@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { useTranslations } from 'next-intl';
 import { RefreshCw, AlertCircle, PackageCheck, ChefHat, BarChart3 } from 'lucide-react';
 import { useDriverStore } from '../store/useDriverStore';
 import { useDriverHub } from '../hooks/useDriverHub';
@@ -15,6 +16,7 @@ interface DriverDeliveryViewProps {
 }
 
 export function DriverDeliveryView({ initialOrderId }: DriverDeliveryViewProps) {
+  const t = useTranslations('driver');
   const {
     profile,
     activeOrders,
@@ -81,7 +83,7 @@ export function DriverDeliveryView({ initialOrderId }: DriverDeliveryViewProps) 
           }`}
         >
           <PackageCheck className="w-4 h-4 shrink-0" />
-          <span className="truncate">En Curso</span>
+          <span className="truncate">{t('tabs.active')}</span>
           {activeCount > 0 && (
             <span
               className={`px-2 py-0.5 rounded-full text-xs font-mono font-bold ${
@@ -103,7 +105,7 @@ export function DriverDeliveryView({ initialOrderId }: DriverDeliveryViewProps) 
           }`}
         >
           <ChefHat className="w-4 h-4 shrink-0" />
-          <span className="truncate">Cocina</span>
+          <span className="truncate">{t('tabs.available')}</span>
           {availableCount > 0 && (
             <span
               className={`px-2 py-0.5 rounded-full text-xs font-mono font-bold ${
@@ -125,11 +127,10 @@ export function DriverDeliveryView({ initialOrderId }: DriverDeliveryViewProps) 
           }`}
         >
           <BarChart3 className="w-4 h-4 shrink-0" />
-          <span className="truncate">Turno</span>
+          <span className="truncate">{t('tabs.shift')}</span>
         </button>
       </div>
 
-      {/* Manejo de Error de Conexión */}
       {error && (
         <div className="bg-status-danger/15 border border-status-danger/30 text-status-danger rounded-2xl p-4 flex items-center justify-between text-sm">
           <div className="flex items-center gap-2.5">
@@ -141,16 +142,15 @@ export function DriverDeliveryView({ initialOrderId }: DriverDeliveryViewProps) 
             onClick={() => fetchDashboard()}
             className="underline font-bold uppercase tracking-wider text-xs cursor-pointer"
           >
-            Reintentar
+            {t('retry')}
           </button>
         </div>
       )}
 
-      {/* Contenido Principal con Estado de Carga */}
       {loading && !profile ? (
         <div className="flex flex-col items-center justify-center py-20 text-text-muted space-y-3">
           <RefreshCw className="h-8 w-8 animate-spin text-brand-primary" />
-          <p className="text-sm">Sincronizando hoja de ruta del repartidor...</p>
+          <p className="text-sm">{t('syncing')}</p>
         </div>
       ) : (
         <div>

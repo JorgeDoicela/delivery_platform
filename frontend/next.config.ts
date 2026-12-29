@@ -1,6 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 // Única fuente de la verdad: Cargar variables de entorno desde el .env canónico de la raíz
 const candidatePaths = [
@@ -83,15 +86,23 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/r/:slug", destination: "/:slug", permanent: true },
+      { source: "/:locale(es|en)/r/:slug", destination: "/:locale/:slug", permanent: true },
       { source: "/checkout", destination: "/finalizar-pedido", permanent: true },
+      { source: "/:locale(es|en)/checkout", destination: "/:locale/finalizar-pedido", permanent: true },
       { source: "/track", destination: "/rastreo", permanent: true },
+      { source: "/:locale(es|en)/track", destination: "/:locale/rastreo", permanent: true },
       { source: "/track/:orderId", destination: "/rastreo/:orderId", permanent: true },
+      { source: "/:locale(es|en)/track/:orderId", destination: "/:locale/rastreo/:orderId", permanent: true },
       { source: "/kitchen", destination: "/cocina", permanent: true },
+      { source: "/:locale(es|en)/kitchen", destination: "/:locale/cocina", permanent: true },
       { source: "/admin/branches", destination: "/admin/sucursales", permanent: true },
+      { source: "/:locale(es|en)/admin/branches", destination: "/:locale/admin/sucursales", permanent: true },
       { source: "/admin/inventory", destination: "/admin/inventario", permanent: true },
+      { source: "/:locale(es|en)/admin/inventory", destination: "/:locale/admin/inventario", permanent: true },
       { source: "/active-delivery", destination: "/repartidor", permanent: true },
+      { source: "/:locale(es|en)/active-delivery", destination: "/:locale/repartidor", permanent: true },
     ];
   },
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

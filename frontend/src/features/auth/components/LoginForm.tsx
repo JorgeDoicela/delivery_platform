@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, AlertCircle, Eye, EyeOff } from "lucide-react";
@@ -35,12 +36,15 @@ export function LoginForm({
   onSwitchToRegister,
   onSwitchToForgotPassword,
 }: LoginFormProps) {
+  const t = useTranslations("auth.login");
   const router = useRouter();
   const login = useAuthStore((s) => s.login);
   const { data: tenant } = useCurrentTenantQuery();
   const routes = useTenantRoutes(tenant?.slug);
   const brandName = routes.isPlatformRoot ? "Mesafy" : (tenant?.name || "Mesafy");
-  const brandTagline = routes.isPlatformRoot ? "Plataforma Gastronómica" : (tenant?.tagline || "Pedidos en línea");
+  const brandTagline = routes.isPlatformRoot
+    ? t("platformTagline")
+    : (tenant?.tagline || t("onlineOrdersFallback"));
   const brandLogo = routes.isPlatformRoot
     ? "/images/shared/placeholders/logo-default.png"
     : (tenant?.logoUrl || "/images/shared/placeholders/logo-default.png");
@@ -99,6 +103,7 @@ export function LoginForm({
         explicitSlug: tenantSlug,
         pathname: typeof window !== "undefined" ? window.location.pathname : "/",
         hostname: typeof window !== "undefined" ? window.location.hostname : undefined,
+        locale: routes.locale,
       });
 
       const destination = resolvePostLoginRedirect({
@@ -121,9 +126,7 @@ export function LoginForm({
         clearPendingNativeBiometricCredentials();
       }
       const currentError = useAuthStore.getState().error;
-      setFormError(
-        currentError || "Credenciales inválidas o cuenta sin acceso operativo."
-      );
+      setFormError(currentError || t("invalidCredentials"));
     }
   };
 
@@ -154,10 +157,10 @@ export function LoginForm({
               {brandName}
             </h1>
             <span className="text-xs font-bold text-text-subtle uppercase tracking-widest block mt-1 font-mono">
-              {brandTagline} • Acceso al Sistema
+              {brandTagline} • {t("systemAccess")}
             </span>
             <p className="text-sm text-text-muted mt-2 leading-relaxed">
-              Ingresa tus credenciales para acceder a cocina KDS, pedidos y administración.
+              {t("subtitle")}
             </p>
           </div>
           <div className="border-t border-surface-border/60" />
@@ -182,7 +185,7 @@ export function LoginForm({
           htmlFor="email"
           className="block text-sm font-bold text-text-base uppercase tracking-wider"
         >
-          Correo Electrónico <span className="text-brand-primary">*</span>
+          {t("emailLabel")} <span className="text-brand-primary">*</span>
         </label>
         <input
           id="email"
@@ -192,7 +195,7 @@ export function LoginForm({
           aria-invalid={Boolean(errors.email)}
           aria-describedby={errors.email ? "email-error" : undefined}
           {...register("email")}
-          placeholder="usuario@dominio.com"
+          placeholder={t("emailPlaceholder")}
           className="w-full min-h-[48px] px-4 py-2.5 bg-surface-canvas border border-surface-border hover:border-surface-border/80 focus:bg-surface-card focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:outline-none rounded-xl text-base text-text-strong placeholder:text-text-subtle transition-all disabled:opacity-50 shadow-2xs outline-none"
         />
         {errors.email && (
@@ -209,7 +212,7 @@ export function LoginForm({
             htmlFor="password"
             className="block text-sm font-bold text-text-base uppercase tracking-wider"
           >
-            Contraseña <span className="text-brand-primary">*</span>
+            {t("passwordLabel")} <span className="text-brand-primary">*</span>
           </label>
           {onSwitchToForgotPassword ? (
             <button
@@ -217,14 +220,14 @@ export function LoginForm({
               onClick={onSwitchToForgotPassword}
               className="text-sm font-bold text-brand-primary hover:underline cursor-pointer"
             >
-              ¿Olvidaste tu contraseña?
+              {t("forgotPassword")}
             </button>
           ) : (
             <Link
               href={routes.getLoginHref({ tab: "forgot-password", redirect: redirectUrl })}
               className="text-sm font-bold text-brand-primary hover:underline"
             >
-              ¿Olvidaste tu contraseña?
+              {t("forgotPassword")}
             </Link>
           )}
         </div>
@@ -243,7 +246,7 @@ export function LoginForm({
           <button
             type="button"
             onClick={() => setShowPassword((prev) => !prev)}
-            aria-label={showPassword ? "Ocultar contraseña" : "Ver contraseña"}
+            aria-label={showPassword ? t("hidePassword") : t("showPassword")}
             className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-text-subtle hover:text-text-strong hover:bg-surface-card-hover transition-colors cursor-pointer"
           >
             {showPassword ? (
@@ -269,10 +272,10 @@ export function LoginForm({
         {isSubmitting ? (
           <>
             <Loader2 className="w-4 h-4 animate-spin text-white" />
-            <span>Validando credenciales...</span>
+            <span>{t("submitting")}</span>
           </>
         ) : (
-          <span>Iniciar sesión</span>
+          <span>{t("submitButton")}</span>
         )}
       </button>
 
@@ -280,7 +283,7 @@ export function LoginForm({
       <div className="relative flex items-center justify-center">
         <div className="border-t border-surface-border w-full" />
         <span className="bg-surface-card px-3 text-xs font-bold text-text-subtle uppercase tracking-wider shrink-0">
-          O continúa con
+          {t("orContinueWith")}
         </span>
         <div className="border-t border-surface-border w-full" />
       </div>
@@ -297,21 +300,21 @@ export function LoginForm({
       {/* Enlace alternativo para crear cuenta */}
       <div className="pt-2 text-center">
         <p className="text-sm text-text-muted font-sans">
-          ¿No tienes una cuenta aún?{" "}
+          {t("noAccount")}{" "}
           {onSwitchToRegister ? (
             <button
               type="button"
               onClick={onSwitchToRegister}
               className="font-bold text-brand-primary hover:underline cursor-pointer"
             >
-              Crear cuenta gratis
+              {t("createFreeAccount")}
             </button>
           ) : (
             <Link
               href={routes.getRegisterHref({ redirect: redirectUrl })}
               className="font-bold text-brand-primary hover:underline"
             >
-              Crear cuenta gratis
+              {t("createFreeAccount")}
             </Link>
           )}
         </p>

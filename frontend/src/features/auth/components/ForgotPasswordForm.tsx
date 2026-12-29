@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, AlertCircle, CheckCircle2, ArrowLeft } from "lucide-react";
@@ -24,11 +25,15 @@ export function ForgotPasswordForm({
   initialEmail = "",
   onSwitchToLogin,
 }: ForgotPasswordFormProps) {
+  const t = useTranslations("auth.forgot");
+  const tLogin = useTranslations("auth.login");
   const forgotPasswordAction = useAuthStore((s) => s.forgotPassword);
   const { data: tenant } = useCurrentTenantQuery();
   const routes = useTenantRoutes(tenant?.slug);
   const brandName = routes.isPlatformRoot ? "Mesafy" : (tenant?.name || "Mesafy");
-  const brandTagline = routes.isPlatformRoot ? "Plataforma Gastronómica" : (tenant?.tagline || "Pedidos en línea");
+  const brandTagline = routes.isPlatformRoot
+    ? tLogin("platformTagline")
+    : (tenant?.tagline || tLogin("onlineOrdersFallback"));
   const brandLogo = routes.isPlatformRoot
     ? "/images/shared/placeholders/logo-default.png"
     : (tenant?.logoUrl || "/images/shared/placeholders/logo-default.png");
@@ -94,10 +99,10 @@ export function ForgotPasswordForm({
               {brandName}
             </h1>
             <span className="text-xs font-bold text-text-subtle uppercase tracking-widest block mt-1 font-mono">
-              {brandTagline} • Recuperación
+              {brandTagline} • {t("recoveryTag")}
             </span>
             <p className="text-sm text-text-muted mt-2 leading-relaxed">
-              Ingresa tu correo para recibir un enlace seguro de restablecimiento.
+              {t("subtitle")}
             </p>
           </div>
         </>
@@ -121,7 +126,7 @@ export function ForgotPasswordForm({
           <CheckCircle2 className="w-8 h-8 stroke-[2.2] text-green-600 mx-auto" />
           <div className="space-y-1">
             <h3 className="text-lg font-black text-text-strong uppercase font-display tracking-tight">
-              Revisa tu Correo
+              {t("checkEmailTitle")}
             </h3>
             <p className="text-sm text-text-muted leading-relaxed max-w-sm mx-auto">
               {successMessage}
@@ -136,7 +141,7 @@ export function ForgotPasswordForm({
                 className="w-full min-h-[44px] bg-surface-canvas hover:bg-surface-card-hover border border-surface-border text-text-strong font-bold text-sm uppercase tracking-wider rounded-full transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>Volver a Iniciar Sesión</span>
+                <span>{t("backToLogin")}</span>
               </button>
             ) : (
               <Link
@@ -144,7 +149,7 @@ export function ForgotPasswordForm({
                 className="w-full min-h-[44px] bg-surface-canvas hover:bg-surface-card-hover border border-surface-border text-text-strong font-bold text-sm uppercase tracking-wider rounded-full transition-colors inline-flex items-center justify-center gap-1.5"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>Volver a Iniciar Sesión</span>
+                <span>{t("backToLogin")}</span>
               </Link>
             )}
           </div>
@@ -157,7 +162,7 @@ export function ForgotPasswordForm({
               htmlFor="forgot-email"
               className="block text-sm font-bold text-text-base uppercase tracking-wider"
             >
-              Correo Electrónico Registrado
+              {t("registeredEmailLabel")}
             </label>
             <input
               id="forgot-email"
@@ -167,7 +172,7 @@ export function ForgotPasswordForm({
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? "forgot-email-error" : undefined}
               {...register("email")}
-              placeholder="usuario@dominio.com"
+              placeholder={tLogin("emailPlaceholder")}
               className="w-full min-h-[48px] px-4 py-2.5 bg-surface-canvas border border-surface-border hover:border-surface-border/80 focus:bg-surface-card focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:outline-none rounded-xl text-base text-text-strong placeholder:text-text-subtle transition-all disabled:opacity-50 shadow-2xs outline-none"
             />
             {errors.email && (
@@ -186,10 +191,10 @@ export function ForgotPasswordForm({
             {isSubmitting ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin text-white" />
-                <span>Enviando Instrucciones...</span>
+                <span>{t("sending")}</span>
               </>
             ) : (
-              <span>Enviar Enlace de Recuperación</span>
+              <span>{t("submitButton")}</span>
             )}
           </button>
 
@@ -202,7 +207,7 @@ export function ForgotPasswordForm({
                 className="text-sm font-bold text-text-muted hover:text-text-strong hover:underline cursor-pointer inline-flex items-center gap-1.5"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>Recordé mi contraseña, iniciar sesión</span>
+                <span>{t("rememberedPassword")}</span>
               </button>
             ) : (
               <Link
@@ -210,7 +215,7 @@ export function ForgotPasswordForm({
                 className="text-sm font-bold text-text-muted hover:text-text-strong hover:underline inline-flex items-center gap-1.5"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>Recordé mi contraseña, iniciar sesión</span>
+                <span>{t("rememberedPassword")}</span>
               </Link>
             )}
           </div>

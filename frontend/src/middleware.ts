@@ -1,5 +1,16 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import createIntlMiddleware from "next-intl/middleware";
+import {
+  DEFAULT_LOCALE,
+  LOCALE_COOKIE_NAME,
+  normalizeLocale,
+  routing,
+  stripLocalePrefix,
+  withLocalePrefix,
+} from "./i18n/routing";
+
+const intlMiddleware = createIntlMiddleware(routing);
 
 const OPERATIONAL_KEYWORDS = new Set([
   "cocina",
@@ -15,7 +26,11 @@ const OPERATIONAL_KEYWORDS = new Set([
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const segments = pathname.split("/").filter(Boolean);
+  const { locale: urlLocale, pathnameWithoutLocale } = stripLocalePrefix(pathname);
+  const cookieLocale = request.cookies.get(LOCALE_COOKIE_NAME)?.value;
+  const activeLocale = urlLocale ?? (cookieLocale ? normalizeLocale(cookieLocale) : DEFAULT_LOCALE);
+
+  const segments = pathnameWithoutLocale.split("/").filter(Boolean);
 
   const isProtected = segments.some((seg) =>
     OPERATIONAL_KEYWORDS.has(seg.toLowerCase())
@@ -27,14 +42,15 @@ export function middleware(request: NextRequest) {
       request.cookies.get("refreshToken");
 
     if (!refreshToken || !refreshToken.value) {
-      // Si la ruta contiene un prefijo de slug de tenant (ej: /la-granjita/cocina o /la-granjita/admin/personalizacion)
-      // redirige nativamente a la pantalla de login del tenant (/la-granjita/login)
+      // Si la ruta contiene un prefijo de slug de tenant (ej: /la-granjita/cocina o /en/la-granjita/admin/personalizacion)
+      // redirige nativamente a la pantalla de login del tenant conservando el idioma activo
       const isTenantPrefixed =
         segments.length >= 2 &&
         !OPERATIONAL_KEYWORDS.has(segments[0].toLowerCase()) &&
         OPERATIONAL_KEYWORDS.has(segments[1].toLowerCase());
 
-      const loginPath = isTenantPrefixed ? `/${segments[0]}/login` : "/login";
+      const baseLoginPath = isTenantPrefixed ? `/${segments[0]}/login` : "/login";
+      const loginPath = withLocalePrefix(baseLoginPath, activeLocale);
       const loginUrl = new URL(loginPath, request.url);
       loginUrl.searchParams.set("redirect", pathname);
       return NextResponse.redirect(loginUrl);
@@ -46,18 +62,15 @@ export function middleware(request: NextRequest) {
     request.headers.get("host");
   const hostname = rawHost?.split(":")[0]?.toLowerCase();
 
-  const requestHeaders = new Headers(request.headers);
   if (hostname) {
-    requestHeaders.set("x-tenant-host", hostname);
+    request.headers.set("x-tenant-host", hostname);
   }
 
-  const response = NextResponse.next({
-    request: {
-      headers: requestHeaders,
-    },
-  });
+  const response = intlMiddleware(request);
 
   if (hostname) {
+    // Garantiza la propagación de x-tenant-host hacia Server Components incluso tras rewrites de next-intl
+    response.headers.set("x-middleware-request-x-tenant-host", hostname);
     response.headers.set("x-custom-domain", hostname);
   }
   return response;
@@ -66,13 +79,14 @@ export function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     /*
-     * Intercepta todas las rutas excepto:
-     * - _next/static (archivos estáticos compilados)
-     * - _next/image (optimización de imágenes)
+     * Intercepta todas las rutas de pagina excepto:
+     * - api (Route Handlers internos)
+     * - _next/static (archivos estaticos compilados)
+     * - _next/image (optimizacion de imagenes)
      * - favicon.ico, sitemap.xml, robots.txt
-     * - imágenes públicas (/images/*)
-     * - archivos PWA (sw.js, manifest.webmanifest)
+     * - imagenes publicas (/images/*)
+     * - archivos PWA (sw.js, manifest.json, manifest.webmanifest)
      */
-    "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|images|sw.js|manifest.webmanifest).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|images|sw.js|manifest.json|manifest.webmanifest).*)",
   ],
 };

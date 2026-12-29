@@ -32,7 +32,7 @@ Queda estrictamente prohibido cambiar los puertos asignados sin previa autorizac
 | **Frontend Web** | `3005` | HTTP | `PORT=3005` | Prohibido puerto 3000 |
 | **Backend API** | `5005` | HTTP | `API_PORT=5005`, `API_URL` | Puerto 5000 reservado para otros servicios |
 | **Backend API (SSL)** | `5006` | HTTPS | N/A | Perfil HTTPS en `launchSettings.json` |
-| **PostgreSQL + PostGIS** | `5432` | TCP | `POSTGRES_PORT=5432` | Base de datos: `delivery` |
+| **PostgreSQL + PostGIS** | `5435` | TCP | `POSTGRES_PORT=5435` | Base de datos: `delivery` (interno Docker `5432`, host `5435` para no chocar con PostgreSQL nativo) |
 | **Redis** | `6379` | TCP | `REDIS_PORT=6379` | Requiere autenticación |
 | **WebSockets / SignalR** | `5005` | WS / WSS | `NEXT_PUBLIC_WS_URL` | Rutas: `/hubs/kitchen`, `/hubs/tracking` |
 

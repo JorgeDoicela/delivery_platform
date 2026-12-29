@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import { useCartStore } from "../store/useCartStore";
 import { useTenantRoutes } from "@/shared/lib/tenant-routing";
@@ -18,6 +19,7 @@ export function CartDrawerSummary({
   enableTakeout = true,
   branchDeliveryFee,
 }: CartDrawerSummaryProps = {}) {
+  const t = useTranslations("cart");
   const router = useRouter();
   const routes = useTenantRoutes();
 
@@ -63,7 +65,7 @@ export function CartDrawerSummary({
     <div className="pt-2 space-y-4">
       <div className="space-y-2 text-sm sm:text-base text-text-muted">
         <div className="flex items-center justify-between">
-          <span>Subtotal:</span>
+          <span>{t("subtotal")}</span>
           <span className="font-mono font-bold text-text-strong tabular-nums">
             ${subtotal.toFixed(2)}
           </span>
@@ -72,10 +74,10 @@ export function CartDrawerSummary({
         <div className="flex items-center justify-between">
           <span>
             {isDeliveryOnly
-              ? "Envío estimado:"
+              ? t("estimatedDelivery")
               : isTakeoutSelectedOrOnly
-              ? "Retiro en local:"
-              : "Entrega:"}
+              ? t("localPickup")
+              : t("delivery")}
           </span>
           <span
             className={
@@ -87,16 +89,16 @@ export function CartDrawerSummary({
             {isDeliveryOnly
               ? effectiveDeliveryFee > 0
                 ? `$${effectiveDeliveryFee.toFixed(2)}`
-                : "Gratis"
+                : t("free")
               : isTakeoutSelectedOrOnly
-              ? "Gratis"
-              : "Se elige al continuar"}
+              ? t("free")
+              : t("selectedAtCheckout")}
           </span>
         </div>
 
         {discountAmount > 0 && (
           <div className="flex items-center justify-between text-brand-primary font-semibold">
-            <span>Descuento aplicado:</span>
+            <span>{t("appliedDiscount")}</span>
             <span className="font-mono font-bold tabular-nums">
               -${discountAmount.toFixed(2)}
             </span>
@@ -106,8 +108,8 @@ export function CartDrawerSummary({
         <div className="flex items-center justify-between pt-2.5 border-t border-surface-border text-lg font-black text-text-strong font-display uppercase tracking-wide">
           <span>
             {isDeliveryOnly || isTakeoutSelectedOrOnly
-              ? "Total del pedido:"
-              : "Subtotal del pedido:"}
+              ? t("orderTotal")
+              : t("orderSubtotal")}
           </span>
           <span className="font-mono font-black text-2xl text-text-strong tabular-nums">
             ${displayTotal.toFixed(2)}
@@ -122,7 +124,7 @@ export function CartDrawerSummary({
           className="w-full h-14 py-4 px-6 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white flex items-center justify-between font-display font-black text-base sm:text-lg uppercase tracking-wider shadow-lg hover:shadow-xl transition-all active:scale-[0.98] cursor-pointer"
         >
           <div className="flex items-center gap-2">
-            <span>{isDeliveryOnly || isTakeoutSelectedOrOnly ? "Ir a pagar" : "Continuar"}</span>
+            <span>{isDeliveryOnly || isTakeoutSelectedOrOnly ? t("goToPay") : t("continue")}</span>
             <ArrowRight className="w-5 h-5" />
           </div>
           <span className="font-mono text-lg sm:text-xl font-black tabular-nums">

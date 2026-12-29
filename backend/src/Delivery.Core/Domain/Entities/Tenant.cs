@@ -16,6 +16,7 @@ public class Tenant
     public string? BrandAccentColor { get; set; } = "#F59E0B";
     public string? ContactPhone { get; set; }
     public string? ContactEmail { get; set; }
+    public string? TranslationsJson { get; set; }
     public bool IsActive { get; set; } = true;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 

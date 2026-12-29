@@ -14,6 +14,7 @@ public partial class AppDbContext
         {
             t.ToTable("Tenants");
             t.HasKey(x => x.Id);
+            t.Property(x => x.TranslationsJson).HasColumnType("jsonb");
             t.Property(x => x.Slug).HasMaxLength(50).IsRequired();
             t.HasIndex(x => x.Slug).IsUnique();
             t.Property(x => x.Name).HasMaxLength(150).IsRequired();
@@ -34,9 +35,12 @@ public partial class AppDbContext
         {
             ts.ToTable("TenantSettings");
             ts.HasKey(x => x.Id);
+            ts.Property(x => x.TranslationsJson).HasColumnType("jsonb");
             ts.Property(x => x.CustomDomain).HasMaxLength(150);
             ts.HasIndex(x => x.CustomDomain).IsUnique().HasFilter("\"CustomDomain\" IS NOT NULL");
             ts.Property(x => x.CurrencyCode).HasMaxLength(3).IsRequired();
+            ts.Property(x => x.DefaultLocale).HasMaxLength(10).HasDefaultValue("es").IsRequired();
+            ts.Property(x => x.SupportedLocalesJson).HasDefaultValue("[\"es\",\"en\"]").IsRequired();
             ts.Property(x => x.SriEnvironment).HasMaxLength(20).IsRequired();
             ts.Property(x => x.SriCertificatePath).HasMaxLength(500);
             ts.Property(x => x.BaseDeliveryFee).HasPrecision(18, 2);
@@ -128,6 +132,7 @@ public partial class AppDbContext
             u.Property(x => x.IdentificationType).HasMaxLength(20);
             u.Property(x => x.IdentificationNumber).HasMaxLength(20);
             u.Property(x => x.AvatarUrl).HasMaxLength(500);
+            u.Property(x => x.PreferredLocale).HasMaxLength(10);
             u.Property(x => x.IsEmailVerified).HasDefaultValue(false);
             u.Property(x => x.EmailVerifiedAt);
 

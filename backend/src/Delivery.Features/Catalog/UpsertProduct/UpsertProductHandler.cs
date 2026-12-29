@@ -15,7 +15,8 @@ public sealed record UpsertProductCommand(
     decimal BasePrice,
     string Category,
     string ImageUrl,
-    bool IsActive = true
+    bool IsActive = true,
+    Dictionary<string, Dictionary<string, string>>? Translations = null
 );
 
 public sealed record UpsertProductResponse(
@@ -25,7 +26,8 @@ public sealed record UpsertProductResponse(
     decimal BasePrice,
     string Category,
     string ImageUrl,
-    bool IsActive
+    bool IsActive,
+    Dictionary<string, Dictionary<string, string>>? Translations = null
 );
 
 public sealed class UpsertProductValidator : AbstractValidator<UpsertProductCommand>
@@ -105,6 +107,10 @@ public sealed class UpsertProductHandler : IHandler<UpsertProductCommand, Result
             existingProduct.CategoryId = categoryEntity.Id;
             existingProduct.ImageUrl = imageUrl;
             existingProduct.IsActive = command.IsActive;
+            if (command.Translations is not null)
+            {
+                existingProduct.TranslationsJson = LocalizedContentResolver.Serialize(command.Translations);
+            }
 
             await _context.SaveChangesAsync(cancellationToken);
 
@@ -115,7 +121,8 @@ public sealed class UpsertProductHandler : IHandler<UpsertProductCommand, Result
                 existingProduct.BasePrice,
                 existingProduct.Category,
                 existingProduct.ImageUrl,
-                existingProduct.IsActive
+                existingProduct.IsActive,
+                LocalizedContentResolver.Parse(existingProduct.TranslationsJson)
             ));
         }
 
@@ -156,6 +163,7 @@ public sealed class UpsertProductHandler : IHandler<UpsertProductCommand, Result
             Sku = $"{skuPrefix}-{uniqueSuffix}",
             Name = command.Name.Trim(),
             Description = command.Description.Trim(),
+            TranslationsJson = LocalizedContentResolver.Serialize(command.Translations),
             BasePrice = command.BasePrice,
             TaxRate = 15.00m,
             ImageUrl = imageUrl,
@@ -207,7 +215,8 @@ public sealed class UpsertProductHandler : IHandler<UpsertProductCommand, Result
             newProduct.BasePrice,
             newProduct.Category,
             newProduct.ImageUrl,
-            newProduct.IsActive
+            newProduct.IsActive,
+            LocalizedContentResolver.Parse(newProduct.TranslationsJson)
         ));
     }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { usePopularProductsQuery } from "../hooks/usePopularProductsQuery";
 import { ProductCard } from "./ProductCard";
 import { useTenantRoutes } from "@/shared/lib/tenant-routing";
@@ -15,6 +16,7 @@ export function PopularProductsSection({
   tenantSlug,
   limit = 8,
 }: PopularProductsSectionProps) {
+  const t = useTranslations("catalog.popular");
   const { data: popularProducts, isLoading, isError, refetch } = usePopularProductsQuery(
     limit,
     30,
@@ -51,10 +53,10 @@ export function PopularProductsSection({
         </div>
         <div className="space-y-1.5">
           <h3 className="font-bold text-text-strong text-lg font-display uppercase tracking-wide">
-            No se pudieron cargar los platos destacados
+            {t("errorTitle")}
           </h3>
           <p className="text-sm text-text-muted max-w-md mx-auto leading-relaxed">
-            Verifica la conexión con el servidor gastronómico.
+            {t("errorSubtitle")}
           </p>
         </div>
         <button
@@ -63,7 +65,7 @@ export function PopularProductsSection({
           className="inline-flex items-center gap-2 bg-neutral-900 hover:bg-neutral-800 text-white text-sm font-bold uppercase tracking-wider px-6 py-3 min-h-[46px] rounded-full transition-all active:scale-95 shadow-sm cursor-pointer font-display"
         >
           <RefreshCw className="w-4 h-4" />
-          <span>Reintentar</span>
+          <span>{t("retry")}</span>
         </button>
       </div>
     );
@@ -76,10 +78,10 @@ export function PopularProductsSection({
         <Link
           href={menuUrl}
           className="group inline-flex items-center gap-1.5 sm:gap-2.5 text-brand-primary hover:text-brand-primary-hover transition-colors"
-          aria-label="Ver todos los platos en el menú completo"
+          aria-label={t("viewAllAria")}
         >
           <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide font-display">
-            Platos Más Populares
+            {t("title")}
           </h2>
           <ArrowRight className="w-5 h-5 sm:w-8 sm:h-8 stroke-[2.5] transition-transform group-hover:translate-x-1 shrink-0" />
         </Link>
@@ -102,7 +104,7 @@ export function PopularProductsSection({
           href={menuUrl}
           className="inline-flex items-center gap-2 bg-surface-card hover:bg-surface-card-hover border border-surface-border text-text-strong hover:text-brand-primary text-base sm:text-lg font-bold uppercase tracking-wider px-7 py-3 sm:px-9 sm:py-3.5 min-h-[48px] rounded-full transition-all duration-200 group shadow-xs hover:shadow-md hover:scale-105 active:scale-95 font-display"
         >
-          <span>Ver Menú Completo</span>
+          <span>{t("viewFullMenu")}</span>
           <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:translate-x-1" />
         </Link>
       </div>

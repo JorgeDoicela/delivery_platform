@@ -1,0 +1,17 @@
+{
+  "appName": "Mesafy",
+  "loading": "Cargando...",
+  "retry": "Reintentar",
+  "save": "Guardar",
+  "cancel": "Cancelar",
+  "confirm": "Confirmar",
+  "close": "Cerrar",
+  "back": "Volver",
+  "search": "Buscar",
+  "language": {
+    "label": "Idioma",
+    "switchTo": "Cambiar idioma a {language}",
+    "es": "Español",
+    "en": "English"
+  }
+}

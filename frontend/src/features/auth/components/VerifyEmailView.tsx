@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -32,6 +33,8 @@ export function VerifyEmailView({
   initialEmail = "",
   onSwitchToLogin,
 }: VerifyEmailViewProps) {
+  const t = useTranslations("auth.verifyEmail");
+  const tForgot = useTranslations("auth.forgot");
   const { data: tenant } = useCurrentTenantQuery();
   const routes = useTenantRoutes(tenant?.slug);
   const verifyEmailAction = useAuthStore((s) => s.verifyEmail);
@@ -78,7 +81,7 @@ export function VerifyEmailView({
         const msg =
           err instanceof Error
             ? err.message
-            : "El enlace de activación es inválido o ya ha expirado.";
+            : t("invalidLinkFallback");
         setAutoVerifyError(msg);
         setIsVerifyingAuto(false);
       });
@@ -86,7 +89,7 @@ export function VerifyEmailView({
     return () => {
       isMounted = false;
     };
-  }, [initialToken, initialEmail, verifyEmailAction]);
+  }, [initialToken, initialEmail, verifyEmailAction, t]);
 
   // Formulario de reenvío de correo
   const {
@@ -116,7 +119,7 @@ export function VerifyEmailView({
         const msg =
           err instanceof Error
             ? err.message
-            : "No se pudo reenviar el enlace. Intenta nuevamente.";
+            : t("resendErrorFallback");
         setResendErrorMessage(msg);
       }
     });
@@ -129,10 +132,10 @@ export function VerifyEmailView({
         <Loader2 className="w-8 h-8 animate-spin text-brand-primary" />
         <div className="space-y-1">
           <h3 className="text-lg font-black uppercase tracking-tight text-text-strong font-display">
-            Confirmando cuenta
+            {t("confirmingTitle")}
           </h3>
           <p className="text-sm text-text-muted">
-            Validando tu correo electrónico...
+            {t("confirmingSubtitle")}
           </p>
         </div>
       </div>
@@ -149,7 +152,7 @@ export function VerifyEmailView({
 
         <div className="space-y-2">
           <h3 className="text-2xl font-black uppercase tracking-tight text-text-strong font-display">
-            ¡Correo Confirmado!
+            {t("confirmedTitle")}
           </h3>
           <p className="text-sm text-text-muted max-w-sm mx-auto leading-relaxed">
             {autoVerifySuccess}
@@ -168,7 +171,7 @@ export function VerifyEmailView({
               onClick={onSwitchToLogin}
               className="w-full sm:w-auto bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-black text-base uppercase tracking-wider font-display px-6 py-3 rounded-full shadow-md transition-all inline-flex items-center justify-center gap-2 min-h-[48px] cursor-pointer"
             >
-              <span>Acceder al Portal</span>
+              <span>{t("accessPortal")}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           ) : (
@@ -176,7 +179,7 @@ export function VerifyEmailView({
               href={routes.getLoginHref()}
               className="w-full sm:w-auto bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-black text-base uppercase tracking-wider font-display px-6 py-3 rounded-full shadow-md transition-all inline-flex items-center justify-center gap-2 min-h-[48px]"
             >
-              <span>Acceder al Portal</span>
+              <span>{t("accessPortal")}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           )}
@@ -185,7 +188,7 @@ export function VerifyEmailView({
             href={routes.getCatalogHref()}
             className="w-full sm:w-auto bg-surface-canvas hover:bg-surface-card-hover border border-surface-border active:scale-95 text-text-strong font-bold text-sm uppercase tracking-wider px-6 py-3 rounded-full transition-colors inline-flex items-center justify-center min-h-[44px]"
           >
-            Ver Menú
+            {t("viewMenu")}
           </Link>
         </div>
       </div>
@@ -200,7 +203,7 @@ export function VerifyEmailView({
         <div className="flex items-start gap-3 p-3.5 bg-surface-canvas border border-surface-border rounded-2xl text-sm text-text-strong">
           <AlertCircle className="w-4 h-4 text-brand-primary shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <p className="font-bold">Enlace no válido o expirado</p>
+            <p className="font-bold">{t("invalidLinkTitle")}</p>
             <p className="text-text-muted">{autoVerifyError}</p>
           </div>
         </div>
@@ -227,13 +230,13 @@ export function VerifyEmailView({
             htmlFor="resend-email-input"
             className="block text-sm font-bold text-text-base uppercase tracking-wider"
           >
-            Correo Electrónico Registrado
+            {tForgot("registeredEmailLabel")}
           </label>
           <input
             id="resend-email-input"
             type="email"
             {...registerResend("email")}
-            placeholder="tu-correo@dominio.com"
+            placeholder={t("emailPlaceholder")}
             className="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-surface-canvas border border-surface-border focus:bg-surface-card focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary text-text-strong placeholder:text-text-subtle text-base transition-all"
           />
           {resendErrors.email && (
@@ -251,17 +254,17 @@ export function VerifyEmailView({
           {isSubmittingResend || isPending ? (
             <>
               <Loader2 className="w-4 h-4 animate-spin" />
-              <span>Enviando enlace...</span>
+              <span>{t("sendingLink")}</span>
             </>
           ) : resendCooldown > 0 ? (
             <>
               <RefreshCw className="w-4 h-4 animate-spin text-white/70" />
-              <span>Reintentar en {resendCooldown}s</span>
+              <span>{t("retryIn", { seconds: resendCooldown })}</span>
             </>
           ) : (
             <>
               <Mail className="w-4 h-4" />
-              <span>Enviar Nuevo Enlace de Activación</span>
+              <span>{t("sendNewLink")}</span>
             </>
           )}
         </button>
@@ -275,14 +278,14 @@ export function VerifyEmailView({
             onClick={onSwitchToLogin}
             className="text-sm text-text-muted hover:text-text-strong font-bold uppercase tracking-wider transition-colors cursor-pointer"
           >
-            {isAuthenticated ? "Volver a mi cuenta" : "Volver a Iniciar Sesión"}
+            {isAuthenticated ? t("backToAccount") : tForgot("backToLogin")}
           </button>
         ) : (
           <Link
             href={routes.getLoginHref()}
             className="text-sm text-text-muted hover:text-text-strong font-bold uppercase tracking-wider transition-colors"
           >
-            {isAuthenticated ? "Volver a mi cuenta" : "Volver a Iniciar Sesión"}
+            {isAuthenticated ? t("backToAccount") : tForgot("backToLogin")}
           </Link>
         )}
       </div>

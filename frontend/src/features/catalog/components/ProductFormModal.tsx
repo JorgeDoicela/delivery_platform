@@ -4,6 +4,7 @@ import React, { useState, useRef } from "react";
 import { X, Loader2, Image as ImageIcon, Upload } from "lucide-react";
 import { apiClient } from "@/shared/lib/api-client";
 import { Select, type SelectOption } from "@/shared/components/Select";
+import { TranslationFieldsPanel } from "@/shared/components/TranslationFieldsPanel";
 import { useTenantStore } from "@/features/tenant/store/useTenantStore";
 import type { MenuProductDto, UpsertProductCommand } from "@/shared/types/api";
 
@@ -77,6 +78,7 @@ export function ProductFormModal({
       "Combos",
     imageUrl: productToEdit?.imageUrl || "/images/shared/placeholders/dish-default.webp",
     isActive: productToEdit?.isActive ?? true,
+    translations: productToEdit?.translations ?? {},
   }));
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -254,6 +256,30 @@ export function ProductFormModal({
               />
             </div>
           </div>
+
+          <TranslationFieldsPanel
+            context="restaurant menu dish"
+            translations={form.translations}
+            onChange={(nextTranslations) =>
+              setForm((prev) => ({ ...prev, translations: nextTranslations }))
+            }
+            fields={[
+              {
+                key: "name",
+                label: "Nombre en Inglés (EN)",
+                sourceValue: form.name,
+                placeholder: "e.g. Grilled Whole Chicken",
+              },
+              {
+                key: "description",
+                label: "Descripción en Inglés (EN)",
+                sourceValue: form.description,
+                placeholder: "e.g. Served with fries, rice, and house sauce...",
+                multiline: true,
+                rows: 2,
+              },
+            ]}
+          />
 
           {/* Sección de Fotografía Personalizada del Producto */}
           <div className="pt-3 border-t border-surface-border space-y-3">

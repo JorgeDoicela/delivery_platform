@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { useAuthStore } from "@/features/auth";
 import { useTenantStore } from "@/features/tenant";
 import { GoogleSignInButton } from "@/features/auth/components/GoogleSignInButton";
@@ -8,6 +9,7 @@ import { PasskeySignInButton } from "@/features/auth/components/PasskeySignInBut
 import { Lock, UserPlus, LogIn, AlertCircle, Loader2 } from "lucide-react";
 
 export function CheckoutAuthGate() {
+  const t = useTranslations("checkout.authGate");
   const [tab, setTab] = useState<"login" | "register">("login");
 
   // Estados de Login
@@ -32,7 +34,7 @@ export function CheckoutAuthGate() {
     setLocalError(null);
 
     if (!loginEmail.trim() || !loginPassword.trim()) {
-      setLocalError("Por favor ingresa tu correo y contraseña.");
+      setLocalError(t("errorLoginRequired"));
       return;
     }
 
@@ -42,7 +44,7 @@ export function CheckoutAuthGate() {
         password: loginPassword,
       });
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Credenciales inválidas.";
+      const msg = err instanceof Error ? err.message : t("errorInvalidCredentials");
       setLocalError(msg);
     }
   };
@@ -52,12 +54,12 @@ export function CheckoutAuthGate() {
     setLocalError(null);
 
     if (!registerName.trim() || !registerPhone.trim() || !registerEmail.trim() || !registerPassword.trim()) {
-      setLocalError("Todos los campos son obligatorios para crear tu cuenta.");
+      setLocalError(t("errorRegisterRequired"));
       return;
     }
 
     if (registerPassword.length < 6) {
-      setLocalError("La contraseña debe tener al menos 6 caracteres.");
+      setLocalError(t("errorPasswordMin"));
       return;
     }
 
@@ -70,7 +72,7 @@ export function CheckoutAuthGate() {
         tenantSlug: tenantSlug || undefined,
       });
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Error al registrar la cuenta.";
+      const msg = err instanceof Error ? err.message : t("errorRegisterFailed");
       setLocalError(msg);
     }
   };
@@ -84,13 +86,13 @@ export function CheckoutAuthGate() {
         </div>
         <div>
           <span className="text-xs font-black uppercase tracking-wider text-brand-primary font-display block">
-            Paso Requerido para Despacho
+            {t("eyebrow")}
           </span>
           <h3 className="text-xl sm:text-2xl font-black uppercase tracking-wide text-text-strong font-display">
-            Autenticación de Cuenta
+            {t("title")}
           </h3>
           <p className="text-sm text-text-muted mt-1 leading-relaxed">
-            Para confirmar tu pedido y habilitar el rastreo satelital en vivo con mapa en tiempo real, inicia sesión o crea tu cuenta. Tus artículos seleccionados se conservan.
+            {t("subtitle")}
           </p>
         </div>
       </div>
@@ -110,7 +112,7 @@ export function CheckoutAuthGate() {
           }`}
         >
           <LogIn className="w-4 h-4" />
-          <span>Ya tengo cuenta</span>
+          <span>{t("tabLogin")}</span>
         </button>
 
         <button
@@ -126,7 +128,7 @@ export function CheckoutAuthGate() {
           }`}
         >
           <UserPlus className="w-4 h-4" />
-          <span>Crear Cuenta Rápida</span>
+          <span>{t("tabRegister")}</span>
         </button>
       </div>
 
@@ -142,20 +144,20 @@ export function CheckoutAuthGate() {
         <div className="space-y-4">
           <div className="space-y-1.5">
             <label className="block text-sm font-bold uppercase tracking-wider text-text-strong">
-              Correo Electrónico
+              {t("emailLabel")}
             </label>
             <input
               type="email"
               value={loginEmail}
               onChange={(e) => setLoginEmail(e.target.value)}
-              placeholder="tu@correo.com"
+              placeholder={t("emailPlaceholder")}
               className="w-full text-base px-4 py-3 min-h-[48px] rounded-full border border-surface-border bg-surface-card text-text-strong focus:outline-none focus:ring-1 focus:ring-brand-primary"
             />
           </div>
 
           <div className="space-y-1.5">
             <label className="block text-sm font-bold uppercase tracking-wider text-text-strong">
-              Contraseña
+              {t("passwordLabel")}
             </label>
             <input
               type="password"
@@ -175,10 +177,10 @@ export function CheckoutAuthGate() {
             {authLoading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Validando Credenciales...</span>
+                <span>{t("validating")}</span>
               </>
             ) : (
-              <span>Iniciar Sesión y Continuar Pedido</span>
+              <span>{t("loginCta")}</span>
             )}
           </button>
         </div>
@@ -188,26 +190,26 @@ export function CheckoutAuthGate() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <label className="block text-sm font-bold uppercase tracking-wider text-text-strong">
-                Nombre Completo
+                {t("fullNameLabel")}
               </label>
               <input
                 type="text"
                 value={registerName}
                 onChange={(e) => setRegisterName(e.target.value)}
-                placeholder="Juan Pérez"
+                placeholder={t("fullNamePlaceholder")}
                 className="w-full text-base px-4 py-3 min-h-[48px] rounded-full border border-surface-border bg-surface-card text-text-strong focus:outline-none focus:ring-1 focus:ring-brand-primary"
               />
             </div>
 
             <div className="space-y-1.5">
               <label className="block text-sm font-bold uppercase tracking-wider text-text-strong">
-                Teléfono Celular
+                {t("phoneLabel")}
               </label>
               <input
                 type="tel"
                 value={registerPhone}
                 onChange={(e) => setRegisterPhone(e.target.value)}
-                placeholder="0991234567"
+                placeholder={t("phonePlaceholder")}
                 className="w-full text-base px-4 py-3 min-h-[48px] rounded-full border border-surface-border bg-surface-card text-text-strong focus:outline-none focus:ring-1 focus:ring-brand-primary font-mono"
               />
             </div>
@@ -215,26 +217,26 @@ export function CheckoutAuthGate() {
 
           <div className="space-y-1.5">
             <label className="block text-sm font-bold uppercase tracking-wider text-text-strong">
-              Correo Electrónico
+              {t("emailLabel")}
             </label>
             <input
               type="email"
               value={registerEmail}
               onChange={(e) => setRegisterEmail(e.target.value)}
-              placeholder="tu@correo.com"
+              placeholder={t("emailPlaceholder")}
               className="w-full text-base px-4 py-3 min-h-[48px] rounded-full border border-surface-border bg-surface-card text-text-strong focus:outline-none focus:ring-1 focus:ring-brand-primary"
             />
           </div>
 
           <div className="space-y-1.5">
             <label className="block text-sm font-bold uppercase tracking-wider text-text-strong">
-              Contraseña Segura
+              {t("securePasswordLabel")}
             </label>
             <input
               type="password"
               value={registerPassword}
               onChange={(e) => setRegisterPassword(e.target.value)}
-              placeholder="Al menos 6 caracteres"
+              placeholder={t("securePasswordPlaceholder")}
               className="w-full text-base px-4 py-3 min-h-[48px] rounded-full border border-surface-border bg-surface-card text-text-strong focus:outline-none focus:ring-1 focus:ring-brand-primary"
             />
           </div>
@@ -248,10 +250,10 @@ export function CheckoutAuthGate() {
             {authLoading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Registrando Cuenta...</span>
+                <span>{t("registering")}</span>
               </>
             ) : (
-              <span>Crear Cuenta y Finalizar Pedido</span>
+              <span>{t("registerCta")}</span>
             )}
           </button>
         </div>
@@ -263,7 +265,7 @@ export function CheckoutAuthGate() {
           <div className="w-full border-t border-surface-border" />
         </div>
         <div className="relative flex justify-center text-xs uppercase font-bold tracking-wider">
-          <span className="bg-surface-card px-3 text-text-muted">O accede al instante con</span>
+          <span className="bg-surface-card px-3 text-text-muted">{t("orInstant")}</span>
         </div>
       </div>
 

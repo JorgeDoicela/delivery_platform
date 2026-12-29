@@ -76,6 +76,7 @@ public class VerticalSliceArchitectureRegistrationTests
         registeredServiceTypes.Should().Contain(typeof(Delivery.Features.PaymentQrs.DeletePaymentQr.DeletePaymentQrHandler));
         registeredServiceTypes.Should().Contain(typeof(Delivery.Features.Tracking.GetDeliveryRoute.GetDeliveryRouteHandler));
         registeredServiceTypes.Should().Contain(typeof(Delivery.Features.Drivers.GetBranchDrivers.GetBranchDriversHandler));
+        registeredServiceTypes.Should().Contain(typeof(Delivery.Features.Tenants.TranslateContent.TranslateContentHandler));
 
         // Verificar registro de interfaces IHandler<,>
         registeredServiceTypes.Should().Contain(typeof(Delivery.Features.Common.Handlers.IHandler<CreateOrderCommand, Result<CreateOrderResponse>>));
@@ -92,9 +93,9 @@ public class VerticalSliceArchitectureRegistrationTests
         // Act
         services.AddDeliveryFeatures();
 
-        // Assert: Deben registrarse exactamente 55 endpoints autónomos
+        // Assert: Deben registrarse exactamente 56 endpoints autónomos
         var endpointDescriptors = services.Where(s => s.ServiceType == typeof(IEndpoint)).ToList();
-        endpointDescriptors.Should().HaveCount(55);
+        endpointDescriptors.Should().HaveCount(56);
 
         var endpointImplementationTypes = endpointDescriptors.Select(d => d.ImplementationType).ToHashSet();
         endpointImplementationTypes.Should().Contain(typeof(Delivery.Features.Auth.WhatsAppOtp.WhatsAppOtpEndpoints));
@@ -118,6 +119,7 @@ public class VerticalSliceArchitectureRegistrationTests
         endpointImplementationTypes.Should().Contain(typeof(Delivery.Features.Tenants.ToggleTenantStatus.ToggleTenantStatusEndpoint));
         endpointImplementationTypes.Should().Contain(typeof(Delivery.Features.Tenants.GetCurrentTenant.GetCurrentTenantEndpoint));
         endpointImplementationTypes.Should().Contain(typeof(Delivery.Features.Tenants.UpdateTenantStorefront.UpdateTenantStorefrontEndpoint));
+        endpointImplementationTypes.Should().Contain(typeof(Delivery.Features.Tenants.TranslateContent.TranslateContentEndpoint));
         endpointImplementationTypes.Should().Contain(typeof(IngestDriverLocationEndpoint));
         endpointImplementationTypes.Should().Contain(typeof(GetDriverLocationEndpoint));
         endpointImplementationTypes.Should().Contain(typeof(Delivery.Features.Auth.Login.LoginEndpoint));

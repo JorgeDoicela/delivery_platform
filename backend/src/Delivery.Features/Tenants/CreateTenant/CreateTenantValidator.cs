@@ -6,6 +6,7 @@ public sealed class CreateTenantValidator : AbstractValidator<CreateTenantComman
 {
     public static readonly HashSet<string> ReservedSlugs = new(StringComparer.OrdinalIgnoreCase)
     {
+        "es", "en", "pt", "fr",
         "admin", "superadmin", "api", "login", "checkout", "catalogo", "finalizar-pedido",
         "cocina", "kitchen", "repartidor", "active-delivery", "pedidos", "mis-pedidos", "rastreo", "track",
         "sucursales", "terminos", "privacidad", "terms", "privacy", "static", "assets",

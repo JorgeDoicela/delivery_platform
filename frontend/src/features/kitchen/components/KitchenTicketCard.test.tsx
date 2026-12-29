@@ -2,6 +2,7 @@ import React, { act } from "react";
 import { createRoot } from "react-dom/client";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { KitchenTicketCard } from "./KitchenTicketCard";
+import { withIntlProvider } from "@/test/i18n-test-utils";
 import {
   DeliveryType,
   OrderStatus,
@@ -47,11 +48,13 @@ describe("KitchenTicketCard - Flujo Cocina vs Solo Mostrador", () => {
     const onAdvance = vi.fn().mockResolvedValue(undefined);
     await act(async () => {
       root.render(
-        <KitchenTicketCard
-          order={buildTicket()}
-          onAdvance={onAdvance}
-          useKitchenWorkflow={true}
-        />
+        withIntlProvider(
+          <KitchenTicketCard
+            order={buildTicket()}
+            onAdvance={onAdvance}
+            useKitchenWorkflow={true}
+          />
+        )
       );
     });
 
@@ -59,16 +62,37 @@ describe("KitchenTicketCard - Flujo Cocina vs Solo Mostrador", () => {
     expect(buttons.some((b) => b.textContent?.includes("Iniciar en Cocina"))).toBe(true);
   });
 
+  it("renderiza etiquetas en ingles cuando locale es 'en'", async () => {
+    const onAdvance = vi.fn().mockResolvedValue(undefined);
+    await act(async () => {
+      root.render(
+        withIntlProvider(
+          <KitchenTicketCard
+            order={buildTicket()}
+            onAdvance={onAdvance}
+            useKitchenWorkflow={true}
+          />,
+          "en"
+        )
+      );
+    });
+
+    const buttons = Array.from(container.querySelectorAll("button"));
+    expect(buttons.some((b) => b.textContent?.includes("Start in Kitchen"))).toBe(true);
+  });
+
   it("en modo Solo Mostrador con Takeout y entrega directa habilitada muestra 'Marcar Listo' y 'Entregar'", async () => {
     const onAdvance = vi.fn().mockResolvedValue(undefined);
     await act(async () => {
       root.render(
-        <KitchenTicketCard
-          order={buildTicket({ deliveryType: DeliveryType.Takeout })}
-          onAdvance={onAdvance}
-          useKitchenWorkflow={false}
-          allowDirectCounterTakeoutDelivery={true}
-        />
+        withIntlProvider(
+          <KitchenTicketCard
+            order={buildTicket({ deliveryType: DeliveryType.Takeout })}
+            onAdvance={onAdvance}
+            useKitchenWorkflow={false}
+            allowDirectCounterTakeoutDelivery={true}
+          />
+        )
       );
     });
 
@@ -81,12 +105,14 @@ describe("KitchenTicketCard - Flujo Cocina vs Solo Mostrador", () => {
     const onAdvance = vi.fn().mockResolvedValue(undefined);
     await act(async () => {
       root.render(
-        <KitchenTicketCard
-          order={buildTicket({ deliveryType: DeliveryType.Takeout })}
-          onAdvance={onAdvance}
-          useKitchenWorkflow={false}
-          allowDirectCounterTakeoutDelivery={false}
-        />
+        withIntlProvider(
+          <KitchenTicketCard
+            order={buildTicket({ deliveryType: DeliveryType.Takeout })}
+            onAdvance={onAdvance}
+            useKitchenWorkflow={false}
+            allowDirectCounterTakeoutDelivery={false}
+          />
+        )
       );
     });
 
@@ -99,11 +125,13 @@ describe("KitchenTicketCard - Flujo Cocina vs Solo Mostrador", () => {
     const onAdvance = vi.fn().mockResolvedValue(undefined);
     await act(async () => {
       root.render(
-        <KitchenTicketCard
-          order={buildTicket({ deliveryType: DeliveryType.Delivery })}
-          onAdvance={onAdvance}
-          useKitchenWorkflow={false}
-        />
+        withIntlProvider(
+          <KitchenTicketCard
+            order={buildTicket({ deliveryType: DeliveryType.Delivery })}
+            onAdvance={onAdvance}
+            useKitchenWorkflow={false}
+          />
+        )
       );
     });
 

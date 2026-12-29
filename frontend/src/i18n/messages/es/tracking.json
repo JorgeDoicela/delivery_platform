@@ -1,0 +1,71 @@
+{
+  "timeline": {
+    "cancelled": "Esta orden ha sido cancelada.",
+    "received": "Recibido",
+    "kitchen": "En Cocina",
+    "readyTakeout": "Listo en Local",
+    "readyDelivery": "Empacado",
+    "onTheWay": "En Camino",
+    "delivered": "Entregado"
+  },
+  "orders": {
+    "title": "Mis Pedidos",
+    "activeHeading": "Tus Pedidos en Curso",
+    "syncing": "Sincronizando tus pedidos con tu cuenta...",
+    "orderNumber": "Pedido #{number}",
+    "registeredAt": "Registrado: {date}",
+    "itemsCount": "Artículos ({count})",
+    "total": "Total",
+    "trackLive": "Rastrear en Vivo",
+    "noActiveTitle": "No tienes pedidos en preparación",
+    "noActiveSubtitle": "Todos tus pedidos anteriores ya fueron entregados. Al realizar una nueva orden en tienda, por aplicación o vía WhatsApp, aparecerá aquí automáticamente.",
+    "viewRestaurantMenu": "Ver Menú del Restaurante",
+    "guestEyebrow": "Vinculación Automática",
+    "guestTitle": "Tus Pedidos Asociados a Tu Cuenta y Teléfono",
+    "guestSubtitle": "Todos los pedidos solicitados por la web o vía WhatsApp quedan automáticamente sincronizados a tu número de teléfono y correo. Inicia sesión para rastrear tu orden en tiempo real sin requerir códigos manuales ni identificadores UUID.",
+    "signIn": "Iniciar Sesión",
+    "registerAccount": "Registrar Teléfono / Cuenta"
+  },
+  "detail": {
+    "loading": "Cargando estado del pedido...",
+    "authTitle": "Autenticación Requerida",
+    "authBody": "Este pedido pertenece a una cuenta registrada. Inicia sesión con la cuenta correspondiente para ver el seguimiento en tiempo real.",
+    "backToMyOrders": "Volver a Mis Pedidos",
+    "forbiddenTitle": "Acceso Denegado",
+    "forbiddenBody": "Esta comanda pertenece a otra cuenta de usuario. Por razones de seguridad y privacidad, solo el comensal propietario o el personal del restaurante pueden consultar el mapa de despacho.",
+    "errorTitle": "Error al consultar el pedido",
+    "errorNotFound": "La orden no existe o fue cancelada.",
+    "retry": "Reintentar",
+    "backToMenu": "Volver a la carta",
+    "customerLabel": "Cliente:",
+    "statusFallback": "Estado {status}",
+    "liveRouteTitle": "Ruta y Seguimiento en Vivo",
+    "itemsSummaryTitle": "Resumen de Artículos",
+    "subtotal": "Subtotal",
+    "deliveryFee": "Costo de Envío",
+    "total": "Total",
+    "cashSummary": "Paga con billete de: {paid}. Vuelto a entregar: {change}.",
+    "statusLabels": {
+      "created": "Recibido",
+      "pendingValidation": "Validando pago",
+      "confirmed": "Confirmado",
+      "inKitchen": "En preparación",
+      "ready": "Listo",
+      "onTheWay": "En camino",
+      "delivered": "Entregado",
+      "cancelled": "Cancelado"
+    },
+    "statusMessages": {
+      "created": "Recibimos tu pedido y pronto comenzaremos a prepararlo.",
+      "pendingValidation": "Estamos verificando tu comprobante de transferencia.",
+      "confirmed": "Recibimos tu pedido y ya lo estamos preparando.",
+      "inKitchen": "Estamos preparando tu pedido en este momento.",
+      "readyTakeout": "Tu pedido está listo para retirar en el local.",
+      "readyDelivery": "Tu pedido está listo y esperando al repartidor.",
+      "onTheWay": "Tu repartidor va en camino hacia tu ubicación.",
+      "deliveredTakeout": "Tu pedido fue entregado en el local.",
+      "deliveredDelivery": "Tu pedido fue entregado en tu ubicación.",
+      "cancelled": "Este pedido fue cancelado."
+    }
+  }
+}

@@ -4,6 +4,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState, useEffect, type ReactNode } from "react";
 import { TenantThemeProvider } from "@/features/tenant";
 import { useAuthStore, BiometricEnrollmentModal } from "@/features/auth";
+import { setApiClientLocale } from "@/shared/lib/tenant-context";
+import { DEFAULT_LOCALE, type AppLocale } from "@/i18n/routing";
 
 function SessionSyncProvider({ children }: { children: ReactNode }) {
   const checkAuth = useAuthStore((s) => s.checkAuth);
@@ -21,7 +23,20 @@ function SessionSyncProvider({ children }: { children: ReactNode }) {
   );
 }
 
-export function Providers({ children }: { children: ReactNode }) {
+export function Providers({
+  children,
+  locale = DEFAULT_LOCALE,
+}: {
+  children: ReactNode;
+  locale?: AppLocale;
+}) {
+  // Sincronización inmediata del idioma en memoria para que las peticiones HTTP lleven Accept-Language
+  setApiClientLocale(locale);
+
+  useEffect(() => {
+    setApiClientLocale(locale);
+  }, [locale]);
+
   const [queryClient] = useState(
     () =>
       new QueryClient({

@@ -7,6 +7,7 @@ public class ModifierOption
     public ModifierGroup ModifierGroup { get; set; } = null!;
 
     public string Name { get; set; } = string.Empty;
+    public string? TranslationsJson { get; set; }
     public decimal AdditionalPrice { get; set; }
     public bool IsAvailable { get; set; } = true;
 }

@@ -15,6 +15,7 @@ public sealed record BrandEmailContext
     public string? StoreUrl { get; init; }
     public string? SupportPhone { get; init; }
     public string? SupportEmail { get; init; }
+    public string Locale { get; init; } = "es";
     public string Year { get; init; } = DateTime.UtcNow.Year.ToString(CultureInfo.InvariantCulture);
 
     public static BrandEmailContext DefaultPlatform => new()

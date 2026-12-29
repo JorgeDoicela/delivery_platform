@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import { useTranslations } from "next-intl";
 
 export function PlatformAffiliationSection() {
+  const t = useTranslations("platform.affiliation");
   const [leadForm, setLeadForm] = useState({
     businessName: "",
     contactName: "",
@@ -22,10 +24,10 @@ export function PlatformAffiliationSection() {
     >
       <div>
         <span className="text-xs font-bold uppercase tracking-widest text-brand-primary block mb-1">
-          EXPANSIÓN COMERCIAL B2B
+          {t("eyebrow")}
         </span>
         <h2 className="text-3xl sm:text-4xl font-black text-text-strong uppercase tracking-tight font-display">
-          INTEGRA TU RESTAURANTE A LA PLATAFORMA
+          {t("title")}
         </h2>
       </div>
 
@@ -33,20 +35,20 @@ export function PlatformAffiliationSection() {
         <div className="lg:col-span-4 space-y-4">
           <div className="bg-brand-primary text-white rounded-3xl p-6 shadow-sm">
             <span className="text-xs font-bold tracking-widest uppercase text-brand-accent block mb-1">
-              PROGRAMA DE COMERCIOS AFILIADOS
+              {t("cardEyebrow")}
             </span>
             <h3 className="text-xl font-black uppercase tracking-tight font-display leading-tight mb-2">
-              TU PROPIA TIENDA EN LÍNEA EN MINUTOS
+              {t("cardTitle")}
             </h3>
             <p className="text-sm text-white/90 leading-relaxed font-sans">
-              Opera con 0% de comisiones por pedido, cobro directo a tu cuenta bancaria, facturación electrónica SRI y despacho geolocalizado para cualquier giro gastronómico.
+              {t("cardDesc")}
             </p>
           </div>
 
           <div className="bg-surface-card border border-surface-border rounded-3xl p-4 shadow-xs divide-y divide-surface-border text-sm">
             <div className="py-2.5 flex items-center justify-between">
               <span className="font-bold uppercase tracking-wider text-text-strong font-display">
-                AISLAMIENTO EN BASE DE DATOS
+                {t("specIsolation")}
               </span>
               <span className="font-mono text-xs font-bold text-brand-primary">
                 TenantId
@@ -54,18 +56,18 @@ export function PlatformAffiliationSection() {
             </div>
             <div className="py-2.5 flex items-center justify-between">
               <span className="font-bold uppercase tracking-wider text-text-strong font-display">
-                PLANTILLAS Y DISEÑO A MEDIDA
+                {t("specTemplates")}
               </span>
               <span className="font-mono text-xs font-bold text-text-strong">
-                100% Libre
+                {t("specTemplatesValue")}
               </span>
             </div>
             <div className="py-2.5 flex items-center justify-between">
               <span className="font-bold uppercase tracking-wider text-text-strong font-display">
-                ACTIVACIÓN DE MARCA
+                {t("specActivation")}
               </span>
               <span className="font-mono text-xs font-bold text-brand-primary">
-                Inmediata
+                {t("specActivationValue")}
               </span>
             </div>
           </div>
@@ -75,10 +77,10 @@ export function PlatformAffiliationSection() {
           {leadSubmitted ? (
             <div className="py-8 text-center space-y-4">
               <h3 className="text-2xl font-black uppercase tracking-tight text-text-strong font-display">
-                SOLICITUD REGISTRADA CORRECTAMENTE
+                {t("successTitle")}
               </h3>
               <p className="text-sm text-text-muted max-w-md mx-auto">
-                Hemos recibido los datos de tu establecimiento. Nuestro equipo comercial se comunicará contigo en breve para coordinar la activación de tu tienda.
+                {t("successDesc")}
               </p>
               <div className="pt-2">
                 <button
@@ -86,7 +88,7 @@ export function PlatformAffiliationSection() {
                   onClick={() => setLeadSubmitted(false)}
                   className="inline-flex items-center justify-center bg-brand-primary hover:bg-brand-primary-hover text-white font-black text-sm uppercase tracking-wider font-display px-8 py-3.5 min-h-[44px] rounded-full shadow-md transition-all cursor-pointer"
                 >
-                  ENVIAR OTRA CONSULTA
+                  {t("sendAnother")}
                 </button>
               </div>
             </div>
@@ -95,10 +97,10 @@ export function PlatformAffiliationSection() {
               <div className="pb-3 border-b border-surface-border flex items-center justify-between">
                 <div>
                   <h3 className="text-2xl font-black uppercase tracking-tight text-text-strong font-display">
-                    SOLICITAR DEMO O AFILIACIÓN
+                    {t("formTitle")}
                   </h3>
                   <p className="text-sm text-text-muted mt-0.5">
-                    Registra los datos de tu establecimiento para configurar tu tienda en la plataforma.
+                    {t("formSubtitle")}
                   </p>
                 </div>
               </div>
@@ -106,12 +108,12 @@ export function PlatformAffiliationSection() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="sm:col-span-2">
                   <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1.5">
-                    NOMBRE COMERCIAL DEL ESTABLECIMIENTO
+                    {t("businessNameLabel")}
                   </label>
                   <input
                     type="text"
                     required
-                    placeholder="Ej. Pizzería Napoli / Burger Studio / Asadero El Brasero"
+                    placeholder={t("businessNamePlaceholder")}
                     value={leadForm.businessName}
                     onChange={(e) =>
                       setLeadForm({ ...leadForm, businessName: e.target.value })
@@ -122,12 +124,12 @@ export function PlatformAffiliationSection() {
 
                 <div>
                   <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1.5">
-                    PERSONA DE CONTACTO
+                    {t("contactNameLabel")}
                   </label>
                   <input
                     type="text"
                     required
-                    placeholder="Nombre y apellido"
+                    placeholder={t("contactNamePlaceholder")}
                     value={leadForm.contactName}
                     onChange={(e) =>
                       setLeadForm({ ...leadForm, contactName: e.target.value })
@@ -138,12 +140,12 @@ export function PlatformAffiliationSection() {
 
                 <div>
                   <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1.5">
-                    TELÉFONO / WHATSAPP
+                    {t("phoneLabel")}
                   </label>
                   <input
                     type="tel"
                     required
-                    placeholder="0991234567"
+                    placeholder={t("phonePlaceholder")}
                     value={leadForm.phone}
                     onChange={(e) =>
                       setLeadForm({ ...leadForm, phone: e.target.value })
@@ -158,7 +160,7 @@ export function PlatformAffiliationSection() {
                   type="submit"
                   className="w-full min-h-[50px] bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-black text-base uppercase tracking-wider font-display rounded-full shadow-md shadow-brand-primary/20 transition-all cursor-pointer"
                 >
-                  ENVIAR SOLICITUD DE AFILIACIÓN
+                  {t("submitButton")}
                 </button>
               </div>
             </form>

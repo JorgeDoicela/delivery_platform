@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { ProductCard } from "./ProductCard";
 import { useCartStore } from "@/features/cart";
+import { withIntlProvider } from "@/test/i18n-test-utils";
 import type { MenuProductDto } from "@/shared/types/api";
 
 vi.mock("next/image", () => ({
@@ -89,7 +90,7 @@ describe("ProductCard y ModifierModal — Flujo inteligente con y sin modificado
 
   it("agrega en 1 toque sin abrir modal cuando el producto no tiene modificadores y muestra stepper inline", () => {
     act(() => {
-      root.render(<ProductCard product={plainProduct} />);
+      root.render(withIntlProvider(<ProductCard product={plainProduct} />));
     });
 
     const addButton = container.querySelector('button[aria-label="Agregar Pollo Completo al pedido"]');
@@ -119,7 +120,7 @@ describe("ProductCard y ModifierModal — Flujo inteligente con y sin modificado
 
   it("permite abrir el modal de detalle al tocar el cuerpo de una tarjeta sin modificadores", () => {
     act(() => {
-      root.render(<ProductCard product={plainProduct} />);
+      root.render(withIntlProvider(<ProductCard product={plainProduct} />));
     });
 
     const title = container.querySelector("h3");
@@ -131,7 +132,7 @@ describe("ProductCard y ModifierModal — Flujo inteligente con y sin modificado
 
   it("abre el modal al pulsar Pedir con modificadores, valida obligatorios, aplica radio/max y actualiza badge", () => {
     act(() => {
-      root.render(<ProductCard product={customizableProduct} />);
+      root.render(withIntlProvider(<ProductCard product={customizableProduct} />));
     });
 
     clickElement(container.querySelector('button[aria-label="Personalizar y pedir Parrillada Imperial"]'));

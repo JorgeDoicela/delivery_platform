@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
 import {
   KitchenOrderTicketDto,
   OrderStatus,
@@ -9,6 +10,7 @@ import {
   DriverDispatchMode,
   type BranchDriverDto,
 } from '@/shared/types/api';
+import { toIntlLocale } from '@/i18n/format';
 import { ExternalLink, MapPin, MessageCircle } from 'lucide-react';
 import { KitchenTicketActions } from './KitchenTicketActions';
 
@@ -31,7 +33,7 @@ function getOrderDisplayCode(order: KitchenOrderTicketDto): string {
     : order.orderId.slice(0, 8);
 }
 
-function formatOrderCreatedTime(isoDate: string): string {
+function formatOrderCreatedTime(isoDate: string, intlLocale: string): string {
   const created = new Date(isoDate);
   if (Number.isNaN(created.getTime())) return '';
 
@@ -41,7 +43,7 @@ function formatOrderCreatedTime(isoDate: string): string {
     created.getMonth() === now.getMonth() &&
     created.getDate() === now.getDate();
 
-  const timeStr = created.toLocaleTimeString('es-EC', {
+  const timeStr = created.toLocaleTimeString(intlLocale, {
     hour: '2-digit',
     minute: '2-digit',
     hour12: false,
@@ -51,31 +53,17 @@ function formatOrderCreatedTime(isoDate: string): string {
     return timeStr;
   }
 
-  const dateStr = created.toLocaleDateString('es-EC', {
+  const dateStr = created.toLocaleDateString(intlLocale, {
     day: 'numeric',
     month: 'short',
   });
   return `${dateStr}, ${timeStr}`;
 }
 
-function formatElapsedLabel(totalMinutes: number): string {
-  if (totalMinutes < 1) {
-    return 'Recién recibido';
-  }
-  if (totalMinutes < 60) {
-    return `Hace ${totalMinutes} min`;
-  }
-  const hours = Math.floor(totalMinutes / 60);
-  const mins = totalMinutes % 60;
-  if (hours < 24) {
-    return mins > 0 ? `Hace ${hours}h ${mins}m` : `Hace ${hours}h`;
-  }
-  const days = Math.floor(hours / 24);
-  const remHours = hours % 24;
-  return remHours > 0 ? `Hace ${days}d ${remHours}h` : `Hace ${days}d`;
-}
-
-function buildWhatsAppReceiptHref(order: KitchenOrderTicketDto, tenantName?: string): string | null {
+function buildWhatsAppReceiptHref(
+  order: KitchenOrderTicketDto,
+  promptText: string
+): string | null {
   const digits = (order.customerPhone || '').replace(/\D/g, '');
   if (!digits) return null;
 
@@ -83,11 +71,7 @@ function buildWhatsAppReceiptHref(order: KitchenOrderTicketDto, tenantName?: str
     ? `593${digits.slice(1)}`
     : digits;
 
-  const totalText = order.total && order.total > 0 ? ` por $${order.total.toFixed(2)}` : '';
-  const storeText = tenantName ? ` en ${tenantName}` : '';
-  const text = `Hola ${order.customerName}, recibimos tu pedido #${getOrderDisplayCode(order)}${totalText}${storeText}. ¿Nos compartes tu comprobante de transferencia/Deuna o lo presentarás al recibir?`;
-
-  return `https://wa.me/${normalized}?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/${normalized}?text=${encodeURIComponent(promptText)}`;
 }
 
 export function KitchenTicketCard({
@@ -102,8 +86,28 @@ export function KitchenTicketCard({
   branchDrivers = [],
   tenantName,
 }: KitchenTicketCardProps) {
+  const t = useTranslations('kitchen');
+  const locale = useLocale();
+  const intlLocale = toIntlLocale(locale);
   const [elapsedMinutes, setElapsedMinutes] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const formatElapsedLabel = (totalMinutes: number): string => {
+    if (totalMinutes < 1) return t('justReceived');
+    if (totalMinutes < 60) return t('elapsedMinutes', { minutes: totalMinutes });
+    const hours = Math.floor(totalMinutes / 60);
+    const mins = totalMinutes % 60;
+    if (hours < 24) {
+      return mins > 0
+        ? t('elapsedHoursMinutes', { hours, minutes: mins })
+        : t('elapsedHours', { hours });
+    }
+    const days = Math.floor(hours / 24);
+    const remHours = hours % 24;
+    return remHours > 0
+      ? t('elapsedDaysHours', { days, hours: remHours })
+      : t('elapsedDays', { days });
+  };
 
   useEffect(() => {
     const calcElapsed = () => {
@@ -146,10 +150,20 @@ export function KitchenTicketCard({
 
   const isTakeout = order.deliveryType === DeliveryType.Takeout;
   const isPendingValidation = order.status === OrderStatus.PendingValidation;
+  const totalText = order.total && order.total > 0 ? ` ($${order.total.toFixed(2)})` : '';
+  const storeText = tenantName ? ` - ${tenantName}` : '';
   const whatsAppReceiptHref = isPendingValidation
-    ? buildWhatsAppReceiptHref(order, tenantName)
+    ? buildWhatsAppReceiptHref(
+        order,
+        t('whatsAppReceiptPrompt', {
+          customerName: order.customerName,
+          orderCode: getOrderDisplayCode(order),
+          totalText,
+          storeText,
+        })
+      )
     : null;
-  const createdTimeLabel = formatOrderCreatedTime(order.createdAt);
+  const createdTimeLabel = formatOrderCreatedTime(order.createdAt, intlLocale);
   const hasLocationInfo =
     !isTakeout &&
     (Boolean(order.addressStreet) ||
@@ -170,13 +184,13 @@ export function KitchenTicketCard({
               isTakeout ? 'text-brand-primary' : 'text-text-muted'
             }`}
           >
-            {isTakeout ? 'Mostrador' : 'Delivery'}
+            {isTakeout ? t('modeTakeout') : t('modeDelivery')}
           </span>
         </div>
 
         <div
           className="text-right text-xs tabular-nums shrink-0 leading-tight"
-          title={`Pedido recibido: ${createdTimeLabel}`}
+          title={t('receivedAtTitle', { time: createdTimeLabel })}
         >
           <span className={elapsedTextColor}>{formatElapsedLabel(elapsedMinutes)}</span>
           {createdTimeLabel && (
@@ -185,7 +199,6 @@ export function KitchenTicketCard({
         </div>
       </div>
 
-      {/* Cliente, dirección con acceso a mapa y total */}
       <div className="space-y-1.5">
         <div className="flex items-baseline justify-between gap-2">
           <p className="font-bold text-base text-text-strong truncate">{order.customerName}</p>
@@ -199,7 +212,7 @@ export function KitchenTicketCard({
         {hasLocationInfo && (
           <div className="flex items-start justify-between gap-2 text-sm">
             <p className="text-text-muted leading-snug line-clamp-2 min-w-0">
-              {order.addressStreet || 'Ubicación por coordenadas GPS'}
+              {order.addressStreet || t('gpsFallback')}
               {order.addressReference ? ` (${order.addressReference})` : ''}
             </p>
             {onViewLocation && (
@@ -209,7 +222,7 @@ export function KitchenTicketCard({
                 className="inline-flex items-center gap-1 text-sm font-bold text-brand-primary hover:underline shrink-0 cursor-pointer py-0.5"
               >
                 <MapPin className="h-4 w-4" />
-                <span>Ver mapa</span>
+                <span>{t('viewMap')}</span>
               </button>
             )}
           </div>
@@ -220,7 +233,7 @@ export function KitchenTicketCard({
           order.changeDue !== null &&
           order.changeDue > 0 && (
             <p className="text-sm text-brand-accent font-semibold">
-              Cambio a entregar:{' '}
+              {t('changeDueLabel')}{' '}
               <strong className="font-mono font-black tabular-nums">
                 ${order.changeDue.toFixed(2)}
               </strong>
@@ -229,17 +242,17 @@ export function KitchenTicketCard({
 
         {!isPendingValidation && order.paymentMethod === PaymentMethod.BankTransfer && (
           <p className="text-sm text-text-muted">
-            Pago: <span className="font-semibold text-text-strong">Transferencia / Deuna</span>
+            {t('paymentLabel')}{' '}
+            <span className="font-semibold text-text-strong">{t('transferMethodLabel')}</span>
           </p>
         )}
       </div>
 
-      {/* Bloque de Transferencia Bancaria por Validar */}
       {isPendingValidation && (
         <div className="pt-2.5 border-t border-surface-border text-sm space-y-1.5">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-bold text-brand-accent uppercase tracking-wider font-display">
-              Transferencia / Deuna
+              {t('transferMethodLabel')}
             </span>
             <div className="flex items-center gap-3 shrink-0">
               {order.transferReceiptUrl && (
@@ -249,7 +262,7 @@ export function KitchenTicketCard({
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 text-xs font-bold text-brand-primary hover:underline font-display uppercase tracking-wide"
                 >
-                  Comprobante <ExternalLink className="h-3.5 w-3.5" />
+                  {t('receiptLink')} <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               )}
               {whatsAppReceiptHref && (
@@ -266,7 +279,7 @@ export function KitchenTicketCard({
             </div>
           </div>
           <p className="text-sm text-text-muted leading-snug">
-            Valida por WhatsApp o confirma si el cliente presenta el comprobante al recibir.
+            {t('transferHint')}
           </p>
         </div>
       )}

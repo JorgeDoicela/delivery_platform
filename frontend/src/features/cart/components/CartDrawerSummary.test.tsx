@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { CartDrawerSummary } from "./CartDrawerSummary";
 import { useCartStore } from "../store/useCartStore";
+import { withIntlProvider } from "@/test/i18n-test-utils";
 
 const mockPush = vi.fn();
 
@@ -47,7 +48,11 @@ describe("CartDrawerSummary — Reglas inteligentes por Tenant y Sucursal", () =
 
   it("no adelanta cobro de envío cuando el tenant ofrece delivery y retiro en local", () => {
     act(() => {
-      root.render(<CartDrawerSummary enableDelivery={true} enableTakeout={true} branchDeliveryFee={1.5} />);
+      root.render(
+        withIntlProvider(
+          <CartDrawerSummary enableDelivery={true} enableTakeout={true} branchDeliveryFee={1.5} />
+        )
+      );
     });
 
     expect(container.textContent).toContain("Se elige al continuar");
@@ -58,7 +63,11 @@ describe("CartDrawerSummary — Reglas inteligentes por Tenant y Sucursal", () =
 
   it("muestra Retiro en local Gratis cuando el tenant solo opera para llevar", () => {
     act(() => {
-      root.render(<CartDrawerSummary enableDelivery={false} enableTakeout={true} branchDeliveryFee={1.5} />);
+      root.render(
+        withIntlProvider(
+          <CartDrawerSummary enableDelivery={false} enableTakeout={true} branchDeliveryFee={1.5} />
+        )
+      );
     });
 
     expect(container.textContent).toContain("Retiro en local:");
@@ -69,7 +78,11 @@ describe("CartDrawerSummary — Reglas inteligentes por Tenant y Sucursal", () =
 
   it("aplica la tarifa override de la sucursal cuando el tenant opera exclusivamente con delivery", () => {
     act(() => {
-      root.render(<CartDrawerSummary enableDelivery={true} enableTakeout={false} branchDeliveryFee={2.5} />);
+      root.render(
+        withIntlProvider(
+          <CartDrawerSummary enableDelivery={true} enableTakeout={false} branchDeliveryFee={2.5} />
+        )
+      );
     });
 
     expect(container.textContent).toContain("Envío estimado:");

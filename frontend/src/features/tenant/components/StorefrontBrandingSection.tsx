@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import { Upload, Loader2 } from "lucide-react";
 import { Select, type SelectOption } from "@/shared/components/Select";
+import { StorefrontLocalizationSection } from "./StorefrontLocalizationSection";
 import { useTenantStore } from "@/features/tenant/store/useTenantStore";
 import type { UpdateTenantStorefrontCommand } from "@/shared/types/api";
 
@@ -130,6 +131,11 @@ export function StorefrontBrandingSection({
               className={inputClass}
             />
           </div>
+
+          <StorefrontLocalizationSection
+            formState={formState}
+            onFieldChange={onFieldChange}
+          />
 
           <div>
             <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">

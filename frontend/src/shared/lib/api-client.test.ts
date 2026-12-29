@@ -93,6 +93,7 @@ describe('apiClient - RFC 7807 Error Handling', () => {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
+          'Accept-Language': 'es',
           'X-Tenant-Slug': 'la-granjita',
         },
         body: JSON.stringify({ productId: 1, isActive: false }),

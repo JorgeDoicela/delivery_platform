@@ -14,6 +14,7 @@ public partial class AppDbContext
         {
             c.ToTable("Categories");
             c.HasKey(x => x.Id);
+            c.Property(x => x.TranslationsJson).HasColumnType("jsonb");
             c.Property(x => x.Name).HasMaxLength(100).IsRequired();
 
             c.HasOne(x => x.Tenant)
@@ -28,6 +29,7 @@ public partial class AppDbContext
         {
             p.ToTable("Products");
             p.HasKey(x => x.Id);
+            p.Property(x => x.TranslationsJson).HasColumnType("jsonb");
             p.Property(x => x.Sku).HasMaxLength(50);
             p.Property(x => x.Name).HasMaxLength(150).IsRequired();
             p.Property(x => x.Description).HasMaxLength(500);
@@ -77,6 +79,7 @@ public partial class AppDbContext
         {
             mg.ToTable("ModifierGroups");
             mg.HasKey(x => x.Id);
+            mg.Property(x => x.TranslationsJson).HasColumnType("jsonb");
             mg.Property(x => x.Name).HasMaxLength(150).IsRequired();
 
             mg.HasQueryFilter(x => CurrentTenantId == null || x.TenantId == CurrentTenantId);
@@ -104,6 +107,7 @@ public partial class AppDbContext
         {
             mo.ToTable("ModifierOptions");
             mo.HasKey(x => x.Id);
+            mo.Property(x => x.TranslationsJson).HasColumnType("jsonb");
             mo.Property(x => x.Name).HasMaxLength(150).IsRequired();
             mo.Property(x => x.AdditionalPrice).HasPrecision(18, 2);
 
@@ -238,6 +242,7 @@ public partial class AppDbContext
             o.Property(x => x.CustomerName).HasMaxLength(150).IsRequired();
             o.Property(x => x.CustomerPhone).HasMaxLength(30).IsRequired();
             o.Property(x => x.CustomerEmail).HasMaxLength(150);
+            o.Property(x => x.Locale).HasMaxLength(10).HasDefaultValue("es").IsRequired();
 
             o.Property(x => x.IdentificationType).HasMaxLength(50).IsRequired();
             o.Property(x => x.IdentificationNumber).HasMaxLength(50).IsRequired();

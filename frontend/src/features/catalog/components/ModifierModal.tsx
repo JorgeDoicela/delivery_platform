@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useMemo } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import type { MenuProductDto, MenuModifierGroupDto } from "@/shared/types/api";
 import { useCartStore, type SelectedModifier } from "@/features/cart";
 import { formatCurrency } from "@/shared/lib/utils";
@@ -18,20 +19,21 @@ function getEffectiveMin(group: MenuModifierGroupDto): number {
     return group.isRequired ? 1 : 0;
 }
 
-function getGroupRuleHint(group: MenuModifierGroupDto): string {
-    const min = getEffectiveMin(group);
-    const max = group.maxSelectable;
-
-    if (min > 0 && max === 1) return "Obligatorio · Elige 1";
-    if (min > 0 && max > 1 && max < 99) return `Obligatorio · Elige entre ${min} y ${max}`;
-    if (min > 0) return `Obligatorio · Mínimo ${min}`;
-    if (max === 1) return "Opcional · Elige 1";
-    if (max > 1 && max < 99) return `Opcional · Hasta ${max}`;
-    return "Opcional";
-}
-
 export function ModifierModal({ product, onClose }: ModifierModalProps) {
+    const t = useTranslations("catalog.modifier");
     const addItem = useCartStore((s) => s.addItem);
+
+    const getGroupRuleHint = (group: MenuModifierGroupDto): string => {
+        const min = getEffectiveMin(group);
+        const max = group.maxSelectable;
+
+        if (min > 0 && max === 1) return t("requiredChooseOne");
+        if (min > 0 && max > 1 && max < 99) return t("requiredChooseRange", { min, max });
+        if (min > 0) return t("requiredMin", { min });
+        if (max === 1) return t("optionalChooseOne");
+        if (max > 1 && max < 99) return t("optionalUpTo", { max });
+        return t("optional");
+    };
     const [quantity, setQuantity] = useState(1);
     const [showStickyBar, setShowStickyBar] = useState(false);
     const [invalidGroupId, setInvalidGroupId] = useState<number | null>(null);
@@ -206,7 +208,7 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                 <button
                     type="button"
                     onClick={onClose}
-                    aria-label="Cerrar modal"
+                    aria-label={t("closeModalAria")}
                     className="absolute top-2.5 right-3 z-40 p-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-text-muted hover:text-text-strong transition-colors cursor-pointer active:scale-90"
                 >
                     <X className="w-6 h-6 stroke-[2.5]" />
@@ -319,9 +321,9 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                                                     }`}
                                                 >
                                                     {isInvalid
-                                                        ? `Selecciona al menos ${minRequired}`
+                                                        ? t("selectAtLeast", { min: minRequired })
                                                         : isSatisfied
-                                                        ? "Listo"
+                                                        ? t("ready")
                                                         : getGroupRuleHint(group)}
                                                 </span>
                                             </div>
@@ -381,10 +383,10 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                                                                 }`}
                                                             >
                                                                 {isUnavailable
-                                                                    ? "Agotado"
+                                                                    ? t("soldOut")
                                                                     : option.additionalPrice > 0
                                                                     ? `+ ${formatCurrency(option.additionalPrice)}`
-                                                                    : "Incluido"}
+                                                                    : t("included")}
                                                             </span>
                                                         </button>
                                                     );
@@ -409,7 +411,7 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                             type="button"
                             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                             disabled={quantity <= 1}
-                            aria-label="Disminuir cantidad"
+                            aria-label={t("decreaseQtyAria")}
                             className="w-10 h-10 rounded-full flex items-center justify-center text-text-base hover:bg-surface-card hover:shadow-xs disabled:opacity-30 disabled:hover:bg-transparent transition-all cursor-pointer active:scale-90"
                         >
                             <Minus className="w-4 h-4 stroke-[2.5]" />
@@ -420,7 +422,7 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                         <button
                             type="button"
                             onClick={() => setQuantity((q) => Math.min(20, q + 1))}
-                            aria-label="Aumentar cantidad"
+                            aria-label={t("increaseQtyAria")}
                             className="w-10 h-10 rounded-full flex items-center justify-center text-text-base hover:bg-surface-card hover:shadow-xs transition-all cursor-pointer active:scale-90"
                         >
                             <Plus className="w-4 h-4 stroke-[2.5]" />
@@ -433,7 +435,7 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                         onClick={handleAddToCart}
                         className="flex-1 min-w-0 h-12 sm:h-14 flex items-center justify-between text-base sm:text-lg font-black uppercase tracking-wider px-5 sm:px-6 rounded-full shadow-md transition-all font-display gap-2 cursor-pointer bg-brand-primary hover:bg-brand-primary-hover text-white active:scale-95 shadow-brand-primary/20 hover:shadow-lg"
                     >
-                        <span className="truncate">Agregar al Pedido</span>
+                        <span className="truncate">{t("addToOrder")}</span>
                         <span className="text-base sm:text-lg font-black tracking-tight font-mono tabular-nums shrink-0">
                             {formatCurrency(lineTotal)}
                         </span>

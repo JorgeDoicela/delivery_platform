@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
+import { toIntlLocale } from '@/i18n/format';
 import {
   MapPin,
   Clock,
@@ -20,6 +22,9 @@ export function AvailableOrdersTab({
   availableOrders,
   onClaimOrder,
 }: AvailableOrdersTabProps) {
+  const t = useTranslations('driver.availableTab');
+  const locale = useLocale();
+  const intlLocale = toIntlLocale(locale);
   const [claimingId, setClaimingId] = useState<string | null>(null);
 
   const handleClaim = async (orderId: string) => {
@@ -37,10 +42,10 @@ export function AvailableOrdersTab({
         <ChefHat className="w-12 h-12 text-brand-primary/60 mx-auto" strokeWidth={1.5} />
         <div>
           <h3 className="font-display font-black text-2xl uppercase tracking-tight text-text-strong">
-            Sin Pedidos Listos en Cocina
+            {t('emptyTitle')}
           </h3>
           <p className="text-sm text-text-muted max-w-sm mx-auto mt-1 leading-relaxed">
-            No hay comandas esperando despacho en este momento. El sistema te notificará con una alerta sonora en cuanto la cocina termine una preparación.
+            {t('emptyDescription')}
           </p>
         </div>
       </div>
@@ -51,7 +56,7 @@ export function AvailableOrdersTab({
     <div className="space-y-3.5 w-full">
       <div className="flex items-center justify-between px-1">
         <span className="text-sm font-bold uppercase tracking-wider text-text-muted">
-          Listos para despacho ({availableOrders.length})
+          {t('readyForDispatch', { count: availableOrders.length })}
         </span>
       </div>
 
@@ -76,28 +81,27 @@ export function AvailableOrdersTab({
                     <span className="text-text-muted text-xs">•</span>
                     <span className="text-xs font-mono text-text-muted flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5" />
-                      {new Date(order.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                      {new Date(order.createdAt).toLocaleTimeString(intlLocale, { hour: '2-digit', minute: '2-digit' })}
                     </span>
                   </div>
                   <h3 className="text-2xl font-black uppercase tracking-tight text-text-strong font-display mt-0.5">
-                    Orden #{order.orderNumber || order.orderId.slice(0, 8)}
+                    {t('orderHeading', { code: order.orderNumber || order.orderId.slice(0, 8) })}
                   </h3>
                 </div>
 
                 {isCash ? (
                   <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-status-warning/15 text-status-warning border border-status-warning/30 flex items-center gap-1">
                     <DollarSign className="w-3.5 h-3.5" />
-                    Cobrar ${order.total.toFixed(2)}
+                    {t('collectBadge', { amount: order.total.toFixed(2) })}
                   </span>
                 ) : (
                   <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-status-info/15 text-status-info border border-status-info/30 flex items-center gap-1">
                     <CreditCard className="w-3.5 h-3.5" />
-                    Pagado
+                    {t('paidBadge')}
                   </span>
                 )}
               </div>
 
-              {/* Destino y Cliente */}
               <div className="space-y-2.5 text-sm">
                 <div className="flex items-start gap-2.5">
                   <MapPin className="w-5 h-5 text-brand-primary shrink-0 mt-0.5" />
@@ -106,7 +110,7 @@ export function AvailableOrdersTab({
                     <p className="text-text-base mt-0.5">{order.addressStreet}</p>
                     {order.addressReference && (
                       <p className="text-text-muted text-xs mt-0.5">
-                        Ref: {order.addressReference}
+                        {t('refPrefix', { reference: order.addressReference })}
                       </p>
                     )}
                   </div>
@@ -114,16 +118,15 @@ export function AvailableOrdersTab({
 
                 {order.items && order.items.length > 0 && (
                   <div className="bg-surface-canvas rounded-xl p-3 border border-surface-border text-xs text-text-muted">
-                    <span className="font-bold text-text-strong">{totalItems} productos: </span>
+                    <span className="font-bold text-text-strong">{t('itemsPrefix', { count: totalItems })} </span>
                     {order.items.map((i) => `${i.quantity}x ${i.productName}`).join(', ')}
                   </div>
                 )}
               </div>
 
-              {/* Pie de tarjeta con Importes y Acción */}
               <div className="flex items-center justify-between pt-2.5 border-t border-surface-border">
                 <div>
-                  <span className="text-xs text-text-muted block">Total comanda</span>
+                  <span className="text-xs text-text-muted block">{t('orderTotalLabel')}</span>
                   <span className="font-mono font-bold text-text-strong text-lg">
                     ${order.total.toFixed(2)}
                   </span>
@@ -135,7 +138,7 @@ export function AvailableOrdersTab({
                   disabled={isClaiming}
                   className="flex items-center gap-1.5 px-6 py-3 min-h-[46px] bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-bold uppercase tracking-wider rounded-full transition-all active:scale-95 disabled:opacity-50 shadow-md cursor-pointer"
                 >
-                  <span>{isClaiming ? 'Asignando...' : 'Tomar Pedido'}</span>
+                  <span>{isClaiming ? t('claiming') : t('claimCta')}</span>
                   <ChevronRight className="w-4 h-4" />
                 </button>
               </div>

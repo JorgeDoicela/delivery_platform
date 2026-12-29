@@ -1,0 +1,27 @@
+{
+  "header": {
+    "resendSentFallback": "Enlace de verificación enviado a tu correo.",
+    "resendErrorFallback": "No fue posible reenviar el enlace. Intenta nuevamente.",
+    "invalidImageType": "Solo se permiten archivos de imagen (JPG, PNG o WebP).",
+    "imageTooLarge": "La imagen seleccionada supera el límite máximo de 5 MB.",
+    "confirmDeleteAvatar": "¿Deseas eliminar tu foto de perfil actual?",
+    "changePhoto": "Cambiar foto de perfil",
+    "deletePhoto": "Eliminar foto de perfil",
+    "customerFallback": "Cliente de la Plataforma",
+    "verifiedWhatsAppTitle": "Cuenta verificada mediante WhatsApp",
+    "verifiedWhatsApp": "Verificado por WhatsApp",
+    "verifiedEmailTitle": "Cuenta de correo verificada",
+    "verified": "Verificada",
+    "unverifiedTitle": "Cuenta de correo pendiente de confirmación",
+    "unverified": "No verificada",
+    "sendingLink": "Enviando enlace...",
+    "resendEmail": "Reenviar correo",
+    "close": "Cerrar"
+  },
+  "dashboard": {
+    "selectSectionPlaceholder": "Seleccionar sección...",
+    "sectionsAria": "Secciones de cuenta",
+    "navigationAria": "Navegación de cuenta",
+    "signOut": "Cerrar Sesión"
+  }
+}

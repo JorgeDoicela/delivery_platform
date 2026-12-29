@@ -10,6 +10,7 @@ public class ModifierGroup : IMustHaveTenant
     public Tenant Tenant { get; set; } = null!;
 
     public string Name { get; set; } = string.Empty;
+    public string? TranslationsJson { get; set; }
     public int MinSelectable { get; set; }
     public int MaxSelectable { get; set; }
     public bool IsRequired { get; set; }

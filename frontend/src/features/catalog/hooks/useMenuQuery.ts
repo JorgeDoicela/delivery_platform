@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { apiClient, getApiClientTenantDomain } from "@/shared/lib/api-client";
+import { apiClient, getApiClientLocale, getApiClientTenantDomain } from "@/shared/lib/api-client";
 import type { ActiveMenuResponse } from "@/shared/types/api";
 import { useTenantStore } from "@/features/tenant/store/useTenantStore";
 
@@ -9,9 +9,10 @@ export function useMenuQuery(includeInactive = false, slugOverride?: string | nu
   const tenantSlug = targetSlug?.trim().toLowerCase() || null;
   const domain = typeof window !== "undefined" ? getApiClientTenantDomain() : null;
   const isCustomDomain = Boolean(domain);
+  const locale = getApiClientLocale();
 
   return useQuery<ActiveMenuResponse, Error>({
-    queryKey: ["catalog", "menu", tenantSlug, domain, includeInactive ? "all" : "active"],
+    queryKey: ["catalog", "menu", tenantSlug, domain, locale, includeInactive ? "all" : "active"],
     queryFn: () => apiClient.getActiveMenu(includeInactive, tenantSlug ?? undefined),
     enabled: Boolean(tenantSlug || isCustomDomain),
     staleTime: includeInactive ? 1000 * 15 : 1000 * 60,

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback, useMemo } from "react";
+import { useTranslations } from "next-intl";
 import type { UseFormRegister, UseFormSetValue, UseFormWatch, FieldErrors, Control } from "react-hook-form";
 import { Controller } from "react-hook-form";
 import { PhoneNumberInput } from "@/shared/components";
@@ -43,6 +44,8 @@ export function DeliveryInfoSection({
     coords,
     onLocationResolved,
 }: DeliveryInfoSectionProps) {
+    const t = useTranslations("checkout.delivery");
+    const tForm = useTranslations("checkout.form");
     const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
     const addresses = useAccountStore((s) => s.addresses);
     const fetchAddresses = useAccountStore((s) => s.fetchAddresses);
@@ -106,11 +109,11 @@ export function DeliveryInfoSection({
             setCartDeliveryType("takeout");
             const activeBranch = branches.find((b) => b.id === cartBranchId) || branches[0];
             if (activeBranch) {
-                setValue("addressStreet", `Retiro en mostrador - Sede ${activeBranch.name}`);
+                setValue("addressStreet", tForm("takeoutCounterPrefix", { branch: activeBranch.name }));
                 setValue("addressReference", activeBranch.address);
             }
         }
-    }, [enableDelivery, enableTakeout, currentDeliveryType, branches, cartBranchId, setValue, setCartDeliveryType]);
+    }, [enableDelivery, enableTakeout, currentDeliveryType, branches, cartBranchId, setValue, setCartDeliveryType, tForm]);
 
     // Validación de coordenadas mediante la API de Geofencing
     const validateCoordinates = useCallback(
@@ -132,7 +135,11 @@ export function DeliveryInfoSection({
                     const detectedStreet = await reverseGeocode(lat, lng);
                     setValue("addressStreet", detectedStreet, { shouldValidate: true });
                 } catch {
-                    setValue("addressStreet", `Ubicación GPS (${lat.toFixed(4)}, ${lng.toFixed(4)})`, { shouldValidate: true });
+                    setValue(
+                        "addressStreet",
+                        t("gpsLocation", { lat: lat.toFixed(4), lng: lng.toFixed(4) }),
+                        { shouldValidate: true }
+                    );
                 }
 
                 try {
@@ -146,7 +153,7 @@ export function DeliveryInfoSection({
                 const message =
                     err instanceof Error
                         ? err.message
-                        : "La ubicación seleccionada está fuera de nuestra zona de cobertura. Puedes ajustar el punto o elegir Retiro en Local.";
+                        : t("outOfCoverageDefault");
                 setCoverageError(message);
                 setResolvedBranch(null);
                 setBranchCapacity(null);
@@ -154,7 +161,7 @@ export function DeliveryInfoSection({
                 setIsValidatingLocation(false);
             }
         },
-        [setBranch, setCalculatedDeliveryFee, onLocationResolved, setValue, isDelivery, subtotal]
+        [setBranch, setCalculatedDeliveryFee, onLocationResolved, setValue, isDelivery, subtotal, t]
     );
 
     // Recalcular tarifa de envío si cambia el subtotal (ej. alcanza envío gratis por monto mínimo)
@@ -194,7 +201,7 @@ export function DeliveryInfoSection({
             // En Retiro en Local, autocompletamos con la sucursal seleccionada
             const activeBranch = branches.find((b) => b.id === cartBranchId) || branches[0];
             if (activeBranch) {
-                setValue("addressStreet", `Retiro en mostrador - Sede ${activeBranch.name}`);
+                setValue("addressStreet", tForm("takeoutCounterPrefix", { branch: activeBranch.name }));
                 setValue("addressReference", activeBranch.address);
             }
         }
@@ -208,7 +215,7 @@ export function DeliveryInfoSection({
         setValue("addressStreet", fullStreet);
 
         const refParts: string[] = [];
-        if (addr.secondaryStreet) refParts.push(`Intersección: ${addr.secondaryStreet}`);
+        if (addr.secondaryStreet) refParts.push(t("intersectionPrefix", { street: addr.secondaryStreet }));
         if (addr.reference) refParts.push(addr.reference);
         if (refParts.length > 0) {
             setValue("addressReference", refParts.join(". "));
@@ -230,7 +237,7 @@ export function DeliveryInfoSection({
             {showDeliveryModeSelector && (
                 <div>
                     <label className="block text-sm font-bold text-text-muted uppercase tracking-wider mb-2.5 font-display">
-                        ¿Cómo deseas recibir tu pedido?
+                        {t("howToReceive")}
                     </label>
                     <div className="grid grid-cols-2 rounded-xl overflow-hidden border border-surface-border bg-surface-card">
                         <button
@@ -242,9 +249,9 @@ export function DeliveryInfoSection({
                                 }`}
                         >
                             <Truck className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 ${isDelivery ? "text-white" : "text-text-muted"}`} />
-                            <span className="truncate">A Domicilio</span>
+                            <span className="truncate">{t("delivery")}</span>
                             <span className={`text-xs sm:text-sm font-mono font-bold shrink-0 ${isDelivery ? "text-white/90" : "text-brand-primary"}`}>
-                                ({displayedDeliveryFee === 0 ? "Gratis" : formatCurrency(displayedDeliveryFee)})
+                                ({displayedDeliveryFee === 0 ? t("free") : formatCurrency(displayedDeliveryFee)})
                             </span>
                         </button>
 
@@ -257,9 +264,9 @@ export function DeliveryInfoSection({
                                 }`}
                         >
                             <Store className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 ${!isDelivery ? "text-white" : "text-text-muted"}`} />
-                            <span className="truncate">Retiro en Local</span>
+                            <span className="truncate">{t("takeout")}</span>
                             <span className={`text-xs sm:text-sm font-mono font-bold shrink-0 ${!isDelivery ? "text-white/90" : "text-status-success"}`}>
-                                (Gratis)
+                                ({t("free")})
                             </span>
                         </button>
                     </div>
@@ -275,7 +282,7 @@ export function DeliveryInfoSection({
                         <div className="p-4 bg-surface-card sm:bg-surface-canvas rounded-2xl border border-surface-border space-y-2.5">
                             <div className="flex items-center gap-1.5 text-xs font-bold text-text-muted uppercase tracking-wider">
                                 <Bookmark className="w-4 h-4 text-brand-primary" />
-                                <span>Usar Dirección Guardada:</span>
+                                <span>{t("useSavedAddress")}</span>
                             </div>
                             <div className="flex flex-wrap gap-2">
                                 {addresses.map((addr) => (
@@ -288,7 +295,7 @@ export function DeliveryInfoSection({
                                         <MapPin className="w-4 h-4 text-brand-primary" />
                                         <span>{addr.label}</span>
                                         {addr.isDefault && (
-                                            <span className="text-xs font-bold text-text-muted uppercase">(Predeterminada)</span>
+                                            <span className="text-xs font-bold text-text-muted uppercase">{t("defaultTag")}</span>
                                         )}
                                     </button>
                                 ))}
@@ -304,12 +311,12 @@ export function DeliveryInfoSection({
                         <div className="space-y-2">
                             <div className="flex items-center justify-between text-sm">
                                 <span className="font-bold text-text-strong font-display uppercase tracking-wide">
-                                    Ubica tu entrega en el mapa:
+                                    {t("locateOnMap")}
                                 </span>
                                 {isValidatingLocation && (
                                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-primary">
                                         <Loader2 className="w-4 h-4 animate-spin" />
-                                        <span>Validando cobertura...</span>
+                                        <span>{t("validatingCoverage")}</span>
                                     </span>
                                 )}
                             </div>
@@ -327,7 +334,7 @@ export function DeliveryInfoSection({
                                 <MapPin className="w-5 h-5 text-brand-primary shrink-0" />
                                 <div className="min-w-0 flex-1">
                                     <span className="text-xs font-bold uppercase tracking-wider text-text-muted block font-display">
-                                        Dirección
+                                        {t("addressLabel")}
                                     </span>
                                     <p className="font-bold text-text-strong text-sm sm:text-base truncate">
                                         {watchedAddressStreet}
@@ -339,18 +346,18 @@ export function DeliveryInfoSection({
                         {/* Error de validación si no se ha fijado un punto */}
                         {errors.addressStreet && !watchedAddressStreet && (
                             <p className="text-sm text-status-danger font-medium">
-                                {errors.addressStreet.message || "Por favor selecciona tu ubicación en el mapa o detecta tu GPS."}
+                                {errors.addressStreet.message || t("selectPointError")}
                             </p>
                         )}
 
                         {/* Referencia Adicional Única y 100% Opcional */}
                         <div>
                             <label className="block text-sm font-bold text-text-muted mb-1.5">
-                                Referencia de Entrega (Opcional)
+                                {t("referenceLabel")}
                             </label>
                             <input
                                 {...register("addressReference")}
-                                placeholder="Ej. Casa de 2 pisos color crema, timbre 3B (opcional)"
+                                placeholder={t("referencePlaceholder")}
                                 className="w-full text-base px-4 py-3 min-h-[48px] rounded-xl border border-surface-border focus:outline-none focus:ring-1 focus:ring-brand-primary focus:border-brand-primary bg-surface-card text-text-strong"
                             />
                         </div>
@@ -361,21 +368,21 @@ export function DeliveryInfoSection({
                         <div className="px-4 py-3 rounded-xl bg-surface-canvas border border-surface-border text-sm animate-in fade-in">
                             <p className="font-bold text-text-strong">
                                 {resolvedBranch.isDirectCoverage === false
-                                    ? `Por cercanía • Sede ${resolvedBranch.branchName}`
-                                    : `Despacha Sede ${resolvedBranch.branchName}`}
+                                    ? t("nearestBranch", { branch: resolvedBranch.branchName })
+                                    : t("dispatchesBranch", { branch: resolvedBranch.branchName })}
                                 {(resolvedBranch.estimatedRoadDistanceKm || resolvedBranch.distanceKm) ? (
                                     <span className="font-normal text-text-muted">
-                                        {" "}({resolvedBranch.estimatedRoadDistanceKm || resolvedBranch.distanceKm} km est.)
+                                        {" "}{t("distanceEst", { distance: resolvedBranch.estimatedRoadDistanceKm ?? resolvedBranch.distanceKm ?? 0 })}
                                     </span>
                                 ) : null}
                             </p>
                             {resolvedBranch.isFreeByMinimumOrder ? (
                                 <p className="text-xs font-bold text-status-success mt-1">
-                                    Envío gratis aplicado por monto mínimo de pedido
+                                    {t("freeByMinOrder")}
                                 </p>
                             ) : resolvedBranch.isDynamicFeeApplied && typeof resolvedBranch.calculatedDeliveryFee === "number" ? (
                                 <p className="text-xs font-medium text-text-muted mt-1">
-                                    Tarifa calculada por distancia:{" "}
+                                    {t("dynamicFeeLabel")}{" "}
                                     <span className="font-bold font-mono text-text-strong">
                                         {formatCurrency(resolvedBranch.calculatedDeliveryFee)}
                                     </span>
@@ -383,7 +390,7 @@ export function DeliveryInfoSection({
                             ) : null}
                             {branchCapacity && (
                                 <p className="text-xs font-medium text-text-muted mt-1">
-                                    Entrega estimada: <span className="font-bold text-text-strong">{branchCapacity.estimatedDeliveryTime}</span>
+                                    {t("estimatedDelivery")} <span className="font-bold text-text-strong">{branchCapacity.estimatedDeliveryTime}</span>
                                 </p>
                             )}
                         </div>
@@ -392,7 +399,7 @@ export function DeliveryInfoSection({
                     {/* Alerta de Fuera de Cobertura */}
                     {coverageError && (
                         <div className="px-4 py-3 rounded-xl bg-surface-canvas border border-surface-border text-sm animate-in fade-in">
-                            <p className="font-bold text-status-warning">Fuera de Zona de Cobertura Directa</p>
+                            <p className="font-bold text-status-warning">{t("outOfCoverageTitle")}</p>
                             <p className="text-xs text-text-muted mt-1 leading-relaxed">{coverageError}</p>
                         </div>
                     )}
@@ -404,7 +411,7 @@ export function DeliveryInfoSection({
                         /* Restaurante Multisucursal: el cliente elige en qué sede retira */
                         <div className="space-y-2.5">
                             <label className="block text-sm font-bold text-text-base">
-                                Selecciona la sucursal donde retirarás tu pedido:
+                                {t("selectPickupBranch")}
                             </label>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 {branches.map((b) => {
@@ -415,7 +422,7 @@ export function DeliveryInfoSection({
                                             type="button"
                                             onClick={() => {
                                                 setBranch(b.id, b.name);
-                                                setValue("addressStreet", `Retiro en mostrador - Sede ${b.name}`);
+                                                setValue("addressStreet", tForm("takeoutCounterPrefix", { branch: b.name }));
                                                 setValue("addressReference", b.address);
                                             }}
                                             className={`p-3.5 rounded-xl border text-left text-sm transition-all cursor-pointer ${isSelected
@@ -434,7 +441,7 @@ export function DeliveryInfoSection({
                                             </p>
                                             <div className="flex items-center gap-1.5 text-xs text-text-muted mt-1.5">
                                                 <Clock className="w-3.5 h-3.5 text-brand-primary shrink-0" />
-                                                <span>Horario: {b.openingTime} - {b.closingTime}</span>
+                                                <span>{t("hoursRange", { open: b.openingTime, close: b.closingTime })}</span>
                                             </div>
                                         </button>
                                     );
@@ -448,14 +455,14 @@ export function DeliveryInfoSection({
                             <div className="min-w-0 space-y-1">
                                 <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                                     <span className="font-bold text-text-strong font-display uppercase text-base">
-                                        Sede {currentBranch?.name || "Principal"}
+                                        {t("branchHeading", { branch: currentBranch?.name || tForm("mainBranchFallback") })}
                                     </span>
                                     <span className="text-xs text-text-muted">
-                                        • Horario: {currentBranch?.openingTime || "10:30"} a {currentBranch?.closingTime || "21:30"}
+                                        {t("hoursRangeFull", { open: currentBranch?.openingTime || "10:30", close: currentBranch?.closingTime || "21:30" })}
                                     </span>
                                 </div>
                                 <p className="text-text-muted text-sm leading-relaxed">
-                                    {currentBranch?.address || "Atención directa en mostrador"}
+                                    {currentBranch?.address || t("counterDirectFallback")}
                                 </p>
                             </div>
                         </div>
@@ -467,21 +474,21 @@ export function DeliveryInfoSection({
             <div className="pt-2 space-y-3.5">
                 <div>
                     <h4 className="text-base font-bold uppercase tracking-wider text-text-strong font-display">
-                        Datos de Contacto
+                        {t("contactTitle")}
                     </h4>
                     <p className="text-sm text-text-muted">
-                        Para notificaciones y coordinación de tu comanda
+                        {t("contactSubtitle")}
                     </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label className="block text-sm font-bold text-text-base mb-1.5">
-                            Nombre Completo *
+                            {t("fullNameLabel")}
                         </label>
                         <input
                             {...register("customerName")}
-                            placeholder="Ej. Carlos Mendoza"
+                            placeholder={t("fullNamePlaceholder")}
                             className="w-full text-base px-4 py-3 min-h-[50px] rounded-xl border border-surface-border focus:outline-none focus:ring-1 focus:ring-brand-primary focus:border-brand-primary bg-surface-card text-text-strong"
                         />
                         {errors.customerName && (
@@ -498,7 +505,7 @@ export function DeliveryInfoSection({
                                 control={control}
                                 render={({ field }) => (
                                     <PhoneNumberInput
-                                        label="Teléfono Celular"
+                                        label={t("phoneLabel")}
                                         required
                                         value={field.value}
                                         onChange={field.onChange}
@@ -510,11 +517,11 @@ export function DeliveryInfoSection({
                         ) : (
                             <>
                                 <label className="block text-sm font-bold text-text-base mb-1.5">
-                                    Teléfono Celular <span className="text-brand-primary">*</span>
+                                    {t("phoneLabel")} <span className="text-brand-primary">*</span>
                                 </label>
                                 <input
                                     {...register("customerPhone")}
-                                    placeholder="Ej. 0987654321"
+                                    placeholder={t("phonePlaceholder")}
                                     className="w-full text-base px-4 py-3 min-h-[50px] rounded-xl border border-surface-border focus:outline-none focus:ring-1 focus:ring-brand-primary focus:border-brand-primary bg-surface-card text-text-strong"
                                 />
                                 {errors.customerPhone && (

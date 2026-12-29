@@ -189,6 +189,9 @@ export interface PublicTenantSummaryDto {
   customDomain?: string | null;
   activeBranchesCount: number;
   primaryBranchAddress: string;
+  defaultLocale?: string;
+  supportedLocales?: string[];
+  translations?: Record<string, Record<string, string>> | null;
 }
 
 export interface PublicTenantsResponse {
@@ -242,6 +245,9 @@ export interface TenantStorefrontConfigDto {
   allowDirectCounterDeliveryDispatch?: boolean;
   socialLinks?: TenantSocialLink[] | null;
   metaPixelId?: string | null;
+  defaultLocale?: string;
+  supportedLocales?: string[];
+  translations?: Record<string, Record<string, string>> | null;
 }
 
 export interface UpdateTenantStorefrontCommand {
@@ -287,6 +293,9 @@ export interface UpdateTenantStorefrontCommand {
   socialLinks?: TenantSocialLink[] | null;
   metaPixelId?: string | null;
   applyMetaPixelId?: boolean;
+  defaultLocale?: string;
+  supportedLocales?: string[];
+  translations?: Record<string, Record<string, string>> | null;
 }
 
 export interface PlatformTenantItemDto {
@@ -368,6 +377,19 @@ export interface UpsertProductCommand {
   category: string;
   imageUrl: string;
   isActive: boolean;
+  translations?: Record<string, Record<string, string>> | null;
+}
+
+export interface TranslateContentCommand {
+  targetLocale: string;
+  fields: Record<string, string>;
+  context?: string;
+}
+
+export interface TranslateContentResponse {
+  targetLocale: string;
+  translatedFields: Record<string, string>;
+  provider: string;
 }
 
 export interface UpsertProductResponse {

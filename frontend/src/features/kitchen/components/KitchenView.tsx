@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
+import { useTranslations } from "next-intl";
 import { useKitchenOrders } from "../hooks/useKitchenOrders";
 import { KitchenTicketCard } from "./KitchenTicketCard";
 import { KitchenBoardColumn } from "./KitchenBoardColumn";
@@ -20,6 +21,7 @@ import { useTenantRoutes } from "@/shared/lib/tenant-routing";
 import { apiClient } from "@/shared/lib/api-client";
 
 export function KitchenView() {
+  const t = useTranslations("kitchen");
   const pathname = usePathname();
   const router = useRouter();
   const { data: tenant, isLoading: isLoadingTenant } = useCurrentTenantQuery();
@@ -159,7 +161,7 @@ export function KitchenView() {
           <div>
             <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight font-display">
               <span className="text-text-strong">
-                {useKitchenWorkflow ? "Pantalla de Cocina" : "Despacho de Mostrador"}
+                {useKitchenWorkflow ? t("titleKitchen") : t("titleCounter")}
               </span>
               {tenant?.name && (
                 <>
@@ -177,10 +179,10 @@ export function KitchenView() {
               <div className="flex items-center gap-2 bg-surface-card border border-surface-border rounded-full px-4 py-2 shadow-xs">
                 <Building2 className="h-4 w-4 text-brand-primary" />
                 <span className="text-sm text-text-strong font-bold uppercase tracking-wider">
-                  {activeBranch?.name || `Sucursal #${branchId}`}
+                  {activeBranch?.name || t("branchFallback", { branchId })}
                 </span>
                 <span className="text-xs text-brand-primary font-bold uppercase font-mono">
-                  Sede Asignada
+                  {t("assignedBranchBadge")}
                 </span>
               </div>
             ) : (
@@ -202,9 +204,9 @@ export function KitchenView() {
       {!useKitchenWorkflow && isKitchenOnlyRole && (
         <div className="p-4 rounded-2xl bg-surface-card border border-status-info/40 text-text-strong text-sm leading-relaxed">
           <strong className="font-bold uppercase tracking-wider font-display text-status-info block mb-0.5">
-            Modo Solo Mostrador Activo
+            {t("counterOnlyTitle")}
           </strong>
-          Esta sucursal opera actualmente sin etapa intermedia de cocina. Los pedidos pasan directamente de Confirmado a Listo/Entrega desde mostrador.
+          {t("counterOnlyDescription")}
         </div>
       )}
 
@@ -214,16 +216,15 @@ export function KitchenView() {
         </div>
       )}
 
-      {/* Alerta / Sección destacada de transferencias pendientes de validación para cajeros */}
       {pendingValidationOrders.length > 0 && (
         <section className="space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-surface-border">
             <h2 className="text-sm sm:text-base font-black uppercase tracking-wider text-brand-accent font-display">
-              Transferencias por Validar
+              {t("pendingTransfersHeading")}
             </h2>
             <span className="font-mono text-sm font-black tabular-nums text-brand-accent">
               {pendingValidationOrders.length}{" "}
-              {pendingValidationOrders.length === 1 ? "pendiente" : "pendientes"}
+              {pendingValidationOrders.length === 1 ? t("pendingSingular") : t("pendingPlural")}
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -241,7 +242,6 @@ export function KitchenView() {
         </section>
       )}
 
-      {/* Selector de Columnas en Dispositivos Móviles (< md) */}
       <div className="flex md:hidden items-center gap-1.5 p-1 bg-surface-card border border-surface-border rounded-2xl shadow-xs">
         <button
           type="button"
@@ -252,7 +252,7 @@ export function KitchenView() {
               : "text-text-muted hover:text-text-strong"
           }`}
         >
-          <span>{useKitchenWorkflow ? "Espera" : "Recibidos"}</span>
+          <span>{useKitchenWorkflow ? t("mobileTabWaiting") : t("mobileTabReceived")}</span>
           <span className="font-mono text-xs font-bold bg-black/15 px-1.5 py-0.5 rounded-full">
             {confirmedOrders.length}
           </span>
@@ -268,7 +268,7 @@ export function KitchenView() {
                 : "text-text-muted hover:text-text-strong"
             }`}
           >
-            <span>Horno</span>
+            <span>{t("mobileTabOven")}</span>
             <span className="font-mono text-xs font-bold bg-white/20 px-1.5 py-0.5 rounded-full">
               {inKitchenOrders.length}
             </span>
@@ -284,7 +284,7 @@ export function KitchenView() {
               : "text-text-muted hover:text-text-strong"
           }`}
         >
-          <span>Listos</span>
+          <span>{t("mobileTabReady")}</span>
           <span className="font-mono text-xs font-bold bg-white/20 px-1.5 py-0.5 rounded-full">
             {readyOrders.length}
           </span>
@@ -297,9 +297,9 @@ export function KitchenView() {
         } gap-6 min-h-[calc(100vh-180px)]`}
       >
         <KitchenBoardColumn
-          title={useKitchenWorkflow ? "EN ESPERA" : "PEDIDOS RECIBIDOS"}
+          title={useKitchenWorkflow ? t("columnWaiting") : t("columnReceived")}
           titleColorClass="text-brand-accent"
-          emptyLabel="Sin pedidos en espera"
+          emptyLabel={t("emptyWaiting")}
           visibleOnMobile={effectiveMobileColumn === "confirmed"}
           orders={confirmedOrders}
           onAdvance={advanceOrderStatus}
@@ -314,9 +314,9 @@ export function KitchenView() {
 
         {showInKitchenColumn && (
           <KitchenBoardColumn
-            title="EN PREPARACIÓN (HORNO)"
+            title={t("columnInKitchen")}
             titleColorClass="text-status-info"
-            emptyLabel="Sin pedidos en preparación"
+            emptyLabel={t("emptyInKitchen")}
             visibleOnMobile={effectiveMobileColumn === "inkitchen"}
             orders={inKitchenOrders}
             onAdvance={advanceOrderStatus}
@@ -331,9 +331,9 @@ export function KitchenView() {
         )}
 
         <KitchenBoardColumn
-          title="LISTOS PARA DESPACHO"
+          title={t("columnReady")}
           titleColorClass="text-status-success"
-          emptyLabel="Sin pedidos listos para entrega"
+          emptyLabel={t("emptyReady")}
           visibleOnMobile={effectiveMobileColumn === "ready"}
           orders={readyOrders}
           onAdvance={advanceOrderStatus}

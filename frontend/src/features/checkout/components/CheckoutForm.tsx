@@ -2,9 +2,10 @@
 
 import { useState, useEffect, useMemo, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useForm, useWatch, type SubmitErrorHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { checkoutSchema, type CheckoutFormData } from "../schemas/checkoutSchema";
+import { createCheckoutSchema, type CheckoutFormData } from "../schemas/checkoutSchema";
 import { OrderSummary } from "./OrderSummary";
 import { DeliveryInfoSection } from "./DeliveryInfoSection";
 import { BillingInfoSection } from "./BillingInfoSection";
@@ -24,6 +25,21 @@ import { CheckoutAuthGate } from "./CheckoutAuthGate";
 const emptySubscribe = () => () => {};
 
 export function CheckoutForm() {
+  const tForm = useTranslations("checkout.form");
+  const tVal = useTranslations("checkout.validation");
+  const localizedCheckoutSchema = useMemo(
+    () =>
+      createCheckoutSchema({
+        customerNameMin: tVal("customerNameMin"),
+        customerPhoneMin: tVal("customerPhoneMin"),
+        customerPhoneMax: tVal("customerPhoneMax"),
+        customerPhoneFormat: tVal("customerPhoneFormat"),
+        customerEmailInvalid: tVal("customerEmailInvalid"),
+        identificationMin: tVal("identificationMin"),
+        addressStreetMin: tVal("addressStreetMin"),
+      }),
+    [tVal]
+  );
   const isMounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const router = useRouter();
   const routes = useTenantRoutes();
@@ -74,7 +90,7 @@ export function CheckoutForm() {
     watch,
     formState: { errors },
   } = useForm<CheckoutFormData>({
-    resolver: zodResolver(checkoutSchema),
+    resolver: zodResolver(localizedCheckoutSchema),
     shouldFocusError: false,
     defaultValues: {
       customerName: user?.fullName || "",
@@ -82,7 +98,7 @@ export function CheckoutForm() {
       customerEmail: user?.email || "",
       identificationType: "CONSUMIDOR_FINAL",
       identificationNumber: "9999999999999",
-      addressStreet: deliveryType === "takeout" ? "Retiro en local - Sede Principal" : "",
+      addressStreet: deliveryType === "takeout" ? tForm("takeoutDefaultAddress") : "",
       addressReference: "",
       deliveryType: deliveryType === "delivery" ? 1 : 2,
       paymentMethod: 1, // Efectivo por defecto
@@ -149,20 +165,20 @@ export function CheckoutForm() {
 
   const onSubmit = async (data: CheckoutFormData) => {
     if (!isAuthenticated) {
-      setSubmitError("Debes identificarte o registrar tu cuenta para poder confirmar el pedido.");
+      setSubmitError(tForm("authRequiredError"));
       document.getElementById("checkout-auth-section")?.scrollIntoView({ behavior: "smooth" });
       return;
     }
 
     if (items.length === 0) {
-      setSubmitError("Tu pedido está vacío. Agrega productos desde el menú antes de continuar.");
+      setSubmitError(tForm("emptyCartError"));
       return;
     }
 
     // Resolución de sucursal de respaldo para monosucursal
     const targetBranchId = branchId || branches[0]?.id;
     if (!targetBranchId) {
-      setSubmitError("No se pudo asignar una sucursal para este restaurante.");
+      setSubmitError(tForm("branchResolutionError"));
       return;
     }
 
@@ -170,7 +186,9 @@ export function CheckoutForm() {
     let resolvedStreet = data.addressStreet;
     if (data.deliveryType === 2 && (!resolvedStreet || resolvedStreet.trim().length < 5)) {
       const activeBranch = branches.find((b) => b.id === targetBranchId) || branches[0];
-      resolvedStreet = `Retiro en mostrador - Sede ${activeBranch?.name || "Principal"}`;
+      resolvedStreet = tForm("takeoutCounterPrefix", {
+        branch: activeBranch?.name || tForm("mainBranchFallback"),
+      });
     }
 
     setIsSubmitting(true);
@@ -226,7 +244,7 @@ export function CheckoutForm() {
       router.push(routes.getRastreoHref(response.orderId));
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : "Error al procesar el pedido. Intenta nuevamente.";
+        err instanceof Error ? err.message : tForm("submitGenericError");
       setSubmitError(message);
     } finally {
       setIsSubmitting(false);
@@ -368,10 +386,12 @@ export function CheckoutForm() {
               {isSubmitting ? (
                 <>
                   <Loader2 className="w-5 h-5 animate-spin" />
-                  <span>Procesando e Imprimiendo Comanda...</span>
+                  <span>{tForm("submittingDesktop")}</span>
                 </>
               ) : (
-                <span suppressHydrationWarning>Confirmar y Enviar Pedido ({formatCurrency(total)})</span>
+                <span suppressHydrationWarning>
+                  {tForm("confirmDesktop", { total: formatCurrency(total) })}
+                </span>
               )}
             </button>
           )}
@@ -385,7 +405,13 @@ export function CheckoutForm() {
       >
         <div className="min-w-0">
           <span className="text-xs uppercase tracking-wider font-bold text-text-muted block font-display" suppressHydrationWarning>
-            Total ({items.reduce((acc, i) => acc + i.quantity, 0)} {items.reduce((acc, i) => acc + i.quantity, 0) === 1 ? "artículo" : "artículos"})
+            {tForm("totalItemsLabel", {
+              count: items.reduce((acc, i) => acc + i.quantity, 0),
+              unit:
+                items.reduce((acc, i) => acc + i.quantity, 0) === 1
+                  ? tForm("itemSingular")
+                  : tForm("itemPlural"),
+            })}
           </span>
           <span className="text-2xl font-black text-brand-primary font-mono tabular-nums leading-none" suppressHydrationWarning>
             {formatCurrency(total)}
@@ -401,10 +427,10 @@ export function CheckoutForm() {
             {isSubmitting ? (
               <>
                 <Loader2 className="w-5 h-5 animate-spin" />
-                <span>Enviando...</span>
+                <span>{tForm("sendingShort")}</span>
               </>
             ) : (
-              <span>Confirmar Pedido</span>
+              <span>{tForm("confirmMobile")}</span>
             )}
           </button>
         ) : (
@@ -416,7 +442,7 @@ export function CheckoutForm() {
             className="flex-1 max-w-[250px] flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white font-black text-base uppercase tracking-wider py-3.5 px-5 rounded-full shadow-lg transition-all active:scale-95 cursor-pointer font-display min-h-[48px]"
           >
             <LogIn className="w-5 h-5" />
-            <span>Iniciar Sesión</span>
+            <span>{tForm("signIn")}</span>
           </button>
         )}
       </div>

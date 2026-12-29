@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import {
   DriverDispatchMode,
   OrderStatus,
@@ -32,6 +33,7 @@ export function KitchenTicketActions({
   onAdvance,
   onApprove,
 }: KitchenTicketActionsProps) {
+  const t = useTranslations('kitchen.actions');
   const [selectedDriverId, setSelectedDriverId] = useState<string>('');
 
   const effectiveDriverId =
@@ -52,7 +54,7 @@ export function KitchenTicketActions({
             disabled={isSubmitting}
             className="flex-1 min-h-[48px] py-2.5 px-3 bg-surface-card hover:bg-surface-card-hover text-status-danger border border-status-danger/40 text-sm font-black uppercase tracking-wider font-display rounded-full transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
           >
-            Rechazar
+            {t('reject')}
           </button>
           <button
             type="button"
@@ -60,7 +62,7 @@ export function KitchenTicketActions({
             disabled={isSubmitting}
             className="flex-1 min-h-[48px] py-2.5 px-3 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
           >
-            Confirmar
+            {t('confirm')}
           </button>
         </div>
       )}
@@ -73,7 +75,7 @@ export function KitchenTicketActions({
             disabled={isSubmitting}
             className="w-full min-h-[48px] py-2.5 px-4 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm sm:text-base font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
           >
-            {isSubmitting ? 'Iniciando...' : 'Iniciar en Cocina'}
+            {isSubmitting ? t('starting') : t('startKitchen')}
           </button>
         ) : isTakeout && allowDirectCounterTakeoutDelivery ? (
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
@@ -83,7 +85,7 @@ export function KitchenTicketActions({
               disabled={isSubmitting}
               className="flex-1 min-h-[48px] py-2.5 px-3 bg-surface-card hover:bg-surface-card-hover text-text-strong border border-surface-border text-sm font-black uppercase tracking-wider font-display rounded-full transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
             >
-              {isSubmitting ? 'Guardando...' : 'Marcar Listo'}
+              {isSubmitting ? t('saving') : t('markReady')}
             </button>
             <button
               type="button"
@@ -91,7 +93,7 @@ export function KitchenTicketActions({
               disabled={isSubmitting}
               className="flex-1 min-h-[48px] py-2.5 px-3 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
             >
-              {isSubmitting ? 'Entregando...' : 'Entregar'}
+              {isSubmitting ? t('delivering') : t('deliver')}
             </button>
           </div>
         ) : !isTakeout &&
@@ -104,7 +106,7 @@ export function KitchenTicketActions({
               disabled={isSubmitting}
               className="flex-1 min-h-[48px] py-2.5 px-3 bg-surface-card hover:bg-surface-card-hover text-text-strong border border-surface-border text-sm font-black uppercase tracking-wider font-display rounded-full transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
             >
-              {isSubmitting ? 'Guardando...' : 'Marcar Listo'}
+              {isSubmitting ? t('saving') : t('markReady')}
             </button>
             <button
               type="button"
@@ -112,7 +114,7 @@ export function KitchenTicketActions({
               disabled={isSubmitting}
               className="flex-1 min-h-[48px] py-2.5 px-3 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
             >
-              {isSubmitting ? 'Despachando...' : 'Despachar'}
+              {isSubmitting ? t('dispatching') : t('dispatch')}
             </button>
           </div>
         ) : (
@@ -122,7 +124,7 @@ export function KitchenTicketActions({
             disabled={isSubmitting}
             className="w-full min-h-[48px] py-2.5 px-4 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm sm:text-base font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
           >
-            {isSubmitting ? 'Guardando...' : isTakeout ? 'Listo en Mostrador' : 'Listo para Reparto'}
+            {isSubmitting ? t('saving') : isTakeout ? t('readyCounter') : t('readyDelivery')}
           </button>
         )
       )}
@@ -134,7 +136,7 @@ export function KitchenTicketActions({
           disabled={isSubmitting}
           className="w-full min-h-[48px] py-2.5 px-4 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm sm:text-base font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
         >
-          {isSubmitting ? 'Guardando...' : isTakeout ? 'Listo en Mostrador' : 'Listo para Reparto'}
+          {isSubmitting ? t('saving') : isTakeout ? t('readyCounter') : t('readyDelivery')}
         </button>
       )}
 
@@ -146,13 +148,13 @@ export function KitchenTicketActions({
             disabled={isSubmitting}
             className="w-full min-h-[48px] py-2.5 px-4 bg-status-success hover:bg-status-success/85 text-white text-sm sm:text-base font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
           >
-            {isSubmitting ? 'Entregando...' : 'Entregar en Mostrador'}
+            {isSubmitting ? t('delivering') : t('deliverCounter')}
           </button>
         ) : driverDispatchMode === DriverDispatchMode.CounterAssignsDriver ? (
           <div className="space-y-2">
             {branchDrivers.length > 0 && (
               <select
-                aria-label="Seleccionar repartidor"
+                aria-label={t('selectDriverAria')}
                 value={effectiveDriverId}
                 onChange={(e) => setSelectedDriverId(e.target.value)}
                 className="w-full min-h-[44px] px-3.5 py-2 bg-surface-canvas border border-surface-border rounded-xl text-sm font-semibold text-text-strong focus:outline-none focus:ring-2 focus:ring-brand-primary"
@@ -160,8 +162,10 @@ export function KitchenTicketActions({
                 {branchDrivers.map((d) => (
                   <option key={d.driverId} value={d.driverId}>
                     {d.fullName}
-                    {d.activeOrdersCount > 0 ? ` (${d.activeOrdersCount} en ruta)` : ''}
-                    {!d.isAvailable ? ' · No disponible' : ''}
+                    {d.activeOrdersCount > 0
+                      ? ` (${t('activeOrdersCount', { count: d.activeOrdersCount })})`
+                      : ''}
+                    {!d.isAvailable ? ` · ${t('driverUnavailable')}` : ''}
                   </option>
                 ))}
               </select>
@@ -172,13 +176,13 @@ export function KitchenTicketActions({
               disabled={isSubmitting || (branchDrivers.length > 0 && !effectiveDriverId)}
               className="w-full min-h-[48px] py-2.5 px-4 bg-status-success hover:bg-status-success/85 text-white text-sm sm:text-base font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
             >
-              {isSubmitting ? 'Asignando...' : 'Asignar y Despachar'}
+              {isSubmitting ? t('assigning') : t('assignAndDispatch')}
             </button>
           </div>
         ) : driverDispatchMode === DriverDispatchMode.DriverSelfClaim ? (
           <div className="space-y-2">
             <p className="text-xs text-text-muted text-center">
-              Visible en la app de repartidores para toma manual
+              {t('selfClaimHint')}
             </p>
             <button
               type="button"
@@ -186,7 +190,7 @@ export function KitchenTicketActions({
               disabled={isSubmitting}
               className="w-full min-h-[48px] py-2.5 px-4 bg-surface-card hover:bg-surface-card-hover text-text-strong border border-surface-border text-sm sm:text-base font-black uppercase tracking-wider font-display rounded-full transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
             >
-              {isSubmitting ? 'Despachando...' : 'Despachar manualmente'}
+              {isSubmitting ? t('dispatching') : t('manualDispatch')}
             </button>
           </div>
         ) : (
@@ -196,7 +200,7 @@ export function KitchenTicketActions({
             disabled={isSubmitting}
             className="w-full min-h-[48px] py-2.5 px-4 bg-status-success hover:bg-status-success/85 text-white text-sm sm:text-base font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
           >
-            {isSubmitting ? 'Despachando...' : 'Despachar a Repartidor'}
+            {isSubmitting ? t('dispatching') : t('dispatchToDriver')}
           </button>
         )
       )}

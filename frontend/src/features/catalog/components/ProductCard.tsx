@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import type { MenuProductDto } from "@/shared/types/api";
 import { useCartStore } from "@/features/cart";
 import { useIsMounted } from "@/shared/hooks/useIsMounted";
@@ -31,6 +32,7 @@ export const ProductCard = React.memo(function ProductCard({
   product,
   priority = false,
 }: ProductCardProps) {
+  const t = useTranslations("catalog.product");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const isMounted = useIsMounted();
 
@@ -112,7 +114,7 @@ export const ProductCard = React.memo(function ProductCard({
             setIsModalOpen(true);
           }
         }}
-        aria-label={`Ver detalles de ${product.name}`}
+        aria-label={t("viewDetailsAria", { name: product.name })}
         className={`group relative flex flex-col justify-between bg-surface-card rounded-2xl sm:rounded-3xl border overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer text-left focus:outline-hidden focus:ring-2 focus:ring-brand-primary ${
           isInCart
             ? "border-brand-primary/60 hover:border-brand-primary"
@@ -124,7 +126,7 @@ export const ProductCard = React.memo(function ProductCard({
           <div className="relative pt-2.5 sm:pt-3.5 px-2.5 sm:px-3.5">
             {isInCart && hasModifiers && (
               <span
-                aria-label={`${totalQuantity} en tu pedido`}
+                aria-label={t("inCartAria", { count: totalQuantity })}
                 className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-10 min-w-7 h-7 px-2 rounded-full bg-brand-primary text-white text-xs font-black font-mono tabular-nums flex items-center justify-center shadow-sm"
               >
                 {totalQuantity}
@@ -172,8 +174,8 @@ export const ProductCard = React.memo(function ProductCard({
                 onClick={handleDecrement}
                 aria-label={
                   plainQuantity === 1
-                    ? `Quitar ${product.name} del pedido`
-                    : `Disminuir cantidad de ${product.name}`
+                    ? t("removeAria", { name: product.name })
+                    : t("decreaseAria", { name: product.name })
                 }
                 className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center hover:bg-black/15 transition-colors cursor-pointer active:scale-90"
               >
@@ -195,7 +197,7 @@ export const ProductCard = React.memo(function ProductCard({
                 type="button"
                 onClick={handleIncrement}
                 disabled={plainQuantity >= MAX_INLINE_QUANTITY}
-                aria-label={`Aumentar cantidad de ${product.name}`}
+                aria-label={t("increaseAria", { name: product.name })}
                 className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center hover:bg-black/15 disabled:opacity-40 transition-colors cursor-pointer active:scale-90"
               >
                 <Plus className="w-4 h-4 stroke-[3]" />
@@ -207,13 +209,13 @@ export const ProductCard = React.memo(function ProductCard({
               onClick={handleDirectAdd}
               aria-label={
                 hasModifiers
-                  ? `Personalizar y pedir ${product.name}`
-                  : `Agregar ${product.name} al pedido`
+                  ? t("customizeAria", { name: product.name })
+                  : t("addAria", { name: product.name })
               }
               className="inline-flex items-center justify-center gap-1 sm:gap-1.5 h-10 sm:h-11 px-4 sm:px-5 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm sm:text-base font-black font-display uppercase tracking-wider rounded-full shadow-xs sm:shadow-sm transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0"
             >
               <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[3]" />
-              <span>{hasModifiers && isInCart ? "Otro" : "Pedir"}</span>
+              <span>{hasModifiers && isInCart ? t("addAnother") : t("order")}</span>
             </button>
           )}
         </div>

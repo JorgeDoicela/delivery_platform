@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
+import { toIntlLocale } from "@/i18n/format";
 import { apiClient } from "@/shared/lib/api-client";
 import type { BranchCapacityResponse, BranchDetailDto } from "@/shared/types/api";
 import { useCurrentTenantQuery, useBranchesQuery, PaymentQrCodesManager } from "@/features/tenant";
@@ -18,6 +20,9 @@ import {
 } from "lucide-react";
 
 export function BranchManagementView() {
+    const t = useTranslations("admin.branches");
+    const locale = useLocale();
+    const intlLocale = toIntlLocale(locale);
     const [editingBranch, setEditingBranch] = useState<BranchDetailDto | null>(null);
     const { data: tenant } = useCurrentTenantQuery();
     const { data: branchesData } = useBranchesQuery();
@@ -64,11 +69,11 @@ export function BranchManagementView() {
                             <Building2 className="w-4 h-4" />
                         </div>
                         <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-wide text-text-strong font-display">
-                            Sucursales y Capacidad • {tenant?.name}
+                            {t("title")} • {tenant?.name}
                         </h1>
                     </div>
                     <p className="text-sm text-text-muted mt-1 leading-relaxed">
-                        Supervisión de cobertura PostGIS y capacidad por ranuras de 20 min en Redis.
+                        {t("subtitle")}
                     </p>
                 </div>
 
@@ -76,11 +81,11 @@ export function BranchManagementView() {
                     <div className="flex items-center gap-2 bg-surface-card border border-surface-border px-3.5 py-2 rounded-full shadow-xs">
                         <span className="w-2 h-2 rounded-full bg-status-success animate-pulse" />
                         <span className="text-xs font-bold uppercase tracking-wider text-text-strong font-display">
-                            Monitoreo en Vivo
+                            {t("activeBadge")}
                         </span>
                         {dataUpdatedAt ? (
                             <span className="text-xs text-text-muted font-mono pl-1 border-l border-surface-border">
-                                {new Date(dataUpdatedAt).toLocaleTimeString()}
+                                {new Date(dataUpdatedAt).toLocaleTimeString(intlLocale)}
                             </span>
                         ) : null}
                     </div>

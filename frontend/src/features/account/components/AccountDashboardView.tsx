@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import {
   User,
   Package,
@@ -14,6 +15,7 @@ import { Select, type SelectOption } from "@/shared/components/Select";
 import { useAccountStore, type AccountTab } from "../store/useAccountStore";
 import { useAuthStore, UserRole, isUserInRole } from "@/features/auth";
 import { useCurrentTenantQuery } from "@/features/tenant";
+import { useTenantRoutes } from "@/shared/lib/tenant-routing";
 import { AccountHeader } from "./AccountHeader";
 import { AccountProfileSection } from "./AccountProfileSection";
 import { AccountOrdersSection } from "./AccountOrdersSection";
@@ -27,19 +29,21 @@ interface AccountDashboardViewProps {
 
 const ALL_TABS: Array<{
   id: AccountTab;
-  label: string;
   icon: typeof User;
   customerOnly?: boolean;
 }> = [
-  { id: "perfil", label: "Datos Personales", icon: User },
-  { id: "pedidos", label: "Historial de Pedidos", icon: Package, customerOnly: true },
-  { id: "direcciones", label: "Direcciones Guardadas", icon: MapPin, customerOnly: true },
-  { id: "privacidad", label: "Privacidad (LOPDP)", icon: Shield },
-  { id: "seguridad", label: "Seguridad y Clave", icon: Lock },
+  { id: "perfil", icon: User },
+  { id: "pedidos", icon: Package, customerOnly: true },
+  { id: "direcciones", icon: MapPin, customerOnly: true },
+  { id: "privacidad", icon: Shield },
+  { id: "seguridad", icon: Lock },
 ];
 
 export function AccountDashboardView({ tenantSlug }: AccountDashboardViewProps) {
+  const t = useTranslations("account.dashboard");
+  const tTabs = useTranslations("storefront.accountTabs");
   const router = useRouter();
+  const routes = useTenantRoutes(tenantSlug);
   const searchParams = useSearchParams();
   const tabParam = searchParams?.get("tab") as AccountTab | null;
 
@@ -69,7 +73,7 @@ export function AccountDashboardView({ tenantSlug }: AccountDashboardViewProps) 
 
   const tabOptions: SelectOption<AccountTab>[] = visibleTabs.map((tab) => ({
     value: tab.id,
-    label: tab.label,
+    label: tTabs(tab.id),
     icon: tab.icon,
   }));
 
@@ -95,11 +99,7 @@ export function AccountDashboardView({ tenantSlug }: AccountDashboardViewProps) 
 
   const handleLogout = async () => {
     await logout();
-    if (tenantSlug) {
-      router.push(`/${tenantSlug}/login`);
-    } else {
-      router.push("/login");
-    }
+    router.push(routes.getLoginHref());
   };
 
   return (
@@ -122,14 +122,14 @@ export function AccountDashboardView({ tenantSlug }: AccountDashboardViewProps) 
                 size="md"
                 variant="surface"
                 triggerClassName="!min-h-[46px]"
-                placeholder="Seleccionar sección..."
+                placeholder={t("selectSectionPlaceholder")}
                 id="account-tab-select"
               />
             </div>
 
             {/* Versión Tablet (640px a 1024px): Píldoras con wrap automático y botón Cerrar Sesión */}
             <nav
-              aria-label="Secciones de cuenta"
+              aria-label={t("sectionsAria")}
               className="hidden sm:flex lg:hidden flex-wrap items-center justify-between gap-2 p-4"
             >
               <div className="flex flex-wrap gap-2 flex-1">
@@ -154,7 +154,7 @@ export function AccountDashboardView({ tenantSlug }: AccountDashboardViewProps) 
                           isActive ? "text-brand-primary" : "text-text-subtle"
                         }`}
                       />
-                      <span>{tab.label}</span>
+                      <span>{tTabs(tab.id)}</span>
                     </button>
                   );
                 })}
@@ -166,13 +166,13 @@ export function AccountDashboardView({ tenantSlug }: AccountDashboardViewProps) 
                 className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-sm font-semibold text-text-muted hover:text-brand-primary hover:bg-surface-card transition-colors min-h-[44px] cursor-pointer shrink-0"
               >
                 <LogOut className="w-4 h-4 shrink-0" />
-                <span>Cerrar Sesión</span>
+                <span>{t("signOut")}</span>
               </button>
             </nav>
 
             {/* Versión Desktop (>= 1024px): Menú lateral integrado con jerarquía limpia */}
             <nav
-              aria-label="Navegación de cuenta"
+              aria-label={t("navigationAria")}
               className="hidden lg:flex lg:flex-col h-full justify-between p-4"
             >
               <div className="space-y-1">
@@ -197,7 +197,7 @@ export function AccountDashboardView({ tenantSlug }: AccountDashboardViewProps) 
                           isActive ? "text-brand-primary" : "text-text-subtle"
                         }`}
                       />
-                      <span className="whitespace-nowrap">{tab.label}</span>
+                      <span className="whitespace-nowrap">{tTabs(tab.id)}</span>
                     </button>
                   );
                 })}
@@ -210,7 +210,7 @@ export function AccountDashboardView({ tenantSlug }: AccountDashboardViewProps) 
                   className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-text-muted hover:text-brand-primary hover:bg-surface-card transition-colors min-h-[44px] cursor-pointer text-left"
                 >
                   <LogOut className="w-4 h-4 shrink-0" />
-                  <span>Cerrar Sesión</span>
+                  <span>{t("signOut")}</span>
                 </button>
               </div>
             </nav>
@@ -236,7 +236,7 @@ export function AccountDashboardView({ tenantSlug }: AccountDashboardViewProps) 
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-surface-canvas border border-surface-border text-sm font-bold uppercase tracking-wider font-display text-text-muted hover:text-brand-primary hover:bg-surface-card-hover active:scale-95 transition-all min-h-[48px] cursor-pointer"
               >
                 <LogOut className="w-4 h-4 text-brand-primary" />
-                <span>Cerrar Sesión</span>
+                <span>{t("signOut")}</span>
               </button>
             </div>
           </main>

@@ -1,8 +1,10 @@
+using System.Globalization;
 using System.Text;
 using Delivery.Api.Hubs;
 using Delivery.Api.Middlewares;
 using Delivery.Api.Multitenancy;
 using Delivery.Api.Realtime;
+using Delivery.Core.Common;
 using Delivery.Core.Contracts.Emails;
 using Delivery.Core.Contracts.Realtime;
 using Delivery.Core.Domain.Common;
@@ -13,6 +15,7 @@ using Delivery.Features.Common.Security;
 using Hangfire;
 using Hangfire.PostgreSql;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
@@ -28,7 +31,7 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 if (string.IsNullOrWhiteSpace(connectionString))
 {
     var pgHost = Environment.GetEnvironmentVariable("POSTGRES_HOST") ?? "localhost";
-    var pgPort = Environment.GetEnvironmentVariable("POSTGRES_PORT") ?? "5432";
+    var pgPort = Environment.GetEnvironmentVariable("POSTGRES_PORT") ?? "5435";
     var pgDb = Environment.GetEnvironmentVariable("POSTGRES_DB") ?? "delivery";
     var pgUser = Environment.GetEnvironmentVariable("POSTGRES_USER") ?? "postgres";
     var pgPass = Environment.GetEnvironmentVariable("POSTGRES_PASSWORD")
@@ -166,10 +169,22 @@ builder.Services.AddHangfireServer(options =>
     options.Queues = ["invoicing", "notifications", "default"];
 });
 
-// 7. Configuración de CORS para cliente Next.js
+// 7. Configuración de CORS para cliente Next.js y Localización HTTP (Accept-Language)
 builder.Services.AddMemoryCache();
 builder.Services.AddCors();
 builder.Services.AddSingleton<Microsoft.AspNetCore.Cors.Infrastructure.ICorsPolicyProvider, DynamicTenantCorsPolicyProvider>();
+
+var supportedCultures = LocaleHelper.SupportedLocales.Select(code => new CultureInfo(code)).ToList();
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.DefaultRequestCulture = new RequestCulture(LocaleHelper.DefaultLocale);
+    options.SupportedCultures = supportedCultures;
+    options.SupportedUICultures = supportedCultures;
+    options.RequestCultureProviders =
+    [
+        new AcceptLanguageHeaderRequestCultureProvider()
+    ];
+});
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
@@ -241,6 +256,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseCors("AllowFrontend");
+app.UseRequestLocalization();
 
 // Servidor de archivos estáticos para avatares y multimedia pública
 var uploadsDirectory = Path.Combine(app.Environment.ContentRootPath, "uploads");

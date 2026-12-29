@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { useQueryClient } from "@tanstack/react-query";
 import { useMenuQuery } from "../hooks/useMenuQuery";
 import { apiClient } from "@/shared/lib/api-client";
@@ -22,6 +23,7 @@ import {
 } from "lucide-react";
 
 export function InventoryManagerView() {
+  const t = useTranslations("admin.inventory");
   const queryClient = useQueryClient();
   const { data, isLoading, isError, refetch } = useMenuQuery(true);
   const [searchTerm, setSearchTerm] = useState("");
@@ -44,16 +46,13 @@ export function InventoryManagerView() {
       const updated = await apiClient.toggleProductStatus(productId, !currentStatus);
       await queryClient.invalidateQueries({ queryKey: ["catalog", "menu"] });
       setActionMessage({
-        text: `Producto "${updated.productName}" ${
-          updated.isActive ? "activado para ventas" : "marcado como agotado"
-        }.`,
+        text: updated.isActive
+          ? t("toggleActivated", { name: updated.productName })
+          : t("toggleDeactivated", { name: updated.productName }),
         type: "success",
       });
     } catch (err) {
-      const msg =
-        err instanceof Error
-          ? err.message
-          : "Error al actualizar la disponibilidad del producto.";
+      const msg = err instanceof Error ? err.message : t("toggleError");
       setActionMessage({ text: msg, type: "error" });
     } finally {
       setTogglingId(null);
@@ -64,7 +63,7 @@ export function InventoryManagerView() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[50vh] text-text-muted">
         <RefreshCw className="h-8 w-8 animate-spin text-brand-primary mb-4" />
-        <p className="text-sm font-medium">Cargando inventario maestro de productos...</p>
+        <p className="text-sm font-medium">{t("loading")}</p>
       </div>
     );
   }
@@ -73,16 +72,16 @@ export function InventoryManagerView() {
     return (
       <div className="max-w-xl mx-auto my-12 p-6 bg-status-danger/20 border border-status-danger/40 rounded-2xl text-center shadow-lg">
         <AlertTriangle className="h-10 w-10 text-status-danger mx-auto mb-3" />
-        <h2 className="text-lg font-bold text-text-strong mb-2">Error de Sincronización</h2>
+        <h2 className="text-lg font-bold text-text-strong mb-2">{t("syncErrorTitle")}</h2>
         <p className="text-sm text-text-muted mb-6">
-          No se pudo consultar el catálogo operativo desde el backend.
+          {t("syncErrorBody")}
         </p>
         <button
           onClick={() => refetch()}
           className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-surface-card hover:bg-surface-card-hover border border-surface-border text-text-strong text-sm rounded-xl font-semibold transition-colors cursor-pointer"
         >
           <RefreshCw className="h-4 w-4" />
-          Reintentar
+          {t("retry")}
         </button>
       </div>
     );
@@ -111,22 +110,22 @@ export function InventoryManagerView() {
               <Package className="w-4 h-4" />
             </div>
             <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-wide text-text-strong font-display">
-              Control de Inventario y Disponibilidad
+              {t("title")}
             </h1>
           </div>
           <p className="text-sm text-text-muted mt-1 leading-relaxed">
-            Conmutador de stock en tiempo real. Los cambios se sincronizan al KDS y al catálogo cliente al instante.
+            {t("subtitle")}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="bg-surface-card border border-surface-border px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-xs">
             <span className="w-2 h-2 rounded-full bg-status-success animate-pulse" />
-            <span className="text-text-strong">{activeCount} Disponibles</span>
+            <span className="text-text-strong">{t("availableCount", { count: activeCount })}</span>
           </div>
           <div className="bg-surface-card border border-surface-border px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-xs">
             <span className="w-2 h-2 rounded-full bg-status-danger" />
-            <span className="text-text-strong">{inactiveCount} Agotados</span>
+            <span className="text-text-strong">{t("unavailableCount", { count: inactiveCount })}</span>
           </div>
           <button
             type="button"
@@ -137,7 +136,7 @@ export function InventoryManagerView() {
             className="inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black uppercase tracking-wider font-display shadow-md transition-all active:scale-95 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
-            <span>Nuevo Producto</span>
+            <span>{t("newProduct")}</span>
           </button>
         </div>
       </div>
@@ -167,7 +166,7 @@ export function InventoryManagerView() {
           type="text"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          placeholder="Buscar producto por nombre o categoría..."
+          placeholder={t("searchPlaceholder")}
           className="bg-transparent text-sm sm:text-base text-text-strong placeholder:text-text-muted flex-1 focus:outline-none"
         />
         {searchTerm && (
@@ -175,7 +174,7 @@ export function InventoryManagerView() {
             onClick={() => setSearchTerm("")}
             className="text-xs font-bold uppercase tracking-wider text-text-muted hover:text-text-strong transition-colors cursor-pointer"
           >
-            Limpiar
+            {t("clearSearch")}
           </button>
         )}
       </div>
@@ -214,7 +213,7 @@ export function InventoryManagerView() {
                       </span>
                       {product.modifierGroups.length > 0 && (
                         <span className="text-text-muted text-xs">
-                          {product.modifierGroups.length} modif.
+                          {t("modifiersShort", { count: product.modifierGroups.length })}
                         </span>
                       )}
                     </div>
@@ -229,12 +228,12 @@ export function InventoryManagerView() {
                         {product.isActive ? (
                           <>
                             <CheckCircle2 className="w-3.5 h-3.5" />
-                            <span>En Menú</span>
+                            <span>{t("inMenuBadge")}</span>
                           </>
                         ) : (
                           <>
                             <XCircle className="w-3.5 h-3.5" />
-                            <span>Agotado</span>
+                            <span>{t("soldOutBadge")}</span>
                           </>
                         )}
                       </span>
@@ -242,7 +241,6 @@ export function InventoryManagerView() {
                   </div>
                 </div>
 
-                {/* Acciones móviles con botones de al menos 44px para pulsación táctil ergonómica */}
                 <div className="grid grid-cols-2 gap-2 pt-1 border-t border-surface-border/60">
                   <button
                     type="button"
@@ -253,7 +251,7 @@ export function InventoryManagerView() {
                     className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-sm font-bold uppercase tracking-wider bg-surface-canvas hover:bg-surface-card-hover text-text-strong border border-surface-border transition-colors cursor-pointer min-h-[44px]"
                   >
                     <Pencil className="w-4 h-4 text-brand-accent" />
-                    <span>Editar</span>
+                    <span>{t("editAction")}</span>
                   </button>
 
                   <button
@@ -269,12 +267,12 @@ export function InventoryManagerView() {
                     {isPending ? (
                       <>
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        <span>Guardando...</span>
+                        <span>{t("saving")}</span>
                       </>
                     ) : product.isActive ? (
-                      <span>Pausar</span>
+                      <span>{t("pauseAction")}</span>
                     ) : (
-                      <span>Habilitar</span>
+                      <span>{t("enableAction")}</span>
                     )}
                   </button>
                 </div>

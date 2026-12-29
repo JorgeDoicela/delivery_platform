@@ -1,0 +1,30 @@
+{
+  "platformBrandTagline": "TECNOLOGÍA GASTRONÓMICA & PEDIDOS DIRECTOS",
+  "partnerRestaurantFallback": "Restaurante Asociado",
+  "restaurantDeliveryFallback": "Restaurante & Delivery",
+  "platformFooterDescription": "Plataforma integral de gestión de restaurantes, pedidos directos sin intermediarios y terminales operativas para salón, cocina y delivery.",
+  "tenantFooterDescription": "Pedidos directos sin intermediarios para servirte en el local, retirar para llevar o recibir a domicilio.",
+  "exploreAndOrders": "Explorar & Pedidos",
+  "restaurantDirectory": "Directorio de Restaurantes",
+  "trackMyOrder": "Rastrear mi Pedido",
+  "forRestaurants": "Para Restaurantes",
+  "forRestaurantsDescription": "Gestión integral de pedidos en línea, comandas de cocina KDS, terminales de salón y delivery geolocalizado en tiempo real.",
+  "joinMyRestaurant": "Afiliar mi restaurante",
+  "traditionalFlavorFallback": "Sabor Tradicional",
+  "dailyHours": "Atención diaria {opening} – {closing}",
+  "whatsappOrdersTitle": "WhatsApp / Pedidos",
+  "contactEmailTitle": "Correo de contacto",
+  "allRightsReserved": "Todos los derechos reservados.",
+  "poweredBy": "Tecnología por",
+  "brandDirectoryLabel": "Directorio de Marcas:",
+  "activeBranchLabel": "Sucursal Activa:",
+  "infoAndLocations": "Información & Locales",
+  "info": "Información",
+  "accountTabs": {
+    "perfil": "Datos Personales",
+    "pedidos": "Historial de Pedidos",
+    "direcciones": "Direcciones Guardadas",
+    "privacidad": "Privacidad (LOPDP)",
+    "seguridad": "Seguridad y Clave"
+  }
+}

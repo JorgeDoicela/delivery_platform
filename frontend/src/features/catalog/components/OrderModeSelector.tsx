@@ -1,19 +1,21 @@
 "use client";
 
 import React from "react";
+import { useTranslations } from "next-intl";
 import { Motorbike, Building2, ArrowRight } from "lucide-react";
 import { useCartStore } from "@/features/cart";
 import { useCurrentTenantQuery } from "@/features/tenant";
 import { useIsMounted } from "@/shared/hooks/useIsMounted";
 
 export function OrderModeSelector() {
+  const t = useTranslations("catalog.orderMode");
   const isMounted = useIsMounted();
   const rawDeliveryType = useCartStore((s) => s.deliveryType);
   const deliveryType = isMounted ? rawDeliveryType : "delivery";
   const setDeliveryType = useCartStore((s) => s.setDeliveryType);
   const { data: tenant } = useCurrentTenantQuery();
 
-  const brandName = tenant?.name || "Restaurante";
+  const brandName = tenant?.name || t("restaurantFallback");
   const enableDelivery = tenant?.enableDelivery ?? true;
   const enableTakeout = tenant?.enableTakeout ?? true;
 
@@ -29,7 +31,7 @@ export function OrderModeSelector() {
     <section className="w-full text-center py-1 sm:py-3">
       <div className="max-w-[760px] mx-auto space-y-3.5 sm:space-y-4">
         <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-wide text-text-strong font-display">
-          ¿Cómo te gustaría ordenar hoy?
+          {t("title")}
         </h2>
 
         <div
@@ -54,7 +56,7 @@ export function OrderModeSelector() {
                     {brandName}
                   </span>
                   <span className="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tight block leading-tight text-white font-display">
-                    A Domicilio
+                    {t("delivery")}
                   </span>
                 </div>
               </div>
@@ -79,7 +81,7 @@ export function OrderModeSelector() {
                     {brandName}
                   </span>
                   <span className="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tight block leading-tight text-white font-display">
-                    Recoge en Local
+                    {t("takeout")}
                   </span>
                 </div>
               </div>

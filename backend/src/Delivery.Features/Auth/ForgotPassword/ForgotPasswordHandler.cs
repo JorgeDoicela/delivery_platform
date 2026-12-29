@@ -54,7 +54,10 @@ public sealed class ForgotPasswordHandler : IHandler<ForgotPasswordRequest, Resu
 
     public async Task<Result<ForgotPasswordResponse>> Handle(ForgotPasswordRequest request, CancellationToken cancellationToken = default)
     {
-        var genericMessage = "Si el correo electrónico se encuentra registrado en el sistema, recibirás las instrucciones de recuperación en tu bandeja de entrada en breve.";
+        var requestLocale = LocaleHelper.ResolveCurrentRequestLocale();
+        var genericMessage = requestLocale == "en"
+            ? "If the email address is registered in our system, you will receive password recovery instructions in your inbox shortly."
+            : "Si el correo electrónico se encuentra registrado en el sistema, recibirás las instrucciones de recuperación en tu bandeja de entrada en breve.";
 
         var emailLower = request.Email.Trim().ToLowerInvariant();
 
@@ -126,37 +129,45 @@ public sealed class ForgotPasswordHandler : IHandler<ForgotPasswordRequest, Resu
 
         // 6. Preparar contexto de marca y despacho por correo electrónico
         var targetTenant = tenant ?? user.Tenant;
+        var resolvedLocale = LocaleHelper.ResolveCurrentRequestLocale(user.PreferredLocale ?? targetTenant?.Settings?.DefaultLocale);
         var brand = targetTenant != null
             ? new BrandEmailContext
             {
                 BrandName = targetTenant.Name,
-                BrandTagline = targetTenant.Tagline,
+                BrandTagline = LocalizedContentResolver.Resolve(targetTenant.TranslationsJson, "tagline", targetTenant.Tagline, resolvedLocale),
                 PrimaryColor = targetTenant.BrandPrimaryColor ?? "#E4002B",
                 LogoUrl = targetTenant.LogoUrl,
-                StoreUrl = TenantStorefrontUrlResolver.ResolveTenantBaseUrl(targetTenant.Slug, targetTenant.Settings?.CustomDomain),
+                StoreUrl = TenantStorefrontUrlResolver.ResolveTenantBaseUrl(targetTenant.Slug, targetTenant.Settings?.CustomDomain, locale: resolvedLocale),
                 SupportEmail = targetTenant.ContactEmail,
-                SupportPhone = targetTenant.ContactPhone
+                SupportPhone = targetTenant.ContactPhone,
+                Locale = resolvedLocale
             }
-            : BrandEmailContext.DefaultPlatform;
+            : BrandEmailContext.DefaultPlatform with { Locale = resolvedLocale };
 
         var resetUrl = TenantStorefrontUrlResolver.BuildTenantUrl(
             targetTenant?.Slug,
             targetTenant?.Settings?.CustomDomain,
-            $"/login?tab=reset-password&token={rawToken}&email={Uri.EscapeDataString(user.Email)}");
+            $"/login?tab=reset-password&token={rawToken}&email={Uri.EscapeDataString(user.Email)}",
+            locale: resolvedLocale);
 
+        var defaultUserName = resolvedLocale == "en" ? "Valued customer" : "Estimado/a cliente";
         var emailModel = new PasswordResetEmailModel
         {
             Brand = brand,
-            UserName = string.IsNullOrWhiteSpace(user.FullName) ? "Estimado/a cliente" : user.FullName,
+            UserName = string.IsNullOrWhiteSpace(user.FullName) ? defaultUserName : user.FullName,
             ResetUrl = resetUrl,
             ResetToken = rawToken,
             ExpirationMinutes = 30
         };
 
+        var subject = resolvedLocale == "en"
+            ? $"Reset your password - {brand.BrandName}"
+            : $"Restablece tu contraseña - {brand.BrandName}";
+
         _emailQueue.EnqueueTemplatedEmail(
             user.Email,
             user.FullName,
-            $"Restablece tu contraseña - {brand.BrandName}",
+            subject,
             EmailTemplateType.PasswordReset,
             emailModel,
             tenant?.Id
