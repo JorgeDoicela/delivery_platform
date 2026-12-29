@@ -186,17 +186,18 @@ El token de acceso es firmado mediante el algoritmo **HMAC-SHA256 (HS256)** util
 
 ## 4. Matriz de Roles y Politicas de Autorizacion (RBAC)
 
-El sistema define siete roles operativos estandarizados en el enum `UserRole`:
+El sistema define ocho roles operativos estandarizados en `Role` (`UserRole`):
 
 | Rol | Alcance de Acceso | Funciones Permitidas |
 | :--- | :--- | :--- |
 | `SuperAdmin` | Global (Plataforma) | Administracion de todos los tenants, provisionamiento de bases de datos y configuraciones globales. |
 | `TenantAdmin` | Tenant (Empresa) | Gestion comercial de la empresa, alta de sucursales, definicion de cartas, precios, recetas y usuarios. |
-| `BranchManager` | Sucursal | Supervision de operaciones locales, arqueos de caja, reportes de turno e inventario fisico. |
-| `Cashier` | Terminal POS / Sucursal | Apertura y cierre de caja, registro de ventas de mostrador, cobros en efectivo y tarjeta. |
-| `KitchenStaff` | KDS / Sucursal | Visualizacion de comandas en tiempo real, cambio de estado de preparacion a listo. |
+| `BranchManager` | Sucursal | Supervision de operaciones locales, gestion de mesas y zonas, arqueos de caja, reportes de turno e inventario fisico. |
+| `Cashier` | Terminal POS / Sucursal | Apertura y cierre de caja, liquidacion de mesas (cobro total, mixto y dividido), precuentas y aprobacion de transferencias. |
+| `KitchenStaff` | KDS / Sucursal | Visualizacion de comandas y rondas de mesa en tiempo real, cambio de estado de preparacion a listo. |
 | `Driver` | Logistica / Despacho | Telemetria GPS, recepcion de asignaciones de pedido, marcacion de salida y entrega al cliente. |
 | `Customer` | Storefront Web / PWA | Navegacion del catalogo, realizacion de pedidos, seguimiento satelital de entregas. |
+| `Waiter` (`Id = 8`) | Salon / Sucursal | Operacion tactil en `/[slug]/mesas`: apertura de mesas, envio de rondas a cocina, anulacion de items, cambio de mesa, precuenta y solicitud de cuenta a caja. |
 
 ### 4.1. Politicas de Autorizacion en ASP.NET Core
 
@@ -232,6 +233,14 @@ builder.Services.AddAuthorization(options =>
             UserRole.TenantAdmin.ToString(),
             UserRole.BranchManager.ToString(),
             UserRole.Cashier.ToString()));
+
+    options.AddPolicy("SalonStaffOnly", policy =>
+        policy.RequireRole(
+            UserRole.SuperAdmin.ToString(),
+            UserRole.TenantAdmin.ToString(),
+            UserRole.BranchManager.ToString(),
+            UserRole.Cashier.ToString(),
+            UserRole.Waiter.ToString()));
 
     options.AddPolicy("DriverOnly", policy =>
         policy.RequireRole(

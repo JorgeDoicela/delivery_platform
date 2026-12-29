@@ -1,3 +1,5 @@
+using Delivery.Core.Domain.Enums;
+
 namespace Delivery.Core.Domain.Entities;
 
 public class OrderItem
@@ -26,6 +28,31 @@ public class OrderItem
     public decimal TaxRateSnapshot { get; set; }
 
     public int Quantity { get; set; }
+
+    /// <summary>
+    /// Número secuencial de ronda enviada a cocina en servicio de mesa (1, 2, 3...).
+    /// </summary>
+    public int RoundNumber { get; set; } = 1;
+
+    /// <summary>
+    /// Etiqueta opcional del puesto o comensal (ej. "Puesto 1", "Ana") para facilitar servicio y división de cuenta.
+    /// </summary>
+    public string? GuestLabel { get; set; }
+
+    /// <summary>
+    /// Estado de preparación de este ítem en cocina/mostrador.
+    /// </summary>
+    public OrderStatus KitchenStatus { get; set; } = OrderStatus.Confirmed;
+
+    /// <summary>
+    /// Marca temporal de envío a cocina/mostrador.
+    /// </summary>
+    public DateTime? SentToKitchenAt { get; set; }
+
+    /// <summary>
+    /// Cantidad ya liquidada en pagos parciales o división de cuenta en caja.
+    /// </summary>
+    public int PaidQuantity { get; set; }
 
     /// <summary>
     /// Instrucciones específicas de preparación en cocina (ej. "Pechuga bien cocida, sin ensalada").

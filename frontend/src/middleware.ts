@@ -17,6 +17,7 @@ const OPERATIONAL_KEYWORDS = new Set([
   "kitchen",
   "mostrador",
   "despacho",
+  "mesas",
   "admin",
   "superadmin",
   "driver",
@@ -81,12 +82,12 @@ export const config = {
     /*
      * Intercepta todas las rutas de pagina excepto:
      * - api (Route Handlers internos)
-     * - _next/static (archivos estaticos compilados)
-     * - _next/image (optimizacion de imagenes)
-     * - favicon.ico, sitemap.xml, robots.txt
-     * - imagenes publicas (/images/*)
-     * - archivos PWA (sw.js, manifest.json, manifest.webmanifest)
+     * - _next (archivos estaticos compilados y optimizacion de imagenes)
+     * - _vercel (metadatos internos)
+     * - Cualquier archivo estatico con extension (.*\\..*):
+     *   maplibre-gl-worker.mjs, sw.js, favicon.ico, robots.txt, sitemap.xml,
+     *   manifest.json, manifest.webmanifest, imagenes, audio KDS, fuentes, etc.
      */
-    "/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|images|sw.js|manifest.json|manifest.webmanifest).*)",
+    "/((?!api|_next|_vercel|.*\\..*).*)",
   ],
 };

@@ -260,6 +260,7 @@ public partial class AppDbContext
             o.Property(x => x.TaxAmount).HasPrecision(18, 2);
             o.Property(x => x.DeliveryFee).HasPrecision(18, 2);
             o.Property(x => x.Total).HasPrecision(18, 2);
+            o.Property(x => x.PaidAmount).HasPrecision(18, 2).HasDefaultValue(0m);
             o.Property(x => x.CashAmountPaid).HasPrecision(18, 2);
             o.Property(x => x.ChangeDue).HasPrecision(18, 2);
             o.Property(x => x.TransferReceiptUrl).HasMaxLength(500);
@@ -342,6 +343,10 @@ public partial class AppDbContext
             oi.Property(x => x.ProductNameSnapshot).HasMaxLength(150).IsRequired();
             oi.Property(x => x.UnitPriceSnapshot).HasPrecision(18, 2);
             oi.Property(x => x.TaxRateSnapshot).HasPrecision(5, 2);
+            oi.Property(x => x.RoundNumber).HasDefaultValue(1);
+            oi.Property(x => x.GuestLabel).HasMaxLength(50);
+            oi.Property(x => x.KitchenStatus).HasConversion<string>().HasMaxLength(50).HasDefaultValue(Delivery.Core.Domain.Enums.OrderStatus.Confirmed);
+            oi.Property(x => x.PaidQuantity).HasDefaultValue(0);
             oi.Property(x => x.Notes).HasMaxLength(300);
 
             oi.HasOne(x => x.Order)
@@ -355,6 +360,42 @@ public partial class AppDbContext
                 .OnDelete(DeleteBehavior.Restrict);
 
             oi.HasQueryFilter(x => CurrentTenantId == null || x.Order.TenantId == CurrentTenantId);
+        });
+
+        modelBuilder.Entity<OrderPayment>(op =>
+        {
+            op.ToTable("OrderPayments");
+            op.HasKey(x => x.Id);
+            op.Property(x => x.PaymentMethod).HasConversion<string>().HasMaxLength(50);
+            op.Property(x => x.Amount).HasPrecision(18, 2);
+            op.Property(x => x.CashReceived).HasPrecision(18, 2);
+            op.Property(x => x.ChangeDue).HasPrecision(18, 2);
+            op.Property(x => x.PayerLabel).HasMaxLength(80);
+            op.Property(x => x.PaidItemsSummary).HasMaxLength(500);
+
+            op.HasIndex(x => new { x.TenantId, x.OrderId, x.CreatedAt });
+
+            op.HasOne(x => x.Tenant)
+                .WithMany()
+                .HasForeignKey(x => x.TenantId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            op.HasOne(x => x.Order)
+                .WithMany(x => x.Payments)
+                .HasForeignKey(x => x.OrderId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            op.HasOne(x => x.Shift)
+                .WithMany()
+                .HasForeignKey(x => x.ShiftId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            op.HasOne(x => x.ProcessedByUser)
+                .WithMany()
+                .HasForeignKey(x => x.ProcessedByUserId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            op.HasQueryFilter(x => CurrentTenantId == null || x.TenantId == CurrentTenantId);
         });
 
         modelBuilder.Entity<OrderItemModifier>(oim =>

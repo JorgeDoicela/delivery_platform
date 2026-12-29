@@ -33,6 +33,8 @@ flowchart TD
     Dashboard --> DashLayout["Dashboard Layout (Fullscreen Dark KDS + UserNav)"]
     Dashboard --> TenantKitchen["/[slug]/cocina y /[slug]/kitchen (KDS con slug en URL)"]
     DashLayout --> Kitchen["/kitchen y /cocina (Tablero Kanban FIFO de Cocina con AuthGuard)"]
+    DashLayout --> Mesas["/[slug]/mesas y /mesas (Terminal Tactil de Salon y Rondas para Meseros)"]
+    DashLayout --> Caja["/[slug]/admin/caja y /admin/caja (Liquidacion de Mesas, Pago Mixto y Division)"]
     DashLayout --> AdminInventario["/admin/inventario y /admin/inventory (Control de Insumos y Kardex)"]
     DashLayout --> AdminSucursales["/admin/sucursales y /admin/branches (Capacidad de Hornos por Slot)"]
     DashLayout --> AdminPersonalizacion["/admin/personalizacion (Personalizacion Visual de Storefront)"]
@@ -61,7 +63,9 @@ La plataforma implementa un panel de accesos directos en [`src/app/(storefront)/
 | **Tienda & Clientes** | `/[slug]/rastreo` / `/rastreo` | N/A | Telemetria y seguimiento de motorizado en vivo |
 | **Tienda & Clientes** | `/terminos` y `/privacidad` | N/A | Politicas de privacidad y terminos de servicio |
 | **Autenticacion** | `/login` (con `?tab=login` o `?tab=register`) | N/A | Inicio de sesion operativo y creacion de cuenta de cliente, conmutador de pestanas y acceso federado con Google OAuth |
-| **Cocina & KDS** | `/[slug]/cocina` / `/cocina` | N/A | Terminal KDS con semaforizacion FIFO y audio |
+| **Cocina & KDS** | `/[slug]/cocina` / `/cocina` | N/A | Terminal KDS con semaforizacion FIFO, audio y tickets por mesa/ronda |
+| **Salon & Meseros** | `/[slug]/mesas` / `/mesas` | N/A | Mapa de mesas por zona y toma rapida de rondas en telefono/tablet (visible si `effectiveEnableDineIn == true`) |
+| **Caja & Cobro** | `/[slug]/admin/caja` / `/admin/caja` | N/A | Consolidacion por mesa, pago total, pago mixto, division por items y precuenta 80mm |
 | **Operaciones Sede** | `/admin/inventario` (o `/inventory`) | N/A | Gestion de stock de pollo, papas y empaques |
 | **Operaciones Sede** | `/admin/sucursales` (o `/branches`) | N/A | Throttling de hornos (pedidos por slot de 20 min)|
 | **Gestion Tenant** | `/admin/personalizacion` | N/A | Configuracion visual, banners, tarifas y datos bancarios |

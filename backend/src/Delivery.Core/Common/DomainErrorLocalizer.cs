@@ -64,7 +64,18 @@ public static class DomainErrorLocalizer
         // Email
         ["Email.NoRecipients"] = "The email message must include at least one valid recipient.",
         ["Email.EmptySubject"] = "The email subject cannot be empty.",
-        ["Email.EmptyBody"] = "The email message must include HTML or plain text content."
+        ["Email.EmptyBody"] = "The email message must include HTML or plain text content.",
+
+        // DineIn / Table Service
+        ["DineIn.Disabled"] = "Table service is not enabled for this branch.",
+        ["DineIn.TableNotFound"] = "The requested dining table was not found or is inactive.",
+        ["DineIn.TableOccupied"] = "This dining table already has an open order.",
+        ["DineIn.DuplicateTableName"] = "A table with that name already exists in this branch.",
+        ["DineIn.OrderClosed"] = "This table order is already closed.",
+        ["DineIn.ItemNotFound"] = "The requested item does not belong to this table order.",
+        ["DineIn.ItemAlreadyPaid"] = "Cannot cancel an item that already has payments applied.",
+        ["DineIn.Overpayment"] = "The payment amount exceeds the remaining balance due.",
+        ["DineIn.InsufficientCash"] = "The cash received is less than the amount to charge."
     };
 
     public static string ResolveDetail(Error error, string? locale = null)

@@ -50,12 +50,15 @@ public static class ResultExtensions
                        code.Contains("InvalidRefreshToken", StringComparison.OrdinalIgnoreCase) => StatusCodes.Status401Unauthorized,
         var code when code.Contains("Forbidden", StringComparison.OrdinalIgnoreCase) ||
                        code.Contains("UserInactive", StringComparison.OrdinalIgnoreCase) ||
-                       code.Contains("TenantInactive", StringComparison.OrdinalIgnoreCase) => StatusCodes.Status403Forbidden,
+                       code.Contains("TenantInactive", StringComparison.OrdinalIgnoreCase) ||
+                       code.Equals("DineIn.Disabled", StringComparison.OrdinalIgnoreCase) => StatusCodes.Status403Forbidden,
         var code when code.EndsWith("NotFound", StringComparison.OrdinalIgnoreCase) => StatusCodes.Status404NotFound,
         var code when code.Contains("OutsideCoverage", StringComparison.OrdinalIgnoreCase) => StatusCodes.Status422UnprocessableEntity,
         var code when code.Contains("SlotCapacityExceeded", StringComparison.OrdinalIgnoreCase) => StatusCodes.Status429TooManyRequests,
         var code when code.Contains("Conflict", StringComparison.OrdinalIgnoreCase) ||
-                       code.Contains("AlreadyRegistered", StringComparison.OrdinalIgnoreCase) => StatusCodes.Status409Conflict,
+                       code.Contains("AlreadyRegistered", StringComparison.OrdinalIgnoreCase) ||
+                       code.Contains("TableOccupied", StringComparison.OrdinalIgnoreCase) ||
+                       code.Contains("DuplicateTableName", StringComparison.OrdinalIgnoreCase) => StatusCodes.Status409Conflict,
         var code when code.Contains("NotPendingValidation", StringComparison.OrdinalIgnoreCase) => StatusCodes.Status400BadRequest,
         var code when code.Contains("InvalidTransition", StringComparison.OrdinalIgnoreCase) => StatusCodes.Status400BadRequest,
         _ => StatusCodes.Status400BadRequest

@@ -31,7 +31,8 @@ public static partial class DatabaseSeeder
                 new() { Id = Role.Cashier, Name = "Cashier", Description = "Cajero de salón / mostrador" },
                 new() { Id = Role.KitchenStaff, Name = "KitchenStaff", Description = "Personal de cocina y pantallas KDS" },
                 new() { Id = Role.Driver, Name = "Driver", Description = "Repartidor motorizado" },
-                new() { Id = Role.Customer, Name = "Customer", Description = "Cliente registrado de la tienda web" }
+                new() { Id = Role.Customer, Name = "Customer", Description = "Cliente registrado de la tienda web" },
+                new() { Id = Role.Waiter, Name = "Waiter", Description = "Mesero de salón / toma de comandas por mesa" }
             };
 
             await context.Roles.AddRangeAsync(roles);
@@ -236,7 +237,7 @@ public static partial class DatabaseSeeder
                 BaseDeliveryFee = 1.50m,
                 EnableDelivery = true,
                 EnableTakeout = true,
-                EnableDineIn = true,
+                EnableDineIn = false,
                 EnableKitchenWorkflow = false,
                 AllowDirectCounterTakeoutDelivery = true,
                 DriverDispatchMode = Delivery.Core.Domain.Enums.DriverDispatchMode.AutoAssignAvailableDriver,
@@ -572,7 +573,8 @@ public static partial class DatabaseSeeder
         Guid tenantId,
         int primaryBranchId,
         string emailDomain,
-        bool includeKitchenStaff = false)
+        bool includeKitchenStaff = false,
+        bool includeWaiterStaff = false)
     {
         var staffSpecs = new List<(string Email, string Name, string Phone, int RoleId, bool BranchScoped)>
         {
@@ -580,6 +582,11 @@ public static partial class DatabaseSeeder
             (Email: $"cajero@{emailDomain}", Name: "Cajero Principal", Phone: "0987654323", RoleId: Role.Cashier, BranchScoped: true),
             (Email: $"repartidor@{emailDomain}", Name: "Carlos Motorizado #1", Phone: "0987654325", RoleId: Role.Driver, BranchScoped: true)
         };
+
+        if (includeWaiterStaff)
+        {
+            staffSpecs.Add((Email: $"mesero@{emailDomain}", Name: "Mesero de Salón", Phone: "0987654326", RoleId: Role.Waiter, BranchScoped: true));
+        }
 
         if (includeKitchenStaff)
         {

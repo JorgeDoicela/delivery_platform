@@ -22,6 +22,7 @@ export function isOperationalPath(pathname: string): boolean {
     "kitchen",
     "mostrador",
     "despacho",
+    "mesas",
     "repartidor",
     "superadmin",
     "active-delivery",
@@ -90,6 +91,7 @@ export function resolvePostLoginRedirect(params: {
   const isBranchManager = isUserInRole(user, UserRole.BranchManager);
   const isCashier = isUserInRole(user, UserRole.Cashier);
   const isKitchenStaff = isUserInRole(user, UserRole.KitchenStaff);
+  const isWaiter = isUserInRole(user, UserRole.Waiter);
   const isDriver = isUserInRole(user, UserRole.Driver);
 
   // 1. SuperAdmin
@@ -154,6 +156,14 @@ export function resolvePostLoginRedirect(params: {
       }
     }
     return isKitchenActive ? routing.getKitchenHref() : routing.getMostradorHref();
+  }
+
+  // 4c. Waiter (Mesero de salón -> directo a mapa de mesas)
+  if (isWaiter) {
+    if (redirectUrl && redirectUrl.includes("/mesas")) {
+      return redirectUrl;
+    }
+    return routing.getTablesHref();
   }
 
   // 5. Driver

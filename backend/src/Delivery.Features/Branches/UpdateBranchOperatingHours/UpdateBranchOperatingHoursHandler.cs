@@ -81,6 +81,7 @@ public sealed class UpdateBranchOperatingHoursHandler : IHandler<UpdateBranchOpe
             branch.AllowDirectCounterTakeoutDeliveryOverride = command.AllowDirectCounterTakeoutDeliveryOverride;
             branch.DriverDispatchModeOverride = command.DriverDispatchModeOverride;
             branch.AllowDirectCounterDeliveryDispatchOverride = command.AllowDirectCounterDeliveryDispatchOverride;
+            branch.EnableDineInOverride = command.EnableDineInOverride;
         }
         else
         {
@@ -99,6 +100,10 @@ public sealed class UpdateBranchOperatingHoursHandler : IHandler<UpdateBranchOpe
             if (command.AllowDirectCounterDeliveryDispatchOverride.HasValue)
             {
                 branch.AllowDirectCounterDeliveryDispatchOverride = command.AllowDirectCounterDeliveryDispatchOverride;
+            }
+            if (command.EnableDineInOverride.HasValue)
+            {
+                branch.EnableDineInOverride = command.EnableDineInOverride;
             }
         }
 
@@ -159,7 +164,8 @@ public sealed class UpdateBranchOperatingHoursHandler : IHandler<UpdateBranchOpe
                     ts.BaseDeliveryFee,
                     ts.DriverDispatchMode,
                     ts.AllowDirectCounterDeliveryDispatch,
-                    ts.MetaPixelId
+                    ts.MetaPixelId,
+                    ts.EnableDineIn
                 })
                 .FirstOrDefaultAsync(cancellationToken)
             : null;
@@ -179,6 +185,10 @@ public sealed class UpdateBranchOperatingHoursHandler : IHandler<UpdateBranchOpe
         var allowDirectDelivery = KitchenWorkflowPolicy.ResolveDirectCounterDeliveryDispatch(
             tenantWorkflow?.AllowDirectCounterDeliveryDispatch ?? true,
             branch.AllowDirectCounterDeliveryDispatchOverride
+        );
+        var effectiveDineIn = KitchenWorkflowPolicy.ResolveDineIn(
+            tenantWorkflow?.EnableDineIn ?? false,
+            branch.EnableDineInOverride
         );
         var effectiveDeliveryFee = branch.BaseDeliveryFeeOverride ?? tenantWorkflow?.BaseDeliveryFee ?? 1.50m;
 
@@ -210,7 +220,9 @@ public sealed class UpdateBranchOperatingHoursHandler : IHandler<UpdateBranchOpe
             branch.MetaPixelIdOverride,
             !string.IsNullOrWhiteSpace(branch.MetaPixelIdOverride)
                 ? branch.MetaPixelIdOverride
-                : tenantWorkflow?.MetaPixelId
+                : tenantWorkflow?.MetaPixelId,
+            branch.EnableDineInOverride,
+            effectiveDineIn
         ));
     }
 }

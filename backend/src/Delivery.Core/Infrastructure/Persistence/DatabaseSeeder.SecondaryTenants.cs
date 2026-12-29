@@ -266,23 +266,44 @@ public static partial class DatabaseSeeder
         await context.Branches.AddAsync(branch);
         await context.SaveChangesAsync();
 
-        await SeedOperationalUsersAsync(context, tenant.Id, branch.Id, emailDomain, includeKitchenStaff: settings.EnableKitchenWorkflow);
+        await SeedOperationalUsersAsync(
+            context,
+            tenant.Id,
+            branch.Id,
+            emailDomain,
+            includeKitchenStaff: settings.EnableKitchenWorkflow,
+            includeWaiterStaff: settings.EnableDineIn);
 
-        // 1. Mesas de salón para el tenant secundario (idempotente)
-        var secondaryTableNames = Enumerable.Range(1, 6).Select(i => $"Mesa {i}").ToList();
+        // 1. Mesas de salón para el tenant secundario (idempotente con zonas y capacidad)
+        var secondaryTableSpecs = new (string Name, string Zone, int Capacity, int Order)[]
+        {
+            ("Mesa 1", "Salón Principal", 4, 1),
+            ("Mesa 2", "Salón Principal", 4, 2),
+            ("Mesa 3", "Salón Principal", 4, 3),
+            ("Mesa 4", "Salón Principal", 6, 4),
+            ("Mesa 5", "Salón Principal", 6, 5),
+            ("Mesa 6", "Salón Principal", 8, 6),
+            ("Terraza 1", "Terraza", 4, 7),
+            ("Terraza 2", "Terraza", 4, 8),
+            ("Terraza 3", "Terraza", 6, 9),
+            ("VIP 1", "VIP", 8, 10)
+        };
         var existingSecondaryTables = await context.DiningTables.IgnoreQueryFilters()
             .Where(dt => dt.BranchId == branch.Id)
             .Select(dt => dt.Name)
             .ToListAsync();
 
         var existingTableSet = new HashSet<string>(existingSecondaryTables, StringComparer.OrdinalIgnoreCase);
-        var tablesToAdd = secondaryTableNames
-            .Where(name => !existingTableSet.Contains(name))
-            .Select(name => new DiningTable
+        var tablesToAdd = secondaryTableSpecs
+            .Where(spec => !existingTableSet.Contains(spec.Name))
+            .Select(spec => new DiningTable
             {
                 TenantId = tenant.Id,
                 BranchId = branch.Id,
-                Name = name,
+                Name = spec.Name,
+                Zone = spec.Zone,
+                Capacity = spec.Capacity,
+                DisplayOrder = spec.Order,
                 IsActive = true
             })
             .ToList();

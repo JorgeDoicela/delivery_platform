@@ -38,7 +38,7 @@ flowchart TD
     FlushRedis --> RunMigrations[4. Aplicar migraciones EF Core MigrateAsync]
     CheckSwitch -- No (false / default) --> RunMigrations
     RunMigrations --> SeedAsync[DatabaseSeeder.SeedAsync]
-    SeedAsync --> SeedRoles[1. Sembrar Roles Globales 1 a 7]
+    SeedAsync --> SeedRoles[1. Sembrar Roles Globales 1 a 8]
     SeedRoles --> SeedSuperAdmin[2. Sembrar SuperAdmin jorge@admin.com]
     SeedSuperAdmin --> SeedGranjita[3. Sembrar Tenant La Granjita Asadero]
     SeedGranjita --> SeedBranches[3.1. Sucursales con Poligonos GiST]
@@ -63,6 +63,7 @@ En entornos de desarrollo local, las cuentas sembradas obtienen su contraseña a
 | **KitchenStaff** | `cocina.norte@lagranjita.com` | `${INITIAL_ADMIN_PASSWORD}` | `la-granjita` | `1` (Sucursal Norte) | Terminal KDS en `/cocina` con alertas de audio |
 | **Driver** | `repartidor@lagranjita.com` | `${INITIAL_ADMIN_PASSWORD}` | `la-granjita` | `1` (Sucursal Norte) | Transmision GPS en `/repartidor` y `/active-delivery` |
 | **TenantAdmin (T2)**| `admin@brasasdelvalle.com`| `${INITIAL_ADMIN_PASSWORD}` | `brasas-del-valle`| Matriz Cumbaya | Validacion de aislamiento multitenant y tema verde |
+| **Waiter (T2)** | `mesero@brasasdelvalle.com` | `${INITIAL_ADMIN_PASSWORD}` | `brasas-del-valle` | Matriz Cumbaya | Terminal tactil de salon en `/brasas-del-valle/mesas` |
 
 ---
 
@@ -80,6 +81,7 @@ En entornos de desarrollo local, las cuentas sembradas obtienen su contraseña a
 * **Plantilla Visual:** `steakhouse-gourmet`
 * **Colores de Marca:** Primario `#047857` (verde esmeralda oscuro), Hover `#065F46`, Acento `#D97706`.
 * **Sucursal Activa:** `Matriz Cumbaya` (`-0.2014, -78.4312`). Poligono GiST cubriendo el Valle de Cumbaya y Tumbaco.
+* **Servicio en Mesa (`EnableDineIn = true`):** Habilitado por defecto con 10 mesas sembradas en zonas *Salon Principal*, *Terraza* y *VIP* y usuario mesero `mesero@brasasdelvalle.com`. En contraste, `la-granjita` mantiene `EnableDineIn = false` (ambos configurables por marca y sucursal desde la GUI).
 
 ---
 

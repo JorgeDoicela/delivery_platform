@@ -9,6 +9,7 @@ import type { BranchCapacityResponse, BranchDetailDto } from "@/shared/types/api
 import { useCurrentTenantQuery, useBranchesQuery, PaymentQrCodesManager } from "@/features/tenant";
 import { getBranchOperatingStatus } from "@/shared/lib/schedule";
 import { BranchScheduleEditorModal } from "./BranchScheduleEditorModal";
+import { BranchTablesManagerModal } from "./BranchTablesManagerModal";
 import {
     Building2,
     MapPin,
@@ -17,13 +18,16 @@ import {
     AlertTriangle,
     Layers,
     CalendarClock,
+    UtensilsCrossed,
 } from "lucide-react";
 
 export function BranchManagementView() {
     const t = useTranslations("admin.branches");
+    const tDineIn = useTranslations("dinein.manager");
     const locale = useLocale();
     const intlLocale = toIntlLocale(locale);
     const [editingBranch, setEditingBranch] = useState<BranchDetailDto | null>(null);
+    const [managingTablesBranch, setManagingTablesBranch] = useState<BranchDetailDto | null>(null);
     const { data: tenant } = useCurrentTenantQuery();
     const { data: branchesData } = useBranchesQuery();
     const branches = useMemo(
@@ -141,15 +145,27 @@ export function BranchManagementView() {
                                         </p>
                                     </div>
 
-                                    <button
-                                        type="button"
-                                        onClick={() => setEditingBranch(branch as BranchDetailDto)}
-                                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 bg-surface-canvas hover:bg-surface-card-hover border border-surface-border rounded-full text-sm font-bold font-display uppercase tracking-wider text-brand-primary transition-all active:scale-95 cursor-pointer shrink-0 w-full sm:w-auto"
-                                        title="Modificar horario y disponibilidad de la sucursal"
-                                    >
-                                        <CalendarClock className="w-4 h-4" />
-                                        <span>Editar Horario</span>
-                                    </button>
+                                    <div className="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto">
+                                        {(branch.effectiveEnableDineIn ?? tenant?.enableDineIn) && (
+                                            <button
+                                                type="button"
+                                                onClick={() => setManagingTablesBranch(branch as BranchDetailDto)}
+                                                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 bg-surface-canvas hover:bg-surface-card-hover border border-surface-border rounded-full text-sm font-bold font-display uppercase tracking-wider text-text-strong transition-all active:scale-95 cursor-pointer flex-1 sm:flex-initial"
+                                            >
+                                                <UtensilsCrossed className="w-4 h-4 text-brand-primary" />
+                                                <span>{tDineIn("buttonLabel")}</span>
+                                            </button>
+                                        )}
+                                        <button
+                                            type="button"
+                                            onClick={() => setEditingBranch(branch as BranchDetailDto)}
+                                            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 bg-surface-canvas hover:bg-surface-card-hover border border-surface-border rounded-full text-sm font-bold font-display uppercase tracking-wider text-brand-primary transition-all active:scale-95 cursor-pointer flex-1 sm:flex-initial"
+                                            title="Modificar horario y disponibilidad de la sucursal"
+                                        >
+                                            <CalendarClock className="w-4 h-4" />
+                                            <span>Editar Horario</span>
+                                        </button>
+                                    </div>
                                 </div>
 
                                 <div className="space-y-2 text-sm text-text-base bg-surface-canvas border border-surface-border rounded-2xl p-4">
@@ -248,6 +264,12 @@ export function BranchManagementView() {
                 branch={editingBranch}
                 isOpen={Boolean(editingBranch)}
                 onClose={() => setEditingBranch(null)}
+            />
+
+            <BranchTablesManagerModal
+                branch={managingTablesBranch}
+                isOpen={Boolean(managingTablesBranch)}
+                onClose={() => setManagingTablesBranch(null)}
             />
         </div>
     );

@@ -7,7 +7,9 @@ public sealed record KitchenTicketModifierDto(string ModifierName);
 public sealed record KitchenTicketItemDto(
     string ProductName,
     int Quantity,
-    List<KitchenTicketModifierDto> Modifiers
+    List<KitchenTicketModifierDto> Modifiers,
+    string? GuestLabel = null,
+    string? Notes = null
 );
 
 public sealed record KitchenOrderTicketDto(
@@ -26,6 +28,8 @@ public sealed record KitchenOrderTicketDto(
     string? CustomerPhone = null,
     int OrderNumber = 0,
     double? DeliveryLatitude = null,
-    double? DeliveryLongitude = null
+    double? DeliveryLongitude = null,
+    string? DiningTableName = null,
+    int? RoundNumber = null
 );
 

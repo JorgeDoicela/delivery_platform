@@ -119,6 +119,7 @@ export const RESERVED_TENANT_SLUGS = new Set([
   "kitchen",
   "mostrador",
   "despacho",
+  "mesas",
   "repartidor",
   "active-delivery",
   "pedidos",

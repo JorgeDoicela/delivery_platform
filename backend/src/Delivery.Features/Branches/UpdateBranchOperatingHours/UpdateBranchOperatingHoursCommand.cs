@@ -20,7 +20,8 @@ public sealed record UpdateBranchOperatingHoursCommand(
     List<TenantSocialLink>? SocialLinksOverride = null,
     bool ApplySocialLinksOverride = false,
     string? MetaPixelIdOverride = null,
-    bool ApplyMetaPixelOverride = false
+    bool ApplyMetaPixelOverride = false,
+    bool? EnableDineInOverride = null
 );
 
 public sealed record UpdateBranchOperatingHoursResponse(
@@ -43,5 +44,7 @@ public sealed record UpdateBranchOperatingHoursResponse(
     bool AllowDirectCounterDeliveryDispatch = true,
     List<TenantSocialLink>? SocialLinks = null,
     string? MetaPixelIdOverride = null,
-    string? EffectiveMetaPixelId = null
+    string? EffectiveMetaPixelId = null,
+    bool? EnableDineInOverride = null,
+    bool EffectiveEnableDineIn = false
 );

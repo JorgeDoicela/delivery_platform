@@ -8,6 +8,7 @@ export enum UserRole {
   KitchenStaff = 5,
   Driver = 6,
   Customer = 7,
+  Waiter = 8,
 }
 
 export type UserRoleName =
@@ -17,7 +18,8 @@ export type UserRoleName =
   | "Cashier"
   | "KitchenStaff"
   | "Driver"
-  | "Customer";
+  | "Customer"
+  | "Waiter";
 
 export interface AuthUser {
   id: string;

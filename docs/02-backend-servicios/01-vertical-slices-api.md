@@ -624,6 +624,26 @@ Gestiona los codigos QR de pago (Deuna, Banco Pichincha, Banco Guayaquil, Produb
 
 ---
 
+### 2.13. Modulo de Salon, Mesas, Rondas y Caja (DineIn)
+
+Ubicado en `backend/src/Delivery.Features/DineIn/`, implementa el servicio en mesa aislado por `TenantId` y condicionado por `EffectiveEnableDineIn` (`Branch.EnableDineInOverride ?? TenantSetting.EnableDineIn`):
+
+| Endpoint | Politica RBAC | Descripcion |
+| :--- | :--- | :--- |
+| `GET /api/branches/{branchId}/tables` | `OperationalStaffOnly` | Lista mesas de la sucursal agrupadas con estado en vivo (`Available`, `Occupied`, `BillingRequested`), orden activa, comensales, total, pagado y saldo pendiente. |
+| `POST /api/branches/{branchId}/tables` | `BranchManagerOnly` | Crea una mesa fisica (`Name`, `Zone`, `Capacity`, `DisplayOrder`, `IsActive`) validando unicidad por sucursal. |
+| `PUT /api/branches/{branchId}/tables/{tableId}` | `BranchManagerOnly` | Actualiza datos, zona, capacidad, orden o estado activo de una mesa. |
+| `DELETE /api/branches/{branchId}/tables/{tableId}` | `BranchManagerOnly` | Elimina fisicamente la mesa si no tiene historial o la desactiva de forma segura si posee ordenes historicas; bloquea si esta ocupada. |
+| `POST /api/dine-in/tables/{tableId}/open` | `SalonStaffOnly` | Abre una cuenta unica (`DeliveryType.DineIn`, `OrderSource.DineIn`) verificando `EffectiveEnableDineIn == true` y ausencia de cuenta abierta previa. |
+| `POST /api/dine-in/orders/{orderId}/rounds` | `SalonStaffOnly` | Registra una nueva ronda (`RoundNumber = max + 1`) con productos, modificadores, `GuestLabel` y `Notes`; recalcula IVA y emite ticket de ronda a `KitchenHub` y evento `BranchTablesUpdated`. |
+| `GET /api/dine-in/orders/{orderId}` | `OperationalStaffOnly` | Devuelve detalle consolidado de la cuenta: rondas, estado KDS por item, `PaidQuantity`, `RemainingQuantity`, historial de `OrderPayments` y saldo pendiente. |
+| `POST /api/dine-in/orders/{orderId}/request-bill` | `SalonStaffOnly` | Marca `BillingRequestedAt` para resaltar la mesa con prioridad en Caja y notifica via `BranchTablesUpdated`. |
+| `POST /api/dine-in/orders/{orderId}/transfer` | `SalonStaffOnly` | Transfiere una cuenta abierta a otra mesa libre de la misma sucursal. |
+| `POST /api/dine-in/orders/{orderId}/items/{itemId}/cancel` | `SalonStaffOnly` | Anula un item no pagado recalculando subtotal, IVA y total de la cuenta. |
+| `POST /api/dine-in/orders/{orderId}/settle` | `CashierOnly` | Registra uno o mas pagos (`OrderPayment`: cuenta completa, pago mixto o division por items), vincula a `CashShift` activo, calcula vuelto y cierra la orden liberando la mesa al saldar el 100% (o con `closeEvenIfZero` en mesas sin consumo). |
+
+---
+
 ## Navegacion de Documentacion
 * **Anterior:** [02. Maquina de Estados del Pedido](../01-arquitectura/02-maquina-estados.md)
 * **Siguiente:** [02. Especificacion de SignalR Hubs en Tiempo Real](./02-signalr-hubs.md)

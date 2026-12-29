@@ -21,7 +21,8 @@ public sealed record UpdateBranchOperatingHoursRequest(
     List<TenantSocialLink>? SocialLinksOverride = null,
     bool ApplySocialLinksOverride = false,
     string? MetaPixelIdOverride = null,
-    bool ApplyMetaPixelOverride = false
+    bool ApplyMetaPixelOverride = false,
+    bool? EnableDineInOverride = null
 );
 
 public sealed class UpdateBranchOperatingHoursEndpoint : IEndpoint
@@ -49,7 +50,8 @@ public sealed class UpdateBranchOperatingHoursEndpoint : IEndpoint
                 SocialLinksOverride: request.SocialLinksOverride,
                 ApplySocialLinksOverride: request.ApplySocialLinksOverride,
                 MetaPixelIdOverride: request.MetaPixelIdOverride,
-                ApplyMetaPixelOverride: request.ApplyMetaPixelOverride
+                ApplyMetaPixelOverride: request.ApplyMetaPixelOverride,
+                EnableDineInOverride: request.EnableDineInOverride
             );
 
             var result = await handler.Handle(command, ct);

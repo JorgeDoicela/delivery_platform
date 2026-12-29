@@ -167,7 +167,8 @@ export enum PaymentMethod {
 
 export enum DeliveryType {
   Delivery = 1,
-  Takeout = 2
+  Takeout = 2,
+  DineIn = 3
 }
 
 export interface KitchenTicketModifierDto {
@@ -178,6 +179,8 @@ export interface KitchenTicketItemDto {
   productName: string;
   quantity: number;
   modifiers: KitchenTicketModifierDto[];
+  guestLabel?: string | null;
+  notes?: string | null;
 }
 
 export interface KitchenOrderTicketDto {
@@ -197,6 +200,8 @@ export interface KitchenOrderTicketDto {
   orderNumber?: number;
   deliveryLatitude?: number | null;
   deliveryLongitude?: number | null;
+  diningTableName?: string | null;
+  roundNumber?: number | null;
 }
 
 export interface DriverLocationResponse {
@@ -296,3 +301,4 @@ export interface ApiError {
 export type OrderDto = OrderDetailResponse;
 
 export * from "./tenant-api";
+export * from "./dinein-api";

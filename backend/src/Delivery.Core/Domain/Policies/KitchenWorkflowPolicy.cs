@@ -21,4 +21,7 @@ public static class KitchenWorkflowPolicy
 
     public static bool ResolveDirectCounterDeliveryDispatch(bool tenantDefault, bool? branchOverride)
         => branchOverride ?? tenantDefault;
+
+    public static bool ResolveDineIn(bool tenantDefault, bool? branchOverride)
+        => branchOverride ?? tenantDefault;
 }

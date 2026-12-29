@@ -37,6 +37,10 @@ src/features/kitchen/
    * En comercios o sucursales con `EnableKitchenWorkflow = false` (ej. `la-granjita`), el tablero opera como **Despacho de Mostrador** con dos columnas (`Pedidos Recibidos` y `Listos para Despacho`), omitiendo la etapa intermedia de horno.
    * Las ordenes con metodo de pago `BankTransfer` llegan a la seccion **Transferencias por Validar** incluyendo `CustomerPhone` en `KitchenOrderTicketDto`, un enlace directo a **WhatsApp** con mensaje prellenado (numero de pedido y monto) para solicitar el comprobante y el boton **Confirmar** para aprobar tanto pagos ya validados como pedidos cuyo comprobante se presentara al recibir. Una vez confirmadas, las tarjetas muestran `Pago: Transferencia / Deuna`.
 
+5. **Comandas de Salon por Mesa y Ronda (`DeliveryType.DineIn`):**
+   * Cuando un mesero envia una nueva ronda desde `/[slug]/mesas`, el backend emite un ticket `KitchenOrderTicketDto` con `DiningTableName`, `RoundNumber`, `GuestLabel` y `Notes` por plato.
+   * `KitchenTicketCard.tsx` renderiza el distintivo de alta visibilidad **`MESA X · R{roundNumber}`** y muestra resaltados el puesto/comensal y las notas de preparacion de cocina debajo de cada item.
+
 ## 4. Alerta Sonora con Web Audio API
 
 Para evitar archivos `.mp3` pesados o dependencias bloqueadas por politicas de navegadores, el sistema sintetiza dos frecuencias audibles puras directamente en el chip de audio mediante `KitchenAudioAlert`:

@@ -15,6 +15,7 @@ import esAccount from "./es/account.json";
 import esKitchen from "./es/kitchen.json";
 import esDriver from "./es/driver.json";
 import esAdmin from "./es/admin.json";
+import esDinein from "./es/dinein.json";
 
 import enCommon from "./en/common.json";
 import enNavigation from "./en/navigation.json";
@@ -31,6 +32,7 @@ import enAccount from "./en/account.json";
 import enKitchen from "./en/kitchen.json";
 import enDriver from "./en/driver.json";
 import enAdmin from "./en/admin.json";
+import enDinein from "./en/dinein.json";
 
 export const esMessages = {
   common: esCommon,
@@ -48,6 +50,7 @@ export const esMessages = {
   kitchen: esKitchen,
   driver: esDriver,
   admin: esAdmin,
+  dinein: esDinein,
 } as const;
 
 export const enMessages: typeof esMessages = {
@@ -66,6 +69,7 @@ export const enMessages: typeof esMessages = {
   kitchen: enKitchen,
   driver: enDriver,
   admin: enAdmin,
+  dinein: enDinein,
 };
 
 export type AppMessages = typeof esMessages;

@@ -32,7 +32,9 @@ public sealed record BranchDetailDto(
     DriverDispatchMode? DriverDispatchModeOverride = null,
     DriverDispatchMode EffectiveDriverDispatchMode = DriverDispatchMode.DriverSelfClaim,
     bool? AllowDirectCounterDeliveryDispatchOverride = null,
-    bool AllowDirectCounterDeliveryDispatch = true
+    bool AllowDirectCounterDeliveryDispatch = true,
+    bool? EnableDineInOverride = null,
+    bool EffectiveEnableDineIn = false
 );
 
 public sealed class GetBranchesHandler : IHandler<GetBranchesQuery, Result<List<BranchDetailDto>>>
@@ -74,7 +76,9 @@ public sealed class GetBranchesHandler : IHandler<GetBranchesQuery, Result<List<
                 b.DriverDispatchModeOverride,
                 b.DriverDispatchModeOverride ?? (b.Tenant.Settings != null ? b.Tenant.Settings.DriverDispatchMode : DriverDispatchMode.DriverSelfClaim),
                 b.AllowDirectCounterDeliveryDispatchOverride,
-                b.AllowDirectCounterDeliveryDispatchOverride ?? (b.Tenant.Settings != null ? b.Tenant.Settings.AllowDirectCounterDeliveryDispatch : true)
+                b.AllowDirectCounterDeliveryDispatchOverride ?? (b.Tenant.Settings != null ? b.Tenant.Settings.AllowDirectCounterDeliveryDispatch : true),
+                b.EnableDineInOverride,
+                b.EnableDineInOverride ?? (b.Tenant.Settings != null && b.Tenant.Settings.EnableDineIn)
             ))
             .ToListAsync(cancellationToken);
 

@@ -129,17 +129,21 @@ public class MultitenantDatabaseTests
 
         (await context.Tenants.CountAsync()).Should().Be(2); // la-granjita, brasas-del-valle
         (await context.TenantSettings.CountAsync()).Should().Be(2);
-        (await context.Roles.CountAsync()).Should().Be(7);
+        (await context.Roles.CountAsync()).Should().Be(8); // incluye Waiter
 
-        var laGranjita = await context.Tenants.FirstAsync(t => t.Slug == "la-granjita");
-        var brasas = await context.Tenants.FirstAsync(t => t.Slug == "brasas-del-valle");
+        var laGranjita = await context.Tenants.Include(t => t.Settings).FirstAsync(t => t.Slug == "la-granjita");
+        var brasas = await context.Tenants.Include(t => t.Settings).FirstAsync(t => t.Slug == "brasas-del-valle");
 
         laGranjita.BrandPrimaryColor.Should().Be("#E4002B");
         brasas.BrandPrimaryColor.Should().Be("#047857");
+        laGranjita.Settings!.EnableDineIn.Should().BeFalse();
+        brasas.Settings!.EnableDineIn.Should().BeTrue();
 
         (await context.Branches.CountAsync(b => b.TenantId == laGranjita.Id)).Should().Be(1);
         (await context.Branches.CountAsync(b => b.TenantId == brasas.Id)).Should().Be(1);
         (await context.DiningTables.CountAsync(dt => dt.TenantId == laGranjita.Id)).Should().Be(8);
+        (await context.DiningTables.CountAsync(dt => dt.TenantId == brasas.Id)).Should().Be(10);
+        (await context.Users.AnyAsync(u => u.TenantId == brasas.Id && u.Email == "mesero@brasasdelvalle.com")).Should().BeTrue();
         (await context.Products.CountAsync(p => p.TenantId == laGranjita.Id)).Should().Be(24);
         (await context.Products.CountAsync(p => p.TenantId == brasas.Id)).Should().Be(3);
         (await context.Customers.CountAsync(c => c.TenantId == laGranjita.Id)).Should().Be(1);

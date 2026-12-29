@@ -68,6 +68,22 @@ function DashboardLayoutContent({
         Number(user.role) === 2)
   );
 
+  const isWaiter = Boolean(
+    user &&
+      (user.role === "Waiter" ||
+        user.role === UserRole.Waiter ||
+        user.roles?.includes("Waiter") ||
+        Number(user.role) === 8)
+  );
+
+  const isCashier = Boolean(
+    user &&
+      (user.role === "Cashier" ||
+        user.role === UserRole.Cashier ||
+        user.roles?.includes("Cashier") ||
+        Number(user.role) === 4)
+  );
+
   const canManageFranchise =
     isSuperAdmin ||
     isTenantAdmin ||
@@ -78,6 +94,9 @@ function DashboardLayoutContent({
           user.roles?.includes("BranchManager") ||
           Number(user.role) === 3)
     );
+
+  const canOperateCashier = canManageFranchise || isCashier;
+  const canOperateSalon = canOperateCashier || isWaiter;
 
   const brandName = isSuperAdmin
     ? "Mesafy Platform"
@@ -95,6 +114,12 @@ function DashboardLayoutContent({
     : undefined;
   const useKitchenWorkflow =
     userBranch?.useKitchenWorkflow ?? tenant?.enableKitchenWorkflow ?? true;
+  const enableDineIn = userBranch
+    ? (userBranch.effectiveEnableDineIn ?? tenant?.enableDineIn ?? false)
+    : Boolean(
+        tenant?.enableDineIn ||
+          tenant?.branches?.some((b) => b.effectiveEnableDineIn === true)
+      );
 
   return (
     <AuthGuard
@@ -104,6 +129,7 @@ function DashboardLayoutContent({
         UserRole.BranchManager,
         UserRole.Cashier,
         UserRole.KitchenStaff,
+        UserRole.Waiter,
       ]}
     >
       <div className="flex flex-col min-h-screen bg-surface-canvas text-text-strong transition-colors duration-200">
@@ -114,9 +140,13 @@ function DashboardLayoutContent({
           routes={routes}
           pathname={pathname}
           canManageFranchise={canManageFranchise}
+          canOperateSalon={canOperateSalon}
+          canOperateCashier={canOperateCashier}
+          isWaiterOnly={isWaiter && !canOperateCashier}
           isTenantAdmin={isTenantAdmin}
           isSuperAdmin={isSuperAdmin}
           useKitchenWorkflow={useKitchenWorkflow}
+          enableDineIn={enableDineIn}
           isHeaderVisible={isVisible}
           isScrolled={isScrolled}
           onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
@@ -144,9 +174,13 @@ function DashboardLayoutContent({
           routes={routes}
           pathname={pathname}
           canManageFranchise={canManageFranchise}
+          canOperateSalon={canOperateSalon}
+          canOperateCashier={canOperateCashier}
+          isWaiterOnly={isWaiter && !canOperateCashier}
           isTenantAdmin={isTenantAdmin}
           isSuperAdmin={isSuperAdmin}
           useKitchenWorkflow={useKitchenWorkflow}
+          enableDineIn={enableDineIn}
           isBottomNavVisible={isVisible}
         />
       </div>

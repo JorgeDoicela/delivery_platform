@@ -19,9 +19,10 @@ La comunicacion bidireccional en tiempo real esta provista por ASP.NET Core Sign
 ### 2.2. Eventos Emitidos por el Servidor (`IKitchenClient`)
 | Evento | Payload | Disparador | Accion en Frontend |
 | :--- | :--- | :--- | :--- |
-| `ReceiveNewOrder` | `KitchenOrderTicketDto` | Pedido confirmado (`CreateOrder` o aprobacion de transferencia) | Reproduce alarma sonora nativa y agrega la comanda a la columna de pendientes |
-| `OrderStatusChanged` | `string orderId, string status` | Transicion de estado de orden | Mueve la tarjeta de comanda a la columna correspondiente en el tablero FIFO |
+| `ReceiveNewOrder` | `KitchenOrderTicketDto` | Pedido confirmado (`CreateOrder`, aprobacion de transferencia o nueva ronda `AddTableRound`) | Reproduce alarma sonora nativa y agrega la comanda (incluyendo `MESA X · Ronda N`) a la columna de pendientes |
+| `OrderStatusChanged` | `string orderId, string status` | Transicion de estado de orden | Mueve la tarjeta de comanda a la columna correspondiente en el tablero FIFO y sincroniza salon/caja |
 | `StockUpdated` | `int productId, bool isAvailable` | Conmutacion operativa de disponibilidad (`ToggleProductStatus`) | Actualiza instantaneamente el estado del plato en cartas y comanderas |
+| `BranchTablesUpdated` | `int branchId` | Apertura de mesa, nueva ronda, solicitud de cuenta, cambio de mesa, anulacion o cobro (`DineIn`) | Invalida las consultas de salon y caja para refrescar estado y saldos de mesas en tiempo real |
 
 ---
 

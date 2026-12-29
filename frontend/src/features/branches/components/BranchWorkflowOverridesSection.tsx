@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useTranslations } from "next-intl";
 import { DriverDispatchMode } from "@/shared/types/api";
 
 export type TriStateMode = "inherit" | "enabled" | "disabled";
@@ -15,6 +16,8 @@ interface BranchWorkflowOverridesSectionProps {
   onDirectDeliveryModeChange: (value: TriStateMode) => void;
   driverDispatchMode: DispatchModeOverrideOption;
   onDriverDispatchModeChange: (value: DispatchModeOverrideOption) => void;
+  dineInMode: TriStateMode;
+  onDineInModeChange: (value: TriStateMode) => void;
 }
 
 export function BranchWorkflowOverridesSection({
@@ -26,7 +29,10 @@ export function BranchWorkflowOverridesSection({
   onDirectDeliveryModeChange,
   driverDispatchMode,
   onDriverDispatchModeChange,
+  dineInMode,
+  onDineInModeChange,
 }: BranchWorkflowOverridesSectionProps) {
+  const tDineIn = useTranslations("dinein.override");
   const selectClass =
     "w-full min-h-[44px] px-3.5 py-2.5 bg-surface-canvas border border-surface-border rounded-xl text-sm sm:text-base font-semibold text-text-strong focus:outline-none focus:ring-2 focus:ring-brand-primary disabled:opacity-50";
 
@@ -110,6 +116,21 @@ export function BranchWorkflowOverridesSection({
             <option value="inherit">Heredar de la marca</option>
             <option value="enabled">Permitir despacho directo (1 clic)</option>
             <option value="disabled">Exigir marcar Listo antes</option>
+          </select>
+        </div>
+
+        <div className="sm:col-span-2">
+          <label className="block text-sm font-bold text-text-muted mb-1.5 uppercase tracking-wider">
+            {tDineIn("label")}
+          </label>
+          <select
+            value={dineInMode}
+            onChange={(e) => onDineInModeChange(e.target.value as TriStateMode)}
+            className={selectClass}
+          >
+            <option value="inherit">{tDineIn("inherit")}</option>
+            <option value="enabled">{tDineIn("enabled")}</option>
+            <option value="disabled">{tDineIn("disabled")}</option>
           </select>
         </div>
       </div>

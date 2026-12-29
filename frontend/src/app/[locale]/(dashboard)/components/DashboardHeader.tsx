@@ -17,9 +17,13 @@ interface DashboardHeaderProps {
   routes: TenantRoutingResolution;
   pathname: string;
   canManageFranchise: boolean;
+  canOperateSalon?: boolean;
+  canOperateCashier?: boolean;
+  isWaiterOnly?: boolean;
   isTenantAdmin?: boolean;
   isSuperAdmin: boolean;
   useKitchenWorkflow?: boolean;
+  enableDineIn?: boolean;
   onOpenMobileMenu: () => void;
   isHeaderVisible?: boolean;
   isScrolled?: boolean;
@@ -32,17 +36,24 @@ export function DashboardHeader({
   routes,
   pathname,
   canManageFranchise,
+  canOperateSalon = false,
+  canOperateCashier = false,
+  isWaiterOnly = false,
   isTenantAdmin = false,
   isSuperAdmin,
   useKitchenWorkflow = true,
+  enableDineIn = false,
   onOpenMobileMenu,
   isHeaderVisible = true,
   isScrolled = false,
 }: DashboardHeaderProps) {
   const t = useTranslations("admin.nav");
-  const operationsHref = useKitchenWorkflow
-    ? routes.getKitchenHref()
-    : routes.getMostradorHref();
+  const tDineIn = useTranslations("dinein.nav");
+  const operationsHref = isWaiterOnly
+    ? routes.getTablesHref()
+    : useKitchenWorkflow
+      ? routes.getKitchenHref()
+      : routes.getMostradorHref();
   const operationsLabel = useKitchenWorkflow ? t("kitchenKds") : t("counter");
 
   const isOperationsActive =
@@ -50,6 +61,8 @@ export function DashboardHeader({
     pathname.endsWith("/kitchen") ||
     pathname.endsWith("/mostrador") ||
     pathname.endsWith("/despacho");
+  const isTablesActive = pathname.includes("/mesas");
+  const isCashierActive = pathname.includes("/admin/caja");
   const isInventoryActive =
     pathname.includes("/admin/inventario") ||
     pathname.includes("/admin/inventory");
@@ -60,7 +73,8 @@ export function DashboardHeader({
   const isSuperAdminActive =
     pathname.startsWith("/superadmin") || pathname.includes("/admin/tenants");
 
-  const hasMultipleTabs = canManageFranchise || isTenantAdmin || isSuperAdmin;
+  const hasMultipleTabs =
+    canManageFranchise || isTenantAdmin || isSuperAdmin || (enableDineIn && canOperateCashier);
 
   return (
     <AppHeader
@@ -87,14 +101,38 @@ export function DashboardHeader({
             </Link>
           )}
 
-          <Link
-            href={operationsHref}
-            className={`transition-colors hover:text-brand-primary ${
-              isOperationsActive ? "text-brand-primary" : "text-text-strong"
-            }`}
-          >
-            {operationsLabel}
-          </Link>
+          {!isWaiterOnly && (
+            <Link
+              href={useKitchenWorkflow ? routes.getKitchenHref() : routes.getMostradorHref()}
+              className={`transition-colors hover:text-brand-primary ${
+                isOperationsActive ? "text-brand-primary" : "text-text-strong"
+              }`}
+            >
+              {operationsLabel}
+            </Link>
+          )}
+
+          {enableDineIn && canOperateSalon && (
+            <Link
+              href={routes.getTablesHref()}
+              className={`transition-colors hover:text-brand-primary ${
+                isTablesActive ? "text-brand-primary" : "text-text-strong"
+              }`}
+            >
+              {tDineIn("tables")}
+            </Link>
+          )}
+
+          {enableDineIn && canOperateCashier && (
+            <Link
+              href={routes.getCashierHref()}
+              className={`transition-colors hover:text-brand-primary ${
+                isCashierActive ? "text-brand-primary" : "text-text-strong"
+              }`}
+            >
+              {tDineIn("cashier")}
+            </Link>
+          )}
 
           {canManageFranchise && (
             <>

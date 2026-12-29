@@ -311,6 +311,11 @@ public partial class AppDbContext
             dt.ToTable("DiningTables");
             dt.HasKey(x => x.Id);
             dt.Property(x => x.Name).HasMaxLength(50).IsRequired();
+            dt.Property(x => x.Zone).HasMaxLength(60).HasDefaultValue("Salón Principal").IsRequired();
+            dt.Property(x => x.Capacity).HasDefaultValue(4);
+            dt.Property(x => x.DisplayOrder).HasDefaultValue(0);
+
+            dt.HasIndex(x => new { x.TenantId, x.BranchId, x.DisplayOrder });
 
             dt.HasOne(x => x.Branch)
                 .WithMany()

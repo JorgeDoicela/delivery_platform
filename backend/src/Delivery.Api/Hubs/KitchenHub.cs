@@ -12,6 +12,7 @@ public interface IKitchenClient
     Task StockUpdated(int productId, bool isAvailable);
     Task OrderStatusChanged(string orderId, string status);
     Task CustomerLocationUpdated(string orderId, double latitude, double longitude, bool isLive);
+    Task BranchTablesUpdated(int branchId);
 }
 
 [Authorize(Policy = "OperationalStaffOnly")]

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import {
   Utensils,
+  UtensilsCrossed,
+  Wallet,
   Package,
   Building2,
   Palette,
@@ -17,9 +19,13 @@ interface DashboardBottomNavProps {
   routes: TenantRoutingResolution;
   pathname: string;
   canManageFranchise: boolean;
+  canOperateSalon?: boolean;
+  canOperateCashier?: boolean;
+  isWaiterOnly?: boolean;
   isTenantAdmin?: boolean;
   isSuperAdmin: boolean;
   useKitchenWorkflow?: boolean;
+  enableDineIn?: boolean;
   isBottomNavVisible: boolean;
 }
 
@@ -27,12 +33,17 @@ export function DashboardBottomNav({
   routes,
   pathname,
   canManageFranchise,
+  canOperateSalon = false,
+  canOperateCashier = false,
+  isWaiterOnly = false,
   isTenantAdmin = false,
   isSuperAdmin,
   useKitchenWorkflow = true,
+  enableDineIn = false,
   isBottomNavVisible,
 }: DashboardBottomNavProps) {
   const t = useTranslations("admin.nav");
+  const tDineIn = useTranslations("dinein.nav");
   const operationsHref = useKitchenWorkflow
     ? routes.getKitchenHref()
     : routes.getMostradorHref();
@@ -41,6 +52,8 @@ export function DashboardBottomNav({
     pathname.endsWith("/kitchen") ||
     pathname.endsWith("/mostrador") ||
     pathname.endsWith("/despacho");
+  const isTablesActive = pathname.includes("/mesas");
+  const isCashierActive = pathname.includes("/admin/caja");
   const isInventoryActive =
     pathname.includes("/admin/inventario") ||
     pathname.includes("/admin/inventory");
@@ -51,7 +64,8 @@ export function DashboardBottomNav({
   const isSuperAdminActive =
     pathname.startsWith("/superadmin") || pathname.includes("/admin/tenants");
 
-  const hasMultipleTabs = canManageFranchise || isTenantAdmin || isSuperAdmin;
+  const hasMultipleTabs =
+    canManageFranchise || isTenantAdmin || isSuperAdmin || (enableDineIn && canOperateCashier);
   if (!hasMultipleTabs) return null;
 
   return (
@@ -64,17 +78,47 @@ export function DashboardBottomNav({
       }`}
       style={{ paddingBottom: "max(0.4rem, env(safe-area-inset-bottom))" }}
     >
-      <Link
-        href={operationsHref}
-        className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[54px] min-h-[48px] ${
-          isOperationsActive
-            ? "text-brand-primary"
-            : "text-text-muted hover:text-text-strong"
-        }`}
-      >
-        <Utensils className="w-5 h-5 mb-0.5" />
-        <span>{useKitchenWorkflow ? t("mobileKds") : t("counter")}</span>
-      </Link>
+      {!isWaiterOnly && (
+        <Link
+          href={operationsHref}
+          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[54px] min-h-[48px] ${
+            isOperationsActive
+              ? "text-brand-primary"
+              : "text-text-muted hover:text-text-strong"
+          }`}
+        >
+          <Utensils className="w-5 h-5 mb-0.5" />
+          <span>{useKitchenWorkflow ? t("mobileKds") : t("counter")}</span>
+        </Link>
+      )}
+
+      {enableDineIn && canOperateSalon && (
+        <Link
+          href={routes.getTablesHref()}
+          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[54px] min-h-[48px] ${
+            isTablesActive
+              ? "text-brand-primary"
+              : "text-text-muted hover:text-text-strong"
+          }`}
+        >
+          <UtensilsCrossed className="w-5 h-5 mb-0.5" />
+          <span>{tDineIn("tables")}</span>
+        </Link>
+      )}
+
+      {enableDineIn && canOperateCashier && (
+        <Link
+          href={routes.getCashierHref()}
+          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[54px] min-h-[48px] ${
+            isCashierActive
+              ? "text-brand-primary"
+              : "text-text-muted hover:text-text-strong"
+          }`}
+        >
+          <Wallet className="w-5 h-5 mb-0.5" />
+          <span>{tDineIn("cashier")}</span>
+        </Link>
+      )}
 
       {canManageFranchise && (
         <>

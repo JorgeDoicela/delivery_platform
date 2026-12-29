@@ -52,32 +52,43 @@ public sealed class GetActiveKitchenOrdersHandler : IHandler<GetActiveKitchenOrd
             .AsNoTracking()
             .Where(o => o.BranchId == request.BranchId && activeStatuses.Contains(o.Status))
             .OrderBy(o => o.CreatedAt) // FIFO: Primero en entrar, primero en salir
+            .Include(o => o.DiningTable)
             .Include(o => o.Items)
                 .ThenInclude(i => i.Modifiers)
             .ToListAsync(cancellationToken);
 
-        var tickets = orders.Select(o => new KitchenOrderTicketDto(
-            o.Id,
-            o.CustomerName,
-            o.DeliveryType,
-            o.Status,
-            o.AddressStreet,
-            o.AddressReference,
-            o.CreatedAt,
-            o.Items.Select(i => new KitchenTicketItemDto(
-                i.ProductNameSnapshot,
-                i.Quantity,
-                i.Modifiers.Select(m => new KitchenTicketModifierDto(m.ModifierNameSnapshot)).ToList()
-            )).ToList(),
-            o.PaymentMethod,
-            o.TransferReceiptUrl,
-            o.Total,
-            o.ChangeDue,
-            o.CustomerPhone,
-            o.OrderNumber,
-            o.DeliveryLocation?.Y,
-            o.DeliveryLocation?.X
-        )).ToList();
+        var tickets = orders.Select(o =>
+        {
+            var maxRound = o.Items.Count > 0 ? o.Items.Max(i => i.RoundNumber) : 1;
+            return new KitchenOrderTicketDto(
+                o.Id,
+                o.CustomerName,
+                o.DeliveryType,
+                o.Status,
+                o.AddressStreet,
+                o.AddressReference,
+                o.CreatedAt,
+                o.Items
+                    .Where(i => i.KitchenStatus != OrderStatus.Cancelled)
+                    .Select(i => new KitchenTicketItemDto(
+                        i.ProductNameSnapshot,
+                        i.Quantity,
+                        i.Modifiers.Select(m => new KitchenTicketModifierDto(m.ModifierNameSnapshot)).ToList(),
+                        i.GuestLabel,
+                        i.Notes
+                    )).ToList(),
+                o.PaymentMethod,
+                o.TransferReceiptUrl,
+                o.Total,
+                o.ChangeDue,
+                o.CustomerPhone,
+                o.OrderNumber,
+                o.DeliveryLocation?.Y,
+                o.DeliveryLocation?.X,
+                o.DiningTable?.Name,
+                o.DeliveryType == DeliveryType.DineIn ? maxRound : null
+            );
+        }).ToList();
 
         return Result.Success(tickets);
     }

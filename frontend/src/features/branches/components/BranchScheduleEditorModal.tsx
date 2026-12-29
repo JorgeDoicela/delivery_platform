@@ -58,6 +58,13 @@ function BranchScheduleForm({ branch, onClose }: BranchScheduleFormProps) {
       ? (String(branch.driverDispatchModeOverride) as DispatchModeOverrideOption)
       : "inherit"
   );
+  const [dineInMode, setDineInMode] = useState<TriStateMode>(
+    branch.enableDineInOverride === true
+      ? "enabled"
+      : branch.enableDineInOverride === false
+      ? "disabled"
+      : "inherit"
+  );
   const [validationError, setValidationError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
@@ -109,6 +116,12 @@ function BranchScheduleForm({ branch, onClose }: BranchScheduleFormProps) {
         driverDispatchMode === "inherit"
           ? null
           : (Number(driverDispatchMode) as DriverDispatchMode);
+      const enableDineInOverride =
+        dineInMode === "enabled"
+          ? true
+          : dineInMode === "disabled"
+          ? false
+          : null;
 
       await mutation.mutateAsync({
         branchId: branch.id,
@@ -122,6 +135,7 @@ function BranchScheduleForm({ branch, onClose }: BranchScheduleFormProps) {
           allowDirectCounterTakeoutDeliveryOverride,
           allowDirectCounterDeliveryDispatchOverride,
           driverDispatchModeOverride,
+          enableDineInOverride,
           applyWorkflowOverrides: true,
         },
       });
@@ -328,6 +342,8 @@ function BranchScheduleForm({ branch, onClose }: BranchScheduleFormProps) {
           onDirectDeliveryModeChange={setDirectDeliveryMode}
           driverDispatchMode={driverDispatchMode}
           onDriverDispatchModeChange={setDriverDispatchMode}
+          dineInMode={dineInMode}
+          onDineInModeChange={setDineInMode}
         />
 
         {/* Botones de acción */}

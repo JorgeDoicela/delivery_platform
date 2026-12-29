@@ -149,6 +149,7 @@ export function KitchenTicketCard({
   }
 
   const isTakeout = order.deliveryType === DeliveryType.Takeout;
+  const isDineIn = order.deliveryType === DeliveryType.DineIn;
   const isPendingValidation = order.status === OrderStatus.PendingValidation;
   const totalText = order.total && order.total > 0 ? ` ($${order.total.toFixed(2)})` : '';
   const storeText = tenantName ? ` - ${tenantName}` : '';
@@ -166,6 +167,7 @@ export function KitchenTicketCard({
   const createdTimeLabel = formatOrderCreatedTime(order.createdAt, intlLocale);
   const hasLocationInfo =
     !isTakeout &&
+    !isDineIn &&
     (Boolean(order.addressStreet) ||
       (typeof order.deliveryLatitude === 'number' &&
         typeof order.deliveryLongitude === 'number'));
@@ -181,10 +183,18 @@ export function KitchenTicketCard({
           <span className="text-text-subtle text-xs">·</span>
           <span
             className={`text-xs font-bold uppercase tracking-wider ${
-              isTakeout ? 'text-brand-primary' : 'text-text-muted'
+              isDineIn
+                ? 'text-brand-accent'
+                : isTakeout
+                  ? 'text-brand-primary'
+                  : 'text-text-muted'
             }`}
           >
-            {isTakeout ? t('modeTakeout') : t('modeDelivery')}
+            {isDineIn
+              ? `${order.diningTableName || order.customerName}${order.roundNumber ? ` · R${order.roundNumber}` : ''}`
+              : isTakeout
+                ? t('modeTakeout')
+                : t('modeDelivery')}
           </span>
         </div>
 
@@ -294,10 +304,20 @@ export function KitchenTicketCard({
             <div className="flex-1 min-w-0">
               <p className="text-text-strong text-base font-bold leading-snug">
                 {item.productName}
+                {item.guestLabel && (
+                  <span className="ml-1.5 text-xs font-mono font-bold text-brand-primary">
+                    [{item.guestLabel}]
+                  </span>
+                )}
               </p>
               {item.modifiers && item.modifiers.length > 0 && (
                 <p className="mt-0.5 text-sm text-text-muted leading-snug">
                   {item.modifiers.map((m) => `+ ${m.modifierName}`).join(' · ')}
+                </p>
+              )}
+              {item.notes && (
+                <p className="mt-0.5 text-xs font-semibold text-brand-accent leading-snug">
+                  {item.notes}
                 </p>
               )}
             </div>
@@ -308,7 +328,7 @@ export function KitchenTicketCard({
       {/* Acciones de Flujo */}
       <KitchenTicketActions
         status={order.status}
-        isTakeout={isTakeout}
+        isTakeout={isTakeout || isDineIn}
         isSubmitting={isSubmitting}
         useKitchenWorkflow={useKitchenWorkflow}
         allowDirectCounterTakeoutDelivery={allowDirectCounterTakeoutDelivery}

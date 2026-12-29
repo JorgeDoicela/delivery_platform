@@ -43,7 +43,9 @@ public sealed record UpdatedTenantBranchSummaryDto(
     bool AllowDirectCounterDeliveryDispatch = true,
     List<TenantSocialLink>? SocialLinks = null,
     string? MetaPixelIdOverride = null,
-    string? EffectiveMetaPixelId = null
+    string? EffectiveMetaPixelId = null,
+    bool? EnableDineInOverride = null,
+    bool EffectiveEnableDineIn = false
 );
 
 public sealed record UpdatedTenantStorefrontDto(
@@ -468,7 +470,9 @@ public sealed class UpdateTenantStorefrontHandler : IHandler<UpdateTenantStorefr
                 b.MetaPixelIdOverride,
                 !string.IsNullOrWhiteSpace(b.MetaPixelIdOverride)
                     ? b.MetaPixelIdOverride
-                    : settings.MetaPixelId
+                    : settings.MetaPixelId,
+                b.EnableDineInOverride,
+                KitchenWorkflowPolicy.ResolveDineIn(settings.EnableDineIn, b.EnableDineInOverride)
             ))
             .ToList();
 

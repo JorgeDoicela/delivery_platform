@@ -157,7 +157,7 @@ flowchart LR
 | **Ofertas** | `PromotionalBannersJson`| `text` | Array JSON con banners intermedios de promocion en vitrina. |
 | **Redes Sociales** | `SocialLinksJson` | `text` | Array JSON con canales oficiales (`tiktok`, `facebook`, `instagram`, `youtube`, `x`, `website`). Sobrescribible por sucursal mediante `Branch.SocialLinksOverrideJson`. |
 | **Logistica** | `BaseDeliveryFee` | `numeric(10,2)`| Costo base de despacho a domicilio en la zona de cobertura. |
-| **Modalidades**| `EnableDelivery` / `Takeout` / `DineIn` | `boolean` | Habilita o deshabilita canales de despacho de forma independiente. |
+| **Modalidades**| `EnableDelivery` / `Takeout` / `DineIn` | `boolean` | Habilita o deshabilita canales de despacho de forma independiente. `EnableDineIn` controla el modulo de Salon/Mesas, meseros (`Role.Waiter = 8`) y Caja, y es sobrescribible por sucursal mediante `Branch.EnableDineInOverride` (`bool?`, proyectado como `EffectiveEnableDineIn`). |
 | **Operacion KDS** | `EnableKitchenWorkflow` | `boolean` | Habilita el flujo y rol de Cocina (KDS) por defecto (`true`) o modo directo Solo Mostrador (`false`). Sobrescribible por sucursal mediante `Branch.EnableKitchenWorkflowOverride`. |
 | **Retiro Directo** | `AllowDirectCounterTakeoutDelivery` | `boolean` | En modo Solo Mostrador, permite entregar pedidos `Takeout` directamente desde `Confirmed` o exigir el paso previo `ReadyForDelivery`. Sobrescribible por sucursal mediante `Branch.AllowDirectCounterTakeoutDeliveryOverride`. |
 | **Pagos** | `AcceptsCash` / `Transfer` / `Card` | `boolean` | Pasarelas y metodos de cobro autorizados por el comercio. |

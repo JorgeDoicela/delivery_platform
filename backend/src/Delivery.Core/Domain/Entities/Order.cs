@@ -55,6 +55,7 @@ public class Order : IMustHaveTenant
     public decimal TaxAmount { get; set; }
     public decimal DeliveryFee { get; set; }
     public decimal Total { get; set; }
+    public decimal PaidAmount { get; set; }
 
     // Estados y Modo de Entrega
     public OrderSource Source { get; set; } = OrderSource.WebStorefront;
@@ -72,6 +73,12 @@ public class Order : IMustHaveTenant
     public decimal? ChangeDue { get; set; }
     public string? TransferReceiptUrl { get; set; }
 
+    // Metadatos de Servicio en Mesa (Dine-In)
+    public int? GuestCount { get; set; }
+    public Guid? OpenedByUserId { get; set; }
+    public DateTime? BillingRequestedAt { get; set; }
+    public DateTime? ClosedAt { get; set; }
+
     // Auditoría Temporal
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime? UpdatedAt { get; set; }
@@ -79,4 +86,5 @@ public class Order : IMustHaveTenant
     // Navegación
     public Invoice? Invoice { get; set; }
     public ICollection<OrderItem> Items { get; set; } = new List<OrderItem>();
+    public ICollection<OrderPayment> Payments { get; set; } = new List<OrderPayment>();
 }

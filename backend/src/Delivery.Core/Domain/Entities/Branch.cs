@@ -46,6 +46,13 @@ public class Branch : IMustHaveTenant
     public bool? EnableKitchenWorkflowOverride { get; set; }
 
     /// <summary>
+    /// Override por sucursal para el módulo de Servicio en Mesa / Salón (Dine-In).
+    /// null = heredar configuración de la marca (TenantSetting.EnableDineIn);
+    /// true = habilitar mesas y comandas de mesero; false = desactivar.
+    /// </summary>
+    public bool? EnableDineInOverride { get; set; }
+
+    /// <summary>
     /// Override por sucursal para entrega directa de pedidos Takeout en modo Solo Mostrador.
     /// null = heredar configuración de la marca (TenantSetting.AllowDirectCounterTakeoutDelivery).
     /// </summary>

@@ -160,6 +160,7 @@ erDiagram
         int NextInvoiceSequence
         string OpeningTime
         string ClosingTime
+        boolean EnableDineInOverride "nullable override"
         boolean IsActive
     }
 
@@ -168,7 +169,25 @@ erDiagram
         uuid TenantId FK
         int BranchId FK
         string Name
+        string Zone
+        int Capacity
+        int DisplayOrder
         boolean IsActive
+    }
+
+    ORDER_PAYMENT {
+        uuid Id PK
+        uuid TenantId FK
+        uuid OrderId FK
+        uuid ShiftId FK
+        int PaymentMethod
+        decimal Amount
+        decimal CashReceived
+        decimal ChangeDue
+        string PayerLabel
+        string PaidItemsSummary
+        uuid ProcessedByUserId FK
+        timestamptz CreatedAt
     }
 
     CASH_SHIFT {

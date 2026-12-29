@@ -18,6 +18,7 @@ const ROLE_NAME_TO_ENUM: Record<string, UserRole> = {
   KitchenStaff: UserRole.KitchenStaff,
   Driver: UserRole.Driver,
   Customer: UserRole.Customer,
+  Waiter: UserRole.Waiter,
 };
 
 const ENUM_TO_ROLE_NAME: Record<number, UserRoleName> = {
@@ -28,6 +29,7 @@ const ENUM_TO_ROLE_NAME: Record<number, UserRoleName> = {
   [UserRole.KitchenStaff]: "KitchenStaff",
   [UserRole.Driver]: "Driver",
   [UserRole.Customer]: "Customer",
+  [UserRole.Waiter]: "Waiter",
 };
 
 export function hasRequiredRole(

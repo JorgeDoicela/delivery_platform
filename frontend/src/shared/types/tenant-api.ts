@@ -110,6 +110,8 @@ export interface TenantBranchSummaryDto {
   socialLinks?: TenantSocialLink[] | null;
   metaPixelIdOverride?: string | null;
   effectiveMetaPixelId?: string | null;
+  enableDineInOverride?: boolean | null;
+  effectiveEnableDineIn?: boolean;
 }
 
 export interface BranchDetailDto {
@@ -137,6 +139,8 @@ export interface BranchDetailDto {
   effectiveDriverDispatchMode?: DriverDispatchMode;
   allowDirectCounterDeliveryDispatchOverride?: boolean | null;
   allowDirectCounterDeliveryDispatch?: boolean;
+  enableDineInOverride?: boolean | null;
+  effectiveEnableDineIn?: boolean;
 }
 
 export interface UpdateBranchHoursRequest {
@@ -154,6 +158,7 @@ export interface UpdateBranchHoursRequest {
   allowDirectCounterDeliveryDispatchOverride?: boolean | null;
   socialLinksOverride?: TenantSocialLink[] | null;
   applySocialLinksOverride?: boolean;
+  enableDineInOverride?: boolean | null;
 }
 
 export interface UpdateBranchHoursResponse {

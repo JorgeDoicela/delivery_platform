@@ -42,8 +42,10 @@ export interface TenantRoutingResolution {
   getKitchenHref: () => string;
   getMostradorHref: () => string;
   getOperationsHref: (useKitchen?: boolean) => string;
+  getTablesHref: () => string;
+  getCashierHref: () => string;
   getDriverHref: () => string;
-  getAdminHref: (section?: "personalizacion" | "inventario" | "sucursales" | "tenants" | "inventory" | "branches") => string;
+  getAdminHref: (section?: "personalizacion" | "inventario" | "sucursales" | "caja" | "tenants" | "inventory" | "branches") => string;
   getSuperAdminHref: () => string;
   getTermsHref: () => string;
   getPrivacyHref: () => string;
@@ -223,12 +225,20 @@ export function resolveTenantRouting(
     return useKitchen === false ? getMostradorHref() : getKitchenHref();
   };
 
+  const getTablesHref = (): string => {
+    return localize(basePath ? `${basePath}/mesas` : "/mesas");
+  };
+
+  const getCashierHref = (): string => {
+    return localize(basePath ? `${basePath}/admin/caja` : "/admin/caja");
+  };
+
   const getDriverHref = (): string => {
     return localize(basePath ? `${basePath}/repartidor` : "/repartidor");
   };
 
   const getAdminHref = (
-    section: "personalizacion" | "inventario" | "sucursales" | "tenants" | "inventory" | "branches" = "personalizacion"
+    section: "personalizacion" | "inventario" | "sucursales" | "caja" | "tenants" | "inventory" | "branches" = "personalizacion"
   ): string => {
     return localize(basePath ? `${basePath}/admin/${section}` : `/admin/${section}`);
   };
@@ -269,6 +279,8 @@ export function resolveTenantRouting(
     getKitchenHref,
     getMostradorHref,
     getOperationsHref,
+    getTablesHref,
+    getCashierHref,
     getDriverHref,
     getAdminHref,
     getSuperAdminHref,

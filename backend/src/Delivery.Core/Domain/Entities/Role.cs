@@ -13,5 +13,6 @@ public class Role
     public const int KitchenStaff = 5;
     public const int Driver = 6;
     public const int Customer = 7;
+    public const int Waiter = 8;
 }
 

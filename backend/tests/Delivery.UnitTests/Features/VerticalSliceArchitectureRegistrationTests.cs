@@ -77,6 +77,16 @@ public class VerticalSliceArchitectureRegistrationTests
         registeredServiceTypes.Should().Contain(typeof(Delivery.Features.Tracking.GetDeliveryRoute.GetDeliveryRouteHandler));
         registeredServiceTypes.Should().Contain(typeof(Delivery.Features.Drivers.GetBranchDrivers.GetBranchDriversHandler));
         registeredServiceTypes.Should().Contain(typeof(Delivery.Features.Tenants.TranslateContent.TranslateContentHandler));
+        registeredServiceTypes.Should().Contain(typeof(Delivery.Features.DineIn.GetBranchTables.GetBranchTablesHandler));
+        registeredServiceTypes.Should().Contain(typeof(Delivery.Features.DineIn.UpsertDiningTable.UpsertDiningTableHandler));
+        registeredServiceTypes.Should().Contain(typeof(Delivery.Features.DineIn.DeleteDiningTable.DeleteDiningTableHandler));
+        registeredServiceTypes.Should().Contain(typeof(Delivery.Features.DineIn.OpenTableOrder.OpenTableOrderHandler));
+        registeredServiceTypes.Should().Contain(typeof(Delivery.Features.DineIn.AddTableRound.AddTableRoundHandler));
+        registeredServiceTypes.Should().Contain(typeof(Delivery.Features.DineIn.GetTableOrderDetail.GetTableOrderDetailHandler));
+        registeredServiceTypes.Should().Contain(typeof(Delivery.Features.DineIn.ManageTableOrder.RequestTableBillHandler));
+        registeredServiceTypes.Should().Contain(typeof(Delivery.Features.DineIn.ManageTableOrder.TransferTableHandler));
+        registeredServiceTypes.Should().Contain(typeof(Delivery.Features.DineIn.ManageTableOrder.CancelTableItemHandler));
+        registeredServiceTypes.Should().Contain(typeof(Delivery.Features.DineIn.SettleTableOrder.SettleTableOrderHandler));
 
         // Verificar registro de interfaces IHandler<,>
         registeredServiceTypes.Should().Contain(typeof(Delivery.Features.Common.Handlers.IHandler<CreateOrderCommand, Result<CreateOrderResponse>>));
@@ -93,9 +103,9 @@ public class VerticalSliceArchitectureRegistrationTests
         // Act
         services.AddDeliveryFeatures();
 
-        // Assert: Deben registrarse exactamente 56 endpoints autónomos
+        // Assert: Deben registrarse exactamente 64 endpoints autónomos
         var endpointDescriptors = services.Where(s => s.ServiceType == typeof(IEndpoint)).ToList();
-        endpointDescriptors.Should().HaveCount(56);
+        endpointDescriptors.Should().HaveCount(64);
 
         var endpointImplementationTypes = endpointDescriptors.Select(d => d.ImplementationType).ToHashSet();
         endpointImplementationTypes.Should().Contain(typeof(Delivery.Features.Auth.WhatsAppOtp.WhatsAppOtpEndpoints));

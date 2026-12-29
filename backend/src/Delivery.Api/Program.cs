@@ -151,8 +151,9 @@ builder.Services.AddAuthorization(options =>
     options.AddPolicy("BranchStaffOnly", p => p.RequireRole("BranchManager", "Cashier", "KitchenStaff", "TenantAdmin", "SuperAdmin"));
     options.AddPolicy("KitchenOnly", p => p.RequireRole("KitchenStaff", "Cashier", "BranchManager", "TenantAdmin", "SuperAdmin"));
     options.AddPolicy("CashierOnly", p => p.RequireRole("Cashier", "BranchManager", "TenantAdmin", "SuperAdmin"));
+    options.AddPolicy("SalonStaffOnly", p => p.RequireRole("Waiter", "Cashier", "BranchManager", "TenantAdmin", "SuperAdmin"));
     options.AddPolicy("DriverOnly", p => p.RequireRole("Driver", "SuperAdmin"));
-    options.AddPolicy("OperationalStaffOnly", p => p.RequireRole("SuperAdmin", "TenantAdmin", "BranchManager", "Cashier", "KitchenStaff", "Driver"));
+    options.AddPolicy("OperationalStaffOnly", p => p.RequireRole("SuperAdmin", "TenantAdmin", "BranchManager", "Cashier", "KitchenStaff", "Waiter", "Driver"));
 });
 
 // 5. Configuración de Tiempo Real (SignalR) y Notificadores Desacoplados

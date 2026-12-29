@@ -54,6 +54,12 @@ public sealed class SignalRKitchenNotifier : IKitchenNotifier
             .CustomerLocationUpdated(orderId.ToString(), latitude, longitude, isLive);
     }
 
+    public Task NotifyBranchTablesUpdatedAsync(int branchId, CancellationToken ct = default)
+    {
+        return _hubContext.Clients.Group($"kitchen_branch_{branchId}")
+            .BranchTablesUpdated(branchId);
+    }
+
     private async Task<List<string>> ResolveTenantGroupNamesAsync(CancellationToken ct)
     {
         var groups = new List<string>();
