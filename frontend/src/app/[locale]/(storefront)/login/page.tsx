@@ -15,7 +15,12 @@ import {
     Loader2,
 } from "lucide-react";
 import { useIsMounted } from "@/shared/hooks/useIsMounted";
-import { useCurrentTenantQuery, RESERVED_TENANT_SLUGS } from "@/features/tenant";
+import {
+    useCurrentTenantQuery,
+    RESERVED_TENANT_SLUGS,
+    getStorefrontCapabilities,
+} from "@/features/tenant";
+import { StorefrontMode } from "@/shared/types/api";
 import { useTenantRoutes } from "@/shared/lib/tenant-routing";
 
 interface LoginPageProps {
@@ -61,6 +66,11 @@ function LoginContent({ initialSlug }: LoginPageProps) {
     const targetSlug = initialSlug || routeSlug;
     const { data: tenant } = useCurrentTenantQuery(targetSlug);
     const routes = useTenantRoutes(targetSlug || tenant?.slug);
+    const capabilities = routes.isPlatformRoot
+        ? getStorefrontCapabilities(StorefrontMode.FullEcommerce)
+        : getStorefrontCapabilities(tenant?.storefrontMode);
+    const effectiveAuthMode =
+        !capabilities.showCustomerAuth && authMode === "register" ? "login" : authMode;
 
     const isMounted = useIsMounted();
     const brandName = tenant?.name || (routes.isPlatformRoot ? "Mesafy" : "Restaurante");
@@ -120,37 +130,49 @@ function LoginContent({ initialSlug }: LoginPageProps) {
                     <div className="w-full max-w-md mx-auto py-2">
                         <div className="mb-6 pb-1 text-center">
                             <h2 className="text-2xl font-black uppercase tracking-tight text-text-strong font-display">
-                                {authMode === "login"
-                                    ? "Iniciar Sesión"
-                                    : authMode === "register"
+                                {effectiveAuthMode === "login"
+                                    ? capabilities.showCustomerAuth
+                                        ? "Iniciar Sesión"
+                                        : "Acceso Administrativo"
+                                    : effectiveAuthMode === "register"
                                         ? "Crear Nueva Cuenta"
-                                        : authMode === "forgot-password"
+                                        : effectiveAuthMode === "forgot-password"
                                             ? "Recuperar Contraseña"
-                                            : authMode === "reset-password"
+                                            : effectiveAuthMode === "reset-password"
                                                 ? "Restablecer Contraseña"
                                                 : "Verificar Correo Electrónico"}
                             </h2>
-                            {authMode !== "login" && authMode !== "register" && (
+                            {!capabilities.showCustomerAuth && effectiveAuthMode === "login" && (
                                 <p className="text-sm text-text-muted mt-1">
-                                    {authMode === "forgot-password"
+                                    Acceso exclusivo para administradores y equipo operativo de {brandName}.
+                                </p>
+                            )}
+                            {effectiveAuthMode !== "login" && effectiveAuthMode !== "register" && (
+                                <p className="text-sm text-text-muted mt-1">
+                                    {effectiveAuthMode === "forgot-password"
                                         ? "Ingresa tu correo electrónico registrado y te enviaremos un enlace seguro con instrucciones."
-                                        : authMode === "reset-password"
+                                        : effectiveAuthMode === "reset-password"
                                             ? "Ingresa tu nueva contraseña para recuperar el acceso a tu cuenta."
                                             : `Confirma tu cuenta registrada en ${brandName} para habilitar pedidos y notificaciones.`}
                                 </p>
                             )}
                         </div>
 
-                        {authMode === "login" && (
+                        {effectiveAuthMode === "login" && (
                             <LoginForm
                                 redirectUrl={redirectUrl}
                                 embedded={true}
-                                onSwitchToRegister={() => setAuthMode("register")}
+                                allowCustomerSelfService={capabilities.showCustomerAuth}
+                                onSwitchToRegister={
+                                    capabilities.showCustomerAuth
+                                        ? () => setAuthMode("register")
+                                        : undefined
+                                }
                                 onSwitchToForgotPassword={() => setAuthMode("forgot-password")}
                             />
                         )}
 
-                        {authMode === "register" && (
+                        {effectiveAuthMode === "register" && capabilities.showCustomerAuth && (
                             <RegisterForm
                                 redirectUrl={redirectUrl}
                                 embedded={true}
@@ -158,14 +180,14 @@ function LoginContent({ initialSlug }: LoginPageProps) {
                             />
                         )}
 
-                        {authMode === "forgot-password" && (
+                        {effectiveAuthMode === "forgot-password" && (
                             <ForgotPasswordForm
                                 embedded={true}
                                 onSwitchToLogin={() => setAuthMode("login")}
                             />
                         )}
 
-                        {authMode === "reset-password" && (
+                        {effectiveAuthMode === "reset-password" && (
                             <ResetPasswordForm
                                 embedded={true}
                                 initialEmail={activeEmail}
@@ -175,7 +197,7 @@ function LoginContent({ initialSlug }: LoginPageProps) {
                             />
                         )}
 
-                        {authMode === "verify-email" && (
+                        {effectiveAuthMode === "verify-email" && (
                             <VerifyEmailView
                                 embedded={true}
                                 initialToken={activeToken}

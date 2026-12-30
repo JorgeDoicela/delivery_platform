@@ -1,4 +1,5 @@
 using Delivery.Core.Common;
+using Delivery.Core.Domain.Enums;
 using Delivery.Core.Infrastructure.Persistence;
 using Delivery.Features.Common.Handlers;
 using Microsoft.EntityFrameworkCore;
@@ -28,7 +29,8 @@ public sealed record PlatformTenantItemDto(
     int ProductsCount,
     string AdminEmail,
     string PrimaryBranchAddress,
-    DateTime CreatedAt
+    DateTime CreatedAt,
+    StorefrontMode StorefrontMode = StorefrontMode.FullEcommerce
 );
 
 public sealed record PlatformTenantsResponse(
@@ -97,7 +99,8 @@ public sealed class GetPlatformTenantsHandler : IHandler<GetPlatformTenantsQuery
                 productsByTenant.GetValueOrDefault(t.Id, 0),
                 adminUser?.Email ?? t.ContactEmail ?? "sin-asignar@plataforma.com",
                 t.Branches.OrderBy(b => b.Id).FirstOrDefault()?.Address ?? "Matriz Principal",
-                t.CreatedAt
+                t.CreatedAt,
+                t.Settings?.StorefrontMode ?? StorefrontMode.FullEcommerce
             );
         }).ToList();
 

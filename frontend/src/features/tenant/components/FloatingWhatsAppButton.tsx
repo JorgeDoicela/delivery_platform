@@ -6,6 +6,10 @@ import { useCurrentTenantQuery } from "../hooks/useTenantQueries";
 import { useCartStore } from "@/features/cart";
 import { trackActiveTenantMetaEvent } from "@/shared/lib/meta-pixel";
 import { WhatsAppIcon } from "@/shared/components/WhatsAppIcon";
+import {
+  resolveActiveBranch,
+  resolveWhatsAppPhone,
+} from "../lib/whatsappUrlBuilder";
 
 export function formatWhatsAppBrandName(
   name?: string | null,
@@ -53,7 +57,11 @@ export function FloatingWhatsAppButton({ isEmbedded = false }: FloatingWhatsAppB
 
   const isAuthRoute = /(?:^|\/)(login|registro|register|auth)(?:\/|$)/i.test(pathname);
 
-  const phone = tenant?.contactPhone || tenant?.branches?.[0]?.phone;
+  const activeBranch = useMemo(
+    () => resolveActiveBranch(tenant, branchId),
+    [tenant, branchId]
+  );
+  const phone = resolveWhatsAppPhone(activeBranch, tenant);
   const displayName = formatWhatsAppBrandName(tenant?.name, tenant?.tagline);
 
   const whatsappHref = useMemo(

@@ -17,7 +17,17 @@ import {
   ShieldCheck,
   LogOut,
 } from "lucide-react";
-import { TenantBranchSelector, TenantSwitcher } from "@/features/tenant";
+import {
+  TenantBranchSelector,
+  TenantSwitcher,
+  getStorefrontCapabilities,
+  resolveActiveBranch,
+  resolveWhatsAppPhone,
+  buildDirectWhatsAppUrl,
+} from "@/features/tenant";
+import { StorefrontMode } from "@/shared/types/api";
+import { useCartStore } from "@/features/cart";
+import { WhatsAppIcon } from "@/shared/components/WhatsAppIcon";
 import { useAccountStore, type AccountTab } from "@/features/account";
 import { UserRole, isUserInRole } from "@/features/auth";
 import { LanguageSwitcher } from "@/shared/components/LanguageSwitcher";
@@ -114,6 +124,16 @@ export function StorefrontMobileDrawer({
 
   const hasMultipleBranches =
     isPlatformRoot || Boolean(tenant?.branches && tenant.branches.length > 1);
+  const capabilities = isPlatformRoot
+    ? getStorefrontCapabilities(StorefrontMode.FullEcommerce)
+    : getStorefrontCapabilities(tenant?.storefrontMode);
+  const selectedBranchId = useCartStore((s) => s.branchId);
+  const activeBranch = resolveActiveBranch(tenant, selectedBranchId);
+  const directWhatsAppHref = buildDirectWhatsAppUrl({
+    phone: resolveWhatsAppPhone(activeBranch, tenant),
+    tenantName: tenant?.name,
+    branchName: (tenant?.branches?.length ?? 0) > 1 ? activeBranch?.name : null,
+  });
 
   return (
     <div
@@ -311,7 +331,7 @@ export function StorefrontMobileDrawer({
               <LogOut className="w-5 h-5 text-brand-primary shrink-0" />
               <span>{tNav("logout")}</span>
             </button>
-          ) : (
+          ) : capabilities.showCustomerAuth ? (
             <Link
               href={routes.getLoginHref()}
               onClick={onClose}
@@ -324,7 +344,18 @@ export function StorefrontMobileDrawer({
               <UserIcon className="w-5 h-5 text-brand-primary shrink-0" />
               <span>{tNav("profileOrLogin")}</span>
             </Link>
-          )}
+          ) : directWhatsAppHref ? (
+            <a
+              href={directWhatsAppHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={onClose}
+              className="w-full flex items-center justify-center gap-2.5 px-5 py-3.5 min-h-[48px] rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-display font-black text-base uppercase tracking-wider transition-colors shadow-xs"
+            >
+              <WhatsAppIcon className="w-5 h-5 shrink-0" />
+              <span>WhatsApp</span>
+            </a>
+          ) : null}
         </div>
       </div>
     </div>

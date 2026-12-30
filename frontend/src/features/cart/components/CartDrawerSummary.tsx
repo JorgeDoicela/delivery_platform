@@ -7,17 +7,29 @@ import { ArrowRight } from "lucide-react";
 import { useCartStore } from "../store/useCartStore";
 import { useTenantRoutes } from "@/shared/lib/tenant-routing";
 import { trackCurrentStorefrontMetaEvent } from "@/shared/lib/meta-pixel";
+import { WhatsAppIcon } from "@/shared/components/WhatsAppIcon";
+import { buildWhatsAppOrderUrl } from "@/features/tenant/lib/whatsappUrlBuilder";
 
 interface CartDrawerSummaryProps {
   enableDelivery?: boolean;
   enableTakeout?: boolean;
   branchDeliveryFee?: number | null;
+  checkoutViaWhatsApp?: boolean;
+  whatsAppPhone?: string | null;
+  tenantName?: string | null;
+  branchName?: string | null;
+  currencyCode?: string | null;
 }
 
 export function CartDrawerSummary({
   enableDelivery = true,
   enableTakeout = true,
   branchDeliveryFee,
+  checkoutViaWhatsApp = false,
+  whatsAppPhone,
+  tenantName,
+  branchName,
+  currencyCode,
 }: CartDrawerSummaryProps = {}) {
   const t = useTranslations("cart");
   const router = useRouter();
@@ -42,13 +54,34 @@ export function CartDrawerSummary({
     (!enableDelivery && enableTakeout) ||
     (enableTakeout && deliveryType === "takeout");
 
-  const effectiveDeliveryFee = isDeliveryOnly
-    ? typeof branchDeliveryFee === "number"
-      ? branchDeliveryFee
-      : getDeliveryFee()
-    : 0;
+  const effectiveDeliveryFee = checkoutViaWhatsApp
+    ? 0
+    : isDeliveryOnly
+      ? typeof branchDeliveryFee === "number"
+        ? branchDeliveryFee
+        : getDeliveryFee()
+      : 0;
 
   const displayTotal = productsTotal + effectiveDeliveryFee;
+
+  const whatsAppOrderUrl = checkoutViaWhatsApp
+    ? buildWhatsAppOrderUrl({
+        phone: whatsAppPhone,
+        tenantName,
+        branchName,
+        items: items.map((item) => ({
+          name: item.name,
+          quantity: item.quantity,
+          unitPrice: item.unitPrice,
+          modifiers: item.selectedModifiers.map((m) => ({
+            name: m.name,
+            additionalPrice: m.price,
+          })),
+        })),
+        subtotal: productsTotal,
+        currencyCode: currencyCode ?? "USD",
+      })
+    : null;
 
   const handleCheckout = () => {
     trackCurrentStorefrontMetaEvent("InitiateCheckout", {
@@ -57,6 +90,13 @@ export function CartDrawerSummary({
       content_type: "product",
       num_items: items.reduce((acc, i) => acc + i.quantity, 0),
     });
+    if (checkoutViaWhatsApp) {
+      if (whatsAppOrderUrl && typeof window !== "undefined") {
+        window.open(whatsAppOrderUrl, "_blank", "noopener,noreferrer");
+      }
+      closeCart();
+      return;
+    }
     closeCart();
     router.push(routes.getCheckoutHref());
   };
@@ -71,30 +111,32 @@ export function CartDrawerSummary({
           </span>
         </div>
 
-        <div className="flex items-center justify-between">
-          <span>
-            {isDeliveryOnly
-              ? t("estimatedDelivery")
-              : isTakeoutSelectedOrOnly
-              ? t("localPickup")
-              : t("delivery")}
-          </span>
-          <span
-            className={
-              isDeliveryOnly
-                ? "font-mono font-bold text-text-strong tabular-nums"
-                : "font-semibold text-text-muted"
-            }
-          >
-            {isDeliveryOnly
-              ? effectiveDeliveryFee > 0
-                ? `$${effectiveDeliveryFee.toFixed(2)}`
-                : t("free")
-              : isTakeoutSelectedOrOnly
-              ? t("free")
-              : t("selectedAtCheckout")}
-          </span>
-        </div>
+        {!checkoutViaWhatsApp && (
+          <div className="flex items-center justify-between">
+            <span>
+              {isDeliveryOnly
+                ? t("estimatedDelivery")
+                : isTakeoutSelectedOrOnly
+                ? t("localPickup")
+                : t("delivery")}
+            </span>
+            <span
+              className={
+                isDeliveryOnly
+                  ? "font-mono font-bold text-text-strong tabular-nums"
+                  : "font-semibold text-text-muted"
+              }
+            >
+              {isDeliveryOnly
+                ? effectiveDeliveryFee > 0
+                  ? `$${effectiveDeliveryFee.toFixed(2)}`
+                  : t("free")
+                : isTakeoutSelectedOrOnly
+                ? t("free")
+                : t("selectedAtCheckout")}
+            </span>
+          </div>
+        )}
 
         {discountAmount > 0 && (
           <div className="flex items-center justify-between text-brand-primary font-semibold">
@@ -118,19 +160,36 @@ export function CartDrawerSummary({
       </div>
 
       <div className="pt-1">
-        <button
-          type="button"
-          onClick={handleCheckout}
-          className="w-full h-14 py-4 px-6 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white flex items-center justify-between font-display font-black text-base sm:text-lg uppercase tracking-wider shadow-lg hover:shadow-xl transition-all active:scale-[0.98] cursor-pointer"
-        >
-          <div className="flex items-center gap-2">
-            <span>{isDeliveryOnly || isTakeoutSelectedOrOnly ? t("goToPay") : t("continue")}</span>
-            <ArrowRight className="w-5 h-5" />
-          </div>
-          <span className="font-mono text-lg sm:text-xl font-black tabular-nums">
-            ${displayTotal.toFixed(2)}
-          </span>
-        </button>
+        {checkoutViaWhatsApp ? (
+          <button
+            type="button"
+            onClick={handleCheckout}
+            disabled={!whatsAppOrderUrl}
+            className="w-full h-14 py-4 px-6 rounded-full bg-[#25D366] hover:bg-[#20ba5a] disabled:opacity-50 text-white flex items-center justify-between font-display font-black text-base sm:text-lg uppercase tracking-wider shadow-lg hover:shadow-xl transition-all active:scale-[0.98] cursor-pointer"
+          >
+            <div className="flex items-center gap-2.5">
+              <WhatsAppIcon className="w-5 h-5 shrink-0" />
+              <span>Pedir por WhatsApp</span>
+            </div>
+            <span className="font-mono text-lg sm:text-xl font-black tabular-nums">
+              ${displayTotal.toFixed(2)}
+            </span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={handleCheckout}
+            className="w-full h-14 py-4 px-6 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white flex items-center justify-between font-display font-black text-base sm:text-lg uppercase tracking-wider shadow-lg hover:shadow-xl transition-all active:scale-[0.98] cursor-pointer"
+          >
+            <div className="flex items-center gap-2">
+              <span>{isDeliveryOnly || isTakeoutSelectedOrOnly ? t("goToPay") : t("continue")}</span>
+              <ArrowRight className="w-5 h-5" />
+            </div>
+            <span className="font-mono text-lg sm:text-xl font-black tabular-nums">
+              ${displayTotal.toFixed(2)}
+            </span>
+          </button>
+        )}
       </div>
     </div>
   );

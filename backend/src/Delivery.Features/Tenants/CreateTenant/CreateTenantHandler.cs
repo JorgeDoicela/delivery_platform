@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Delivery.Core.Common;
 using Delivery.Core.Domain.Entities;
+using Delivery.Core.Domain.Enums;
 using Delivery.Core.Domain.ValueObjects;
 using Delivery.Core.Infrastructure.Persistence;
 using Delivery.Features.Common.Handlers;
@@ -32,7 +33,8 @@ public sealed record CreateTenantCommand(
     string? LogoUrl = null,
     string? LandingLayoutTemplate = null,
     string? HeroBannerImageUrl = null,
-    string? CustomDomain = null
+    string? CustomDomain = null,
+    StorefrontMode StorefrontMode = StorefrontMode.FullEcommerce
 );
 
 public sealed record CreatedTenantDto(
@@ -200,6 +202,9 @@ public sealed class CreateTenantHandler : IHandler<CreateTenantCommand, Result<C
             {
                 CurrencyCode = "USD",
                 SriEnvironment = "PRUEBAS",
+                StorefrontMode = Enum.IsDefined(normalizedCommand.StorefrontMode)
+                    ? normalizedCommand.StorefrontMode
+                    : StorefrontMode.FullEcommerce,
                 BaseDeliveryFee = normalizedCommand.BaseDeliveryFee,
                 EnableDelivery = true,
                 EnableTakeout = true,

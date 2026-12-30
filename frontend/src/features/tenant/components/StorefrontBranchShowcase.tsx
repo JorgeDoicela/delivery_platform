@@ -8,6 +8,12 @@ import { getBranchOperatingStatus } from "@/shared/lib/schedule";
 import { useTenantRoutes } from "@/shared/lib/tenant-routing";
 import { useIsMounted } from "@/shared/hooks/useIsMounted";
 import { BranchMapViewer } from "./BranchMapViewer";
+import { WhatsAppIcon } from "@/shared/components/WhatsAppIcon";
+import { getStorefrontCapabilities } from "../lib/storefrontCapabilities";
+import {
+  buildDirectWhatsAppUrl,
+  resolveWhatsAppPhone,
+} from "../lib/whatsappUrlBuilder";
 
 interface StorefrontBranchShowcaseProps {
   tenant: TenantStorefrontConfigDto | null | undefined;
@@ -28,6 +34,7 @@ export function StorefrontBranchShowcase({ tenant }: StorefrontBranchShowcasePro
           latitude: b.latitude,
           longitude: b.longitude,
           isActive: b.isActive,
+          whatsAppPhone: b.whatsAppPhone,
         }))
       : (tenant?.branches ?? []);
 
@@ -49,6 +56,12 @@ export function StorefrontBranchShowcase({ tenant }: StorefrontBranchShowcasePro
   const activeBranch: TenantBranchSummaryDto =
     branches.find((b) => b.id === selectedBranchId) || branches[0];
 
+  const capabilities = getStorefrontCapabilities(tenant?.storefrontMode);
+  const branchWhatsAppUrl = buildDirectWhatsAppUrl({
+    phone: resolveWhatsAppPhone(activeBranch, tenant),
+    tenantName: tenant?.name,
+    branchName: branches.length > 1 ? activeBranch.name : null,
+  });
   const menuUrl = routes.getCatalogHref(activeBranch.id);
 
   // Limpiar cualquier prefijo residual "Matriz" para nombres amigables
@@ -218,12 +231,24 @@ export function StorefrontBranchShowcase({ tenant }: StorefrontBranchShowcasePro
               Cómo Llegar en Maps
             </a>
 
-            <Link
-              href={menuUrl}
-              className="w-full sm:w-auto inline-flex items-center justify-center bg-surface-canvas hover:bg-surface-card-hover text-text-strong text-sm sm:text-base font-bold font-display uppercase tracking-wider px-6 py-3.5 min-h-[48px] rounded-full shadow-2xs hover:shadow-xs transition-all active:scale-95 text-center"
-            >
-              {opStatus?.isOpen ? "Ver Menú & Ordenar" : "Ver Menú"}
-            </Link>
+            {!capabilities.canOrderOnline && branchWhatsAppUrl ? (
+              <a
+                href={branchWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white text-sm sm:text-base font-black font-display uppercase tracking-wider px-6 py-3.5 min-h-[48px] rounded-full shadow-sm transition-all active:scale-95 text-center"
+              >
+                <WhatsAppIcon className="w-5 h-5 shrink-0" />
+                <span>WhatsApp</span>
+              </a>
+            ) : (
+              <Link
+                href={menuUrl}
+                className="w-full sm:w-auto inline-flex items-center justify-center bg-surface-canvas hover:bg-surface-card-hover text-text-strong text-sm sm:text-base font-bold font-display uppercase tracking-wider px-6 py-3.5 min-h-[48px] rounded-full shadow-2xs hover:shadow-xs transition-all active:scale-95 text-center"
+              >
+                {opStatus?.isOpen ? "Ver Menú & Ordenar" : "Ver Menú"}
+              </Link>
+            )}
           </div>
         </div>
 

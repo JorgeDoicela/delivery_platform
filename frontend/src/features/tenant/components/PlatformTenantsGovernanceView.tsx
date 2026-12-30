@@ -9,14 +9,22 @@ import { useAuthStore, UserRole } from "@/features/auth";
 import {
   usePlatformTenantsQuery,
   useToggleTenantStatusMutation,
+  useUpdateTenantStorefrontModeMutation,
 } from "../hooks/useTenantQueries";
 import { CreateTenantModal } from "./CreateTenantModal";
+import {
+  STOREFRONT_MODE_OPTIONS,
+  getStorefrontModeMeta,
+  normalizeStorefrontMode,
+} from "../lib/storefrontCapabilities";
+import { StorefrontMode } from "@/shared/types/api";
 
 export function PlatformTenantsGovernanceView() {
   const t = useTranslations("admin.superadmin");
   const user = useAuthStore((s) => s.user);
   const { data, isLoading, isError, error, refetch } = usePlatformTenantsQuery();
   const toggleStatusMutation = useToggleTenantStatusMutation();
+  const updateModeMutation = useUpdateTenantStorefrontModeMutation();
   const activeTenantSlug = useTenantStore((s) => s.tenantSlug);
   const setTenantSlug = useTenantStore((s) => s.setTenantSlug);
 
@@ -73,6 +81,27 @@ export function PlatformTenantsGovernanceView() {
       );
     } catch {
       setBannerNotice(`No se pudo cambiar el estado del comercio "${name}".`);
+    }
+  };
+
+  const handleStorefrontModeChange = async (
+    tenantId: string,
+    name: string,
+    nextMode: StorefrontMode
+  ) => {
+    try {
+      await updateModeMutation.mutateAsync({
+        tenantId,
+        storefrontMode: nextMode,
+      });
+      const modeMeta = getStorefrontModeMeta(nextMode);
+      setBannerNotice(
+        `El modo de vitrina de "${name}" se actualizó a "${modeMeta.label}".`
+      );
+    } catch {
+      setBannerNotice(
+        `No se pudo actualizar el modo de vitrina del comercio "${name}".`
+      );
     }
   };
 
@@ -277,6 +306,34 @@ export function PlatformTenantsGovernanceView() {
                     <span className="text-text-strong font-bold tabular-nums">
                       ${tenant.baseDeliveryFee.toFixed(2)}
                     </span>
+                  </div>
+
+                  <div className="pt-2 border-t border-surface-border space-y-1.5 font-sans">
+                    <label
+                      htmlFor={`storefront-mode-${tenant.id}`}
+                      className="block text-xs font-bold uppercase tracking-wider text-text-muted"
+                    >
+                      Modo de Vitrina (Plan)
+                    </label>
+                    <select
+                      id={`storefront-mode-${tenant.id}`}
+                      value={normalizeStorefrontMode(tenant.storefrontMode)}
+                      disabled={updateModeMutation.isPending}
+                      onChange={(e) =>
+                        handleStorefrontModeChange(
+                          tenant.id,
+                          tenant.name,
+                          Number(e.target.value) as StorefrontMode
+                        )
+                      }
+                      className="w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-surface-card border border-surface-border text-sm font-semibold text-text-strong focus:outline-none focus:border-brand-primary cursor-pointer"
+                    >
+                      {STOREFRONT_MODE_OPTIONS.map((opt) => (
+                        <option key={opt.mode} value={opt.mode}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
                   </div>
 
                   {tenant.customDomain && (

@@ -34,7 +34,8 @@ public sealed record BranchDetailDto(
     bool? AllowDirectCounterDeliveryDispatchOverride = null,
     bool AllowDirectCounterDeliveryDispatch = true,
     bool? EnableDineInOverride = null,
-    bool EffectiveEnableDineIn = false
+    bool EffectiveEnableDineIn = false,
+    string? WhatsAppPhone = null
 );
 
 public sealed class GetBranchesHandler : IHandler<GetBranchesQuery, Result<List<BranchDetailDto>>>
@@ -78,7 +79,8 @@ public sealed class GetBranchesHandler : IHandler<GetBranchesQuery, Result<List<
                 b.AllowDirectCounterDeliveryDispatchOverride,
                 b.AllowDirectCounterDeliveryDispatchOverride ?? (b.Tenant.Settings != null ? b.Tenant.Settings.AllowDirectCounterDeliveryDispatch : true),
                 b.EnableDineInOverride,
-                b.EnableDineInOverride ?? (b.Tenant.Settings != null && b.Tenant.Settings.EnableDineIn)
+                b.EnableDineInOverride ?? (b.Tenant.Settings != null && b.Tenant.Settings.EnableDineIn),
+                b.WhatsAppPhone
             ))
             .ToListAsync(cancellationToken);
 

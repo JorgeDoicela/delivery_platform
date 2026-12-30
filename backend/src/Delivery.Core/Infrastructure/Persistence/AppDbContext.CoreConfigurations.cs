@@ -59,6 +59,7 @@ public partial class AppDbContext
             ts.Property(x => x.PromotionalBannersJson).HasColumnType("text");
             ts.Property(x => x.SocialLinksJson).HasColumnType("text").HasDefaultValue("[]");
             ts.Property(x => x.CustomPrivacyPolicyUrl).HasMaxLength(500);
+            ts.Property(x => x.StorefrontMode).HasDefaultValue(Domain.Enums.StorefrontMode.FullEcommerce);
             ts.Property(x => x.EnableKitchenWorkflow).HasDefaultValue(true);
             ts.Property(x => x.AllowDirectCounterTakeoutDelivery).HasDefaultValue(true);
 
@@ -279,6 +280,7 @@ public partial class AppDbContext
             b.Property(x => x.Name).HasMaxLength(150).IsRequired();
             b.Property(x => x.Address).HasMaxLength(300);
             b.Property(x => x.Phone).HasMaxLength(30);
+            b.Property(x => x.WhatsAppPhone).HasMaxLength(30);
             b.Property(x => x.SriEstablishmentCode).HasMaxLength(3).IsRequired();
             b.Property(x => x.SriEmissionPoint).HasMaxLength(3).IsRequired();
             b.Property(x => x.OpeningTime).HasMaxLength(10).IsRequired();

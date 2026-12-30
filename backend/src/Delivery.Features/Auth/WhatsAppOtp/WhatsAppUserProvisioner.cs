@@ -1,5 +1,6 @@
 using Delivery.Core.Common;
 using Delivery.Core.Domain.Entities;
+using Delivery.Core.Domain.Enums;
 using Delivery.Core.Infrastructure.Persistence;
 using Delivery.Features.Common.Security;
 using Microsoft.EntityFrameworkCore;
@@ -30,7 +31,15 @@ internal static class WhatsAppUserProvisioner
             var slug = tenantSlug.Trim().ToLowerInvariant();
             tenant = await context.Tenants
                 .IgnoreQueryFilters()
+                .Include(t => t.Settings)
                 .FirstOrDefaultAsync(t => t.Slug == slug, cancellationToken);
+        }
+
+        if (tenant?.Settings is not null && tenant.Settings.StorefrontMode != StorefrontMode.FullEcommerce)
+        {
+            return Result.Failure<WhatsAppLoginResponse>(new Error(
+                "Auth.Forbidden.CustomerRegistrationDisabled",
+                "Este establecimiento no tiene habilitado el acceso de clientes por WhatsApp."));
         }
 
         var suffix = normalized.Length >= 8 ? normalized[^8..] : normalized;

@@ -26,6 +26,7 @@ import { useTenantRoutes, resolveTenantRouting } from "@/shared/lib/tenant-routi
 interface LoginFormProps {
   redirectUrl?: string;
   embedded?: boolean;
+  allowCustomerSelfService?: boolean;
   onSwitchToRegister?: () => void;
   onSwitchToForgotPassword?: () => void;
 }
@@ -33,6 +34,7 @@ interface LoginFormProps {
 export function LoginForm({
   redirectUrl,
   embedded = false,
+  allowCustomerSelfService = true,
   onSwitchToRegister,
   onSwitchToForgotPassword,
 }: LoginFormProps) {
@@ -290,35 +292,39 @@ export function LoginForm({
 
       {/* Métodos Alternativos Agrupados con Espaciado Uniforme */}
       <div className="space-y-2.5">
-        {isWhatsAppAuthEnabled && (
+        {allowCustomerSelfService && isWhatsAppAuthEnabled && (
           <WhatsAppSignInButton redirectUrl={redirectUrl} mode="login" />
         )}
-        <GoogleSignInButton redirectUrl={redirectUrl} />
+        {allowCustomerSelfService && (
+          <GoogleSignInButton redirectUrl={redirectUrl} />
+        )}
         <PasskeySignInButton redirectUrl={redirectUrl} emailHint={watchedEmail} />
       </div>
 
       {/* Enlace alternativo para crear cuenta */}
-      <div className="pt-2 text-center">
-        <p className="text-sm text-text-muted font-sans">
-          {t("noAccount")}{" "}
-          {onSwitchToRegister ? (
-            <button
-              type="button"
-              onClick={onSwitchToRegister}
-              className="font-bold text-brand-primary hover:underline cursor-pointer"
-            >
-              {t("createFreeAccount")}
-            </button>
-          ) : (
-            <Link
-              href={routes.getRegisterHref({ redirect: redirectUrl })}
-              className="font-bold text-brand-primary hover:underline"
-            >
-              {t("createFreeAccount")}
-            </Link>
-          )}
-        </p>
-      </div>
+      {allowCustomerSelfService && (
+        <div className="pt-2 text-center">
+          <p className="text-sm text-text-muted font-sans">
+            {t("noAccount")}{" "}
+            {onSwitchToRegister ? (
+              <button
+                type="button"
+                onClick={onSwitchToRegister}
+                className="font-bold text-brand-primary hover:underline cursor-pointer"
+              >
+                {t("createFreeAccount")}
+              </button>
+            ) : (
+              <Link
+                href={routes.getRegisterHref({ redirect: redirectUrl })}
+                className="font-bold text-brand-primary hover:underline"
+              >
+                {t("createFreeAccount")}
+              </Link>
+            )}
+          </p>
+        </div>
+      )}
     </form>
   );
 }

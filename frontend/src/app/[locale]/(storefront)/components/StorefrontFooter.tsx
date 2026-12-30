@@ -9,7 +9,9 @@ import { Phone, Mail } from "lucide-react";
 import {
   RESERVED_TENANT_SLUGS,
   useCurrentTenantQuery,
+  getStorefrontCapabilities,
 } from "@/features/tenant";
+import { StorefrontMode } from "@/shared/types/api";
 import { useAuthStore, UserRole, isUserInRole } from "@/features/auth";
 import { useIsMounted } from "@/shared/hooks/useIsMounted";
 import { useTenantRoutes } from "@/shared/lib/tenant-routing";
@@ -45,6 +47,9 @@ export function StorefrontFooter() {
   }
 
   const isPlatformRoot = routes.isPlatformRoot;
+  const capabilities = isPlatformRoot
+    ? getStorefrontCapabilities(StorefrontMode.FullEcommerce)
+    : getStorefrontCapabilities(tenant?.storefrontMode);
   const brandName = isPlatformRoot
     ? "MESAFY"
     : tenant?.name || tStore("partnerRestaurantFallback");
@@ -225,6 +230,14 @@ export function StorefrontFooter() {
             <Link href={routes.getPrivacyHref()} className="hover:text-brand-primary transition-colors">
               {tNav("privacy")}
             </Link>
+            {!isPlatformRoot && !capabilities.showCustomerAuth && (
+              <Link
+                href={routes.getLoginHref()}
+                className="hover:text-brand-primary transition-colors"
+              >
+                Acceso equipo
+              </Link>
+            )}
             {!isPlatformRoot && (
               <span className="text-text-subtle">
                 {tStore("poweredBy")}{" "}

@@ -3,9 +3,10 @@
 import React, { useState } from "react";
 import { X, Loader2 } from "lucide-react";
 import { Select, type SelectOption } from "@/shared/components/Select";
-import type { CreateTenantCommand } from "@/shared/types/api";
+import { StorefrontMode, type CreateTenantCommand } from "@/shared/types/api";
 import { useCreateTenantMutation } from "../hooks/useTenantQueries";
 import { RESERVED_TENANT_SLUGS } from "../constants";
+import { STOREFRONT_MODE_OPTIONS } from "../lib/storefrontCapabilities";
 
 interface CreateTenantModalProps {
   isOpen: boolean;
@@ -35,7 +36,15 @@ const INITIAL_FORM: CreateTenantCommand = {
   landingLayoutTemplate: "asadero-clasico",
   heroBannerImageUrl: "/images/shared/placeholders/dish-default.webp",
   customDomain: "",
+  storefrontMode: StorefrontMode.FullEcommerce,
 };
+
+const STOREFRONT_MODE_SELECT_OPTIONS: SelectOption[] = STOREFRONT_MODE_OPTIONS.map(
+  (opt) => ({
+    value: String(opt.mode),
+    label: opt.label,
+  })
+);
 
 const LANDING_TEMPLATE_OPTIONS: SelectOption[] = [
   { value: "asadero-clasico", label: "Asadero Clásico (Retail Claro)" },
@@ -301,6 +310,20 @@ export function CreateTenantModal({
                   onChange={(e) => setForm({ ...form, primaryBranchAddress: e.target.value })}
                   placeholder="Av. República y Eloy Alfaro"
                   className={inputClass}
+                />
+              </div>
+
+              <div>
+                <Select
+                  label="Modo de Vitrina (Plan Comercial)"
+                  options={STOREFRONT_MODE_SELECT_OPTIONS}
+                  value={String(form.storefrontMode ?? StorefrontMode.FullEcommerce)}
+                  onChange={(value) =>
+                    setForm({
+                      ...form,
+                      storefrontMode: Number(value) as StorefrontMode,
+                    })
+                  }
                 />
               </div>
 

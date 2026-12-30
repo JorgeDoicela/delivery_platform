@@ -21,6 +21,7 @@ function TenantThemeEffect() {
       : undefined;
 
   const setTenantSlug = useTenantStore((s) => s.setTenantSlug);
+  const setCurrentTenant = useTenantStore((s) => s.setCurrentTenant);
   const syncTenantContext = useCartStore((s) => s.syncTenantContext);
   const { data: tenant } = useCurrentTenantQuery(activeSlug);
 
@@ -44,6 +45,7 @@ function TenantThemeEffect() {
     const effectiveTenant = tenant || (!isPlatform ? getFallbackTenantConfigByDomain(host) : null);
 
     if (effectiveTenant && (activeSlug || !isPlatform)) {
+      setCurrentTenant(effectiveTenant);
       const currentBranchId = useCartStore.getState().branchId;
       const activeBranch =
         effectiveTenant.branches?.find((b) => b.id === currentBranchId) ??
@@ -72,12 +74,13 @@ function TenantThemeEffect() {
 
       document.title = `${effectiveTenant.name} | ${effectiveTenant.tagline}`;
     } else if (pathname === "/" && isPlatform) {
+      setCurrentTenant(null);
       root.style.setProperty("--brand-primary", "#E4002B");
       root.style.setProperty("--brand-primary-hover", "#C40024");
       root.style.setProperty("--brand-accent", "#F59E0B");
       document.title = "Mesafy | Gestión Gastronómica, Salón & Pedidos";
     }
-  }, [tenant, activeSlug, pathname, isPlatform, host, syncTenantContext]);
+  }, [tenant, activeSlug, pathname, isPlatform, host, syncTenantContext, setCurrentTenant]);
 
   return null;
 }

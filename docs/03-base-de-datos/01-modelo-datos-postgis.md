@@ -88,6 +88,7 @@ erDiagram
         uuid Id PK
         uuid TenantId FK
         string CustomDomain
+        int StorefrontMode "0=FullEcommerce, 1=WhatsAppCatalog, 2=LandingOnly"
         string CurrencyCode
         string SriEnvironment
         string SriCertificatePath
@@ -152,6 +153,7 @@ erDiagram
         string Name
         string Address
         string Phone
+        string WhatsAppPhone "Opcional"
         geometry LocationPoint "Point SRID 4326"
         geometry CoveragePolygon "Polygon SRID 4326"
         int MaxOrdersPerSlot
@@ -459,6 +461,7 @@ Almacena parametros tecnicos, fiscales, financieros, tarifarios y personalizacio
 | `Id` | `uuid` | NO | PK | Identificador unico |
 | `TenantId` | `uuid` | NO | FK (`Tenants.Id`), UK | Enlace obligatorio 1:1 con el Tenant |
 | `CustomDomain` | `varchar(150)` | SI | UK (`IS NOT NULL`) | Dominio web propio personalizado (ej. `pedidos.elbrasero.com`) |
+| `StorefrontMode` | `integer` | NO | Default: `0` | Modo comercial de vitrina gobernado exclusivamente por `SuperAdmin`: `0` (`FullEcommerce`), `1` (`WhatsAppCatalog`), `2` (`LandingOnly`) |
 | `CurrencyCode` | `varchar(3)` | NO | Default: `'USD'` | Codigo ISO monetario |
 | `SriEnvironment` | `varchar(20)` | NO | Default: `'PRUEBAS'` | Ambiente SRI (`'PRUEBAS'` o `'PRODUCCION'`) |
 | `SriCertificatePath` | `varchar(500)` | SI | - | Ruta al archivo de firma electronica PKCS#12 (`.p12`) |
@@ -546,6 +549,7 @@ Locales fisicos con resolucion de geocerca espacial vectorial e integracion de f
 | `Name` | `varchar(150)` | NO | - | Nombre descriptivo (ej. `Sucursal #1 (Norte)`) |
 | `Address` | `varchar(300)` | SI | - | Direccion fisica de la sucursal |
 | `Phone` | `varchar(30)` | SI | - | Telefono del local |
+| `WhatsAppPhone` | `varchar(30)` | SI | - | Numero dedicado de WhatsApp de la sucursal (opcional; fallback a `Phone` y luego a `Tenants.ContactPhone`) |
 | `LocationPoint` | `geometry(Point, 4326)` | NO | - | Coordenadas exactas del establecimiento |
 | `CoveragePolygon` | `geometry(Polygon, 4326)` | NO | Indice GiST | Poligono que delimita la zona de entrega directa |
 | `MaxOrdersPerSlot` | `int` | NO | Default: `15` | Capacidad maxima de pedidos por ranura de 20 min |

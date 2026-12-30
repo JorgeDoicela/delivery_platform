@@ -6,6 +6,7 @@ using Delivery.Core.Contracts.Emails;
 using Delivery.Core.Contracts.Emails.Models;
 using Delivery.Core.Domain.Common;
 using Delivery.Core.Domain.Entities;
+using Delivery.Core.Domain.Enums;
 using Delivery.Core.Infrastructure.Persistence;
 using Delivery.Features.Common.Handlers;
 using Delivery.Features.Common.Security;
@@ -79,6 +80,13 @@ public class RegisterHandler : IHandler<RegisterCommand, Result<RegisterResponse
         // Si no se proporcionó TenantSlug ni existe TenantId en el contexto,
         // el registro se efectúa en la Plataforma Global (mesafy.doicela.dev).
         // tenant permanece en null para crear un comensal global.
+
+        if (tenant?.Settings is not null && tenant.Settings.StorefrontMode != StorefrontMode.FullEcommerce)
+        {
+            return Result.Failure<RegisterResponse>(new Error(
+                "Auth.Forbidden.CustomerRegistrationDisabled",
+                "Este establecimiento no tiene habilitado el registro público de clientes."));
+        }
 
         // 2. Comprobación de unicidad de correo electrónico
         var emailLower = request.Email.Trim().ToLower(CultureInfo.InvariantCulture);

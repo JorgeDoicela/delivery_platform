@@ -77,6 +77,7 @@ public class VerticalSliceArchitectureRegistrationTests
         registeredServiceTypes.Should().Contain(typeof(Delivery.Features.Tracking.GetDeliveryRoute.GetDeliveryRouteHandler));
         registeredServiceTypes.Should().Contain(typeof(Delivery.Features.Drivers.GetBranchDrivers.GetBranchDriversHandler));
         registeredServiceTypes.Should().Contain(typeof(Delivery.Features.Tenants.TranslateContent.TranslateContentHandler));
+        registeredServiceTypes.Should().Contain(typeof(Delivery.Features.Tenants.UpdateTenantStorefrontMode.UpdateTenantStorefrontModeHandler));
         registeredServiceTypes.Should().Contain(typeof(Delivery.Features.DineIn.GetBranchTables.GetBranchTablesHandler));
         registeredServiceTypes.Should().Contain(typeof(Delivery.Features.DineIn.UpsertDiningTable.UpsertDiningTableHandler));
         registeredServiceTypes.Should().Contain(typeof(Delivery.Features.DineIn.DeleteDiningTable.DeleteDiningTableHandler));
@@ -103,9 +104,9 @@ public class VerticalSliceArchitectureRegistrationTests
         // Act
         services.AddDeliveryFeatures();
 
-        // Assert: Deben registrarse exactamente 64 endpoints autónomos
+        // Assert: Deben registrarse exactamente 65 endpoints autónomos
         var endpointDescriptors = services.Where(s => s.ServiceType == typeof(IEndpoint)).ToList();
-        endpointDescriptors.Should().HaveCount(64);
+        endpointDescriptors.Should().HaveCount(65);
 
         var endpointImplementationTypes = endpointDescriptors.Select(d => d.ImplementationType).ToHashSet();
         endpointImplementationTypes.Should().Contain(typeof(Delivery.Features.Auth.WhatsAppOtp.WhatsAppOtpEndpoints));
@@ -127,6 +128,7 @@ public class VerticalSliceArchitectureRegistrationTests
         endpointImplementationTypes.Should().Contain(typeof(Delivery.Features.Tenants.GetPlatformTenants.GetPlatformTenantsEndpoint));
         endpointImplementationTypes.Should().Contain(typeof(Delivery.Features.Tenants.CreateTenant.CreateTenantEndpoint));
         endpointImplementationTypes.Should().Contain(typeof(Delivery.Features.Tenants.ToggleTenantStatus.ToggleTenantStatusEndpoint));
+        endpointImplementationTypes.Should().Contain(typeof(Delivery.Features.Tenants.UpdateTenantStorefrontMode.UpdateTenantStorefrontModeEndpoint));
         endpointImplementationTypes.Should().Contain(typeof(Delivery.Features.Tenants.GetCurrentTenant.GetCurrentTenantEndpoint));
         endpointImplementationTypes.Should().Contain(typeof(Delivery.Features.Tenants.UpdateTenantStorefront.UpdateTenantStorefrontEndpoint));
         endpointImplementationTypes.Should().Contain(typeof(Delivery.Features.Tenants.TranslateContent.TranslateContentEndpoint));

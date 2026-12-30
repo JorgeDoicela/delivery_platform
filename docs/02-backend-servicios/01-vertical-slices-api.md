@@ -103,7 +103,7 @@ El backend de la plataforma esta construido en .NET 8 utilizando C# 12 y Minimal
   ```
 * **Cabecera Set-Cookie Emitida:**
   `refreshToken=<token>; Path=/api/v1/auth; HttpOnly; SameSite=Lax; Secure; Max-Age=604800`
-* **Errores Posibles:** `400 Bad Request` (fallo de validación en contraseña o teléfono), `409 Conflict` (`Auth.EmailAlreadyRegistered` si el correo ya existe).
+* **Errores Posibles:** `400 Bad Request` (fallo de validación en contraseña o teléfono), `403 Forbidden` (`Auth.Forbidden.CustomerRegistrationDisabled` si el tenant opera en `WhatsAppCatalog` o `LandingOnly`), `409 Conflict` (`Auth.EmailAlreadyRegistered` si el correo ya existe).
 
 #### 2.0.6. Autenticacion Federada con Google (`POST /api/v1/auth/google`)
 * **Descripcion:** Autentica e inicia sesión utilizando Google Identity Services (OpenID Connect). El backend valida criptográficamente el token con el endpoint de verificación oficial de Google (`https://oauth2.googleapis.com/tokeninfo`). Si el usuario no existe, aprovisiona de forma instantánea (Just-In-Time) la cuenta del cliente y emite los tokens JWT y cookies correspondientes.
@@ -135,7 +135,7 @@ El backend de la plataforma esta construido en .NET 8 utilizando C# 12 y Minimal
     }
   }
   ```
-* **Errores Posibles:** `400 Bad Request` (`Auth.GoogleEmailNotVerified`), `401 Unauthorized` (`Auth.InvalidGoogleToken`), `403 Forbidden` (`Auth.TenantInactive`, `Auth.UserInactive`).
+* **Errores Posibles:** `400 Bad Request` (`Auth.GoogleEmailNotVerified`), `401 Unauthorized` (`Auth.InvalidGoogleToken`), `403 Forbidden` (`Auth.TenantInactive`, `Auth.UserInactive`, `Auth.Forbidden.CustomerRegistrationDisabled` en alta JIT cuando `StorefrontMode != FullEcommerce`).
 
 ---
 
@@ -503,7 +503,15 @@ El backend de la plataforma esta construido en .NET 8 utilizando C# 12 y Minimal
 * **Descripcion:** Cambia el estado de actividad de un comercio. Al desactivarse, se impide el acceso a sus canales de venta y dashboards.
 * **Payload de Entrada:** `{"isActive": false}`
 
-#### 2.8.6. Actualizar Storefront y Politicas (`PUT /api/tenants/current/storefront`)
+#### 2.8.6. Actualizar Modo Comercial de Vitrina (`PATCH /api/tenants/{tenantId}/storefront-mode`)
+* **Autorizacion:** Rol `SuperAdmin` (politica `SuperAdminOnly`)
+* **Descripcion:** Asigna o cambia el modo de vitrina (`StorefrontMode`) del comercio: `0` (`FullEcommerce`), `1` (`WhatsAppCatalog`) o `2` (`LandingOnly`). Este campo no es modificable por `TenantAdmin` mediante `PUT /api/tenants/current/storefront`.
+* **Payload de Entrada:** `{"storefrontMode": 2}`
+* **Respuesta Exitosa (200 OK):** Retorna `{ "id", "slug", "name", "storefrontMode" }`.
+* **Errores Posibles:** `400 Bad Request` (`Tenant.InvalidStorefrontMode`), `404 Not Found` (`Tenant.NotFound`).
+* **Reglas de Blindaje Transaccional:** Cuando `StorefrontMode != FullEcommerce`, `POST /api/orders` rechaza con `403 Forbidden` (`Orders.Forbidden.OnlineOrderingDisabled`), y `POST /api/v1/auth/register`, `POST /api/v1/auth/google` (alta JIT) y `WhatsAppOtp` rechazan con `403 Forbidden` (`Auth.Forbidden.CustomerRegistrationDisabled`).
+
+#### 2.8.7. Actualizar Storefront y Politicas (`PUT /api/tenants/current/storefront`)
 * **Autorizacion:** Roles `TenantAdmin`, `SuperAdmin`
 * **Descripcion:** Actualiza la identidad visual (colores, logo, textos), dominio personalizado (`CustomDomain`), plantilla de landing page, banners, tarifas, datos bancarios y textos legales en Markdown del comercio activo.
 

@@ -1,4 +1,5 @@
 using Delivery.Core.Common;
+using Delivery.Core.Domain.Enums;
 using Delivery.Core.Infrastructure.Persistence;
 using Delivery.Features.Common.Handlers;
 using Microsoft.EntityFrameworkCore;
@@ -22,7 +23,8 @@ public sealed record PublicTenantSummaryDto(
     int ActiveBranchesCount,
     string PrimaryBranchAddress,
     string DefaultLocale = "es",
-    List<string>? SupportedLocales = null
+    List<string>? SupportedLocales = null,
+    StorefrontMode StorefrontMode = StorefrontMode.FullEcommerce
 );
 
 public sealed record PublicTenantsResponse(
@@ -70,7 +72,8 @@ public sealed class GetPublicTenantsHandler : IHandler<GetPublicTenantsQuery, Re
                 t.Branches.Count,
                 t.Branches.OrderBy(b => b.Id).FirstOrDefault()?.Address ?? "Matriz Principal",
                 defaultLocale,
-                LocaleHelper.ParseSupportedLocales(t.Settings?.SupportedLocalesJson, defaultLocale)
+                LocaleHelper.ParseSupportedLocales(t.Settings?.SupportedLocalesJson, defaultLocale),
+                t.Settings?.StorefrontMode ?? StorefrontMode.FullEcommerce
             );
         }).ToList();
 

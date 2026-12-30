@@ -244,6 +244,7 @@ function StorefrontCustomizerForm({
         <StorefrontOperationsSection
           formState={formState}
           onFieldChange={handleField}
+          storefrontMode={tenant?.storefrontMode}
         />
       )}
 

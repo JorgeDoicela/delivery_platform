@@ -48,7 +48,8 @@ public sealed record TenantBranchSummaryDto(
     string? MetaPixelIdOverride = null,
     string? EffectiveMetaPixelId = null,
     bool? EnableDineInOverride = null,
-    bool EffectiveEnableDineIn = false
+    bool EffectiveEnableDineIn = false,
+    string? WhatsAppPhone = null
 );
 
 public sealed record TenantStorefrontConfigDto(
@@ -100,7 +101,8 @@ public sealed record TenantStorefrontConfigDto(
     string? MetaPixelId = null,
     string DefaultLocale = "es",
     List<string>? SupportedLocales = null,
-    Dictionary<string, Dictionary<string, string>>? Translations = null
+    Dictionary<string, Dictionary<string, string>>? Translations = null,
+    StorefrontMode StorefrontMode = StorefrontMode.FullEcommerce
 );
 
 public sealed class GetCurrentTenantHandler : IHandler<GetCurrentTenantQuery, Result<TenantStorefrontConfigDto>>
@@ -192,7 +194,8 @@ public sealed class GetCurrentTenantHandler : IHandler<GetCurrentTenantQuery, Re
                     ? b.MetaPixelIdOverride
                     : settings?.MetaPixelId,
                 b.EnableDineInOverride,
-                KitchenWorkflowPolicy.ResolveDineIn(settings?.EnableDineIn ?? false, b.EnableDineInOverride)
+                KitchenWorkflowPolicy.ResolveDineIn(settings?.EnableDineIn ?? false, b.EnableDineInOverride),
+                b.WhatsAppPhone
             ))
             .ToList();
 
@@ -290,7 +293,8 @@ public sealed class GetCurrentTenantHandler : IHandler<GetCurrentTenantQuery, Re
             settings?.MetaPixelId,
             LocaleHelper.Normalize(settings?.DefaultLocale),
             LocaleHelper.ParseSupportedLocales(settings?.SupportedLocalesJson, settings?.DefaultLocale ?? LocaleHelper.DefaultLocale),
-            mergedTranslations
+            mergedTranslations,
+            settings?.StorefrontMode ?? StorefrontMode.FullEcommerce
         );
 
         return Result.Success(dto);

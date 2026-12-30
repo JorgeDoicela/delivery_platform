@@ -345,22 +345,32 @@ export function getFallbackTenantConfig(slug: string): TenantStorefrontConfigDto
 
 interface TenantStoreState {
   tenantSlug: string | null;
+  currentTenant: TenantStorefrontConfigDto | null;
   setTenantSlug: (slug: string | null) => void;
+  setCurrentTenant: (tenant: TenantStorefrontConfigDto | null) => void;
   hydrateTenantSlug: () => void;
 }
 
 export const useTenantStore = create<TenantStoreState>((set) => ({
   tenantSlug: null,
+  currentTenant: null,
   setTenantSlug: (slug: string | null) => {
     if (!slug) {
       setApiClientTenantSlug(null);
-      set({ tenantSlug: null });
+      set({ tenantSlug: null, currentTenant: null });
       return;
     }
     const normalized = slug.trim().toLowerCase();
     if (!normalized) return;
     setApiClientTenantSlug(normalized);
-    set({ tenantSlug: normalized });
+    set((state) => ({
+      tenantSlug: normalized,
+      currentTenant:
+        state.currentTenant?.slug === normalized ? state.currentTenant : null,
+    }));
+  },
+  setCurrentTenant: (tenant: TenantStorefrontConfigDto | null) => {
+    set({ currentTenant: tenant });
   },
   hydrateTenantSlug: () => {
     const resolved = getApiClientTenantSlug();

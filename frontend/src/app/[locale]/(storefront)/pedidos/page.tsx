@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { OrderSearchView } from "@/features/tracking";
+import { StorefrontOnlineOrderingGuard } from "@/features/tenant";
 import { Loader2 } from "lucide-react";
 
 export const metadata = {
@@ -20,7 +21,9 @@ export default function PedidosPage() {
           </div>
         }
       >
-        <OrderSearchView />
+        <StorefrontOnlineOrderingGuard>
+          <OrderSearchView />
+        </StorefrontOnlineOrderingGuard>
       </Suspense>
     </div>
   );

@@ -22,7 +22,9 @@ public sealed record UpdateBranchOperatingHoursRequest(
     bool ApplySocialLinksOverride = false,
     string? MetaPixelIdOverride = null,
     bool ApplyMetaPixelOverride = false,
-    bool? EnableDineInOverride = null
+    bool? EnableDineInOverride = null,
+    string? WhatsAppPhone = null,
+    bool ApplyWhatsAppPhone = false
 );
 
 public sealed class UpdateBranchOperatingHoursEndpoint : IEndpoint
@@ -51,7 +53,9 @@ public sealed class UpdateBranchOperatingHoursEndpoint : IEndpoint
                 ApplySocialLinksOverride: request.ApplySocialLinksOverride,
                 MetaPixelIdOverride: request.MetaPixelIdOverride,
                 ApplyMetaPixelOverride: request.ApplyMetaPixelOverride,
-                EnableDineInOverride: request.EnableDineInOverride
+                EnableDineInOverride: request.EnableDineInOverride,
+                WhatsAppPhone: request.WhatsAppPhone,
+                ApplyWhatsAppPhone: request.ApplyWhatsAppPhone
             );
 
             var result = await handler.Handle(command, ct);

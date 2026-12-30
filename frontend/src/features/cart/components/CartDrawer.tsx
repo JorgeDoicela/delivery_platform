@@ -4,7 +4,11 @@ import React, { useEffect, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { X, Store, ShoppingBag } from "lucide-react";
 import { useCartStore } from "../store/useCartStore";
-import { useCurrentTenantQuery } from "@/features/tenant";
+import {
+  useCurrentTenantQuery,
+  getStorefrontCapabilities,
+  resolveWhatsAppPhone,
+} from "@/features/tenant";
 import { getBranchOperatingStatus } from "@/shared/lib/schedule";
 import { ScrollArea } from "@/shared/components";
 import { CartEmptyState } from "./CartEmptyState";
@@ -22,6 +26,7 @@ export function CartDrawer() {
   const tenantSlug = useCartStore((s) => s.tenantSlug);
 
   const { data: tenant } = useCurrentTenantQuery(tenantSlug);
+  const capabilities = getStorefrontCapabilities(tenant?.storefrontMode);
 
   // Obtener sucursal activa priorizando branchId (clave estable en comercios multi-sucursal)
   const activeBranch =
@@ -59,7 +64,7 @@ export function CartDrawer() {
     };
   }, [isCartOpen, handleKeyDown]);
 
-  if (!isCartOpen) {
+  if (!isCartOpen || !capabilities.canUseCart) {
     return null;
   }
 
@@ -183,6 +188,11 @@ export function CartDrawer() {
                   enableDelivery={tenant?.enableDelivery ?? true}
                   enableTakeout={tenant?.enableTakeout ?? true}
                   branchDeliveryFee={activeBranch?.baseDeliveryFeeOverride ?? tenant?.baseDeliveryFee}
+                  checkoutViaWhatsApp={capabilities.checkoutViaWhatsApp}
+                  whatsAppPhone={resolveWhatsAppPhone(activeBranch, tenant)}
+                  tenantName={tenant?.name}
+                  branchName={hasMultipleBranches ? activeBranch?.name : null}
+                  currencyCode={tenant?.currencyCode}
                 />
               </div>
             </div>

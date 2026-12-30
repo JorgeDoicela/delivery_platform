@@ -15,6 +15,7 @@ import {
   type AppLocale,
 } from "@/i18n/routing";
 import type { TenantStorefrontConfigDto } from "@/shared/types/api";
+import { getStorefrontCapabilities } from "@/features/tenant/lib/storefrontCapabilities";
 import { MANIFEST_COPY } from "./manifest-copy";
 
 function resolveImageMimeType(src: string, fallback = "image/png"): string {
@@ -229,6 +230,28 @@ export async function GET(request: NextRequest) {
         ]
       : [];
 
+    const tenantCapabilities = getStorefrontCapabilities(tenantConfig.storefrontMode);
+    const tenantShortcuts = [
+      {
+        name: copy.viewMenu,
+        short_name: copy.menuShort,
+        description: copy.menuDesc(tenantConfig.name),
+        url: withLocalePrefix(isCustomDomain ? "/menu" : `/${slug}/menu`, locale),
+        icons: [{ src: logoUrl, sizes: "96x96", type: logoMimeType }],
+      },
+      ...(tenantCapabilities.showOrderTracking
+        ? [
+            {
+              name: copy.myOrders,
+              short_name: copy.ordersShort,
+              description: copy.ordersDesc,
+              url: withLocalePrefix(isCustomDomain ? "/pedidos" : `/${slug}/pedidos`, locale),
+              icons: [{ src: logoUrl, sizes: "96x96", type: logoMimeType }],
+            },
+          ]
+        : []),
+    ];
+
     const tenantManifest = {
       id: appId,
       name: appName,
@@ -257,22 +280,7 @@ export async function GET(request: NextRequest) {
         },
       ],
       ...(screenshots.length > 0 ? { screenshots } : {}),
-      shortcuts: [
-        {
-          name: copy.viewMenu,
-          short_name: copy.menuShort,
-          description: copy.menuDesc(tenantConfig.name),
-          url: withLocalePrefix(isCustomDomain ? "/menu" : `/${slug}/menu`, locale),
-          icons: [{ src: logoUrl, sizes: "96x96", type: logoMimeType }],
-        },
-        {
-          name: copy.myOrders,
-          short_name: copy.ordersShort,
-          description: copy.ordersDesc,
-          url: withLocalePrefix(isCustomDomain ? "/pedidos" : `/${slug}/pedidos`, locale),
-          icons: [{ src: logoUrl, sizes: "96x96", type: logoMimeType }],
-        },
-      ],
+      shortcuts: tenantShortcuts,
     };
 
     return NextResponse.json(tenantManifest, {

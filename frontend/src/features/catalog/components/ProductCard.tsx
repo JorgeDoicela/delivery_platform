@@ -10,6 +10,14 @@ import { formatCurrency } from "@/shared/lib/utils";
 import { trackCurrentStorefrontMetaEvent } from "@/shared/lib/meta-pixel";
 import { ModifierModal } from "./ModifierModal";
 import { Minus, Plus, Trash2 } from "lucide-react";
+import {
+  useTenantStore,
+  getStorefrontCapabilities,
+  resolveActiveBranch,
+  resolveWhatsAppPhone,
+  buildProductInquiryWhatsAppUrl,
+} from "@/features/tenant";
+import { WhatsAppIcon } from "@/shared/components/WhatsAppIcon";
 
 interface ProductCardProps {
   product: MenuProductDto;
@@ -39,6 +47,24 @@ export const ProductCard = React.memo(function ProductCard({
   const items = useCartStore((s) => s.items);
   const addItem = useCartStore((s) => s.addItem);
   const updateQuantity = useCartStore((s) => s.updateQuantity);
+  const branchId = useCartStore((s) => s.branchId);
+  const tenant = useTenantStore((s) => s.currentTenant);
+  const capabilities = getStorefrontCapabilities(tenant?.storefrontMode);
+  const isReadOnlyMenu = capabilities.isReadOnlyMenu;
+  const activeBranch = useMemo(
+    () => resolveActiveBranch(tenant, branchId),
+    [tenant, branchId]
+  );
+  const productWhatsAppHref = useMemo(() => {
+    if (!isReadOnlyMenu) return null;
+    return buildProductInquiryWhatsAppUrl({
+      phone: resolveWhatsAppPhone(activeBranch, tenant),
+      tenantName: tenant?.name,
+      branchName: (tenant?.branches?.length ?? 0) > 1 ? activeBranch?.name : null,
+      productName: product.name,
+      productPrice: product.basePrice,
+    });
+  }, [isReadOnlyMenu, activeBranch, tenant, product.name, product.basePrice]);
 
   const hasModifiers = useMemo(() => hasSelectableModifiers(product), [product]);
   const plainCartItemId = `${product.id}_`;
@@ -100,22 +126,28 @@ export const ProductCard = React.memo(function ProductCard({
     updateQuantity(plainCartItemId, 1);
   };
 
-  const isInCart = totalQuantity > 0;
+  const isInCart = !isReadOnlyMenu && totalQuantity > 0;
 
   return (
     <>
       <div
-        role="button"
-        tabIndex={0}
-        onClick={() => setIsModalOpen(true)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            setIsModalOpen(true);
-          }
-        }}
-        aria-label={t("viewDetailsAria", { name: product.name })}
-        className={`group relative flex flex-col justify-between bg-surface-card rounded-2xl sm:rounded-3xl border overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer text-left focus:outline-hidden focus:ring-2 focus:ring-brand-primary ${
+        role={isReadOnlyMenu ? undefined : "button"}
+        tabIndex={isReadOnlyMenu ? undefined : 0}
+        onClick={isReadOnlyMenu ? undefined : () => setIsModalOpen(true)}
+        onKeyDown={
+          isReadOnlyMenu
+            ? undefined
+            : (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setIsModalOpen(true);
+                }
+              }
+        }
+        aria-label={isReadOnlyMenu ? undefined : t("viewDetailsAria", { name: product.name })}
+        className={`group relative flex flex-col justify-between bg-surface-card rounded-2xl sm:rounded-3xl border overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 text-left focus:outline-hidden focus:ring-2 focus:ring-brand-primary ${
+          isReadOnlyMenu ? "" : "cursor-pointer"
+        } ${
           isInCart
             ? "border-brand-primary/60 hover:border-brand-primary"
             : "border-surface-border hover:border-brand-primary/40"
@@ -164,7 +196,20 @@ export const ProductCard = React.memo(function ProductCard({
             {formatCurrency(product.basePrice)}
           </span>
 
-          {!hasModifiers && plainQuantity > 0 ? (
+          {isReadOnlyMenu ? (
+            productWhatsAppHref ? (
+              <a
+                href={productWhatsAppHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-3.5 sm:px-4 bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs sm:text-sm font-black font-display uppercase tracking-wider rounded-full shadow-xs sm:shadow-sm transition-all active:scale-95 shrink-0"
+              >
+                <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                <span>Consultar</span>
+              </a>
+            ) : null
+          ) : !hasModifiers && plainQuantity > 0 ? (
             <div
               onClick={(e) => e.stopPropagation()}
               className="inline-flex items-center h-10 sm:h-11 bg-brand-primary text-white rounded-full shadow-xs sm:shadow-sm px-1 gap-0.5 sm:gap-1 shrink-0"
@@ -221,7 +266,7 @@ export const ProductCard = React.memo(function ProductCard({
         </div>
       </div>
 
-      {isModalOpen && (
+      {!isReadOnlyMenu && isModalOpen && (
         <ModifierModal
           product={product}
           onClose={() => setIsModalOpen(false)}

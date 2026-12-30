@@ -89,6 +89,11 @@ public static class CreateOrderErrors
         "Orders.InsufficientCashPayment",
         "El monto en efectivo indicado es inferior al total a pagar."
     );
+
+    public static readonly Error OnlineOrderingDisabled = new(
+        "Orders.Forbidden.OnlineOrderingDisabled",
+        "Este establecimiento no tiene habilitados los pedidos en línea a través de la web."
+    );
 }
 
 public sealed class CreateOrderValidator : AbstractValidator<CreateOrderCommand>

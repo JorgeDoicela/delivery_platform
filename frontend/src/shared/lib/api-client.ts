@@ -18,6 +18,8 @@ import type {
     CreateTenantCommand,
     CreatedTenantDto,
     ToggleTenantStatusResponse,
+    StorefrontMode,
+    UpdateTenantStorefrontModeResponse,
     TenantStorefrontConfigDto,
     UpdateTenantStorefrontCommand,
     UpsertProductCommand,
@@ -241,6 +243,17 @@ export const apiClient = {
             body: JSON.stringify({ isActive }),
         });
         return handleResponse<ToggleTenantStatusResponse>(res);
+    },
+
+    async updateTenantStorefrontMode(
+        tenantId: string,
+        storefrontMode: StorefrontMode
+    ): Promise<UpdateTenantStorefrontModeResponse> {
+        const res = await fetchWithAuthRefresh(`${getApiBaseUrl()}/api/tenants/${tenantId}/storefront-mode`, {
+            method: "PATCH",
+            body: JSON.stringify({ storefrontMode }),
+        });
+        return handleResponse<UpdateTenantStorefrontModeResponse>(res);
     },
 
     async getCurrentTenant(

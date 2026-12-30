@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { CheckoutForm } from "@/features/checkout";
+import { StorefrontOnlineOrderingGuard } from "@/features/tenant";
 import { Loader2 } from "lucide-react";
 
 export const metadata = {
@@ -24,7 +25,9 @@ export default function FinalizarPedidoPage() {
           </div>
         }
       >
-        <CheckoutForm />
+        <StorefrontOnlineOrderingGuard>
+          <CheckoutForm />
+        </StorefrontOnlineOrderingGuard>
       </Suspense>
     </div>
   );

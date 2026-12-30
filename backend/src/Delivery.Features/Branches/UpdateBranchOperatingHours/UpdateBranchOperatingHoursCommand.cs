@@ -21,7 +21,9 @@ public sealed record UpdateBranchOperatingHoursCommand(
     bool ApplySocialLinksOverride = false,
     string? MetaPixelIdOverride = null,
     bool ApplyMetaPixelOverride = false,
-    bool? EnableDineInOverride = null
+    bool? EnableDineInOverride = null,
+    string? WhatsAppPhone = null,
+    bool ApplyWhatsAppPhone = false
 );
 
 public sealed record UpdateBranchOperatingHoursResponse(
@@ -46,5 +48,6 @@ public sealed record UpdateBranchOperatingHoursResponse(
     string? MetaPixelIdOverride = null,
     string? EffectiveMetaPixelId = null,
     bool? EnableDineInOverride = null,
-    bool EffectiveEnableDineIn = false
+    bool EffectiveEnableDineIn = false,
+    string? WhatsAppPhone = null
 );

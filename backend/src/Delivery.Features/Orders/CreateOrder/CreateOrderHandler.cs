@@ -121,9 +121,14 @@ public sealed class CreateOrderHandler : IHandler<CreateOrderCommand, Result<Cre
             .AsNoTracking()
             .FirstOrDefaultAsync(ts => ts.TenantId == branch.TenantId, cancellationToken);
 
-        // Validar modalidad de entrega y método de pago habilitados por el comercio
+        // Validar modalidad de vitrina, entrega y método de pago habilitados por el comercio
         if (tenantSettings is not null)
         {
+            if (tenantSettings.StorefrontMode != StorefrontMode.FullEcommerce)
+            {
+                return Result.Failure<CreateOrderResponse>(CreateOrderErrors.OnlineOrderingDisabled);
+            }
+
             var deliveryAllowed = command.DeliveryType switch
             {
                 DeliveryType.Delivery => tenantSettings.EnableDelivery,

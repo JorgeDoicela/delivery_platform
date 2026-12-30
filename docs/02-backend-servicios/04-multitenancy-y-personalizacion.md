@@ -152,6 +152,7 @@ flowchart LR
 
 | Categoria | Propiedad | Tipo | Descripcion |
 | :--- | :--- | :--- | :--- |
+| **Modo Vitrina** | `StorefrontMode` | `integer` | Modo comercial gobernado exclusivamente por `SuperAdmin`: `0` (`FullEcommerce`), `1` (`WhatsAppCatalog`), `2` (`LandingOnly`). |
 | **Plantilla** | `LandingLayoutTemplate` | `varchar(50)` | Identificador del layout frontend (`asadero-clasico`, `steakhouse-gourmet`). |
 | **Banners** | `HeroSlidesJson` | `text` | Array JSON con diapositivas hero (badge, titulo, subtitulo, imagen, boton CTA). |
 | **Ofertas** | `PromotionalBannersJson`| `text` | Array JSON con banners intermedios de promocion en vitrina. |
@@ -166,6 +167,19 @@ flowchart LR
 | **Privacidad**| `PrivacyPolicyMarkdown` | `text` | Contenido en Markdown renderizado en `/privacidad`. |
 | **Idiomas** | `DefaultLocale` / `SupportedLocalesJson` | `varchar(10)` / `jsonb` | Idioma base (`es`) y lista de idiomas habilitados (`["es","en"]`) para el comercio. |
 | **Traducciones** | `TranslationsJson` | `jsonb` | Mapa localizado `{ "en": { "tagline": "...", "description": "..." } }` presente en `Tenant`, `TenantSetting`, `Category`, `Product`, `ModifierGroup` y `ModifierOption`. |
+
+### 5.2. Modos Comerciales de Vitrina (`StorefrontMode`) y Resolucion WhatsApp Multi-Sucursal
+
+Cada comercio opera bajo un modo de vitrina asignado exclusivamente por `SuperAdmin` (`PATCH /api/tenants/{tenantId}/storefront-mode`), lo que permite ofrecer planes escalonados sobre la misma arquitectura multi-tenant y multi-sucursal:
+
+| Modo (`StorefrontMode`) | Bolsa / Carrito | Checkout Web y Ordenes en BD | Login / Registro de Clientes | Comportamiento Principal |
+| :--- | :---: | :---: | :---: | :--- |
+| **`FullEcommerce` (`0`)** | Si | Si | Si | Flujo transaccional completo con pagos, KDS, reparto y rastreo satelital. |
+| **`WhatsAppCatalog` (`1`)** | Si (local) | No (`403 Forbidden`) | No (`403 Forbidden`) | El cliente arma su pedido en la bolsa y lo despacha formateado a `https://wa.me/{phone}?text=...` dirigido a la sucursal seleccionada. |
+| **`LandingOnly` (`2`)** | No | No (`403 Forbidden`) | No (`403 Forbidden`) | Landing informativa, mapa/horarios de sucursales y carta digital solo lectura con CTAs directos a WhatsApp. |
+
+* **Jerarquia de Numero WhatsApp por Sucursal:** `Branch.WhatsAppPhone` -> `Branch.Phone` -> `Tenant.ContactPhone`.
+* **Acceso Administrativo Preservado:** En `WhatsAppCatalog` y `LandingOnly` el personal del comercio (`TenantAdmin`, `BranchManager`, `SuperAdmin`) conserva acceso mediante `/[slug]/login` con correo/contrasena y Passkey; unicamente se deshabilitan el alta publica de comensales (`Customer`), Google OAuth JIT y WhatsApp OTP.
 
 ---
 

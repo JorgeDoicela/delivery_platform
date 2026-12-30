@@ -18,6 +18,12 @@ public class TenantSetting : IMustHaveTenant
     public string? SriCertificatePasswordHash { get; set; }
 
     // Configuración Operativa y Financiera del Storefront
+    /// <summary>
+    /// Modo comercial de la vitrina pública (FullEcommerce, WhatsAppCatalog o LandingOnly).
+    /// Gobernanza exclusiva de SuperAdmin.
+    /// </summary>
+    public StorefrontMode StorefrontMode { get; set; } = StorefrontMode.FullEcommerce;
+
     public decimal BaseDeliveryFee { get; set; } = 1.50m;
     public bool EnableDynamicDistanceFee { get; set; }
     public double BaseDeliveryDistanceKm { get; set; } = 2.0;

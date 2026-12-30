@@ -7,6 +7,7 @@ import type {
   CreateTenantCommand,
   PlatformTenantsResponse,
   PublicTenantsResponse,
+  StorefrontMode,
   TenantStorefrontConfigDto,
   UpdateBranchHoursRequest,
   UpdateTenantStorefrontCommand,
@@ -149,6 +150,25 @@ export function useToggleTenantStatusMutation() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["tenant", "platform-list"] });
       queryClient.invalidateQueries({ queryKey: ["tenant", "public-list"] });
+    },
+  });
+}
+
+export function useUpdateTenantStorefrontModeMutation() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({
+      tenantId,
+      storefrontMode,
+    }: {
+      tenantId: string;
+      storefrontMode: StorefrontMode;
+    }) => apiClient.updateTenantStorefrontMode(tenantId, storefrontMode),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["tenant", "platform-list"] });
+      queryClient.invalidateQueries({ queryKey: ["tenant", "public-list"] });
+      queryClient.invalidateQueries({ queryKey: ["tenant", "current"] });
     },
   });
 }

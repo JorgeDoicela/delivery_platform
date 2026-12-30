@@ -2,9 +2,11 @@ import React from "react";
 import { Plus, Trash2 } from "lucide-react";
 import {
   DriverDispatchMode,
+  StorefrontMode,
   type TenantBankDetailsDto,
   type UpdateTenantStorefrontCommand,
 } from "@/shared/types/api";
+import { getStorefrontModeMeta } from "../lib/storefrontCapabilities";
 
 interface StorefrontOperationsSectionProps {
   formState: UpdateTenantStorefrontCommand;
@@ -12,17 +14,38 @@ interface StorefrontOperationsSectionProps {
     key: K,
     value: UpdateTenantStorefrontCommand[K]
   ) => void;
+  storefrontMode?: StorefrontMode;
 }
 
 export function StorefrontOperationsSection({
   formState,
   onFieldChange,
+  storefrontMode,
 }: StorefrontOperationsSectionProps) {
+  const modeMeta = getStorefrontModeMeta(storefrontMode);
   const inputClass =
     "w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-canvas border border-surface-border text-sm sm:text-base text-text-strong focus:outline-none focus:border-brand-primary focus:bg-surface-card transition-colors placeholder:text-text-muted";
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-sm">
+    <div className="space-y-6 text-sm">
+      <div className="bg-surface-card border border-surface-border rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-xs">
+        <div className="space-y-1">
+          <span className="text-xs font-bold uppercase tracking-widest text-brand-primary block font-display">
+            Plan / Modo de Vitrina Asignado (Solo Lectura)
+          </span>
+          <h3 className="text-lg font-black uppercase tracking-wide text-text-strong font-display">
+            {modeMeta.label}
+          </h3>
+          <p className="text-sm text-text-muted max-w-2xl leading-relaxed">
+            {modeMeta.description}
+          </p>
+        </div>
+        <span className="text-xs font-mono font-bold uppercase tracking-wider px-3.5 py-2 rounded-full bg-surface-canvas border border-surface-border text-text-strong shrink-0 self-start sm:self-center">
+          Gestionado por SuperAdmin
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-sm">
       <div className="bg-surface-card border border-surface-border rounded-3xl p-6 space-y-4 shadow-xs transition-colors duration-200">
         <h3 className="text-lg font-black uppercase tracking-wide text-text-strong font-display border-b border-surface-border pb-2">
           Tarifa de Envío y Modalidades de Pedido
@@ -542,6 +565,7 @@ export function StorefrontOperationsSection({
             </div>
           );
         })()}
+      </div>
       </div>
     </div>
   );

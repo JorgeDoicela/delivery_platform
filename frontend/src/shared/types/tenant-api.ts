@@ -6,6 +6,12 @@ export enum DriverDispatchMode {
   CounterAssignsDriver = 3,
 }
 
+export enum StorefrontMode {
+  FullEcommerce = 0,
+  WhatsAppCatalog = 1,
+  LandingOnly = 2,
+}
+
 export interface BranchDriverDto {
   driverId: string;
   userId: string;
@@ -112,6 +118,7 @@ export interface TenantBranchSummaryDto {
   effectiveMetaPixelId?: string | null;
   enableDineInOverride?: boolean | null;
   effectiveEnableDineIn?: boolean;
+  whatsAppPhone?: string | null;
 }
 
 export interface BranchDetailDto {
@@ -141,6 +148,7 @@ export interface BranchDetailDto {
   allowDirectCounterDeliveryDispatch?: boolean;
   enableDineInOverride?: boolean | null;
   effectiveEnableDineIn?: boolean;
+  whatsAppPhone?: string | null;
 }
 
 export interface UpdateBranchHoursRequest {
@@ -159,6 +167,8 @@ export interface UpdateBranchHoursRequest {
   socialLinksOverride?: TenantSocialLink[] | null;
   applySocialLinksOverride?: boolean;
   enableDineInOverride?: boolean | null;
+  whatsAppPhone?: string | null;
+  applyWhatsAppPhone?: boolean;
 }
 
 export interface UpdateBranchHoursResponse {
@@ -178,6 +188,7 @@ export interface UpdateBranchHoursResponse {
   allowDirectCounterDeliveryDispatchOverride?: boolean | null;
   allowDirectCounterDeliveryDispatch?: boolean;
   socialLinks?: TenantSocialLink[] | null;
+  whatsAppPhone?: string | null;
 }
 
 export interface PublicTenantSummaryDto {
@@ -197,6 +208,7 @@ export interface PublicTenantSummaryDto {
   defaultLocale?: string;
   supportedLocales?: string[];
   translations?: Record<string, Record<string, string>> | null;
+  storefrontMode?: StorefrontMode;
 }
 
 export interface PublicTenantsResponse {
@@ -253,6 +265,7 @@ export interface TenantStorefrontConfigDto {
   defaultLocale?: string;
   supportedLocales?: string[];
   translations?: Record<string, Record<string, string>> | null;
+  storefrontMode?: StorefrontMode;
 }
 
 export interface UpdateTenantStorefrontCommand {
@@ -325,6 +338,7 @@ export interface PlatformTenantItemDto {
   adminEmail: string;
   primaryBranchAddress: string;
   createdAt: string;
+  storefrontMode?: StorefrontMode;
 }
 
 export interface PlatformTenantsResponse {
@@ -353,6 +367,7 @@ export interface CreateTenantCommand {
   landingLayoutTemplate?: string;
   heroBannerImageUrl?: string;
   customDomain?: string;
+  storefrontMode?: StorefrontMode;
 }
 
 export interface CreatedTenantDto {
@@ -372,6 +387,13 @@ export interface ToggleTenantStatusResponse {
   slug: string;
   name: string;
   isActive: boolean;
+}
+
+export interface UpdateTenantStorefrontModeResponse {
+  id: string;
+  slug: string;
+  name: string;
+  storefrontMode: StorefrontMode;
 }
 
 export interface UpsertProductCommand {

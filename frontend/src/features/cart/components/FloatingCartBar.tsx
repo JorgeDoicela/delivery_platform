@@ -10,6 +10,10 @@ import { useIsMounted } from "@/shared/hooks/useIsMounted";
 import { useSmartScrollHeader } from "@/shared/hooks/useSmartScrollHeader";
 import { useTenantRoutes } from "@/shared/lib/tenant-routing";
 import { formatCurrency } from "@/shared/lib/utils";
+import {
+  useTenantStore,
+  getStorefrontCapabilities,
+} from "@/features/tenant";
 
 const HIDDEN_ROUTE_PATTERN =
   /(?:^|\/)(?:checkout|finalizar-pedido|login|registro|pedidos|rastreo|track|mi-cuenta|cuenta)(?:\/|$)/i;
@@ -29,6 +33,8 @@ export function FloatingCartBar() {
   const subtotal = useCartStore((s) => s.getSubtotal());
   const isCartOpen = useCartStore((s) => s.isCartOpen);
   const openCart = useCartStore((s) => s.openCart);
+  const tenant = useTenantStore((s) => s.currentTenant);
+  const capabilities = getStorefrontCapabilities(tenant?.storefrontMode);
 
   const isStaffOrAdmin =
     isMounted &&
@@ -43,6 +49,7 @@ export function FloatingCartBar() {
   if (
     !isMounted ||
     routes.isPlatformRoot ||
+    !capabilities.canUseCart ||
     isHeaderVisible ||
     isStaffOrAdmin ||
     itemCount === 0 ||

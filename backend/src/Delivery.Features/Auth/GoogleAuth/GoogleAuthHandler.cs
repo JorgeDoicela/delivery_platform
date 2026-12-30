@@ -2,6 +2,7 @@ using System.Globalization;
 using Delivery.Core.Common;
 using Delivery.Core.Domain.Common;
 using Delivery.Core.Domain.Entities;
+using Delivery.Core.Domain.Enums;
 using Delivery.Core.Infrastructure.Persistence;
 using Delivery.Features.Common.Handlers;
 using Delivery.Features.Common.Security;
@@ -47,6 +48,7 @@ public class GoogleAuthHandler : IHandler<GoogleAuthCommand, Result<GoogleAuthRe
         {
             var requestedSlug = request.TenantSlug.Trim().ToLowerInvariant();
             tenant = await _context.Tenants.IgnoreQueryFilters()
+                .Include(t => t.Settings)
                 .FirstOrDefaultAsync(t => t.Slug == requestedSlug, cancellationToken);
 
             if (tenant == null)
@@ -57,6 +59,7 @@ public class GoogleAuthHandler : IHandler<GoogleAuthCommand, Result<GoogleAuthRe
         else if (_tenantContext.TenantId.HasValue)
         {
             tenant = await _context.Tenants.IgnoreQueryFilters()
+                .Include(t => t.Settings)
                 .FirstOrDefaultAsync(t => t.Id == _tenantContext.TenantId.Value, cancellationToken);
 
             if (tenant == null)
@@ -113,6 +116,13 @@ public class GoogleAuthHandler : IHandler<GoogleAuthCommand, Result<GoogleAuthRe
         // 4. Si el usuario no existe, aprovisionamiento automático (Just-In-Time) como cliente
         if (user == null)
         {
+            if (tenant?.Settings is not null && tenant.Settings.StorefrontMode != StorefrontMode.FullEcommerce)
+            {
+                return Result.Failure<GoogleAuthResponse>(new Error(
+                    "Auth.Forbidden.CustomerRegistrationDisabled",
+                    "Este establecimiento no tiene habilitado el registro público de clientes."));
+            }
+
             user = new User
             {
                 Id = Guid.NewGuid(),

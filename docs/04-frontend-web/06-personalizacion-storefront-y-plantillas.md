@@ -199,6 +199,31 @@ La plataforma soporta seguimiento de conversiones con **Meta Pixel (Facebook / I
 
 ---
 
+## 9. Modos Comerciales de Vitrina (`StorefrontMode`) y Despacho por WhatsApp
+
+La capa frontend adapta dinamicamente toda la vitrina a partir de `tenant.storefrontMode`, gobernado exclusivamente por `SuperAdmin` desde `/superadmin` (`PlatformTenantsGovernanceView` y `CreateTenantModal`) y expuesto en modo solo lectura para `TenantAdmin` en `/admin/personalizacion` (`StorefrontOperationsSection`).
+
+### 9.1. Motor Centralizado de Capacidades (`storefrontCapabilities.ts`)
+Ubicado en `frontend/src/features/tenant/lib/storefrontCapabilities.ts`, expone `getStorefrontCapabilities(mode)` como unica fuente de verdad:
+
+| Capacidad | `FullEcommerce` (`0`) | `WhatsAppCatalog` (`1`) | `LandingOnly` (`2`) |
+| :--- | :---: | :---: | :---: |
+| `canOrderOnline` | `true` | `false` | `false` |
+| `canUseCart` | `true` | `true` | `false` |
+| `checkoutViaWhatsApp` | `false` | `true` | `false` |
+| `isReadOnlyMenu` | `false` | `false` | `true` |
+| `showCustomerAuth` | `true` | `false` | `false` |
+| `showOrderTracking` | `true` | `false` | `false` |
+
+### 9.2. Adaptacion de Componentes y Constructor de URLs WhatsApp (`whatsappUrlBuilder.ts`)
+* **Resolucion Multi-Sucursal:** `resolveWhatsAppPhone(activeBranch, tenant)` prioriza `branch.whatsAppPhone` -> `branch.phone` -> `tenant.contactPhone` con normalizacion E.164 (`593`).
+* **Navegacion (`StorefrontHeader`, `StorefrontHeaderNav`, `MobileBottomNav`, `StorefrontMobileDrawer`, `StorefrontFooter`):** En `LandingOnly` y `WhatsAppCatalog` se ocultan "Mis Pedidos" y el acceso publico de comensales; `StorefrontFooter` conserva un enlace discreto `"Acceso equipo"` hacia `/[slug]/login`.
+* **Catalogo (`ProductCard`):** En `LandingOnly`, el menu opera en solo lectura y reemplaza el boton de carrito por `"Consultar"` con mensaje prearmado hacia WhatsApp de la sucursal activa.
+* **Bolsa (`CartDrawer` / `CartDrawerSummary` / `FloatingCartBar`):** En `LandingOnly` la bolsa queda deshabilitada. En `WhatsAppCatalog`, el boton principal cambia a `"Pedir por WhatsApp"` y abre `buildWhatsAppOrderUrl(...)` con el detalle de productos, modificadores, sucursal y total estimado.
+* **PWA Dinamica (`app/manifest.json/route.ts`):** Omite el shortcut `"Mis Pedidos"` cuando `showOrderTracking === false`.
+
+---
+
 ## Navegacion de Documentacion
 * **Anterior:** [05. Flujo de Checkout y Resolucion de Cobertura](./05-flujo-checkout-y-cobertura.md)
 * **Siguiente:** [01. Infraestructura Local con Docker Compose](../05-despliegue-y-operaciones/01-infraestructura-docker.md)

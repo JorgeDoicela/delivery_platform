@@ -16,6 +16,12 @@ public class Branch : IMustHaveTenant
     public string Phone { get; set; } = string.Empty;
 
     /// <summary>
+    /// Número dedicado de WhatsApp de la sucursal (opcional).
+    /// Si es nulo o vacío, se utiliza Branch.Phone y luego Tenant.ContactPhone como fallback.
+    /// </summary>
+    public string? WhatsAppPhone { get; set; }
+
+    /// <summary>
     /// Ubicación física de la sucursal (Longitud, Latitud) en SRID 4326.
     /// </summary>
     public Point LocationPoint { get; set; } = null!;

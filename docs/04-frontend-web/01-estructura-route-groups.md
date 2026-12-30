@@ -162,7 +162,12 @@ Interpreta las peticiones entrantes antes de renderizar paginas protegidas (`/co
 * Bloquea el acceso a nivel de componente si el rol del usuario no figura en la lista permitida para la vista (ej. un repartidor intentando operar `/cocina`).
 * Emite un banner de acceso denegado con estados de carga transparentes mediante el hook `useIsMounted`.
 
-### 6.3. Almacenamiento Seguro sin XSS
+### 6.3. Guardia de Modo de Vitrina (`StorefrontOnlineOrderingGuard.tsx`)
+* Protege las rutas transaccionales `/checkout`, `/finalizar-pedido`, `/pedidos`, `/pedidos/[orderId]`, `/rastreo`, `/track` y sus equivalentes bajo `/[slug]/...`.
+* Cuando el comercio opera en `WhatsAppCatalog` o `LandingOnly` (`canOrderOnline === false`), redirige automaticamente al inicio de la vitrina del tenant.
+* En `/[slug]/login`, `LoginForm` recibe `allowCustomerSelfService={false}`, ocultando el registro publico, Google OAuth y WhatsApp OTP para exponer unicamente el acceso administrativo del equipo del comercio.
+
+### 6.4. Almacenamiento Seguro sin XSS
 * El `accessToken` vive exclusivamente en la memoria volatil del store Zustand (`useAuthStore.ts`), nunca en `localStorage`.
 * Las llamadas a `/api/v1/auth/*` utilizan `credentials: "include"` para permitir la transmision automatica y segura de cookies `HttpOnly`.
 
@@ -176,6 +181,7 @@ La plataforma opera como una Progressive Web App (PWA) instalable de forma aisla
 * **Por Tenant:** Solicitudes con `?slug={tenantSlug}` o cabecera `Referer` resuelven el ID, nombre comercial, colores de marca (`theme_color`, `background_color`) e iconos aislados (`/images/tenants/{slug}/identidad/logo.png`).
 * **Por Sucursal:** Si la URL incluye `?slug={slug}&branch={branchId}`, el manifiesto se califica con el nombre y alcance de dicha sucursal (`id: "/{slug}?branch={branchId}"`).
 * **Sincronizacion en Cliente (`DynamicPwaManifest.tsx`):** Un componente de cliente montado en el layout sincroniza dinamicamente la etiqueta `<link rel="manifest">` en el `<head>` del documento al cambiar de ruta entre tiendas sin recarga completa.
+* **Shortcuts Adaptativos por `StorefrontMode`:** En modos `WhatsAppCatalog` y `LandingOnly`, el manifiesto omite el acceso directo a `"Mis Pedidos"`, preservando `"Ver Menu"`.
 
 ### 7.2. Interfaz Enriquecida de Instalacion (Richer Install UI)
 Para activar la experiencia nativa de instalacion en Android (Bottom Sheet modal con arte destacado) y en navegadores de escritorio (sustituyendo la ilustracion generica del navegador por la portada real del restaurante):

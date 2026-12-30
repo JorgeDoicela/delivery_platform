@@ -15,7 +15,14 @@ import {
   RESERVED_TENANT_SLUGS,
   useCurrentTenantQuery,
   useBranchesQuery,
+  getStorefrontCapabilities,
+  resolveActiveBranch,
+  resolveWhatsAppPhone,
+  buildDirectWhatsAppUrl,
 } from "@/features/tenant";
+import { StorefrontMode } from "@/shared/types/api";
+import { useCartStore } from "@/features/cart";
+import { WhatsAppIcon } from "@/shared/components/WhatsAppIcon";
 import { useSmartScrollHeader } from "@/shared/hooks/useSmartScrollHeader";
 import { useTenantRoutes } from "@/shared/lib/tenant-routing";
 import { useAuthStore, UserRole, isUserInRole } from "@/features/auth";
@@ -61,6 +68,17 @@ export function MobileBottomNav() {
 
   const isCheckout =
     pathname.includes("checkout") || pathname.includes("finalizar-pedido");
+
+  const capabilities = routes.isPlatformRoot
+    ? getStorefrontCapabilities(StorefrontMode.FullEcommerce)
+    : getStorefrontCapabilities(tenant?.storefrontMode);
+  const selectedBranchId = useCartStore((s) => s.branchId);
+  const activeBranch = resolveActiveBranch(tenant, selectedBranchId);
+  const directWhatsAppHref = buildDirectWhatsAppUrl({
+    phone: resolveWhatsAppPhone(activeBranch, tenant),
+    tenantName: tenant?.name,
+    branchName: (tenant?.branches?.length ?? 0) > 1 ? activeBranch?.name : null,
+  });
 
   if (isCheckout || isStaffOrAdmin) {
     return null;
@@ -129,7 +147,7 @@ export function MobileBottomNav() {
         </Link>
       )}
 
-      {isAuthenticated && (
+      {isAuthenticated && capabilities.showOrderTracking && (
         <Link
           href={pedidosHref}
           className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[56px] min-h-[48px] ${
@@ -143,17 +161,29 @@ export function MobileBottomNav() {
         </Link>
       )}
 
-      <Link
-        href={profileHref}
-        className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[56px] min-h-[48px] ${
-          isProfileActive
-            ? "text-brand-primary"
-            : "text-text-muted hover:text-text-strong"
-        }`}
-      >
-        <User className="w-5 h-5 mb-0.5" />
-        <span suppressHydrationWarning>{isAuthenticated ? tNav("account") : tNav("profile")}</span>
-      </Link>
+      {capabilities.showCustomerAuth || isAuthenticated ? (
+        <Link
+          href={profileHref}
+          className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[56px] min-h-[48px] ${
+            isProfileActive
+              ? "text-brand-primary"
+              : "text-text-muted hover:text-text-strong"
+          }`}
+        >
+          <User className="w-5 h-5 mb-0.5" />
+          <span suppressHydrationWarning>{isAuthenticated ? tNav("account") : tNav("profile")}</span>
+        </Link>
+      ) : directWhatsAppHref ? (
+        <a
+          href={directWhatsAppHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[56px] min-h-[48px] text-[#25D366] hover:text-[#20ba5a]"
+        >
+          <WhatsAppIcon className="w-5 h-5 mb-0.5" />
+          <span>WhatsApp</span>
+        </a>
+      ) : null}
     </nav>
   );
 }

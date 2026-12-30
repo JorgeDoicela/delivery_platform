@@ -150,6 +150,13 @@ public sealed class UpdateBranchOperatingHoursHandler : IHandler<UpdateBranchOpe
                 : command.MetaPixelIdOverride.Trim();
         }
 
+        if (command.ApplyWhatsAppPhone || command.WhatsAppPhone is not null)
+        {
+            branch.WhatsAppPhone = string.IsNullOrWhiteSpace(command.WhatsAppPhone)
+                ? null
+                : command.WhatsAppPhone.Trim();
+        }
+
         await _context.SaveChangesAsync(cancellationToken);
 
         var tenantWorkflow = branch.TenantId != Guid.Empty
@@ -222,7 +229,8 @@ public sealed class UpdateBranchOperatingHoursHandler : IHandler<UpdateBranchOpe
                 ? branch.MetaPixelIdOverride
                 : tenantWorkflow?.MetaPixelId,
             branch.EnableDineInOverride,
-            effectiveDineIn
+            effectiveDineIn,
+            branch.WhatsAppPhone
         ));
     }
 }

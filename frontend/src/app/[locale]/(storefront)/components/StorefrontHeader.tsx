@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Menu } from "lucide-react";
@@ -11,12 +10,20 @@ import {
   TenantBranchSelector,
   TenantSwitcher,
   useCurrentTenantQuery,
+  getStorefrontCapabilities,
+  resolveActiveBranch,
+  resolveWhatsAppPhone,
+  buildDirectWhatsAppUrl,
 } from "@/features/tenant";
+import { StorefrontMode } from "@/shared/types/api";
+import { useCartStore } from "@/features/cart";
+import { WhatsAppIcon } from "@/shared/components/WhatsAppIcon";
 import { useAuthStore, UserRole, isUserInRole, UserNav } from "@/features/auth";
 import { ThemeToggle, AppHeader } from "@/shared/components";
 import { LanguageSwitcher } from "@/shared/components/LanguageSwitcher";
 import { useIsMounted } from "@/shared/hooks/useIsMounted";
 import { StorefrontMobileDrawer } from "./StorefrontMobileDrawer";
+import { StorefrontHeaderNav } from "./StorefrontHeaderNav";
 import { useSmartScrollHeader } from "@/shared/hooks/useSmartScrollHeader";
 import { useTenantRoutes } from "@/shared/lib/tenant-routing";
 import { stripLocalePrefix } from "@/i18n/routing";
@@ -41,6 +48,16 @@ export function StorefrontHeader() {
   const routes = useTenantRoutes(activeSlug || tenant?.slug);
 
   const isPlatformRoot = routes.isPlatformRoot;
+  const storefrontCapabilities = isPlatformRoot
+    ? getStorefrontCapabilities(StorefrontMode.FullEcommerce)
+    : getStorefrontCapabilities(tenant?.storefrontMode);
+  const selectedBranchId = useCartStore((s) => s.branchId);
+  const activeBranch = resolveActiveBranch(tenant, selectedBranchId);
+  const directWhatsAppHref = buildDirectWhatsAppUrl({
+    phone: resolveWhatsAppPhone(activeBranch, tenant),
+    tenantName: tenant?.name,
+    branchName: (tenant?.branches?.length ?? 0) > 1 ? activeBranch?.name : null,
+  });
   const storefrontHomeHref = routes.getHomeHref();
   const catalogHref = routes.getCatalogHref();
   const brandName = isPlatformRoot
@@ -213,125 +230,32 @@ export function StorefrontHeader() {
           variant: "primary",
         }}
         navigation={
-          <div className="flex items-center gap-5 lg:gap-7 text-base lg:text-[17px] font-display font-bold uppercase tracking-wider">
-            {isCustomerOrGuest && (
-              <>
-                <Link
-                  href={storefrontHomeHref}
-                  className={`transition-colors hover:text-brand-primary ${
-                    isHomeActive ? "text-brand-primary" : "text-text-strong"
-                  }`}
-                >
-                  {tNav("home")}
-                </Link>
-                <Link
-                  href={catalogHref}
-                  className={`transition-colors hover:text-brand-primary ${
-                    isCatalogActive ? "text-brand-primary" : "text-text-strong"
-                  }`}
-                >
-                  {isPlatformRoot ? tNav("restaurants") : tNav("menuAndCombos")}
-                </Link>
-                {isAuthenticated && (
-                  <Link
-                    href={routes.getPedidosHref()}
-                    className={`transition-colors hover:text-brand-primary ${
-                      isPedidosActive ? "text-brand-primary" : "text-text-strong"
-                    }`}
-                  >
-                    {tNav("myOrders")}
-                  </Link>
-                )}
-              </>
-            )}
-
-            {(isCashier || isKitchenStaff) && (
-              <Link
-                href={operationsHref}
-                className={`transition-colors hover:text-brand-primary ${
-                  isOperationsActive ? "text-brand-primary" : "text-text-strong"
-                }`}
-              >
-                {operationsLabel}
-              </Link>
-            )}
-
-            {isDriver && (
-              <Link
-                href={routes.getDriverHref()}
-                className={`transition-colors hover:text-brand-primary ${
-                  isDriverActive ? "text-brand-primary" : "text-text-strong"
-                }`}
-              >
-                {tNav("delivery")}
-              </Link>
-            )}
-
-            {canManageFranchise && (
-              <>
-                {isSuperAdmin && (
-                  <Link
-                    href={routes.getSuperAdminHref()}
-                    className={`transition-colors hover:text-brand-primary ${
-                      isSuperAdminActive
-                        ? "text-brand-primary"
-                        : "text-text-strong"
-                    }`}
-                  >
-                    {tNav("brands")}
-                  </Link>
-                )}
-                <Link
-                  href={operationsHref}
-                  className={`transition-colors hover:text-brand-primary ${
-                    isOperationsActive
-                      ? "text-brand-primary"
-                      : "text-text-strong"
-                  }`}
-                >
-                  {operationsLabel}
-                </Link>
-                <Link
-                  href={routes.getAdminHref("inventario")}
-                  className={`transition-colors hover:text-brand-primary ${
-                    isInventoryActive
-                      ? "text-brand-primary"
-                      : "text-text-strong"
-                  }`}
-                >
-                  {tNav("inventory")}
-                </Link>
-                <Link
-                  href={routes.getAdminHref("sucursales")}
-                  className={`transition-colors hover:text-brand-primary ${
-                    isBranchesActive ? "text-brand-primary" : "text-text-strong"
-                  }`}
-                >
-                  {tNav("branchesFull")}
-                </Link>
-                {(isTenantAdmin || isSuperAdmin) && (
-                  <Link
-                    href={routes.getAdminHref("personalizacion")}
-                    className={`transition-colors hover:text-brand-primary ${
-                      isBrandingActive
-                        ? "text-brand-primary"
-                        : "text-text-strong"
-                    }`}
-                  >
-                    {tNav("brand")}
-                  </Link>
-                )}
-                <Link
-                  href={storefrontHomeHref}
-                  className={`transition-colors hover:text-brand-primary ${
-                    isHomeActive ? "text-brand-primary" : "text-text-strong"
-                  }`}
-                >
-                  {tNav("store")}
-                </Link>
-              </>
-            )}
-          </div>
+          <StorefrontHeaderNav
+            isCustomerOrGuest={isCustomerOrGuest}
+            isAuthenticated={isAuthenticated}
+            isPlatformRoot={isPlatformRoot}
+            showOrderTracking={storefrontCapabilities.showOrderTracking}
+            isCashier={isCashier}
+            isKitchenStaff={isKitchenStaff}
+            isDriver={isDriver}
+            canManageFranchise={canManageFranchise}
+            isSuperAdmin={isSuperAdmin}
+            isTenantAdmin={isTenantAdmin}
+            storefrontHomeHref={storefrontHomeHref}
+            catalogHref={catalogHref}
+            operationsHref={operationsHref}
+            operationsLabel={operationsLabel}
+            routes={routes}
+            isHomeActive={isHomeActive}
+            isCatalogActive={isCatalogActive}
+            isPedidosActive={isPedidosActive}
+            isOperationsActive={isOperationsActive}
+            isInventoryActive={isInventoryActive}
+            isBranchesActive={isBranchesActive}
+            isBrandingActive={isBrandingActive}
+            isSuperAdminActive={isSuperAdminActive}
+            isDriverActive={isDriverActive}
+          />
         }
         actions={
           <>
@@ -360,10 +284,22 @@ export function StorefrontHeader() {
 
             <UserNav
               tenantSlug={activeSlug || tenant?.slug}
-              showGuestLogin
+              showGuestLogin={storefrontCapabilities.showCustomerAuth}
             />
 
-            {isCustomerOrGuest && <CartButtonBadge />}
+            {isCustomerOrGuest && storefrontCapabilities.canUseCart && <CartButtonBadge />}
+
+            {isCustomerOrGuest && !storefrontCapabilities.canUseCart && directWhatsAppHref && (
+              <a
+                href={directWhatsAppHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden sm:inline-flex items-center gap-2 h-10 px-4 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-display font-bold text-sm uppercase tracking-wider shadow-xs transition-colors shrink-0"
+              >
+                <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                <span>WhatsApp</span>
+              </a>
+            )}
           </>
         }
       />

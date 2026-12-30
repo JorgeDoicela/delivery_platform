@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { RefreshCw } from 'lucide-react';
 import { OrderTrackingView } from '@/features/tracking';
+import { StorefrontOnlineOrderingGuard } from '@/features/tenant';
 
 interface PedidoDetallePageProps {
   params: Promise<{ orderId: string }>;
@@ -27,7 +28,9 @@ export default function PedidoDetallePage({ params }: PedidoDetallePageProps) {
           </div>
         }
       >
-        <OrderTrackingLoader params={params} />
+        <StorefrontOnlineOrderingGuard>
+          <OrderTrackingLoader params={params} />
+        </StorefrontOnlineOrderingGuard>
       </Suspense>
     </div>
   );
