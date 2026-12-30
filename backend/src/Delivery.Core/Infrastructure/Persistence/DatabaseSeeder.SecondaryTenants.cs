@@ -235,7 +235,7 @@ public static partial class DatabaseSeeder
             BankAccountHolder = businessName,
             BankAccountTaxId = taxId,
             LandingLayoutTemplate = landingLayoutTemplate,
-            TypographyPreset = typographyPreset,
+            TypographyPreset = CorpusCatalogLoader.ResolveTypographyPreset(slug, typographyPreset),
             QuickLinksEnabled = true,
             HeroSlidesJson = JsonSerializer.Serialize(heroSlides, JsonOptions),
             PromotionalBannersJson = JsonSerializer.Serialize(promos, JsonOptions)

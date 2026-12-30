@@ -5,6 +5,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Delivery.Core.Common;
 using Delivery.Core.Domain.Enums;
+using Delivery.Core.Domain.Policies;
 
 namespace Delivery.Core.Infrastructure.Persistence.Corpus;
 
@@ -37,6 +38,24 @@ public static class CorpusCatalogLoader
             return mode;
         }
         return fallback;
+    }
+
+    /// <summary>
+    /// Resuelve el preset tipográfico inicial declarado en el corpus del comercio.
+    /// Si el corpus no existe, no define el campo o el valor no es válido, retorna el fallback normalizado.
+    /// </summary>
+    public static string ResolveTypographyPreset(
+        string tenantSlug,
+        string fallback = TypographyPresetCatalog.DefaultPreset)
+    {
+        var corpus = Load(tenantSlug);
+        if (!string.IsNullOrWhiteSpace(corpus?.TypographyPreset) &&
+            TypographyPresetCatalog.IsSupported(corpus.TypographyPreset))
+        {
+            return TypographyPresetCatalog.Normalize(corpus.TypographyPreset);
+        }
+
+        return TypographyPresetCatalog.Normalize(fallback);
     }
 
     /// <summary>

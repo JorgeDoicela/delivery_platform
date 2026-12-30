@@ -1,5 +1,6 @@
 using Delivery.Core.Domain.Common;
 using Delivery.Core.Domain.Entities;
+using Delivery.Core.Domain.Policies;
 using Delivery.Core.Infrastructure.Persistence;
 using Delivery.Core.Infrastructure.Persistence.Corpus;
 using FluentAssertions;
@@ -61,6 +62,22 @@ public class CorpusCatalogSeedingTests
     {
         var corpus = CorpusCatalogLoader.Load("slug-completamente-inexistente-xyz");
         corpus.Should().BeNull();
+    }
+
+    [Fact]
+    public void CorpusCatalogLoader_ShouldResolveTypographyPresetsFromCorpusAndFallbackSafely()
+    {
+        CorpusCatalogLoader.ResolveTypographyPreset("la-granjita")
+            .Should().Be(TypographyPresetCatalog.AsaderoImpacto);
+
+        CorpusCatalogLoader.ResolveTypographyPreset("brasas-del-valle")
+            .Should().Be(TypographyPresetCatalog.GourmetEditorial);
+
+        CorpusCatalogLoader.ResolveTypographyPreset("slug-inexistente", TypographyPresetCatalog.ModernoLimpio)
+            .Should().Be(TypographyPresetCatalog.ModernoLimpio);
+
+        CorpusCatalogLoader.ResolveTypographyPreset("slug-inexistente", "preset-invalido")
+            .Should().Be(TypographyPresetCatalog.DefaultPreset);
     }
 
     [Fact]

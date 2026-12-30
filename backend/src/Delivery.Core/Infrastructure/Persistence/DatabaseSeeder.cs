@@ -259,6 +259,7 @@ public static partial class DatabaseSeeder
                 BankAccountHolder = "Asadero La Granjita Cia. Ltda.",
                 BankAccountTaxId = null,
                 LandingLayoutTemplate = "asadero-clasico",
+                TypographyPreset = CorpusCatalogLoader.ResolveTypographyPreset("la-granjita"),
                 QuickLinksEnabled = true,
                 MetaPixelId = "1045576508586548",
                 HeroSlidesJson = JsonSerializer.Serialize(defaultHeroSlides, JsonOptions),

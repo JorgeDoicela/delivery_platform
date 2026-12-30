@@ -17,6 +17,12 @@ public sealed class TenantCatalogCorpus
     public StorefrontMode? StorefrontMode { get; set; }
 
     /// <summary>
+    /// Preset tipográfico inicial del storefront (ej. "asadero-impacto", "moderno-limpio", "gourmet-editorial").
+    /// Solo aplica en siembra inicial; no sobrescribe personalizaciones posteriores en /admin/personalizacion.
+    /// </summary>
+    public string? TypographyPreset { get; set; }
+
+    /// <summary>
     /// Idioma principal inicial del comercio (ej. "es" o "en") para siembra inicial.
     /// </summary>
     public string? DefaultLocale { get; set; }

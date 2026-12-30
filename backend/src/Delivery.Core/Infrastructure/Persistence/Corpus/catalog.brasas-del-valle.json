@@ -1,6 +1,7 @@
 {
   "tenantSlug": "brasas-del-valle",
   "storefrontMode": "FullEcommerce",
+  "typographyPreset": "gourmet-editorial",
   "defaultLocale": "es",
   "supportedLocales": ["es", "en"],
   "categories": [
