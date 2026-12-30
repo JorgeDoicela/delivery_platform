@@ -165,7 +165,7 @@ export const ProductCard = React.memo(function ProductCard({
               </span>
             )}
 
-            <div className="relative w-full aspect-[4/3] bg-surface-card">
+            <div className="relative w-full aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden bg-surface-card">
               <Image
                 src={displayImage}
                 alt={product.name}
@@ -173,7 +173,7 @@ export const ProductCard = React.memo(function ProductCard({
                 priority={priority}
                 loading={priority ? "eager" : undefined}
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                className="object-contain object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
               />
             </div>
           </div>

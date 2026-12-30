@@ -271,7 +271,7 @@ public sealed class GetCurrentTenantHandler : IHandler<GetCurrentTenantQuery, Re
             tenant.BrandPrimaryHoverColor ?? "#C40024",
             tenant.BrandAccentColor ?? "#F59E0B",
             tenant.ContactPhone ?? "0987654321",
-            tenant.ContactEmail ?? $"pedidos@{tenant.Slug}.com",
+            string.IsNullOrWhiteSpace(tenant.ContactEmail) ? string.Empty : tenant.ContactEmail,
             settings?.CurrencyCode ?? "USD",
             settings?.BaseDeliveryFee ?? 1.50m,
             settings?.EnableDelivery ?? true,

@@ -188,7 +188,8 @@ public static partial class DatabaseSeeder
                 tenant.ContactPhone = "+593981772784";
             if (tenant.TaxId == "1754455341001")
                 tenant.TaxId = string.Empty;
-            if (string.Equals(tenant.ContactEmail, "pedidos@lagranjita.com", StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(tenant.ContactEmail, "pedidos@lagranjita.com", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(tenant.ContactEmail, "pedidos@la-granjita.com", StringComparison.OrdinalIgnoreCase))
                 tenant.ContactEmail = null;
             if (string.IsNullOrWhiteSpace(tenant.LogoUrl) || tenant.LogoUrl.StartsWith("/images/identidad/", StringComparison.OrdinalIgnoreCase))
                 tenant.LogoUrl = "/images/tenants/la-granjita/identidad/logo.png";

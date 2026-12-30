@@ -312,7 +312,7 @@ export function getFallbackTenantConfig(slug: string): TenantStorefrontConfigDto
     brandPrimaryHoverColor: "#C40024",
     brandAccentColor: "#F59E0B",
     contactPhone: "0990000000",
-    contactEmail: `pedidos@${normalized.replace(/[^a-z0-9]/g, "") || "restaurante"}.com`,
+    contactEmail: "",
     currencyCode: "USD",
     baseDeliveryFee: 1.5,
     enableDelivery: true,

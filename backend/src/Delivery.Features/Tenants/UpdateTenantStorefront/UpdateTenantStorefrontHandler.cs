@@ -232,7 +232,7 @@ public sealed class UpdateTenantStorefrontHandler : IHandler<UpdateTenantStorefr
         tenant.BrandPrimaryHoverColor = command.BrandPrimaryHoverColor.Trim();
         tenant.BrandAccentColor = command.BrandAccentColor.Trim();
         tenant.ContactPhone = command.ContactPhone.Trim();
-        tenant.ContactEmail = command.ContactEmail.Trim();
+        tenant.ContactEmail = string.IsNullOrWhiteSpace(command.ContactEmail) ? null : command.ContactEmail.Trim();
 
         var settings = tenant.Settings;
         if (settings == null)
@@ -496,7 +496,7 @@ public sealed class UpdateTenantStorefrontHandler : IHandler<UpdateTenantStorefr
             tenant.BrandPrimaryHoverColor ?? "#C40024",
             tenant.BrandAccentColor ?? "#F59E0B",
             tenant.ContactPhone ?? "0987654321",
-            tenant.ContactEmail ?? $"pedidos@{tenant.Slug}.com",
+            string.IsNullOrWhiteSpace(tenant.ContactEmail) ? string.Empty : tenant.ContactEmail,
             settings.CurrencyCode,
             settings.BaseDeliveryFee,
             settings.EnableDelivery,

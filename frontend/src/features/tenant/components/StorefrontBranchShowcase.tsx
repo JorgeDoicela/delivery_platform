@@ -221,14 +221,14 @@ export function StorefrontBranchShowcase({ tenant }: StorefrontBranchShowcasePro
           </div>
 
           {/* Botones de Acción Canónicos (rounded-full) */}
-          <div className="pt-4 mt-4 flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3">
+          <div className="pt-4 mt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
             <a
               href={shortLinkUrl || googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:flex-1 inline-flex items-center justify-center bg-brand-primary hover:bg-brand-primary-hover text-white text-sm sm:text-base font-bold font-sans uppercase tracking-wider px-6 py-3.5 min-h-[48px] rounded-full shadow-sm sm:shadow-md transition-all active:scale-95 text-center"
+              className="w-full sm:flex-1 inline-flex items-center justify-center bg-brand-primary hover:bg-brand-primary-hover text-white text-xs sm:text-sm font-bold font-sans uppercase tracking-wider px-5 py-3 min-h-[46px] rounded-full shadow-sm sm:shadow-md transition-all active:scale-95 text-center whitespace-nowrap"
             >
-              Cómo Llegar en Maps
+              Cómo Llegar
             </a>
 
             {!capabilities.canOrderOnline && branchWhatsAppUrl ? (
@@ -236,15 +236,15 @@ export function StorefrontBranchShowcase({ tenant }: StorefrontBranchShowcasePro
                 href={branchWhatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white text-sm sm:text-base font-bold font-sans uppercase tracking-wider px-6 py-3.5 min-h-[48px] rounded-full shadow-sm transition-all active:scale-95 text-center"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs sm:text-sm font-bold font-sans uppercase tracking-wider px-5 py-3 min-h-[46px] rounded-full shadow-sm transition-all active:scale-95 text-center whitespace-nowrap shrink-0"
               >
-                <WhatsAppIcon className="w-5 h-5 shrink-0" />
+                <WhatsAppIcon className="w-4 h-4 shrink-0" />
                 <span>WhatsApp</span>
               </a>
             ) : (
               <Link
                 href={menuUrl}
-                className="w-full sm:w-auto inline-flex items-center justify-center bg-surface-canvas hover:bg-surface-card-hover text-text-strong text-sm sm:text-base font-bold font-sans uppercase tracking-wider px-6 py-3.5 min-h-[48px] rounded-full shadow-2xs hover:shadow-xs transition-all active:scale-95 text-center"
+                className="w-full sm:w-auto inline-flex items-center justify-center bg-surface-canvas hover:bg-surface-card-hover text-text-strong text-xs sm:text-sm font-bold font-sans uppercase tracking-wider px-5 py-3 min-h-[46px] rounded-full shadow-2xs hover:shadow-xs transition-all active:scale-95 text-center whitespace-nowrap shrink-0"
               >
                 {opStatus?.isOpen ? "Ver Menú & Ordenar" : "Ver Menú"}
               </Link>

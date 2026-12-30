@@ -250,21 +250,20 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                     className="flex-1 min-h-0 overflow-y-auto custom-scrollbar overscroll-contain bg-surface-card"
                 >
                     {/* Cabecera Hero Compacta */}
-                    <div className="relative w-full h-40 sm:h-52 bg-surface-card overflow-hidden flex items-center justify-center shrink-0">
-                        <div className="relative w-full h-full p-2.5 sm:p-4 z-1">
+                    <div className="px-4 pt-4 sm:px-6 sm:pt-5 shrink-0">
+                        <div className="relative w-full h-44 sm:h-56 rounded-2xl overflow-hidden bg-surface-canvas">
                             <Image
                                 src={product.imageUrl || "/images/shared/placeholders/dish-default.webp"}
                                 alt={product.name}
                                 fill
                                 sizes="(max-width: 640px) 100vw, 512px"
-                                className="object-contain object-center"
+                                className="object-cover object-center"
                                 priority
                             />
+                            <span className="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-surface-card/90 backdrop-blur-sm text-xs font-bold uppercase tracking-wider text-text-strong font-sans shadow-xs select-none">
+                                {product.category}
+                            </span>
                         </div>
-
-                        <span className="absolute top-3.5 left-4 z-10 text-xs sm:text-sm font-bold uppercase tracking-wider text-text-muted font-sans select-none">
-                            {product.category}
-                        </span>
                     </div>
 
                     {/* Contenido Interior del Producto */}
