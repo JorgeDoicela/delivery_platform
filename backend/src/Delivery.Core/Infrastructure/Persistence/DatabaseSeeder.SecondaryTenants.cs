@@ -28,6 +28,7 @@ public static partial class DatabaseSeeder
             bankName: "Banco Guayaquil",
             bankAccountNumber: "0045891230",
             landingLayoutTemplate: "steakhouse-gourmet",
+            typographyPreset: "gourmet-editorial",
             emailDomain: "brasasdelvalle.com",
             branchName: "Matriz Cumbayá & Quito Norte",
             branchAddress: "Av. Interoceánica y Paseo de los Chícaros",
@@ -109,6 +110,7 @@ public static partial class DatabaseSeeder
         string bankName,
         string bankAccountNumber,
         string landingLayoutTemplate,
+        string typographyPreset,
         string emailDomain,
         string branchName,
         string branchAddress,
@@ -233,6 +235,7 @@ public static partial class DatabaseSeeder
             BankAccountHolder = businessName,
             BankAccountTaxId = taxId,
             LandingLayoutTemplate = landingLayoutTemplate,
+            TypographyPreset = typographyPreset,
             QuickLinksEnabled = true,
             HeroSlidesJson = JsonSerializer.Serialize(heroSlides, JsonOptions),
             PromotionalBannersJson = JsonSerializer.Serialize(promos, JsonOptions)

@@ -1,7 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { notFound } from "next/navigation";
-import { Barlow_Condensed, Inter } from "next/font/google";
+import {
+  Barlow_Condensed,
+  Bricolage_Grotesque,
+  DM_Sans,
+  Fraunces,
+  Inter,
+  Oswald,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing, type AppLocale } from "@/i18n/routing";
@@ -10,7 +18,7 @@ import { Providers } from "../providers";
 import "../globals.css";
 
 const barlowCondensed = Barlow_Condensed({
-  weight: ["600", "700", "800", "900"],
+  weight: ["600", "700", "800"],
   subsets: ["latin"],
   variable: "--font-barlow-condensed",
   display: "swap",
@@ -21,6 +29,51 @@ const inter = Inter({
   variable: "--font-inter",
   display: "swap",
 });
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  weight: ["400", "500", "600", "700", "800"],
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta-sans",
+  display: "swap",
+});
+
+const fraunces = Fraunces({
+  weight: ["600", "700", "800"],
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
+
+const oswald = Oswald({
+  weight: ["500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-oswald",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const bricolageGrotesque = Bricolage_Grotesque({
+  weight: ["600", "700", "800"],
+  subsets: ["latin"],
+  variable: "--font-bricolage-grotesque",
+  display: "swap",
+});
+
+const fontVariablesClass = [
+  barlowCondensed.variable,
+  inter.variable,
+  plusJakartaSans.variable,
+  fraunces.variable,
+  oswald.variable,
+  dmSans.variable,
+  bricolageGrotesque.variable,
+].join(" ");
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -90,7 +143,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${barlowCondensed.variable} ${inter.variable} h-full antialiased`}
+      className={`${fontVariablesClass} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-surface-canvas text-text-strong font-sans transition-colors duration-200">
         <Script id="delivery-theme-init" strategy="beforeInteractive">

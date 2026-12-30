@@ -67,7 +67,7 @@ function DriverLayoutContent({
             variant: "primary",
           }}
           navigation={
-            <div className="flex items-center gap-5 lg:gap-6 text-xs sm:text-sm font-display font-bold uppercase tracking-wider">
+            <div className="flex items-center gap-5 lg:gap-6 text-sm font-sans font-semibold uppercase tracking-wide">
               <Link
                 href={driverHref}
                 className={`transition-colors hover:text-brand-primary ${

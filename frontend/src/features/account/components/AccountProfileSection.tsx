@@ -95,7 +95,7 @@ export function AccountProfileSection({
     return (
         <div className="space-y-6">
             <div>
-                <h2 className="text-lg font-black text-text-strong font-display uppercase tracking-tight">
+                <h2 className="text-lg font-bold text-text-strong font-display uppercase tracking-normal">
                     {showBillingFields ? "Datos Personales y de Facturación" : "Datos Personales"}
                 </h2>
                 <p className="text-sm text-text-muted mt-1">
@@ -234,7 +234,7 @@ export function AccountProfileSection({
                     <button
                         type="submit"
                         disabled={isSaving}
-                        className="w-full sm:w-auto bg-brand-primary hover:bg-brand-primary-hover active:scale-95 disabled:opacity-50 text-white font-black text-base uppercase tracking-wider font-display px-8 py-3.5 rounded-full shadow-sm transition-all flex items-center justify-center gap-2 min-h-[48px] cursor-pointer"
+                        className="w-full sm:w-auto bg-brand-primary hover:bg-brand-primary-hover active:scale-95 disabled:opacity-50 text-white font-bold text-base uppercase tracking-wider font-sans px-8 py-3.5 rounded-full shadow-sm transition-all flex items-center justify-center gap-2 min-h-[48px] cursor-pointer"
                     >
                         {isSaving ? (
                             <>

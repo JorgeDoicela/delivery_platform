@@ -1778,9 +1778,16 @@ namespace Delivery.Core.Infrastructure.Persistence.Migrations
                     b.Property<string>("TermsAndConditionsMarkdown")
                         .HasColumnType("text");
 
-                    
                     b.Property<string>("TranslationsJson")
                         .HasColumnType("jsonb");
+
+                    b.Property<string>("TypographyPreset")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)")
+                        .HasDefaultValue("asadero-impacto");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CustomDomain")

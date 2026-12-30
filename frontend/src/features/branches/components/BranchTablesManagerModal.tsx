@@ -121,7 +121,7 @@ export function BranchTablesManagerModal({
               <UtensilsCrossed className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <h2 className="font-display font-black text-lg sm:text-xl uppercase tracking-wide text-text-strong truncate">
+              <h2 className="font-display font-bold text-lg sm:text-xl uppercase tracking-wide text-text-strong truncate">
                 {t("title", { branchName: branch.name })}
               </h2>
               <p className="text-xs sm:text-sm text-text-muted truncate">{t("subtitle")}</p>
@@ -147,7 +147,7 @@ export function BranchTablesManagerModal({
 
           <form onSubmit={handleSave} className="p-4 rounded-2xl bg-surface-canvas border border-surface-border space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-black uppercase tracking-wider font-display text-text-strong">
+              <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider font-sans text-text-strong">
                 {editingTable ? t("editTitle") : t("addTitle")}
               </h3>
               {editingTable && (
@@ -229,7 +229,7 @@ export function BranchTablesManagerModal({
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-black uppercase tracking-wider font-display cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-bold uppercase tracking-wider font-sans cursor-pointer disabled:opacity-50"
               >
                 {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
                 <span>{submitting ? t("saving") : t("saveButton")}</span>

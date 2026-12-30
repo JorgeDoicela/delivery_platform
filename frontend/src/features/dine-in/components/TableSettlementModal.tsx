@@ -215,7 +215,7 @@ export function TableSettlementModal({
       <div className="bg-surface-card border border-surface-border rounded-3xl w-full max-w-2xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
         <div className="px-6 py-4 border-b border-surface-border flex items-center justify-between gap-3">
           <div>
-            <h2 className="font-display font-black text-xl uppercase tracking-tight text-text-strong">
+            <h2 className="font-display font-bold text-xl uppercase tracking-normal text-text-strong">
               {order
                 ? t("settleTitle", { tableName: order.tableName, orderNumber: order.orderNumber })
                 : "..."}
@@ -266,7 +266,7 @@ export function TableSettlementModal({
                     key={m}
                     type="button"
                     onClick={() => setMode(m)}
-                    className={`min-h-[42px] rounded-xl text-xs sm:text-sm font-black uppercase font-display tracking-wide cursor-pointer ${
+                    className={`min-h-[42px] rounded-xl text-xs sm:text-sm font-bold uppercase font-sans tracking-wide cursor-pointer ${
                       mode === m ? "bg-brand-primary text-white" : "text-text-muted hover:text-text-strong"
                     }`}
                   >
@@ -327,7 +327,7 @@ export function TableSettlementModal({
               {/* Historial de Pagos Parciales */}
               {order.payments.length > 0 && (
                 <div className="pt-3 border-t border-surface-border space-y-1.5">
-                  <p className="text-xs font-black uppercase tracking-wider text-text-muted font-display">
+                  <p className="text-xs font-bold uppercase tracking-wider text-text-muted font-sans">
                     {t("paymentHistoryHeading")}
                   </p>
                   {order.payments.map((p) => (
@@ -354,7 +354,7 @@ export function TableSettlementModal({
                 type="button"
                 onClick={() => submitSettlement(true)}
                 disabled={isSubmitting}
-                className="w-full min-h-[48px] rounded-full bg-surface-canvas border border-surface-border text-text-strong font-display font-black uppercase tracking-wider cursor-pointer"
+                className="w-full min-h-[48px] rounded-full bg-surface-canvas border border-surface-border text-text-strong font-sans font-bold uppercase tracking-wider cursor-pointer"
               >
                 {t("closeZeroCta")}
               </button>
@@ -363,7 +363,7 @@ export function TableSettlementModal({
                 type="button"
                 onClick={() => submitSettlement(false)}
                 disabled={isSubmitting || effectiveChargeAmount <= 0}
-                className="w-full min-h-[50px] rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-display font-black text-base uppercase tracking-wider shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40"
+                className="w-full min-h-[50px] rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-sans font-bold text-base uppercase tracking-wider shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40"
               >
                 {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                 <span>

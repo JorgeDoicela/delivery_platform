@@ -209,7 +209,7 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
                   }}
                   type="button"
                   onClick={() => setSelectedCategory(cat.key)}
-                  className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 min-h-[40px] rounded-full text-sm sm:text-base font-black uppercase tracking-wider font-display transition-all whitespace-nowrap cursor-pointer shrink-0 ${
+                  className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider font-sans transition-all whitespace-nowrap cursor-pointer shrink-0 ${
                     isSelected
                       ? "bg-brand-primary text-white scale-[1.02]"
                       : "bg-surface-card text-text-strong hover:bg-surface-card-hover border border-surface-border"
@@ -257,7 +257,7 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
                     key={tag}
                     type="button"
                     onClick={() => setSearchQuery(tag)}
-                    className="px-4 py-2 min-h-[38px] rounded-full text-sm font-display font-bold uppercase tracking-wider bg-surface-canvas hover:bg-surface-card-hover border border-surface-border text-text-strong transition-all cursor-pointer"
+                    className="px-4 py-2 min-h-[38px] rounded-full text-sm font-sans font-bold uppercase tracking-wider bg-surface-canvas hover:bg-surface-card-hover border border-surface-border text-text-strong transition-all cursor-pointer"
                   >
                     {tag}
                   </button>
@@ -268,7 +268,7 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="inline-flex items-center gap-2 bg-neutral-900 hover:bg-neutral-800 text-white text-sm font-bold font-display uppercase tracking-wider px-6 py-3 min-h-[46px] rounded-full transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 bg-neutral-900 hover:bg-neutral-800 text-white text-sm font-bold font-sans uppercase tracking-wider px-6 py-3 min-h-[46px] rounded-full transition-all cursor-pointer"
                 >
                   {t("viewAllMenu")}
                 </button>
@@ -300,7 +300,7 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
                 className="space-y-5 scroll-mt-24 sm:scroll-mt-28"
               >
                 <div className="flex items-center justify-center text-center pb-2">
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-brand-primary uppercase tracking-tight font-display">
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-primary uppercase tracking-normal font-display">
                     {category.categoryName}
                   </h3>
                 </div>
@@ -334,7 +334,7 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
                   <button
                     type="button"
                     onClick={() => setSelectedCategory(ALL_CATEGORY_KEY)}
-                    className="inline-flex items-center gap-2 bg-surface-canvas hover:bg-surface-card-hover border border-surface-border text-text-strong text-sm font-bold font-display uppercase tracking-wider px-5 py-2.5 min-h-[44px] rounded-full transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 bg-surface-canvas hover:bg-surface-card-hover border border-surface-border text-text-strong text-sm font-bold font-sans uppercase tracking-wider px-5 py-2.5 min-h-[44px] rounded-full transition-all cursor-pointer"
                   >
                     {t("viewAllMenu")}
                   </button>
@@ -345,13 +345,13 @@ export function CatalogSection({ tenantSlug }: CatalogSectionProps = {}) {
             return (
               <div className="space-y-5">
                 <div className="flex flex-col sm:flex-row items-center justify-center relative pb-2 text-center">
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-brand-primary uppercase tracking-tight font-display">
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-primary uppercase tracking-normal font-display">
                     {currentCat?.categoryName}
                   </h3>
                   <button
                     type="button"
                     onClick={() => setSelectedCategory(ALL_CATEGORY_KEY)}
-                    className="sm:absolute sm:right-0 text-sm font-bold text-text-muted hover:text-brand-primary uppercase tracking-wider font-display transition-colors cursor-pointer mt-1.5 sm:mt-0"
+                    className="sm:absolute sm:right-0 text-sm font-bold text-text-muted hover:text-brand-primary uppercase tracking-wider font-sans transition-colors cursor-pointer mt-1.5 sm:mt-0"
                   >
                     {t("viewAllMenu")}
                   </button>

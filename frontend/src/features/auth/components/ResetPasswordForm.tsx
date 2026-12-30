@@ -89,7 +89,7 @@ export function ResetPasswordForm({
             <Mail className="w-6 h-6 stroke-[2] text-text-muted" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-lg font-black text-text-strong uppercase font-display tracking-tight">
+            <h3 className="text-lg font-bold text-text-strong uppercase font-display tracking-normal">
               Enlace de Recuperación Requerido
             </h3>
             <p className="text-sm text-text-muted leading-relaxed max-w-sm mx-auto">
@@ -102,7 +102,7 @@ export function ResetPasswordForm({
               <button
                 type="button"
                 onClick={onSwitchToForgotPassword}
-                className="w-full min-h-[48px] bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-black text-base uppercase tracking-wider font-display rounded-full transition-all cursor-pointer shadow-sm"
+                className="w-full min-h-[48px] bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-base uppercase tracking-wider font-sans rounded-full transition-all cursor-pointer shadow-sm"
               >
                 Solicitar Enlace de Recuperación
               </button>
@@ -153,7 +153,7 @@ export function ResetPasswordForm({
             </div>
             <h1
               data-display-brand
-              className="text-3xl font-black text-text-strong uppercase tracking-tight font-display leading-none"
+              className="text-3xl font-extrabold text-text-strong uppercase tracking-normal font-display leading-[1.05]"
             >
               {brandName}
             </h1>
@@ -186,7 +186,7 @@ export function ResetPasswordForm({
             <CheckCircle2 className="w-6 h-6 stroke-[2.2] text-green-600" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-lg font-black text-text-strong uppercase font-display tracking-tight">
+            <h3 className="text-lg font-bold text-text-strong uppercase font-display tracking-normal">
               Contraseña Actualizada
             </h3>
             <p className="text-sm text-text-muted leading-relaxed max-w-sm mx-auto">
@@ -199,14 +199,14 @@ export function ResetPasswordForm({
               <button
                 type="button"
                 onClick={onSwitchToLogin}
-                className="w-full min-h-[48px] bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-black text-base uppercase tracking-wider font-display rounded-full shadow-md shadow-brand-primary/20 transition-all flex items-center justify-center gap-2 cursor-pointer pt-0.5"
+                className="w-full min-h-[48px] bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-base uppercase tracking-wider font-sans rounded-full shadow-md shadow-brand-primary/20 transition-all flex items-center justify-center gap-2 cursor-pointer pt-0.5"
               >
                 <span>Iniciar Sesión Ahora</span>
               </button>
             ) : (
               <Link
                 href={routes.getLoginHref({ redirect: redirectUrl })}
-                className="w-full min-h-[48px] bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-black text-base uppercase tracking-wider font-display rounded-full shadow-md shadow-brand-primary/20 transition-all flex items-center justify-center gap-2 pt-0.5"
+                className="w-full min-h-[48px] bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-base uppercase tracking-wider font-sans rounded-full shadow-md shadow-brand-primary/20 transition-all flex items-center justify-center gap-2 pt-0.5"
               >
                 <span>Iniciar Sesión Ahora</span>
               </Link>
@@ -325,7 +325,7 @@ export function ResetPasswordForm({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full min-h-[48px] bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-black text-base uppercase tracking-wider font-display rounded-full shadow-md shadow-brand-primary/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer pt-0.5 mt-2"
+            className="w-full min-h-[48px] bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-base uppercase tracking-wider font-sans rounded-full shadow-md shadow-brand-primary/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer pt-0.5 mt-2"
           >
             {isSubmitting ? (
               <>

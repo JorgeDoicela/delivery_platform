@@ -82,7 +82,7 @@ export function HeroSlidesEditor({ slides, onChange }: HeroSlidesEditorProps) {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-lg font-black uppercase tracking-wide text-text-strong font-display">
+          <h3 className="text-lg font-bold uppercase tracking-wide text-text-strong font-display">
             Slides del Carrusel Hero Principal ({slides.length})
           </h3>
           <p className="text-sm text-text-muted">
@@ -92,7 +92,7 @@ export function HeroSlidesEditor({ slides, onChange }: HeroSlidesEditorProps) {
         <button
           type="button"
           onClick={handleAddSlide}
-          className="flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black uppercase tracking-wider font-display transition-all active:scale-95 cursor-pointer shrink-0"
+          className="flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-bold uppercase tracking-wider font-sans transition-all active:scale-95 cursor-pointer shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Añadir Slide</span>
@@ -163,7 +163,7 @@ export function HeroSlidesEditor({ slides, onChange }: HeroSlidesEditorProps) {
                     onChange={(e) =>
                       handleUpdateSlide(idx, { title: e.target.value })
                     }
-                    className={`${inputClass} font-display font-bold uppercase tracking-wide`}
+                    className={`${inputClass} font-sans font-bold uppercase tracking-wide`}
                   />
                 </div>
 

@@ -134,7 +134,7 @@ export function PasskeySettingsSection() {
         <div>
           <div className="flex items-center gap-2">
             <Fingerprint className="w-5 h-5 text-brand-primary shrink-0" />
-            <h3 className="text-base sm:text-lg font-black text-text-strong font-display uppercase tracking-tight">
+            <h3 className="text-base sm:text-lg font-bold text-text-strong font-display uppercase tracking-normal">
               Acceso Rápido con Huella o Rostro
             </h3>
           </div>
@@ -148,7 +148,7 @@ export function PasskeySettingsSection() {
             type="button"
             onClick={handleRegisterNewPasskey}
             disabled={isRegistering}
-            className="self-start sm:self-auto inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-sm uppercase tracking-wider font-display px-5 py-2.5 min-h-[44px] rounded-full shadow-xs transition-all disabled:opacity-50 cursor-pointer shrink-0"
+            className="self-start sm:self-auto inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-sm uppercase tracking-wider font-sans px-5 py-2.5 min-h-[44px] rounded-full shadow-xs transition-all disabled:opacity-50 cursor-pointer shrink-0"
           >
             {isRegistering ? (
               <>
@@ -198,7 +198,7 @@ export function PasskeySettingsSection() {
       ) : credentials.length === 0 ? (
         <div className="text-center py-6 px-4 space-y-2">
           <KeyRound className="w-7 h-7 text-text-subtle mx-auto stroke-[1.5]" />
-          <p className="text-base font-bold text-text-strong font-display uppercase tracking-wide">
+          <p className="text-base font-bold text-text-strong font-sans uppercase tracking-wide">
             No tienes dispositivos activados todavía
           </p>
           <p className="text-sm text-text-muted max-w-sm mx-auto">

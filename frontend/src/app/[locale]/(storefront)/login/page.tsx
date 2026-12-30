@@ -99,7 +99,7 @@ function LoginContent({ initialSlug }: LoginPageProps) {
         <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 lg:pt-24 pb-12 sm:pb-16 space-y-8 min-h-[100dvh] mb-16 sm:mb-24">
             {/* 1. Titular Principal en Barlow Condensed */}
             <div className="text-center space-y-1">
-                <h1 className="text-3xl sm:text-4xl font-black text-text-strong uppercase tracking-tight font-display">
+                <h1 className="text-3xl sm:text-4xl font-extrabold text-text-strong uppercase tracking-normal font-display">
                     {isAuthenticated && user && authMode !== "verify-email"
                         ? "Accediendo a tu cuenta"
                         : `Hola, bienvenido/a a ${brandName}`}
@@ -118,7 +118,7 @@ function LoginContent({ initialSlug }: LoginPageProps) {
                 ) : isAuthenticated && user && authMode !== "verify-email" ? (
                     <div className="flex flex-col items-center justify-center p-12 text-center space-y-3">
                         <Loader2 className="w-8 h-8 animate-spin text-brand-primary mx-auto" />
-                        <p className="text-base font-bold text-text-strong font-display uppercase tracking-wider">
+                        <p className="text-base font-bold text-text-strong font-sans uppercase tracking-wider">
                             Iniciando sesión...
                         </p>
                         <p className="text-sm text-text-muted">
@@ -129,7 +129,7 @@ function LoginContent({ initialSlug }: LoginPageProps) {
                     /* Formulario de Login / Registro / Recuperación */
                     <div className="w-full max-w-md mx-auto py-2">
                         <div className="mb-6 pb-1 text-center">
-                            <h2 className="text-2xl font-black uppercase tracking-tight text-text-strong font-display">
+                            <h2 className="text-2xl font-bold uppercase tracking-normal text-text-strong font-display">
                                 {effectiveAuthMode === "login"
                                     ? capabilities.showCustomerAuth
                                         ? "Iniciar Sesión"

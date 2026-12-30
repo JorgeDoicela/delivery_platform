@@ -85,10 +85,10 @@ export function CheckoutAuthGate() {
           <Lock className="w-5 h-5" />
         </div>
         <div>
-          <span className="text-xs font-black uppercase tracking-wider text-brand-primary font-display block">
+          <span className="text-xs font-bold uppercase tracking-wider text-brand-primary font-sans block">
             {t("eyebrow")}
           </span>
-          <h3 className="text-xl sm:text-2xl font-black uppercase tracking-wide text-text-strong font-display">
+          <h3 className="text-xl sm:text-2xl font-bold uppercase tracking-wide text-text-strong font-display">
             {t("title")}
           </h3>
           <p className="text-sm text-text-muted mt-1 leading-relaxed">
@@ -172,7 +172,7 @@ export function CheckoutAuthGate() {
             type="button"
             onClick={handleLoginSubmit}
             disabled={authLoading}
-            className="w-full flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover disabled:bg-surface-border text-white font-black text-base uppercase tracking-wider py-3.5 px-6 rounded-full shadow-md transition-all active:scale-95 cursor-pointer font-display min-h-[50px]"
+            className="w-full flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover disabled:bg-surface-border text-white font-bold text-base uppercase tracking-wider py-3.5 px-6 rounded-full shadow-md transition-all active:scale-95 cursor-pointer font-sans min-h-[50px]"
           >
             {authLoading ? (
               <>
@@ -245,7 +245,7 @@ export function CheckoutAuthGate() {
             type="button"
             onClick={handleRegisterSubmit}
             disabled={authLoading}
-            className="w-full flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover disabled:bg-surface-border text-white font-black text-base uppercase tracking-wider py-3.5 px-6 rounded-full shadow-md transition-all active:scale-95 cursor-pointer font-display min-h-[50px]"
+            className="w-full flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover disabled:bg-surface-border text-white font-bold text-base uppercase tracking-wider py-3.5 px-6 rounded-full shadow-md transition-all active:scale-95 cursor-pointer font-sans min-h-[50px]"
           >
             {authLoading ? (
               <>

@@ -156,7 +156,7 @@ export function UserNav({ tenantSlug, showGuestLogin = true }: UserNavProps = {}
               className="w-full h-full object-cover"
             />
           ) : (
-            <span className="text-xs font-black tracking-tight text-white">
+            <span className="text-xs font-bold tracking-tight text-white">
               {initials}
             </span>
           )}

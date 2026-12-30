@@ -135,7 +135,7 @@ export function RegisterForm({
             </div>
             <h1
               data-display-brand
-              className="text-3xl font-black text-text-strong uppercase tracking-tight font-display leading-none"
+              className="text-3xl font-extrabold text-text-strong uppercase tracking-normal font-display leading-[1.05]"
             >
               {brandName}
             </h1>
@@ -287,7 +287,7 @@ export function RegisterForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full min-h-[48px] bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-black text-base uppercase tracking-wider font-display rounded-full shadow-md shadow-brand-primary/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer pt-0.5 mt-2"
+        className="w-full min-h-[48px] bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-base uppercase tracking-wider font-sans rounded-full shadow-md shadow-brand-primary/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer pt-0.5 mt-2"
       >
         {isSubmitting ? (
           <>

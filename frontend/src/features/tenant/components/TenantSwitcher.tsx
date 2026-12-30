@@ -82,14 +82,14 @@ export function TenantSwitcher({ variant = "auto" }: TenantSwitcherProps) {
             <span className="hidden sm:inline text-xs uppercase tracking-wider font-semibold text-text-muted">
               Restaurante:
             </span>
-            <span className="font-display uppercase tracking-wide font-black text-sm max-w-[140px] truncate text-text-strong">
+            <span className="font-sans uppercase tracking-wide font-bold text-sm max-w-[140px] truncate text-text-strong">
               {currentTenant.name}
             </span>
           </>
         ) : (
           <>
             <Store className="w-4 h-4 text-brand-primary shrink-0" />
-            <span className="font-display uppercase tracking-wide font-black text-sm text-text-strong">
+            <span className="font-sans uppercase tracking-wide font-bold text-sm text-text-strong">
               Nuestras Marcas
             </span>
           </>
@@ -126,7 +126,7 @@ export function TenantSwitcher({ variant = "auto" }: TenantSwitcherProps) {
                   }`}
                 >
                   <div
-                    className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-white font-black text-sm uppercase"
+                    className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-white font-bold text-sm uppercase"
                     style={{
                       backgroundColor: t.brandPrimaryColor || "#E4002B",
                     }}
@@ -165,7 +165,7 @@ export function TenantSwitcher({ variant = "auto" }: TenantSwitcherProps) {
             <Link
               href="/#restaurantes"
               onClick={() => setIsOpen(false)}
-              className="text-brand-primary font-bold hover:underline inline-flex items-center gap-1 font-display uppercase tracking-wider text-sm"
+              className="text-brand-primary font-bold hover:underline inline-flex items-center gap-1 font-sans uppercase tracking-wider text-sm"
             >
               <span>Ver todos</span>
               <ArrowRight className="w-3.5 h-3.5" />

@@ -218,7 +218,7 @@ export function TableOrderComposer({
           </button>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h2 className="font-display font-black text-2xl uppercase tracking-tight text-text-strong truncate">
+              <h2 className="font-display font-bold text-2xl uppercase tracking-normal text-text-strong truncate">
                 {order.tableName}
               </h2>
               <span className="font-mono text-xs font-bold text-text-muted">#{order.orderNumber}</span>
@@ -253,7 +253,7 @@ export function TableOrderComposer({
             type="button"
             onClick={handleRequestBill}
             disabled={order.total <= 0}
-            className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-full bg-brand-accent text-neutral-950 text-xs font-black uppercase tracking-wider font-display cursor-pointer disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-full bg-brand-accent text-neutral-950 text-xs font-bold uppercase tracking-wider font-sans cursor-pointer disabled:opacity-40"
           >
             <span>{t("requestBillCta")}</span>
           </button>
@@ -278,7 +278,7 @@ export function TableOrderComposer({
             type="button"
             onClick={handleTransfer}
             disabled={!transferTargetId}
-            className="min-h-[44px] px-5 py-2 rounded-full bg-brand-primary text-white text-xs font-black uppercase tracking-wider font-display cursor-pointer disabled:opacity-40"
+            className="min-h-[44px] px-5 py-2 rounded-full bg-brand-primary text-white text-xs font-bold uppercase tracking-wider font-sans cursor-pointer disabled:opacity-40"
           >
             {t("transferConfirm")}
           </button>
@@ -302,7 +302,7 @@ export function TableOrderComposer({
         <button
           type="button"
           onClick={() => setMobileTab("menu")}
-          className={`flex-1 min-h-[44px] rounded-xl text-sm font-black uppercase font-display tracking-wide cursor-pointer ${
+          className={`flex-1 min-h-[44px] rounded-xl text-xs sm:text-sm font-bold uppercase font-sans tracking-wide cursor-pointer ${
             mobileTab === "menu" ? "bg-brand-primary text-white" : "text-text-muted"
           }`}
         >
@@ -311,7 +311,7 @@ export function TableOrderComposer({
         <button
           type="button"
           onClick={() => setMobileTab("account")}
-          className={`flex-1 min-h-[44px] rounded-xl text-sm font-black uppercase font-display tracking-wide cursor-pointer ${
+          className={`flex-1 min-h-[44px] rounded-xl text-xs sm:text-sm font-bold uppercase font-sans tracking-wide cursor-pointer ${
             mobileTab === "account" ? "bg-brand-primary text-white" : "text-text-muted"
           }`}
         >

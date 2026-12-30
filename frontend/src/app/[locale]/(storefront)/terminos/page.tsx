@@ -36,7 +36,7 @@ function TerminosLegalesContent() {
           <FileText className="w-4 h-4 text-brand-primary" />
           <span>Contrato de Adhesión & Términos Operativos</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-text-strong uppercase tracking-tight font-display">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-text-strong uppercase tracking-normal font-display">
           Términos y Condiciones • {brandName}
         </h1>
         <p className="text-sm text-text-muted mt-1">
@@ -51,7 +51,7 @@ function TerminosLegalesContent() {
       ) : (
         <div className="bg-surface-card border border-surface-border rounded-3xl p-6 sm:p-10 shadow-xs space-y-8 text-sm text-text-base leading-relaxed">
           <section className="space-y-2">
-            <h2 className="text-base font-black uppercase text-text-strong font-display flex items-center gap-2">
+            <h2 className="text-base font-bold uppercase text-text-strong font-display flex items-center gap-2">
               <Building2 className="w-4 h-4 text-brand-primary" />
               <span>1. Identidad del Proveedor del Servicio</span>
             </h2>
@@ -66,7 +66,7 @@ function TerminosLegalesContent() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-base font-black uppercase text-text-strong font-display flex items-center gap-2">
+            <h2 className="text-base font-bold uppercase text-text-strong font-display flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-brand-primary" />
               <span>2. Cobertura Geográfica y Geocercas PostGIS</span>
             </h2>
@@ -77,7 +77,7 @@ function TerminosLegalesContent() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-base font-black uppercase text-text-strong font-display">
+            <h2 className="text-base font-bold uppercase text-text-strong font-display">
               3. Modalidades de Pago y Emisión de Comprobantes SRI
             </h2>
             <p>
@@ -86,7 +86,7 @@ function TerminosLegalesContent() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-base font-black uppercase text-text-strong font-display">
+            <h2 className="text-base font-bold uppercase text-text-strong font-display">
               4. Tiempos de Preparación y Capacidad de Hornos
             </h2>
             <p>

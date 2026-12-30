@@ -69,7 +69,7 @@ export function TablePreBillModal({ orderId, onClose }: TablePreBillModalProps) 
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-5 py-4 border-b border-surface-border bg-surface-canvas flex items-center justify-between print:hidden">
-          <h2 className="font-display font-black text-lg uppercase text-text-strong">
+          <h2 className="font-display font-bold text-lg uppercase text-text-strong">
             {t("title")}
           </h2>
           <button
@@ -89,7 +89,7 @@ export function TablePreBillModal({ orderId, onClose }: TablePreBillModalProps) 
           ) : (
             <>
               <div className="text-center border-b border-dashed border-surface-border pb-3">
-                <p className="font-sans font-black text-base uppercase">{tenant?.name || order.branchName}</p>
+                <p className="font-sans font-bold text-base uppercase">{tenant?.name || order.branchName}</p>
                 <p className="text-[11px] text-text-muted">{order.branchName}</p>
                 <p className="text-[11px] text-text-muted mt-1">{t("subtitle")}</p>
               </div>
@@ -141,7 +141,7 @@ export function TablePreBillModal({ orderId, onClose }: TablePreBillModalProps) 
                     <span className="tabular-nums">-{formatCurrency(order.paidAmount)}</span>
                   </div>
                 )}
-                <div className="flex justify-between font-black text-sm pt-2 border-t border-surface-border">
+                <div className="flex justify-between font-bold text-sm pt-2 border-t border-surface-border">
                   <span>{tSalon("balanceDueLabel")}</span>
                   <span className="tabular-nums">{formatCurrency(order.balanceDue)}</span>
                 </div>
@@ -162,7 +162,7 @@ export function TablePreBillModal({ orderId, onClose }: TablePreBillModalProps) 
           <button
             type="button"
             onClick={() => window.print()}
-            className="flex-1 min-h-[44px] rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-black uppercase tracking-wider font-display flex items-center justify-center gap-1.5 cursor-pointer"
+            className="flex-1 min-h-[44px] rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-bold uppercase tracking-wider font-sans flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Printer className="w-4 h-4" />
             <span>{t("printCta")}</span>

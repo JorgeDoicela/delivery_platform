@@ -72,7 +72,7 @@ export function BranchManagementView() {
                         <div className="w-8 h-8 rounded-xl bg-brand-primary flex items-center justify-center text-white">
                             <Building2 className="w-4 h-4" />
                         </div>
-                        <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-wide text-text-strong font-display">
+                        <h1 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-wide text-text-strong font-display">
                             {t("title")} • {tenant?.name}
                         </h1>
                     </div>
@@ -84,7 +84,7 @@ export function BranchManagementView() {
                 <div className="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto">
                     <div className="flex items-center gap-2 bg-surface-card border border-surface-border px-3.5 py-2 rounded-full shadow-xs">
                         <span className="w-2 h-2 rounded-full bg-status-success animate-pulse" />
-                        <span className="text-xs font-bold uppercase tracking-wider text-text-strong font-display">
+                        <span className="text-xs font-bold uppercase tracking-wider text-text-strong font-sans">
                             {t("activeBadge")}
                         </span>
                         {dataUpdatedAt ? (
@@ -136,7 +136,7 @@ export function BranchManagementView() {
                                                     : "Solo Mostrador"}
                                             </span>
                                         </div>
-                                        <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-text-strong font-display mt-2 truncate">
+                                        <h3 className="text-xl sm:text-2xl font-bold uppercase tracking-normal text-text-strong font-display mt-2 truncate">
                                             {branch.name}
                                         </h3>
                                         <p className="text-sm text-text-muted mt-0.5">
@@ -150,7 +150,7 @@ export function BranchManagementView() {
                                             <button
                                                 type="button"
                                                 onClick={() => setManagingTablesBranch(branch as BranchDetailDto)}
-                                                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 bg-surface-canvas hover:bg-surface-card-hover border border-surface-border rounded-full text-sm font-bold font-display uppercase tracking-wider text-text-strong transition-all active:scale-95 cursor-pointer flex-1 sm:flex-initial"
+                                                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 bg-surface-canvas hover:bg-surface-card-hover border border-surface-border rounded-full text-sm font-bold font-sans uppercase tracking-wider text-text-strong transition-all active:scale-95 cursor-pointer flex-1 sm:flex-initial"
                                             >
                                                 <UtensilsCrossed className="w-4 h-4 text-brand-primary" />
                                                 <span>{tDineIn("buttonLabel")}</span>
@@ -159,7 +159,7 @@ export function BranchManagementView() {
                                         <button
                                             type="button"
                                             onClick={() => setEditingBranch(branch as BranchDetailDto)}
-                                            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 bg-surface-canvas hover:bg-surface-card-hover border border-surface-border rounded-full text-sm font-bold font-display uppercase tracking-wider text-brand-primary transition-all active:scale-95 cursor-pointer flex-1 sm:flex-initial"
+                                            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 bg-surface-canvas hover:bg-surface-card-hover border border-surface-border rounded-full text-sm font-bold font-sans uppercase tracking-wider text-brand-primary transition-all active:scale-95 cursor-pointer flex-1 sm:flex-initial"
                                             title="Modificar horario y disponibilidad de la sucursal"
                                         >
                                             <CalendarClock className="w-4 h-4" />

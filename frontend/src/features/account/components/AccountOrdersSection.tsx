@@ -54,7 +54,7 @@ export function AccountOrdersSection() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-lg font-black text-text-strong font-display uppercase tracking-tight">
+        <h2 className="text-lg font-bold text-text-strong font-display uppercase tracking-normal">
           Historial de Pedidos
         </h2>
         <p className="text-sm text-text-muted mt-1">
@@ -85,7 +85,7 @@ export function AccountOrdersSection() {
         <div className="py-10 text-center space-y-4">
           <Package className="w-8 h-8 text-text-subtle mx-auto" />
           <div className="space-y-1">
-            <h3 className="text-base font-black text-text-strong font-display uppercase tracking-tight">
+            <h3 className="text-base font-bold text-text-strong font-display uppercase tracking-normal">
               Aún no tienes pedidos registrados
             </h3>
             <p className="text-sm text-text-muted max-w-sm mx-auto">
@@ -95,7 +95,7 @@ export function AccountOrdersSection() {
           <div className="pt-2">
             <Link
               href="/"
-              className="inline-flex items-center justify-center bg-brand-primary hover:brightness-110 text-white font-black text-sm uppercase tracking-wider font-display px-8 py-3.5 rounded-full shadow-sm min-h-[44px]"
+              className="inline-flex items-center justify-center bg-brand-primary hover:brightness-110 text-white font-bold text-sm uppercase tracking-wider font-sans px-8 py-3.5 rounded-full shadow-sm min-h-[44px]"
             >
               Explorar Restaurantes
             </Link>
@@ -121,7 +121,7 @@ export function AccountOrdersSection() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-surface-border pb-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-                  <span className="font-mono text-sm font-black text-text-strong tracking-tight">
+                  <span className="font-mono text-sm font-bold text-text-strong tracking-tight">
                     #{order.orderNumber}
                   </span>
                   <span className="text-xs font-bold text-text-base bg-surface-canvas border border-surface-border px-2.5 py-0.5 rounded-full">
@@ -154,7 +154,7 @@ export function AccountOrdersSection() {
                 <span className="text-xs uppercase font-bold text-text-subtle block">
                   Total Pagado
                 </span>
-                <span className="text-xl font-black text-text-strong font-display">
+                <span className="text-xl font-bold text-text-strong font-display">
                   ${order.total.toFixed(2)}
                 </span>
               </div>
@@ -195,7 +195,7 @@ export function AccountOrdersSection() {
             <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 pt-2">
               <Link
                 href={`/${order.tenantSlug}/pedidos/${order.orderId}`}
-                className="inline-flex items-center justify-center gap-2 bg-brand-primary hover:brightness-110 active:scale-95 text-white font-black text-sm uppercase tracking-wider font-display px-6 py-2.5 rounded-full transition-all min-h-[44px]"
+                className="inline-flex items-center justify-center gap-2 bg-brand-primary hover:brightness-110 active:scale-95 text-white font-bold text-sm uppercase tracking-wider font-sans px-6 py-2.5 rounded-full transition-all min-h-[44px]"
               >
                 <span>{order.isActive ? "Rastrear Pedido en Vivo" : "Ver Resumen"}</span>
                 <ExternalLink className="w-4 h-4" />

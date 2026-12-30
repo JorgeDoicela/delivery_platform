@@ -94,7 +94,7 @@ export function ForgotPasswordForm({
             </div>
             <h1
               data-display-brand
-              className="text-3xl font-black text-text-strong uppercase tracking-tight font-display leading-none"
+              className="text-3xl font-extrabold text-text-strong uppercase tracking-normal font-display leading-[1.05]"
             >
               {brandName}
             </h1>
@@ -125,7 +125,7 @@ export function ForgotPasswordForm({
         <div className="space-y-4 py-2 text-center animate-fadeIn">
           <CheckCircle2 className="w-8 h-8 stroke-[2.2] text-green-600 mx-auto" />
           <div className="space-y-1">
-            <h3 className="text-lg font-black text-text-strong uppercase font-display tracking-tight">
+            <h3 className="text-lg font-bold text-text-strong uppercase font-display tracking-normal">
               {t("checkEmailTitle")}
             </h3>
             <p className="text-sm text-text-muted leading-relaxed max-w-sm mx-auto">
@@ -186,7 +186,7 @@ export function ForgotPasswordForm({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full min-h-[48px] bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-black text-base uppercase tracking-wider font-display rounded-full shadow-md shadow-brand-primary/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer pt-0.5"
+            className="w-full min-h-[48px] bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-base uppercase tracking-wider font-sans rounded-full shadow-md shadow-brand-primary/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer pt-0.5"
           >
             {isSubmitting ? (
               <>

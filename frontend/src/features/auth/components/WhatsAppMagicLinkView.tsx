@@ -121,7 +121,7 @@ export function WhatsAppMagicLinkView({ initialSlug }: WhatsAppMagicLinkViewProp
         {displayedError ? (
           <>
             <div className="space-y-2">
-              <h1 className="font-display font-black text-2xl uppercase tracking-tight text-text-strong">
+              <h1 className="font-display font-bold text-2xl uppercase tracking-normal text-text-strong">
                 Enlace expirado o inválido
               </h1>
               <div className="border border-surface-border bg-surface-canvas rounded-2xl p-3.5 text-sm text-text-base flex items-start gap-2.5 text-left">
@@ -132,7 +132,7 @@ export function WhatsAppMagicLinkView({ initialSlug }: WhatsAppMagicLinkViewProp
 
             <Link
               href={routes.getLoginHref()}
-              className="w-full min-h-[48px] px-5 py-2.5 bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-base uppercase tracking-wider font-display rounded-full shadow-sm transition-all inline-flex items-center justify-center"
+              className="w-full min-h-[48px] px-5 py-2.5 bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-base uppercase tracking-wider font-sans rounded-full shadow-sm transition-all inline-flex items-center justify-center"
             >
               Volver a iniciar sesión
             </Link>
@@ -140,7 +140,7 @@ export function WhatsAppMagicLinkView({ initialSlug }: WhatsAppMagicLinkViewProp
         ) : (
           <div className="space-y-3">
             <Loader2 className="w-7 h-7 animate-spin text-brand-primary mx-auto" />
-            <h1 className="font-display font-black text-2xl uppercase tracking-tight text-text-strong">
+            <h1 className="font-display font-bold text-2xl uppercase tracking-normal text-text-strong">
               Iniciando sesión con WhatsApp
             </h1>
             <p className="text-sm text-text-muted leading-relaxed">

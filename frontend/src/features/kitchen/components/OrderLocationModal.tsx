@@ -89,7 +89,7 @@ export function OrderLocationModal({
             </p>
             <h2
               id="order-location-modal-title"
-              className="text-lg sm:text-xl font-black uppercase tracking-tight font-display text-text-strong truncate"
+              className="text-lg sm:text-xl font-bold uppercase tracking-normal font-display text-text-strong truncate"
             >
               {order.customerName}
             </h2>
@@ -155,7 +155,7 @@ export function OrderLocationModal({
               href={googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black uppercase tracking-wider font-display rounded-full shadow-md transition-all active:scale-95 shrink-0"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-bold uppercase tracking-wider font-sans rounded-full shadow-md transition-all active:scale-95 shrink-0"
             >
               <span>{t('openGoogleMaps')}</span>
               <ExternalLink className="h-4 w-4" />

@@ -296,7 +296,7 @@ export function StorefrontHeader() {
                 href={directWhatsAppHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-2 h-10 px-4 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-display font-bold text-sm uppercase tracking-wider shadow-xs transition-colors shrink-0"
+                className="hidden sm:inline-flex items-center gap-2 h-10 px-4 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-sans font-bold text-xs uppercase tracking-wider shadow-xs transition-colors shrink-0"
               >
                 <WhatsAppIcon className="w-4 h-4 shrink-0" />
                 <span>WhatsApp</span>

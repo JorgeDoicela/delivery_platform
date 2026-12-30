@@ -109,7 +109,7 @@ export function InventoryManagerView() {
             <div className="w-8 h-8 rounded-xl bg-brand-primary flex items-center justify-center text-white">
               <Package className="w-4 h-4" />
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-wide text-text-strong font-display">
+            <h1 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-wide text-text-strong font-display">
               {t("title")}
             </h1>
           </div>
@@ -133,7 +133,7 @@ export function InventoryManagerView() {
               setEditingProduct(null);
               setIsProductModalOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black uppercase tracking-wider font-display shadow-md transition-all active:scale-95 cursor-pointer"
+            className="inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-bold uppercase tracking-wider font-sans shadow-md transition-all active:scale-95 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>{t("newProduct")}</span>

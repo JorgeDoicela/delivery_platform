@@ -78,7 +78,7 @@ export function TableItemOptionsModal({
       >
         <div className="px-5 py-4 border-b border-surface-border bg-surface-canvas flex items-center justify-between shrink-0">
           <div className="min-w-0">
-            <h3 className="font-display font-black text-lg uppercase text-text-strong truncate">
+            <h3 className="font-display font-bold text-lg uppercase text-text-strong truncate">
               {product.name}
             </h3>
             <p className="font-mono text-sm font-bold text-brand-primary">
@@ -166,7 +166,7 @@ export function TableItemOptionsModal({
 
             <button
               type="submit"
-              className="flex-1 min-h-[48px] rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-display font-black text-sm uppercase tracking-wider cursor-pointer"
+              className="flex-1 min-h-[48px] rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-sans font-bold text-sm uppercase tracking-wider cursor-pointer"
             >
               {t("addItemCta")} · {formatCurrency(unitPrice * quantity)}
             </button>

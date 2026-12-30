@@ -104,7 +104,7 @@ export function StatusTimeline({
               </div>
               <span
                 className={`text-xs uppercase tracking-wide leading-tight max-w-full break-words ${
-                  isCurrent ? 'text-brand-primary font-black' : isCompleted ? 'text-text-strong font-bold' : 'text-text-muted font-medium'
+                  isCurrent ? 'text-brand-primary font-bold' : isCompleted ? 'text-text-strong font-bold' : 'text-text-muted font-medium'
                 }`}
               >
                 {s.label}

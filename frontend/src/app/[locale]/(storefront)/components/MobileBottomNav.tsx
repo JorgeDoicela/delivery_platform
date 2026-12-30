@@ -111,7 +111,7 @@ export function MobileBottomNav() {
     >
       <Link
         href={homeHref}
-        className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[56px] min-h-[48px] ${
+        className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[11px] font-semibold font-sans tracking-wide transition-colors min-w-[56px] min-h-[48px] ${
           isHomeActive
             ? "text-brand-primary"
             : "text-text-muted hover:text-text-strong"
@@ -123,7 +123,7 @@ export function MobileBottomNav() {
 
       <Link
         href={catalogHref}
-        className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[56px] min-h-[48px] ${
+        className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[11px] font-semibold font-sans tracking-wide transition-colors min-w-[56px] min-h-[48px] ${
           isCatalogActive
             ? "text-brand-primary"
             : "text-text-muted hover:text-text-strong"
@@ -136,7 +136,7 @@ export function MobileBottomNav() {
       {hasMultipleBranches && (
         <Link
           href={sucursalesHref}
-          className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[56px] min-h-[48px] ${
+          className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[11px] font-semibold font-sans tracking-wide transition-colors min-w-[56px] min-h-[48px] ${
             isSucursalesActive
               ? "text-brand-primary"
               : "text-text-muted hover:text-text-strong"
@@ -150,7 +150,7 @@ export function MobileBottomNav() {
       {isAuthenticated && capabilities.showOrderTracking && (
         <Link
           href={pedidosHref}
-          className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[56px] min-h-[48px] ${
+          className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[11px] font-semibold font-sans tracking-wide transition-colors min-w-[56px] min-h-[48px] ${
             isPedidosActive
               ? "text-brand-primary"
               : "text-text-muted hover:text-text-strong"
@@ -164,7 +164,7 @@ export function MobileBottomNav() {
       {capabilities.showCustomerAuth || isAuthenticated ? (
         <Link
           href={profileHref}
-          className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[56px] min-h-[48px] ${
+          className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[11px] font-semibold font-sans tracking-wide transition-colors min-w-[56px] min-h-[48px] ${
             isProfileActive
               ? "text-brand-primary"
               : "text-text-muted hover:text-text-strong"
@@ -178,7 +178,7 @@ export function MobileBottomNav() {
           href={directWhatsAppHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[56px] min-h-[48px] text-[#25D366] hover:text-[#20ba5a]"
+          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[11px] font-semibold font-sans tracking-wide transition-colors min-w-[56px] min-h-[48px] text-[#25D366] hover:text-[#20ba5a]"
         >
           <WhatsAppIcon className="w-5 h-5 mb-0.5" />
           <span>WhatsApp</span>

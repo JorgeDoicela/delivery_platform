@@ -96,7 +96,8 @@ public sealed record UpdatedTenantStorefrontDto(
     string? MetaPixelId = null,
     string DefaultLocale = "es",
     List<string>? SupportedLocales = null,
-    Dictionary<string, Dictionary<string, string>>? Translations = null
+    Dictionary<string, Dictionary<string, string>>? Translations = null,
+    string TypographyPreset = TypographyPresetCatalog.DefaultPreset
 );
 
 public sealed record UpdateTenantStorefrontCommand(
@@ -144,7 +145,8 @@ public sealed record UpdateTenantStorefrontCommand(
     bool ApplyMetaPixelId = false,
     string? DefaultLocale = null,
     List<string>? SupportedLocales = null,
-    Dictionary<string, Dictionary<string, string>>? Translations = null
+    Dictionary<string, Dictionary<string, string>>? Translations = null,
+    string? TypographyPreset = null
 );
 
 public sealed class UpdateTenantStorefrontHandler : IHandler<UpdateTenantStorefrontCommand, Result<UpdatedTenantStorefrontDto>>
@@ -368,6 +370,10 @@ public sealed class UpdateTenantStorefrontHandler : IHandler<UpdateTenantStorefr
         {
             settings.LandingLayoutTemplate = command.LandingLayoutTemplate.Trim();
         }
+        if (!string.IsNullOrWhiteSpace(command.TypographyPreset))
+        {
+            settings.TypographyPreset = TypographyPresetCatalog.Normalize(command.TypographyPreset);
+        }
         settings.TermsAndConditionsMarkdown = command.TermsAndConditionsMarkdown;
         settings.PrivacyPolicyMarkdown = command.PrivacyPolicyMarkdown;
 
@@ -524,7 +530,8 @@ public sealed class UpdateTenantStorefrontHandler : IHandler<UpdateTenantStorefr
             settings.MetaPixelId,
             LocaleHelper.Normalize(settings.DefaultLocale),
             LocaleHelper.ParseSupportedLocales(settings.SupportedLocalesJson, settings.DefaultLocale),
-            LocalizedContentResolver.Parse(tenant.TranslationsJson)
+            LocalizedContentResolver.Parse(tenant.TranslationsJson),
+            TypographyPresetCatalog.Normalize(settings.TypographyPreset)
         );
 
         return Result.Success(dto);

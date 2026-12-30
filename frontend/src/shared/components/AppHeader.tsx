@@ -51,7 +51,7 @@ export function AppHeaderBrand({
       <div className="min-w-0 flex flex-col justify-center">
         <span
           data-display-brand
-          className={`font-black text-xl sm:text-2xl tracking-tight block leading-none uppercase font-display truncate max-w-[155px] xs:max-w-[185px] sm:max-w-none ${brandTextColor}`}
+          className={`font-extrabold text-xl sm:text-2xl tracking-normal block leading-none uppercase font-display truncate max-w-[155px] xs:max-w-[185px] sm:max-w-none ${brandTextColor}`}
         >
           {name}
         </span>
@@ -113,7 +113,7 @@ export function AppHeaderNav({
 }: AppHeaderNavProps) {
   return (
     <nav
-      className={`hidden md:flex items-center gap-2 sm:gap-5 lg:gap-7 text-base lg:text-[17px] font-display uppercase tracking-wider ${className}`}
+      className={`hidden md:flex items-center gap-2 sm:gap-5 lg:gap-7 text-sm font-sans font-semibold tracking-wide ${className}`}
     >
       {children}
     </nav>

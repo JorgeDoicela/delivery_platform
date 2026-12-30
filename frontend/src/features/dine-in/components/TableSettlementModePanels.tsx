@@ -77,7 +77,7 @@ export function FullModePanel({
             <span className="text-xs font-bold uppercase text-text-muted">
               {t("changeDueLabel")}
             </span>
-            <span className="font-mono font-black text-2xl text-status-success tabular-nums">
+            <span className="font-mono font-bold text-2xl text-status-success tabular-nums">
               {formatCurrency(fullChangeDue)}
             </span>
           </div>
@@ -284,7 +284,7 @@ export function BillingInfoSection({
   const t = useTranslations("dinein.cashier");
   return (
     <div className="pt-3 border-t border-surface-border space-y-2.5">
-      <p className="text-xs font-black uppercase tracking-wider text-text-muted font-display">
+      <p className="text-xs font-bold uppercase tracking-wider text-text-muted font-sans">
         {t("billingSectionTitle")}
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">

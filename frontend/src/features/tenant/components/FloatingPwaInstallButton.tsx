@@ -99,7 +99,7 @@ export function FloatingPwaInstallButton() {
                   ) : (
                     <Smartphone className="w-5 h-5 text-brand-primary shrink-0" />
                   )}
-                  <h3 className="font-display font-black text-xl uppercase tracking-tight text-text-strong truncate">
+                  <h3 className="font-display font-bold text-xl uppercase tracking-normal text-text-strong truncate">
                     Instalar Aplicación
                   </h3>
                 </div>
@@ -225,7 +225,7 @@ export function FloatingPwaInstallButton() {
                         setTimeout(() => setIsSuccessFeedback(false), 3000);
                       }
                     }}
-                    className="w-full min-h-[48px] py-3 px-4 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-bold text-sm uppercase tracking-wider font-display transition-colors cursor-pointer"
+                    className="w-full min-h-[48px] py-3 px-4 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-bold text-sm uppercase tracking-wider font-sans transition-colors cursor-pointer"
                   >
                     Instalar ahora
                   </button>
@@ -233,7 +233,7 @@ export function FloatingPwaInstallButton() {
                 <button
                   type="button"
                   onClick={() => setShowInstructionsModal(false)}
-                  className={`w-full min-h-[48px] py-3 px-4 rounded-full font-bold text-sm uppercase tracking-wider font-display transition-colors cursor-pointer ${
+                  className={`w-full min-h-[48px] py-3 px-4 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider font-sans transition-colors cursor-pointer ${
                     hasPrompt
                       ? "bg-surface-canvas hover:bg-surface-card-hover text-text-strong border border-surface-border"
                       : "bg-brand-primary hover:bg-brand-primary-hover text-white"

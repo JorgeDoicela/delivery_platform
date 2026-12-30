@@ -103,7 +103,7 @@ export function CartDrawer() {
               <div>
                 <h2
                   id="cart-drawer-title"
-                  className="font-display font-black text-2xl uppercase tracking-wider text-text-strong leading-none"
+                  className="font-display font-bold text-2xl uppercase tracking-wider text-text-strong leading-none"
                 >
                   {t("title")}
                 </h2>
@@ -136,7 +136,7 @@ export function CartDrawer() {
                     <div className="flex items-center justify-between bg-surface-canvas p-3 sm:p-3.5 rounded-2xl shadow-2xs">
                       <div className="flex items-center gap-2.5 min-w-0">
                         <Store className="w-4 h-4 text-brand-primary shrink-0" />
-                        <span className="font-display font-black text-base uppercase tracking-wide text-text-strong truncate">
+                        <span className="font-sans font-bold text-base uppercase tracking-wide text-text-strong truncate">
                           {branchTitle}
                         </span>
                       </div>

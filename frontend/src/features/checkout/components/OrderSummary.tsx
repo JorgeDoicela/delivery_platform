@@ -39,7 +39,7 @@ export function OrderSummary() {
         </div>
         <Link
           href={routes.getCatalogHref()}
-          className="inline-flex items-center justify-center bg-brand-primary hover:bg-brand-primary-hover text-white text-base font-black uppercase tracking-wider py-3.5 px-7 min-h-[48px] rounded-full shadow-md transition-all active:scale-95 cursor-pointer font-display"
+          className="inline-flex items-center justify-center bg-brand-primary hover:bg-brand-primary-hover text-white text-base font-bold uppercase tracking-wider py-3.5 px-7 min-h-[48px] rounded-full shadow-md transition-all active:scale-95 cursor-pointer font-sans"
         >
           {t("exploreMenu")}
         </Link>
@@ -53,7 +53,7 @@ export function OrderSummary() {
         <h3 className="text-base sm:text-lg font-bold uppercase tracking-wider text-text-strong font-display">
           {t("title")}
         </h3>
-        <span className="inline-flex items-center gap-1.5 text-sm text-text-strong font-bold uppercase tracking-wider font-display">
+        <span className="inline-flex items-center gap-1.5 text-sm text-text-strong font-bold uppercase tracking-wider font-sans">
           {deliveryType === "delivery" ? (
             <>
               <Truck className="w-4 h-4 text-brand-primary" />
@@ -164,7 +164,7 @@ export function OrderSummary() {
           </span>
         </div>
 
-        <div className="pt-3 border-t border-surface-border flex justify-between items-center text-lg font-black text-text-strong font-display uppercase tracking-wide">
+        <div className="pt-3 border-t border-surface-border flex justify-between items-center text-lg font-bold text-text-strong font-display uppercase tracking-wide">
           <span>{t("totalToPay")}</span>
           <span className="text-2xl text-brand-primary font-mono tabular-nums">{formatCurrency(total)}</span>
         </div>

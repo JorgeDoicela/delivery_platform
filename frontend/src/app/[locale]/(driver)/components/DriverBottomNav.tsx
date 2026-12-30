@@ -32,7 +32,7 @@ export function DriverBottomNav({ isVisible = true }: DriverBottomNavProps = {})
       <button
         type="button"
         onClick={() => setActiveTab("active")}
-        className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[74px] min-h-[50px] cursor-pointer relative ${
+        className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[11px] font-semibold font-sans tracking-wide transition-colors min-w-[74px] min-h-[50px] cursor-pointer relative ${
           activeTab === "active"
             ? "text-brand-primary"
             : "text-text-muted hover:text-text-strong"
@@ -41,7 +41,7 @@ export function DriverBottomNav({ isVisible = true }: DriverBottomNavProps = {})
         <div className="relative">
           <PackageCheck className="w-5 h-5 mb-0.5" />
           {activeCount > 0 && (
-            <span className="absolute -top-1.5 -right-2.5 min-w-[18px] h-[18px] px-1 bg-brand-primary text-white font-black text-xs rounded-full flex items-center justify-center shadow-xs">
+            <span className="absolute -top-1.5 -right-2.5 min-w-[18px] h-[18px] px-1 bg-brand-primary text-white font-bold text-xs rounded-full flex items-center justify-center shadow-xs">
               {activeCount}
             </span>
           )}
@@ -52,7 +52,7 @@ export function DriverBottomNav({ isVisible = true }: DriverBottomNavProps = {})
       <button
         type="button"
         onClick={() => setActiveTab("available")}
-        className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[74px] min-h-[50px] cursor-pointer relative ${
+        className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[11px] font-semibold font-sans tracking-wide transition-colors min-w-[74px] min-h-[50px] cursor-pointer relative ${
           activeTab === "available"
             ? "text-brand-primary"
             : "text-text-muted hover:text-text-strong"
@@ -61,7 +61,7 @@ export function DriverBottomNav({ isVisible = true }: DriverBottomNavProps = {})
         <div className="relative">
           <ChefHat className="w-5 h-5 mb-0.5" />
           {availableCount > 0 && (
-            <span className="absolute -top-1.5 -right-2.5 min-w-[18px] h-[18px] px-1 bg-status-warning text-white font-black text-xs rounded-full flex items-center justify-center shadow-xs">
+            <span className="absolute -top-1.5 -right-2.5 min-w-[18px] h-[18px] px-1 bg-status-warning text-white font-bold text-xs rounded-full flex items-center justify-center shadow-xs">
               {availableCount}
             </span>
           )}
@@ -72,7 +72,7 @@ export function DriverBottomNav({ isVisible = true }: DriverBottomNavProps = {})
       <button
         type="button"
         onClick={() => setActiveTab("shift")}
-        className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[74px] min-h-[50px] cursor-pointer ${
+        className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[11px] font-semibold font-sans tracking-wide transition-colors min-w-[74px] min-h-[50px] cursor-pointer ${
           activeTab === "shift"
             ? "text-brand-primary"
             : "text-text-muted hover:text-text-strong"

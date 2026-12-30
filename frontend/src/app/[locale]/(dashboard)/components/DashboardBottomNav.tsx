@@ -81,7 +81,7 @@ export function DashboardBottomNav({
       {!isWaiterOnly && (
         <Link
           href={operationsHref}
-          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[54px] min-h-[48px] ${
+          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[11px] font-semibold font-sans tracking-wide transition-colors min-w-[54px] min-h-[48px] ${
             isOperationsActive
               ? "text-brand-primary"
               : "text-text-muted hover:text-text-strong"
@@ -95,7 +95,7 @@ export function DashboardBottomNav({
       {enableDineIn && canOperateSalon && (
         <Link
           href={routes.getTablesHref()}
-          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[54px] min-h-[48px] ${
+          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[11px] font-semibold font-sans tracking-wide transition-colors min-w-[54px] min-h-[48px] ${
             isTablesActive
               ? "text-brand-primary"
               : "text-text-muted hover:text-text-strong"
@@ -109,7 +109,7 @@ export function DashboardBottomNav({
       {enableDineIn && canOperateCashier && (
         <Link
           href={routes.getCashierHref()}
-          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[54px] min-h-[48px] ${
+          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[11px] font-semibold font-sans tracking-wide transition-colors min-w-[54px] min-h-[48px] ${
             isCashierActive
               ? "text-brand-primary"
               : "text-text-muted hover:text-text-strong"
@@ -124,7 +124,7 @@ export function DashboardBottomNav({
         <>
           <Link
             href={routes.getAdminHref("inventario")}
-            className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[54px] min-h-[48px] ${
+            className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[11px] font-semibold font-sans tracking-wide transition-colors min-w-[54px] min-h-[48px] ${
               isInventoryActive
                 ? "text-brand-primary"
                 : "text-text-muted hover:text-text-strong"
@@ -136,7 +136,7 @@ export function DashboardBottomNav({
 
           <Link
             href={routes.getAdminHref("sucursales")}
-            className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[54px] min-h-[48px] ${
+            className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[11px] font-semibold font-sans tracking-wide transition-colors min-w-[54px] min-h-[48px] ${
               isBranchesActive
                 ? "text-brand-primary"
                 : "text-text-muted hover:text-text-strong"
@@ -151,7 +151,7 @@ export function DashboardBottomNav({
       {(isTenantAdmin || isSuperAdmin) && (
         <Link
           href={routes.getAdminHref("personalizacion")}
-          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[54px] min-h-[48px] ${
+          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[11px] font-semibold font-sans tracking-wide transition-colors min-w-[54px] min-h-[48px] ${
             isBrandingActive
               ? "text-brand-primary"
               : "text-text-muted hover:text-text-strong"
@@ -165,7 +165,7 @@ export function DashboardBottomNav({
       {isSuperAdmin && (
         <Link
           href={routes.getSuperAdminHref()}
-          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-xs font-bold font-display uppercase tracking-wider transition-colors min-w-[54px] min-h-[48px] ${
+          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[11px] font-semibold font-sans tracking-wide transition-colors min-w-[54px] min-h-[48px] ${
             isSuperAdminActive
               ? "text-brand-primary"
               : "text-text-muted hover:text-text-strong"
@@ -178,7 +178,7 @@ export function DashboardBottomNav({
 
       <Link
         href={routes.getHomeHref()}
-        className="flex flex-col items-center justify-center py-1 px-2 rounded-xl text-xs font-bold font-display uppercase tracking-wider text-text-muted hover:text-text-strong transition-colors min-w-[54px] min-h-[48px]"
+        className="flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[11px] font-semibold font-sans tracking-wide text-text-muted hover:text-text-strong transition-colors min-w-[54px] min-h-[48px]"
       >
         <Store className="w-5 h-5 mb-0.5" />
         <span>{t("store")}</span>

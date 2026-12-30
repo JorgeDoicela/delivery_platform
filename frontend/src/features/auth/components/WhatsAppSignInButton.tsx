@@ -211,7 +211,7 @@ export function WhatsAppSignInButton({
               <div className="relative flex items-center justify-center px-8">
                 <div className="flex items-center gap-2">
                   <WhatsAppIcon className="w-5 h-5 text-[#25D366] fill-current shrink-0" />
-                  <h3 className="font-display font-black text-lg uppercase tracking-tight text-text-strong leading-tight text-center">
+                  <h3 className="font-display font-bold text-lg uppercase tracking-normal text-text-strong leading-tight text-center">
                     Entrar con WhatsApp
                   </h3>
                 </div>
@@ -256,7 +256,7 @@ export function WhatsAppSignInButton({
                       <button
                         type="button"
                         onClick={() => void startChallenge()}
-                        className="w-full min-h-[48px] px-4 py-2.5 bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-base uppercase tracking-wider font-display rounded-full transition-all flex items-center justify-center gap-2 cursor-pointer"
+                        className="w-full min-h-[48px] px-4 py-2.5 bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-base uppercase tracking-wider font-sans rounded-full transition-all flex items-center justify-center gap-2 cursor-pointer"
                       >
                         <RotateCw className="w-4 h-4" />
                         <span>Intentar de nuevo</span>
@@ -291,7 +291,7 @@ export function WhatsAppSignInButton({
                   <button
                     type="button"
                     onClick={() => void startChallenge()}
-                    className="w-full min-h-[48px] px-4 py-2.5 bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-base uppercase tracking-wider font-display rounded-full transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full min-h-[48px] px-4 py-2.5 bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-base uppercase tracking-wider font-sans rounded-full transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <RotateCw className="w-4 h-4" />
                     <span>Reintentar</span>

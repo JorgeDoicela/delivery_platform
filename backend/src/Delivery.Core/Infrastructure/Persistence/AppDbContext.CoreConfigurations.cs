@@ -59,6 +59,7 @@ public partial class AppDbContext
             ts.Property(x => x.PromotionalBannersJson).HasColumnType("text");
             ts.Property(x => x.SocialLinksJson).HasColumnType("text").HasDefaultValue("[]");
             ts.Property(x => x.CustomPrivacyPolicyUrl).HasMaxLength(500);
+            ts.Property(x => x.TypographyPreset).HasMaxLength(40).HasDefaultValue("asadero-impacto").IsRequired();
             ts.Property(x => x.StorefrontMode).HasDefaultValue(Domain.Enums.StorefrontMode.FullEcommerce);
             ts.Property(x => x.EnableKitchenWorkflow).HasDefaultValue(true);
             ts.Property(x => x.AllowDirectCounterTakeoutDelivery).HasDefaultValue(true);

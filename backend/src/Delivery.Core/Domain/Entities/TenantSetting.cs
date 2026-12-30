@@ -80,8 +80,9 @@ public class TenantSetting : IMustHaveTenant
     public string? BankAccountTaxId { get; set; }
     public string BankAccountsJson { get; set; } = "[]";
 
-    // Personalización Dinámica de Landing Page (JSON y Plantillas)
+    // Personalización Dinámica de Landing Page (JSON, Plantillas y Tipografía)
     public string LandingLayoutTemplate { get; set; } = "asadero-clasico";
+    public string TypographyPreset { get; set; } = "asadero-impacto";
     public bool QuickLinksEnabled { get; set; } = true;
     public string HeroSlidesJson { get; set; } = "[]";
     public string PromotionalBannersJson { get; set; } = "[]";

@@ -24,4 +24,5 @@ export * from "./hooks/usePwaInstall";
 export * from "./lib/storefrontCapabilities";
 export * from "./lib/whatsappUrlBuilder";
 export * from "./lib/localeResolution";
+export * from "./lib/typographyPresets";
 export * from "./landings";

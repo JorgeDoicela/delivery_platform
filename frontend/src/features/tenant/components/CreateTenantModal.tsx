@@ -7,6 +7,7 @@ import { StorefrontMode, type CreateTenantCommand } from "@/shared/types/api";
 import { useCreateTenantMutation } from "../hooks/useTenantQueries";
 import { RESERVED_TENANT_SLUGS } from "../constants";
 import { STOREFRONT_MODE_OPTIONS } from "../lib/storefrontCapabilities";
+import { DEFAULT_TYPOGRAPHY_PRESET, TYPOGRAPHY_PRESETS } from "../lib/typographyPresets";
 
 interface CreateTenantModalProps {
   isOpen: boolean;
@@ -34,10 +35,18 @@ const INITIAL_FORM: CreateTenantCommand = {
   adminPassword: "",
   logoUrl: "/images/shared/placeholders/logo-default.png",
   landingLayoutTemplate: "asadero-clasico",
+  typographyPreset: DEFAULT_TYPOGRAPHY_PRESET,
   heroBannerImageUrl: "/images/shared/placeholders/dish-default.webp",
   customDomain: "",
   storefrontMode: StorefrontMode.FullEcommerce,
 };
+
+const TYPOGRAPHY_PRESET_SELECT_OPTIONS: SelectOption[] = TYPOGRAPHY_PRESETS.map(
+  (preset) => ({
+    value: preset.id,
+    label: `${preset.name} (${preset.displayFontName} + ${preset.bodyFontName})`,
+  })
+);
 
 const STOREFRONT_MODE_SELECT_OPTIONS: SelectOption[] = STOREFRONT_MODE_OPTIONS.map(
   (opt) => ({
@@ -116,12 +125,12 @@ export function CreateTenantModal({
       <div className="w-full max-w-2xl bg-surface-card border border-surface-border rounded-3xl shadow-2xl overflow-hidden my-4 sm:my-8 text-text-strong max-h-[92vh] flex flex-col">
         <div className="px-4 sm:px-8 py-4 sm:py-5 border-b border-surface-border flex items-center justify-between bg-surface-canvas shrink-0">
           <div className="min-w-0 pr-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-primary block font-display truncate">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-primary block font-sans truncate">
               Aprovisionamiento Multi-Tenant SaaS
             </span>
             <h2
               id="modal-create-tenant-title"
-              className="text-lg sm:text-2xl font-black uppercase tracking-tight text-text-strong font-display truncate"
+              className="text-lg sm:text-2xl font-bold uppercase tracking-normal text-text-strong font-display truncate"
             >
               Registrar Nuevo Comercio y Administrador
             </h2>
@@ -145,7 +154,7 @@ export function CreateTenantModal({
 
           {/* 1. Datos Comerciales y Fiscales */}
           <div className="space-y-4">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-brand-primary font-display">
+            <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-primary font-sans">
               1. Identidad Comercial y Tributaria
             </h3>
 
@@ -226,7 +235,7 @@ export function CreateTenantModal({
 
           {/* 2. Personalización Visual y Sucursal Matriz */}
           <div className="space-y-4 pt-4 border-t border-surface-border">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-brand-primary font-display">
+            <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-primary font-sans">
               2. Tema de Marca y Sucursal Matriz
             </h3>
 
@@ -338,6 +347,16 @@ export function CreateTenantModal({
               </div>
 
               <div>
+                <Select
+                  label="Familia Tipográfica del Storefront"
+                  options={TYPOGRAPHY_PRESET_SELECT_OPTIONS}
+                  value={form.typographyPreset || DEFAULT_TYPOGRAPHY_PRESET}
+                  onChange={(val) => setForm({ ...form, typographyPreset: val })}
+                  size="md"
+                />
+              </div>
+
+              <div>
                 <label className="block text-sm font-bold uppercase tracking-wider text-text-muted mb-1">
                   URL del Logotipo (Opcional)
                 </label>
@@ -354,7 +373,7 @@ export function CreateTenantModal({
 
           {/* 3. Credenciales del TenantAdmin Inicial */}
           <div className="space-y-4 pt-4 border-t border-surface-border">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-brand-primary font-display">
+            <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-primary font-sans">
               3. Cuenta Propietaria (TenantAdmin)
             </h3>
 
@@ -420,7 +439,7 @@ export function CreateTenantModal({
             <button
               type="submit"
               disabled={createMutation.isPending}
-              className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover disabled:opacity-50 text-white text-sm font-black uppercase tracking-wider font-display inline-flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md active:scale-95 min-h-[44px]"
+              className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover disabled:opacity-50 text-white text-sm font-bold uppercase tracking-wider font-sans inline-flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md active:scale-95 min-h-[44px]"
             >
               {createMutation.isPending && <Loader2 className="w-4 h-4 animate-spin" />}
               <span>Aprovisionar Comercio</span>

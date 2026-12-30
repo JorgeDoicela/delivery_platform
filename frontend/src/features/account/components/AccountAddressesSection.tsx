@@ -114,7 +114,7 @@ export function AccountAddressesSection() {
       {/* Cabecera y botón de nueva dirección */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-black text-text-strong font-display uppercase tracking-tight">
+          <h2 className="text-lg font-bold text-text-strong font-display uppercase tracking-normal">
             Libreta de Direcciones
           </h2>
           <p className="text-sm text-text-muted mt-1">
@@ -126,7 +126,7 @@ export function AccountAddressesSection() {
           <button
             type="button"
             onClick={handleOpenCreate}
-            className="inline-flex items-center justify-center gap-2 bg-brand-primary hover:brightness-110 text-white font-black text-sm uppercase tracking-wider font-display px-6 py-3 rounded-full shadow-sm min-h-[44px] cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center gap-2 bg-brand-primary hover:brightness-110 text-white font-bold text-sm uppercase tracking-wider font-sans px-6 py-3 rounded-full shadow-sm min-h-[44px] cursor-pointer shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span>Agregar Dirección</span>
@@ -150,7 +150,7 @@ export function AccountAddressesSection() {
       {isEditing && (
         <div className="bg-surface-canvas/50 border border-surface-border rounded-2xl p-5 md:p-6 space-y-5">
           <div className="flex items-center justify-between border-b border-surface-border pb-3">
-            <h3 className="text-base font-black text-text-strong font-display uppercase tracking-tight">
+            <h3 className="text-base font-bold text-text-strong font-display uppercase tracking-normal">
               {selectedAddress ? "Editar Ubicación" : "Nueva Ubicación de Entrega"}
             </h3>
             <button
@@ -257,7 +257,7 @@ export function AccountAddressesSection() {
               <button
                 type="submit"
                 disabled={isSaving}
-                className="w-full sm:w-auto bg-brand-primary hover:brightness-110 text-white font-black text-sm uppercase tracking-wider font-display px-8 py-3 rounded-full min-h-[44px] inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto bg-brand-primary hover:brightness-110 text-white font-bold text-sm uppercase tracking-wider font-sans px-8 py-3 rounded-full min-h-[44px] inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 {isSaving ? (
                   <>
@@ -284,7 +284,7 @@ export function AccountAddressesSection() {
       ) : addresses.length === 0 ? (
         <div className="py-10 text-center space-y-3">
           <MapPin className="w-8 h-8 text-text-subtle mx-auto" />
-          <h4 className="text-base font-black text-text-strong font-display uppercase tracking-tight">
+          <h4 className="text-base font-bold text-text-strong font-display uppercase tracking-normal">
             No tienes direcciones guardadas
           </h4>
           <p className="text-sm text-text-muted max-w-sm mx-auto">
@@ -308,7 +308,7 @@ export function AccountAddressesSection() {
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-base font-black text-text-strong font-display uppercase tracking-tight">
+                    <h4 className="text-base font-bold text-text-strong font-display uppercase tracking-normal">
                       {addr.label}
                     </h4>
                     {addr.isDefault && (

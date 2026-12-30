@@ -34,11 +34,11 @@ export function TableRoundDraftPanel({
       }`}
     >
       <div className="flex items-center justify-between">
-        <h3 className="font-display font-black text-base uppercase tracking-wider text-brand-primary">
+        <h3 className="font-display font-bold text-base uppercase tracking-wider text-brand-primary">
           {t("draftHeading", { round: nextRoundNumber, count: draftCount })}
         </h3>
         {draftTotal > 0 && (
-          <span className="font-mono font-black text-base text-text-strong tabular-nums">
+          <span className="font-mono font-bold text-base text-text-strong tabular-nums">
             {formatCurrency(draftTotal)}
           </span>
         )}
@@ -87,7 +87,7 @@ export function TableRoundDraftPanel({
         type="button"
         onClick={onSendRound}
         disabled={draftItems.length === 0 || isSending}
-        className="w-full min-h-[50px] rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-display font-black text-sm sm:text-base uppercase tracking-wider shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 active:scale-95"
+        className="w-full min-h-[50px] rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-sans font-bold text-sm sm:text-base uppercase tracking-wider shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 active:scale-95"
       >
         {isSending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
         <span>

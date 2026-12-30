@@ -26,7 +26,7 @@ export function PlatformAffiliationSection() {
         <span className="text-xs font-bold uppercase tracking-widest text-brand-primary block mb-1">
           {t("eyebrow")}
         </span>
-        <h2 className="text-3xl sm:text-4xl font-black text-text-strong uppercase tracking-tight font-display">
+        <h2 className="text-3xl sm:text-4xl font-extrabold text-text-strong uppercase tracking-normal font-display">
           {t("title")}
         </h2>
       </div>
@@ -37,7 +37,7 @@ export function PlatformAffiliationSection() {
             <span className="text-xs font-bold tracking-widest uppercase text-brand-accent block mb-1">
               {t("cardEyebrow")}
             </span>
-            <h3 className="text-xl font-black uppercase tracking-tight font-display leading-tight mb-2">
+            <h3 className="text-xl font-bold uppercase tracking-normal font-display leading-tight mb-2">
               {t("cardTitle")}
             </h3>
             <p className="text-sm text-white/90 leading-relaxed font-sans">
@@ -76,7 +76,7 @@ export function PlatformAffiliationSection() {
         <div className="lg:col-span-8 bg-surface-card border border-surface-border rounded-3xl p-5 sm:p-8 lg:p-12 shadow-sm">
           {leadSubmitted ? (
             <div className="py-8 text-center space-y-4">
-              <h3 className="text-2xl font-black uppercase tracking-tight text-text-strong font-display">
+              <h3 className="text-2xl font-bold uppercase tracking-normal text-text-strong font-display">
                 {t("successTitle")}
               </h3>
               <p className="text-sm text-text-muted max-w-md mx-auto">
@@ -86,7 +86,7 @@ export function PlatformAffiliationSection() {
                 <button
                   type="button"
                   onClick={() => setLeadSubmitted(false)}
-                  className="inline-flex items-center justify-center bg-brand-primary hover:bg-brand-primary-hover text-white font-black text-sm uppercase tracking-wider font-display px-8 py-3.5 min-h-[44px] rounded-full shadow-md transition-all cursor-pointer"
+                  className="inline-flex items-center justify-center bg-brand-primary hover:bg-brand-primary-hover text-white font-bold text-sm uppercase tracking-wider font-sans px-8 py-3.5 min-h-[44px] rounded-full shadow-md transition-all cursor-pointer"
                 >
                   {t("sendAnother")}
                 </button>
@@ -96,7 +96,7 @@ export function PlatformAffiliationSection() {
             <form onSubmit={handleLeadSubmit} className="space-y-4">
               <div className="pb-3 border-b border-surface-border flex items-center justify-between">
                 <div>
-                  <h3 className="text-2xl font-black uppercase tracking-tight text-text-strong font-display">
+                  <h3 className="text-2xl font-bold uppercase tracking-normal text-text-strong font-display">
                     {t("formTitle")}
                   </h3>
                   <p className="text-sm text-text-muted mt-0.5">
@@ -158,7 +158,7 @@ export function PlatformAffiliationSection() {
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full min-h-[50px] bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-black text-base uppercase tracking-wider font-display rounded-full shadow-md shadow-brand-primary/20 transition-all cursor-pointer"
+                  className="w-full min-h-[50px] bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-base uppercase tracking-wider font-sans rounded-full shadow-md shadow-brand-primary/20 transition-all cursor-pointer"
                 >
                   {t("submitButton")}
                 </button>

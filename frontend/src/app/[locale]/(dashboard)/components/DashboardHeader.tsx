@@ -89,7 +89,7 @@ export function DashboardHeader({
         variant: isSuperAdmin ? "strong" : "primary",
       }}
       navigation={
-        <div className="flex items-center gap-5 lg:gap-7 text-base lg:text-[17px] font-display font-bold uppercase tracking-wider">
+        <div className="flex items-center gap-5 lg:gap-7 text-sm font-sans font-semibold uppercase tracking-wide">
           {isSuperAdmin && (
             <Link
               href={routes.getSuperAdminHref()}

@@ -119,7 +119,7 @@ function CinematicStoryBand({ band, menuHref }: CinematicStoryBandProps) {
           >
             <h3
               style={{ transitionDelay: isRevealed ? "220ms" : "0ms" }}
-              className={`font-display font-black text-4xl sm:text-5xl lg:text-6xl text-white uppercase tracking-tight leading-[1.02] drop-shadow-md transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:transform-none ${
+              className={`font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white uppercase tracking-normal leading-[1.05] drop-shadow-md transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:transform-none ${
                 isRevealed
                   ? "opacity-100 translate-x-0"
                   : `opacity-0 ${textHiddenShift}`
@@ -152,14 +152,14 @@ function CinematicStoryBand({ band, menuHref }: CinematicStoryBandProps) {
                   href={band.externalHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center min-h-[46px] px-8 py-3 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-display font-black text-sm sm:text-base uppercase tracking-wider shadow-xl transition-all active:scale-95 focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
+                  className="inline-flex items-center justify-center min-h-[46px] px-8 py-3 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-sans font-bold text-sm sm:text-base uppercase tracking-wider shadow-xl transition-all active:scale-95 focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
                 >
                   {band.ctaLabel}
                 </a>
               ) : (
                 <Link
                   href={menuHref}
-                  className="inline-flex items-center justify-center min-h-[46px] px-8 py-3 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-display font-black text-sm sm:text-base uppercase tracking-wider shadow-xl transition-all active:scale-95 focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
+                  className="inline-flex items-center justify-center min-h-[46px] px-8 py-3 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-sans font-bold text-sm sm:text-base uppercase tracking-wider shadow-xl transition-all active:scale-95 focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
                 >
                   {band.ctaLabel}
                 </Link>
@@ -230,7 +230,7 @@ export function LaGranjitaStorySection({ tenant, activeBranch }: TenantLandingPr
         <ScrollReveal direction="up">
           <h2
             id="la-granjita-story-heading"
-            className="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-text-strong uppercase tracking-wide leading-[1.05]"
+            className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-text-strong uppercase tracking-wide leading-[1.05]"
           >
             EL SABOR DE LA GRANJITA
           </h2>

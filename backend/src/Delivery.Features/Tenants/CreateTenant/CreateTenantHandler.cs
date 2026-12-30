@@ -2,6 +2,7 @@ using System.Text.Json;
 using Delivery.Core.Common;
 using Delivery.Core.Domain.Entities;
 using Delivery.Core.Domain.Enums;
+using Delivery.Core.Domain.Policies;
 using Delivery.Core.Domain.ValueObjects;
 using Delivery.Core.Infrastructure.Persistence;
 using Delivery.Features.Common.Handlers;
@@ -34,7 +35,8 @@ public sealed record CreateTenantCommand(
     string? LandingLayoutTemplate = null,
     string? HeroBannerImageUrl = null,
     string? CustomDomain = null,
-    StorefrontMode StorefrontMode = StorefrontMode.FullEcommerce
+    StorefrontMode StorefrontMode = StorefrontMode.FullEcommerce,
+    string? TypographyPreset = null
 );
 
 public sealed record CreatedTenantDto(
@@ -218,6 +220,7 @@ public sealed class CreateTenantHandler : IHandler<CreateTenantCommand, Result<C
                 LandingLayoutTemplate = string.IsNullOrWhiteSpace(normalizedCommand.LandingLayoutTemplate)
                     ? "asadero-clasico"
                     : normalizedCommand.LandingLayoutTemplate.Trim(),
+                TypographyPreset = TypographyPresetCatalog.Normalize(normalizedCommand.TypographyPreset),
                 BankName = "Banco Pichincha",
                 BankAccountType = "Cuenta Corriente",
                 BankAccountNumber = "2100000000",

@@ -142,7 +142,7 @@ export function StorefrontSocialSection({
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-4 text-center sm:text-left items-center sm:items-start">
         <div className="max-w-xl mx-auto sm:mx-0">
           <h3
-            className={`text-xl sm:text-4xl font-black uppercase tracking-wide font-display ${
+            className={`text-2xl sm:text-4xl font-extrabold uppercase tracking-wide font-display ${
               isDark ? "text-white" : "text-brand-primary"
             }`}
           >
@@ -151,7 +151,7 @@ export function StorefrontSocialSection({
         </div>
         {activeBranch?.socialLinks && activeBranch.socialLinks.length > 0 && (
           <p
-            className={`text-sm font-semibold uppercase tracking-wider font-display ${
+            className={`text-xs sm:text-sm font-semibold uppercase tracking-wider font-sans ${
               isDark ? "text-neutral-400" : "text-text-muted"
             }`}
           >
@@ -187,7 +187,7 @@ export function StorefrontSocialSection({
 
                 <div className="min-w-0">
                   <p
-                    className={`font-display font-black text-lg sm:text-xl uppercase tracking-tight leading-tight ${
+                    className={`font-display font-bold text-lg sm:text-xl uppercase tracking-normal leading-tight ${
                       isDark ? "text-white" : "text-text-strong"
                     }`}
                   >
@@ -204,7 +204,7 @@ export function StorefrontSocialSection({
               </div>
 
               <span
-                className={`inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full text-sm font-black uppercase tracking-wider font-display shrink-0 transition-all min-h-[44px] shadow-sm ${
+                className={`inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider font-sans shrink-0 transition-all min-h-[44px] shadow-sm ${
                   isDark
                     ? "bg-neutral-800 text-white group-hover:bg-emerald-600"
                     : "bg-brand-primary group-hover:bg-brand-primary-hover text-white"

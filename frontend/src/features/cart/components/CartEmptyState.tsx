@@ -24,7 +24,7 @@ export function CartEmptyState({ tenantSlug }: CartEmptyStateProps) {
       </div>
 
       <div className="space-y-1.5 max-w-xs">
-        <h3 className="font-display font-black text-2xl uppercase tracking-wide text-text-strong">
+        <h3 className="font-display font-bold text-2xl uppercase tracking-wide text-text-strong">
           {t("emptyTitle")}
         </h3>
         <p className="text-sm text-text-muted leading-relaxed">
@@ -35,7 +35,7 @@ export function CartEmptyState({ tenantSlug }: CartEmptyStateProps) {
       <Link
         href={catalogHref}
         onClick={closeCart}
-        className="inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-base font-black font-display uppercase tracking-wider transition-all active:scale-95 shadow-md"
+        className="inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-base font-bold font-sans uppercase tracking-wider transition-all active:scale-95 shadow-md"
       >
         <span>{t("exploreMenu")}</span>
         <ArrowRight className="w-5 h-5" />

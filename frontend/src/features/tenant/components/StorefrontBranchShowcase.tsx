@@ -90,7 +90,7 @@ export function StorefrontBranchShowcase({ tenant }: StorefrontBranchShowcasePro
       {/* Encabezado Editorial Canónico: Centrado y ordenado en móvil */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-4 text-center sm:text-left items-center sm:items-start">
         <div className="max-w-xl mx-auto sm:mx-0">
-          <h3 className="text-2xl sm:text-4xl font-black text-brand-primary uppercase tracking-wide font-display">
+          <h3 className="text-2xl sm:text-4xl font-extrabold text-brand-primary uppercase tracking-wide font-display">
             Ubicación y Horarios de Atención
           </h3>
         </div>
@@ -104,7 +104,7 @@ export function StorefrontBranchShowcase({ tenant }: StorefrontBranchShowcasePro
                   key={b.id}
                   type="button"
                   onClick={() => setSelectedBranchId(b.id)}
-                  className={`px-4 py-2 min-h-[38px] rounded-full text-sm font-bold font-display uppercase tracking-wider transition-all ${
+                  className={`px-4 py-2 min-h-[38px] rounded-full text-xs sm:text-sm font-bold font-sans uppercase tracking-wider transition-all ${
                     isSelected
                       ? "bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 shadow-xs"
                       : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
@@ -126,34 +126,34 @@ export function StorefrontBranchShowcase({ tenant }: StorefrontBranchShowcasePro
             {/* Cabecera del Local y Estatus Tipográfico Dinámico */}
             <div className="flex items-start justify-between gap-4 pb-1 sm:pb-2">
               <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-text-muted block mb-1 font-display">
+                <span className="text-xs font-bold uppercase tracking-widest text-text-muted block mb-1 font-sans">
                   Nuestro Local
                 </span>
-                <h4 className="text-2xl sm:text-3xl font-black text-text-strong uppercase tracking-tight font-display">
+                <h4 className="text-2xl sm:text-3xl font-extrabold text-text-strong uppercase tracking-normal font-display">
                   {branchDisplayName}
                 </h4>
               </div>
 
               {!activeBranch.isActive ? (
-                <span className="text-sm font-bold uppercase tracking-wider text-text-muted font-display shrink-0 mt-1">
+                <span className="text-sm font-bold uppercase tracking-wider text-text-muted font-sans shrink-0 mt-1">
                   Pausada Temporalmente
                 </span>
               ) : !opStatus ? (
-                <span className="text-sm font-bold uppercase tracking-wider text-text-muted font-display shrink-0 mt-1">
+                <span className="text-sm font-bold uppercase tracking-wider text-text-muted font-sans shrink-0 mt-1">
                   Horario Regular
                 </span>
               ) : opStatus.isOpen ? (
                 opStatus.isClosingSoon ? (
-                  <span className="text-sm font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 font-display shrink-0 mt-1">
+                  <span className="text-sm font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 font-sans shrink-0 mt-1">
                     Cierra Pronto
                   </span>
                 ) : (
-                  <span className="text-sm font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-display shrink-0 mt-1">
+                  <span className="text-sm font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-sans shrink-0 mt-1">
                     Abierto Ahora
                   </span>
                 )
               ) : (
-                <span className="text-sm font-bold uppercase tracking-wider text-text-muted font-display shrink-0 mt-1">
+                <span className="text-sm font-bold uppercase tracking-wider text-text-muted font-sans shrink-0 mt-1">
                   Cerrado Actualmente
                 </span>
               )}
@@ -226,7 +226,7 @@ export function StorefrontBranchShowcase({ tenant }: StorefrontBranchShowcasePro
               href={shortLinkUrl || googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:flex-1 inline-flex items-center justify-center bg-brand-primary hover:bg-brand-primary-hover text-white text-sm sm:text-base font-black font-display uppercase tracking-wider px-6 py-3.5 min-h-[48px] rounded-full shadow-sm sm:shadow-md transition-all active:scale-95 text-center"
+              className="w-full sm:flex-1 inline-flex items-center justify-center bg-brand-primary hover:bg-brand-primary-hover text-white text-sm sm:text-base font-bold font-sans uppercase tracking-wider px-6 py-3.5 min-h-[48px] rounded-full shadow-sm sm:shadow-md transition-all active:scale-95 text-center"
             >
               Cómo Llegar en Maps
             </a>
@@ -236,7 +236,7 @@ export function StorefrontBranchShowcase({ tenant }: StorefrontBranchShowcasePro
                 href={branchWhatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white text-sm sm:text-base font-black font-display uppercase tracking-wider px-6 py-3.5 min-h-[48px] rounded-full shadow-sm transition-all active:scale-95 text-center"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white text-sm sm:text-base font-bold font-sans uppercase tracking-wider px-6 py-3.5 min-h-[48px] rounded-full shadow-sm transition-all active:scale-95 text-center"
               >
                 <WhatsAppIcon className="w-5 h-5 shrink-0" />
                 <span>WhatsApp</span>
@@ -244,7 +244,7 @@ export function StorefrontBranchShowcase({ tenant }: StorefrontBranchShowcasePro
             ) : (
               <Link
                 href={menuUrl}
-                className="w-full sm:w-auto inline-flex items-center justify-center bg-surface-canvas hover:bg-surface-card-hover text-text-strong text-sm sm:text-base font-bold font-display uppercase tracking-wider px-6 py-3.5 min-h-[48px] rounded-full shadow-2xs hover:shadow-xs transition-all active:scale-95 text-center"
+                className="w-full sm:w-auto inline-flex items-center justify-center bg-surface-canvas hover:bg-surface-card-hover text-text-strong text-sm sm:text-base font-bold font-sans uppercase tracking-wider px-6 py-3.5 min-h-[48px] rounded-full shadow-2xs hover:shadow-xs transition-all active:scale-95 text-center"
               >
                 {opStatus?.isOpen ? "Ver Menú & Ordenar" : "Ver Menú"}
               </Link>

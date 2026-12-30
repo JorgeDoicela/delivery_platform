@@ -41,9 +41,9 @@ export function KitchenBoardColumn({
 }: KitchenBoardColumnProps) {
   return (
     <section className={`flex flex-col min-w-0 ${visibleOnMobile ? 'flex' : 'hidden md:flex'}`}>
-      <div className="flex items-center justify-between pb-2.5 border-b border-surface-border text-sm font-black uppercase tracking-wider font-display">
+      <div className="flex items-center justify-between pb-2.5 border-b border-surface-border text-sm font-bold uppercase tracking-wider font-sans">
         <span className={titleColorClass}>{title}</span>
-        <span className="font-mono text-base font-black tabular-nums text-text-strong">
+        <span className="font-mono text-base font-bold tabular-nums text-text-strong">
           {orders.length}
         </span>
       </div>

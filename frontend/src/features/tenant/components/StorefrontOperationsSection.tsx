@@ -30,10 +30,10 @@ export function StorefrontOperationsSection({
     <div className="space-y-6 text-sm">
       <div className="bg-surface-card border border-surface-border rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-xs">
         <div className="space-y-1">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-primary block font-display">
+          <span className="text-xs font-bold uppercase tracking-widest text-brand-primary block font-sans">
             Plan / Modo de Vitrina Asignado (Solo Lectura)
           </span>
-          <h3 className="text-lg font-black uppercase tracking-wide text-text-strong font-display">
+          <h3 className="text-lg font-bold uppercase tracking-wide text-text-strong font-display">
             {modeMeta.label}
           </h3>
           <p className="text-sm text-text-muted max-w-2xl leading-relaxed">
@@ -47,7 +47,7 @@ export function StorefrontOperationsSection({
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-sm">
       <div className="bg-surface-card border border-surface-border rounded-3xl p-6 space-y-4 shadow-xs transition-colors duration-200">
-        <h3 className="text-lg font-black uppercase tracking-wide text-text-strong font-display border-b border-surface-border pb-2">
+        <h3 className="text-lg font-bold uppercase tracking-wide text-text-strong font-display border-b border-surface-border pb-2">
           Tarifa de Envío y Modalidades de Pedido
         </h3>
 
@@ -380,7 +380,7 @@ export function StorefrontOperationsSection({
       <div className="bg-surface-card border border-surface-border rounded-3xl p-6 space-y-4 shadow-xs transition-colors duration-200">
         <div className="flex items-center justify-between gap-3 border-b border-surface-border pb-2">
           <div>
-            <h3 className="text-lg font-black uppercase tracking-wide text-text-strong font-display">
+            <h3 className="text-lg font-bold uppercase tracking-wide text-text-strong font-display">
               Cuentas Bancarias para Transferencias
             </h3>
             <p className="text-sm text-text-muted mt-0.5">
@@ -409,7 +409,7 @@ export function StorefrontOperationsSection({
               onFieldChange("bankAccounts", nextAccounts);
               onFieldChange("bankDetails", nextAccounts[0]);
             }}
-            className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-bold text-sm uppercase tracking-wider font-display cursor-pointer shrink-0 transition-colors"
+            className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-bold text-sm uppercase tracking-wider font-sans cursor-pointer shrink-0 transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Agregar Cuenta</span>

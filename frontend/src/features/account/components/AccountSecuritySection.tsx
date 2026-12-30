@@ -52,7 +52,7 @@ export function AccountSecuritySection({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-lg font-black text-text-strong font-display uppercase tracking-tight">
+        <h2 className="text-lg font-bold text-text-strong font-display uppercase tracking-normal">
           Seguridad y Acceso a la Cuenta
         </h2>
         <p className="text-sm text-text-muted mt-1">
@@ -142,7 +142,7 @@ export function AccountSecuritySection({
           <button
             type="submit"
             disabled={isSaving}
-            className="w-full sm:w-auto bg-brand-primary hover:brightness-110 active:scale-95 text-white font-black text-base uppercase tracking-wider font-display px-8 py-3.5 rounded-full shadow-sm min-h-[48px] inline-flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full sm:w-auto bg-brand-primary hover:brightness-110 active:scale-95 text-white font-bold text-base uppercase tracking-wider font-sans px-8 py-3.5 rounded-full shadow-sm min-h-[48px] inline-flex items-center justify-center gap-2 cursor-pointer"
           >
             {isSaving ? (
               <>

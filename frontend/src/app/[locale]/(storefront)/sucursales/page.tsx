@@ -19,7 +19,7 @@ function SucursalesContent() {
   return (
     <div className="w-full max-w-[1240px] mx-auto px-4 sm:px-8 lg:px-12 py-8 space-y-8">
       <div className="border-b border-surface-border pb-4">
-        <h1 className="text-3xl sm:text-4xl font-black text-text-strong uppercase tracking-wide font-display">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-text-strong uppercase tracking-wide font-display">
           Sucursales de {tenant?.name || "Nuestro Negocio"}
         </h1>
         <p className="text-sm text-text-muted mt-1 leading-relaxed">
@@ -64,7 +64,7 @@ function SucursalesContent() {
                         {!branch.isActive ? "Pausada" : opStatus.statusLabel}
                       </span>
                     </div>
-                    <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-text-strong font-display mt-2 truncate">
+                    <h2 className="text-xl sm:text-2xl font-bold uppercase tracking-normal text-text-strong font-display mt-2 truncate">
                       {branch.name}
                     </h2>
                     <p className="text-sm text-text-muted mt-0.5">
@@ -93,7 +93,7 @@ function SucursalesContent() {
                 <Link
                   href={routes.getCatalogHref(branch.id)}
                   onClick={() => setBranch(branch.id, branch.name)}
-                  className="inline-flex items-center justify-center w-full bg-brand-primary hover:bg-brand-primary-hover text-white text-base font-black uppercase tracking-wider font-display py-3.5 px-6 rounded-full shadow-md transition-all active:scale-95 min-h-[48px]"
+                  className="inline-flex items-center justify-center w-full bg-brand-primary hover:bg-brand-primary-hover text-white text-base font-bold uppercase tracking-wider font-sans py-3.5 px-6 rounded-full shadow-md transition-all active:scale-95 min-h-[48px]"
                 >
                   {opStatus.isOpen ? "Ordenar en esta sucursal" : "Ver Menú de esta sucursal"}
                 </Link>

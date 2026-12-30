@@ -30,7 +30,7 @@ function PoliticaPrivacidadContent() {
 
             {/* Cabecera */}
             <div className="border-b border-surface-border pb-5">
-                <h1 className="text-3xl sm:text-4xl font-black text-text-strong uppercase tracking-tight font-display">
+                <h1 className="text-3xl sm:text-4xl font-extrabold text-text-strong uppercase tracking-normal font-display">
                     Política de Privacidad • {brandName}
                 </h1>
                 <p className="text-sm text-text-muted mt-1">
@@ -45,7 +45,7 @@ function PoliticaPrivacidadContent() {
             ) : (
                 <div className="bg-surface-card border border-surface-border rounded-3xl p-6 sm:p-10 shadow-xs space-y-8 text-sm text-text-base leading-relaxed">
                     <section className="space-y-2">
-                        <h2 className="text-base font-black uppercase text-text-strong font-display flex items-center gap-2">
+                        <h2 className="text-base font-bold uppercase text-text-strong font-display flex items-center gap-2">
                             <Database className="w-4 h-4 text-emerald-600" />
                             <span>1. Responsable del Tratamiento de Datos</span>
                         </h2>
@@ -59,7 +59,7 @@ function PoliticaPrivacidadContent() {
                     </section>
 
                     <section className="space-y-2">
-                        <h2 className="text-base font-black uppercase text-text-strong font-display flex items-center gap-2">
+                        <h2 className="text-base font-bold uppercase text-text-strong font-display flex items-center gap-2">
                             <MapPin className="w-4 h-4 text-emerald-600" />
                             <span>2. Uso de Coordenadas GPS y Datos de Entrega</span>
                         </h2>
@@ -74,7 +74,7 @@ function PoliticaPrivacidadContent() {
                     </section>
 
                     <section className="space-y-2">
-                        <h2 className="text-base font-black uppercase text-text-strong font-display flex items-center gap-2">
+                        <h2 className="text-base font-bold uppercase text-text-strong font-display flex items-center gap-2">
                             <Lock className="w-4 h-4 text-emerald-600" />
                             <span>3. Cero Comercialización a Terceros</span>
                         </h2>

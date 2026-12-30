@@ -85,7 +85,7 @@ export function StorefrontFooter() {
                     className="w-full h-full object-contain"
                   />
                 </div>
-                <span className="font-black text-xl tracking-tight text-text-strong block font-display">
+                <span className="font-extrabold text-xl tracking-normal text-text-strong block font-display">
                   {brandName}
                 </span>
               </div>
@@ -146,7 +146,7 @@ export function StorefrontFooter() {
               <div className="pt-1">
                 <a
                   href="#afiliacion"
-                  className="inline-flex items-center text-sm font-bold text-brand-primary hover:underline font-display uppercase tracking-wider"
+                  className="inline-flex items-center text-xs font-bold text-brand-primary hover:underline font-sans uppercase tracking-wider"
                 >
                   {tStore("joinMyRestaurant")}
                 </a>
@@ -166,14 +166,14 @@ export function StorefrontFooter() {
                   className="w-full h-full object-contain"
                 />
               </div>
-              <span className="font-black text-lg sm:text-xl tracking-tight text-text-strong uppercase font-display leading-none">
+              <span className="font-extrabold text-lg sm:text-xl tracking-normal text-text-strong uppercase font-display leading-none">
                 {brandName}
               </span>
             </div>
 
             {/* 2. Mensaje Informativo Central */}
             <div className="flex items-center justify-center gap-2 text-sm text-text-muted text-center py-0">
-              <span className="font-semibold text-text-strong font-display uppercase tracking-wider text-base">
+              <span className="font-semibold text-text-strong font-sans text-sm">
                 {tenant?.tagline || tStore("traditionalFlavorFallback")}
               </span>
               <span className="text-text-subtle hidden sm:inline">&bull;</span>
@@ -243,7 +243,7 @@ export function StorefrontFooter() {
                 {tStore("poweredBy")}{" "}
                 <Link
                   href={routes.locale === "en" ? "/en" : "/"}
-                  className="font-semibold text-text-muted hover:text-brand-primary transition-colors font-display"
+                  className="font-bold text-text-muted hover:text-brand-primary transition-colors font-sans uppercase tracking-wide"
                 >
                   Mesafy
                 </Link>

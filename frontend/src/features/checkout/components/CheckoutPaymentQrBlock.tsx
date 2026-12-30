@@ -104,7 +104,7 @@ export function CheckoutPaymentQrBlock({
             <div className="space-y-1">
               <div className="flex items-center justify-center sm:justify-start gap-1.5">
                 <QrCode className="w-4 h-4 text-brand-primary shrink-0" />
-                <p className="text-sm font-bold uppercase tracking-wide font-display text-text-strong truncate">
+                <p className="text-sm font-bold uppercase tracking-wide font-sans text-text-strong truncate">
                   {activeQr.label}
                   {activeQr.branchName ? ` • ${activeQr.branchName}` : ""}
                 </p>
@@ -164,7 +164,7 @@ export function CheckoutPaymentQrBlock({
                 )}
                 <h3
                   id="checkout-qr-zoom-title"
-                  className="text-xl font-black uppercase font-display text-text-strong truncate"
+                  className="text-xl font-bold uppercase font-display text-text-strong truncate"
                 >
                   {activeQr.label}
                 </h3>

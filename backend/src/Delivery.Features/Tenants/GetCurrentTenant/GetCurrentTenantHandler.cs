@@ -106,7 +106,8 @@ public sealed record TenantStorefrontConfigDto(
     string DefaultLocale = "es",
     List<string>? SupportedLocales = null,
     Dictionary<string, Dictionary<string, string>>? Translations = null,
-    StorefrontMode StorefrontMode = StorefrontMode.FullEcommerce
+    StorefrontMode StorefrontMode = StorefrontMode.FullEcommerce,
+    string TypographyPreset = TypographyPresetCatalog.DefaultPreset
 );
 
 public sealed class GetCurrentTenantHandler : IHandler<GetCurrentTenantQuery, Result<TenantStorefrontConfigDto>>
@@ -310,7 +311,8 @@ public sealed class GetCurrentTenantHandler : IHandler<GetCurrentTenantQuery, Re
             LocaleHelper.Normalize(settings?.DefaultLocale),
             LocaleHelper.ParseSupportedLocales(settings?.SupportedLocalesJson, settings?.DefaultLocale ?? LocaleHelper.DefaultLocale),
             mergedTranslations,
-            settings?.StorefrontMode ?? StorefrontMode.FullEcommerce
+            settings?.StorefrontMode ?? StorefrontMode.FullEcommerce,
+            TypographyPresetCatalog.Normalize(settings?.TypographyPreset)
         );
 
         return Result.Success(dto);

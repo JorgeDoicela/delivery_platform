@@ -174,7 +174,7 @@ export function CatalogHero({ tenant: tenantProp }: CatalogHeroProps = {}) {
                 isActive ? "opacity-100 z-10" : "opacity-0 pointer-events-none z-0"
               }`}
             >
-              <h1 className="text-3xl xs:text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight leading-[1] text-white drop-shadow-lg font-display max-w-[300px] xs:max-w-sm sm:max-w-xl">
+              <h1 className="text-3xl xs:text-4xl sm:text-6xl md:text-7xl font-extrabold uppercase tracking-normal leading-[1.05] text-white drop-shadow-lg font-display max-w-[300px] xs:max-w-sm sm:max-w-xl">
                 {s.title}
               </h1>
 
@@ -192,7 +192,7 @@ export function CatalogHero({ tenant: tenantProp }: CatalogHeroProps = {}) {
                       e.preventDefault();
                     }
                   }}
-                  className="inline-flex items-center justify-center gap-2 sm:gap-2.5 bg-brand-primary hover:bg-brand-primary-hover text-white font-black text-base sm:text-lg uppercase tracking-wider px-8 sm:px-10 py-3.5 sm:py-4 min-h-[48px] rounded-full shadow-lg transition-all hover:scale-105 active:scale-95 text-center font-display"
+                  className="inline-flex items-center justify-center gap-2 sm:gap-2.5 bg-brand-primary hover:bg-brand-primary-hover text-white font-bold text-sm sm:text-base uppercase tracking-wider px-8 sm:px-10 py-3.5 sm:py-4 min-h-[48px] rounded-full shadow-lg transition-all hover:scale-105 active:scale-95 text-center font-sans"
                 >
                   <span>{s.ctaText || "ORDENA AQUÍ"}</span>
                   <ArrowRight className="w-5 h-5 text-white" />

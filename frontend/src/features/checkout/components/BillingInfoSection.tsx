@@ -71,7 +71,7 @@ export function BillingInfoSection({
               : "bg-surface-card text-text-strong hover:bg-surface-canvas"
           }`}
         >
-          <span className="flex items-center justify-center gap-1.5 text-sm sm:text-base font-bold font-display uppercase tracking-wide">
+          <span className="flex items-center justify-center gap-1.5 text-sm sm:text-base font-bold font-sans uppercase tracking-wide">
             <User className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 ${!wantsCustomBilling ? "text-white" : "text-text-muted"}`} />
             <span className="truncate">{t("finalConsumer")}</span>
           </span>
@@ -89,7 +89,7 @@ export function BillingInfoSection({
               : "bg-surface-card text-text-strong hover:bg-surface-canvas"
           }`}
         >
-          <span className="flex items-center justify-center gap-1.5 text-sm sm:text-base font-bold font-display uppercase tracking-wide">
+          <span className="flex items-center justify-center gap-1.5 text-sm sm:text-base font-bold font-sans uppercase tracking-wide">
             <FileText className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 ${wantsCustomBilling ? "text-white" : "text-text-muted"}`} />
             <span className="truncate">{t("withTaxId")}</span>
           </span>

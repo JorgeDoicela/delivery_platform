@@ -39,6 +39,7 @@ export const FALLBACK_TENANT_CONFIGS: Record<string, TenantStorefrontConfigDto> 
     allowCustomBilling: false,
     quickLinksEnabled: true,
     landingLayoutTemplate: "asadero-clasico",
+    typographyPreset: "asadero-impacto",
     storefrontMode: StorefrontMode.WhatsAppCatalog,
     defaultLocale: "es",
     supportedLocales: ["es"],
@@ -178,6 +179,7 @@ export const FALLBACK_TENANT_CONFIGS: Record<string, TenantStorefrontConfigDto> 
     acceptsCard: true,
     quickLinksEnabled: true,
     landingLayoutTemplate: "steakhouse-gourmet",
+    typographyPreset: "gourmet-editorial",
     bankDetails: {
       bankName: "Banco Guayaquil",
       accountType: "Cuenta Corriente",
@@ -321,6 +323,7 @@ export function getFallbackTenantConfig(slug: string): TenantStorefrontConfigDto
     acceptsCard: true,
     quickLinksEnabled: true,
     landingLayoutTemplate: "asadero-clasico",
+    typographyPreset: "asadero-impacto",
     bankDetails: {
       bankName: "Banco Pichincha",
       accountType: "Cuenta Corriente",

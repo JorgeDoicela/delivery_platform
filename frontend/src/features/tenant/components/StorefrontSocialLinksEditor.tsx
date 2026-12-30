@@ -56,7 +56,7 @@ export function StorefrontSocialLinksEditor({
           <span className="text-xs font-mono uppercase tracking-widest text-brand-accent block">
             Canales Digitales de Marca
           </span>
-          <h2 className="text-lg sm:text-xl font-black uppercase tracking-wide text-text-inverse-strong font-display">
+          <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wide text-text-inverse-strong font-display">
             Redes Sociales Oficiales
           </h2>
           <p className="text-sm text-text-inverse-muted mt-0.5">
@@ -67,7 +67,7 @@ export function StorefrontSocialLinksEditor({
         <button
           type="button"
           onClick={handleAdd}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black uppercase tracking-wider font-display transition-colors cursor-pointer min-h-[44px] shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-bold uppercase tracking-wider font-sans transition-colors cursor-pointer min-h-[44px] shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Agregar Red Social</span>

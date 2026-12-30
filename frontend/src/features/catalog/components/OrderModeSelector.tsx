@@ -38,7 +38,7 @@ export function OrderModeSelector() {
   return (
     <section className="w-full text-center py-1 sm:py-3">
       <div className="max-w-[760px] mx-auto space-y-3.5 sm:space-y-4">
-        <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-wide text-text-strong font-display">
+        <h2 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-wide text-text-strong font-display">
           {t("title")}
         </h2>
 
@@ -63,7 +63,7 @@ export function OrderModeSelector() {
                   <span className="text-xs sm:text-sm font-bold tracking-wider uppercase text-white/85 block leading-tight truncate">
                     {brandName}
                   </span>
-                  <span className="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tight block leading-tight text-white font-display">
+                  <span className="text-xl sm:text-2xl md:text-3xl font-extrabold uppercase tracking-normal block leading-tight text-white font-display">
                     {t("delivery")}
                   </span>
                 </div>
@@ -88,7 +88,7 @@ export function OrderModeSelector() {
                   <span className="text-xs sm:text-sm font-bold tracking-wider uppercase text-white/85 block leading-tight truncate">
                     {brandName}
                   </span>
-                  <span className="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tight block leading-tight text-white font-display">
+                  <span className="text-xl sm:text-2xl md:text-3xl font-extrabold uppercase tracking-normal block leading-tight text-white font-display">
                     {t("takeout")}
                   </span>
                 </div>

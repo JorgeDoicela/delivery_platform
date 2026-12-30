@@ -159,7 +159,7 @@ export const ProductCard = React.memo(function ProductCard({
             {isInCart && hasModifiers && (
               <span
                 aria-label={t("inCartAria", { count: totalQuantity })}
-                className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-10 min-w-7 h-7 px-2 rounded-full bg-brand-primary text-white text-xs font-black font-mono tabular-nums flex items-center justify-center shadow-sm"
+                className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-10 min-w-7 h-7 px-2 rounded-full bg-brand-primary text-white text-xs font-bold font-mono tabular-nums flex items-center justify-center shadow-sm"
               >
                 {totalQuantity}
               </span>
@@ -180,7 +180,7 @@ export const ProductCard = React.memo(function ProductCard({
 
           {/* Información del Producto */}
           <div className="p-3 sm:p-5 pt-2 sm:pt-3 space-y-1.5">
-            <h3 className="text-base sm:text-xl lg:text-[22px] font-black text-text-strong group-hover:text-brand-primary transition-colors uppercase tracking-tight leading-snug font-display line-clamp-2 min-h-[2.6rem] sm:min-h-0">
+            <h3 className="text-lg sm:text-xl lg:text-[22px] font-bold text-text-strong group-hover:text-brand-primary transition-colors uppercase tracking-normal leading-snug font-display line-clamp-2 min-h-[2.6rem] sm:min-h-0">
               {product.name}
             </h3>
 
@@ -192,7 +192,7 @@ export const ProductCard = React.memo(function ProductCard({
 
         {/* Fila Inferior de Precio y Control Inteligente (Stepper inline o Botón Pedir) */}
         <div className="px-3 pb-3.5 sm:px-5 sm:pb-5 pt-2 flex items-center justify-between mt-auto gap-2">
-          <span className="text-base sm:text-2xl font-black text-text-strong tracking-tight tabular-nums font-mono">
+          <span className="text-base sm:text-xl font-bold text-text-strong tracking-tight tabular-nums font-mono">
             {formatCurrency(product.basePrice)}
           </span>
 
@@ -203,7 +203,7 @@ export const ProductCard = React.memo(function ProductCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-3.5 sm:px-4 bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs sm:text-sm font-black font-display uppercase tracking-wider rounded-full shadow-xs sm:shadow-sm transition-all active:scale-95 shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-3.5 sm:px-4 bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-bold font-sans uppercase tracking-wider rounded-full shadow-xs sm:shadow-sm transition-all active:scale-95 shrink-0"
               >
                 <WhatsAppIcon className="w-4 h-4 shrink-0" />
                 <span>Consultar</span>
@@ -233,7 +233,7 @@ export const ProductCard = React.memo(function ProductCard({
 
               <span
                 data-testid={`product-qty-${product.id}`}
-                className="min-w-6 text-center text-sm sm:text-base font-black font-mono tabular-nums select-none"
+                className="min-w-6 text-center text-sm sm:text-base font-bold font-mono tabular-nums select-none"
               >
                 {plainQuantity}
               </span>
@@ -257,7 +257,7 @@ export const ProductCard = React.memo(function ProductCard({
                   ? t("customizeAria", { name: product.name })
                   : t("addAria", { name: product.name })
               }
-              className="inline-flex items-center justify-center gap-1 sm:gap-1.5 h-10 sm:h-11 px-4 sm:px-5 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm sm:text-base font-black font-display uppercase tracking-wider rounded-full shadow-xs sm:shadow-sm transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center gap-1 sm:gap-1.5 h-10 sm:h-11 px-4 sm:px-5 bg-brand-primary hover:bg-brand-primary-hover text-white text-xs sm:text-sm font-bold font-sans uppercase tracking-wider rounded-full shadow-xs sm:shadow-sm transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0"
             >
               <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[3]" />
               <span>{hasModifiers && isInCart ? t("addAnother") : t("order")}</span>

@@ -59,7 +59,7 @@ export function DriverHeader({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h1 className="font-display font-black text-xl sm:text-2xl uppercase tracking-tight text-text-strong truncate">
+              <h1 className="font-display font-extrabold text-xl sm:text-2xl uppercase tracking-normal text-text-strong truncate">
                 {profile?.fullName || t('defaultName')}
               </h1>
               {profile?.licensePlate && (

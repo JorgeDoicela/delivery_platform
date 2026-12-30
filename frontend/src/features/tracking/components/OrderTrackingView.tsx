@@ -72,7 +72,7 @@ export function OrderTrackingView({ orderId }: OrderTrackingViewProps) {
           <div className="w-12 h-12 rounded-2xl bg-surface-canvas border border-surface-border text-brand-primary mx-auto flex items-center justify-center">
             <Lock className="h-6 w-6" />
           </div>
-          <h2 className="text-2xl font-black uppercase tracking-wide font-display text-text-strong">
+          <h2 className="text-2xl font-bold uppercase tracking-wide font-display text-text-strong">
             {t('authTitle')}
           </h2>
           <p className="text-sm sm:text-base text-text-muted leading-relaxed">
@@ -81,14 +81,14 @@ export function OrderTrackingView({ orderId }: OrderTrackingViewProps) {
           <div className="pt-2 flex justify-center gap-3">
             <button
               onClick={() => router.push(routes.getLoginHref({ redirect: routes.getPedidosHref(orderId) }))}
-              className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] bg-brand-primary hover:bg-brand-primary-hover text-white text-sm uppercase tracking-wider rounded-full font-black transition-all shadow-md active:scale-95 cursor-pointer font-display"
+              className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] bg-brand-primary hover:bg-brand-primary-hover text-white text-sm uppercase tracking-wider rounded-full font-bold transition-all shadow-md active:scale-95 cursor-pointer font-sans"
             >
               <LogIn className="h-4 w-4" />
               <span>{tOrders('signIn')}</span>
             </button>
             <button
               onClick={() => router.push(routes.getPedidosHref())}
-              className="inline-flex items-center gap-2 px-5 py-3 min-h-[46px] bg-surface-card hover:bg-surface-card-hover border border-surface-border text-text-strong text-sm uppercase tracking-wider rounded-full font-bold transition-all active:scale-95 cursor-pointer font-display"
+              className="inline-flex items-center gap-2 px-5 py-3 min-h-[46px] bg-surface-card hover:bg-surface-card-hover border border-surface-border text-text-strong text-sm uppercase tracking-wider rounded-full font-bold transition-all active:scale-95 cursor-pointer font-sans"
             >
               <span>{t('backToMyOrders')}</span>
             </button>
@@ -103,7 +103,7 @@ export function OrderTrackingView({ orderId }: OrderTrackingViewProps) {
           <div className="w-12 h-12 rounded-2xl bg-status-danger/10 text-status-danger mx-auto flex items-center justify-center">
             <ShieldAlert className="h-6 w-6" />
           </div>
-          <h2 className="text-2xl font-black uppercase tracking-wide font-display text-text-strong">
+          <h2 className="text-2xl font-bold uppercase tracking-wide font-display text-text-strong">
             {t('forbiddenTitle')}
           </h2>
           <p className="text-sm sm:text-base text-text-muted leading-relaxed">
@@ -112,7 +112,7 @@ export function OrderTrackingView({ orderId }: OrderTrackingViewProps) {
           <div className="pt-2 flex justify-center gap-3">
             <button
               onClick={() => router.push(routes.getPedidosHref())}
-              className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] bg-brand-primary hover:bg-brand-primary-hover text-white text-sm uppercase tracking-wider rounded-full font-black transition-all shadow-md active:scale-95 cursor-pointer font-display"
+              className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] bg-brand-primary hover:bg-brand-primary-hover text-white text-sm uppercase tracking-wider rounded-full font-bold transition-all shadow-md active:scale-95 cursor-pointer font-sans"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>{t('backToMyOrders')}</span>
@@ -125,7 +125,7 @@ export function OrderTrackingView({ orderId }: OrderTrackingViewProps) {
     return (
       <div className="max-w-xl mx-auto my-12 p-8 bg-surface-card border border-surface-border rounded-3xl text-center shadow-lg">
         <AlertCircle className="h-10 w-10 text-status-danger mx-auto mb-3" />
-        <h2 className="text-2xl font-black uppercase tracking-wide font-display text-text-strong mb-2">
+        <h2 className="text-2xl font-bold uppercase tracking-wide font-display text-text-strong mb-2">
           {t('errorTitle')}
         </h2>
         <p className="text-sm sm:text-base text-text-muted mb-6">{error || t('errorNotFound')}</p>
@@ -139,7 +139,7 @@ export function OrderTrackingView({ orderId }: OrderTrackingViewProps) {
           </button>
           <button
             onClick={() => router.push(routes.getHomeHref())}
-            className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] bg-brand-primary hover:bg-brand-primary-hover text-white text-sm uppercase tracking-wider rounded-full font-black transition-all shadow-md active:scale-95 cursor-pointer font-display"
+            className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] bg-brand-primary hover:bg-brand-primary-hover text-white text-sm uppercase tracking-wider rounded-full font-bold transition-all shadow-md active:scale-95 cursor-pointer font-sans"
           >
             <ArrowLeft className="h-4 w-4" />
             {t('backToMenu')}
@@ -169,7 +169,7 @@ export function OrderTrackingView({ orderId }: OrderTrackingViewProps) {
                 <span className="text-sm font-bold uppercase tracking-wider text-brand-primary">
                   {order.branchName}
                 </span>
-                <h1 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-text-strong font-display mt-1">
+                <h1 className="text-3xl sm:text-4xl font-extrabold uppercase tracking-normal text-text-strong font-display mt-1">
                   {tOrders('orderNumber', {
                     number: order.orderNumber && order.orderNumber > 0 ? order.orderNumber : order.orderId.slice(0, 8),
                   })}
@@ -275,9 +275,9 @@ export function OrderTrackingView({ orderId }: OrderTrackingViewProps) {
               <span>{t('deliveryFee')}</span>
               <span className="font-mono text-text-strong tabular-nums">{formatCurrency(order.deliveryFee)}</span>
             </div>
-            <div className="flex justify-between text-base font-bold text-text-strong pt-2.5 border-t border-surface-border font-display uppercase tracking-wide">
+            <div className="flex justify-between text-base font-bold text-text-strong pt-2.5 border-t border-surface-border font-sans uppercase tracking-wide">
               <span>{t('total')}</span>
-              <span className="font-mono text-2xl font-black text-brand-primary tabular-nums">{formatCurrency(order.total)}</span>
+              <span className="font-mono text-2xl font-bold text-brand-primary tabular-nums">{formatCurrency(order.total)}</span>
             </div>
           </div>
 

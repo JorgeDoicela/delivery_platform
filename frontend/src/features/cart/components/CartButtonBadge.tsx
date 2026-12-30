@@ -68,7 +68,7 @@ export function CartButtonBadge() {
           }`}
         />
         <span
-          className={`absolute -top-1.5 -right-2 min-w-[20px] h-[20px] px-1.5 bg-brand-primary text-white font-black text-xs rounded-full flex items-center justify-center shadow-sm leading-none transition-transform duration-200 ${
+          className={`absolute -top-1.5 -right-2 min-w-[20px] h-[20px] px-1.5 bg-brand-primary text-white font-bold text-xs rounded-full flex items-center justify-center shadow-sm leading-none transition-transform duration-200 ${
             isPulsing ? "scale-125" : "scale-100"
           }`}
         >

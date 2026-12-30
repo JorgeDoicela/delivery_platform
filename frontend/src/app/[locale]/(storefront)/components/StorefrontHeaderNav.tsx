@@ -61,7 +61,7 @@ export function StorefrontHeaderNav({
   const tNav = useTranslations("navigation");
 
   return (
-    <div className="flex items-center gap-5 lg:gap-7 text-base lg:text-[17px] font-display font-bold uppercase tracking-wider">
+    <div className="flex items-center gap-5 lg:gap-7 text-sm font-sans font-semibold uppercase tracking-wide">
       {isCustomerOrGuest && (
         <>
           <Link

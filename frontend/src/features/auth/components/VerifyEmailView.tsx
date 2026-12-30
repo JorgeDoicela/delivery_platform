@@ -131,7 +131,7 @@ export function VerifyEmailView({
       <div className="flex flex-col items-center justify-center p-8 text-center space-y-4">
         <Loader2 className="w-8 h-8 animate-spin text-brand-primary" />
         <div className="space-y-1">
-          <h3 className="text-lg font-black uppercase tracking-tight text-text-strong font-display">
+          <h3 className="text-lg font-bold uppercase tracking-normal text-text-strong font-display">
             {t("confirmingTitle")}
           </h3>
           <p className="text-sm text-text-muted">
@@ -151,7 +151,7 @@ export function VerifyEmailView({
         </div>
 
         <div className="space-y-2">
-          <h3 className="text-2xl font-black uppercase tracking-tight text-text-strong font-display">
+          <h3 className="text-2xl font-bold uppercase tracking-normal text-text-strong font-display">
             {t("confirmedTitle")}
           </h3>
           <p className="text-sm text-text-muted max-w-sm mx-auto leading-relaxed">
@@ -169,7 +169,7 @@ export function VerifyEmailView({
             <button
               type="button"
               onClick={onSwitchToLogin}
-              className="w-full sm:w-auto bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-black text-base uppercase tracking-wider font-display px-6 py-3 rounded-full shadow-md transition-all inline-flex items-center justify-center gap-2 min-h-[48px] cursor-pointer"
+              className="w-full sm:w-auto bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-base uppercase tracking-wider font-sans px-6 py-3 rounded-full shadow-md transition-all inline-flex items-center justify-center gap-2 min-h-[48px] cursor-pointer"
             >
               <span>{t("accessPortal")}</span>
               <ArrowRight className="w-4 h-4" />
@@ -177,7 +177,7 @@ export function VerifyEmailView({
           ) : (
             <Link
               href={routes.getLoginHref()}
-              className="w-full sm:w-auto bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-black text-base uppercase tracking-wider font-display px-6 py-3 rounded-full shadow-md transition-all inline-flex items-center justify-center gap-2 min-h-[48px]"
+              className="w-full sm:w-auto bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-base uppercase tracking-wider font-sans px-6 py-3 rounded-full shadow-md transition-all inline-flex items-center justify-center gap-2 min-h-[48px]"
             >
               <span>{t("accessPortal")}</span>
               <ArrowRight className="w-4 h-4" />
@@ -249,7 +249,7 @@ export function VerifyEmailView({
         <button
           type="submit"
           disabled={isSubmittingResend || isPending || resendCooldown > 0}
-          className="w-full bg-brand-primary hover:bg-brand-primary-hover active:scale-[0.98] disabled:opacity-50 text-white font-black text-base uppercase tracking-wider font-display py-3.5 rounded-full shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[48px]"
+          className="w-full bg-brand-primary hover:bg-brand-primary-hover active:scale-[0.98] disabled:opacity-50 text-white font-bold text-base uppercase tracking-wider font-sans py-3.5 rounded-full shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[48px]"
         >
           {isSubmittingResend || isPending ? (
             <>

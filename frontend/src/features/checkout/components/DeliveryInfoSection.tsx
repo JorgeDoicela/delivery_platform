@@ -236,14 +236,14 @@ export function DeliveryInfoSection({
             {/* 1. Selector Superior de Modalidad: Entrega a Domicilio vs Retiro en Local */}
             {showDeliveryModeSelector && (
                 <div>
-                    <label className="block text-sm font-bold text-text-muted uppercase tracking-wider mb-2.5 font-display">
+                    <label className="block text-sm font-bold text-text-muted uppercase tracking-wider mb-2.5 font-sans">
                         {t("howToReceive")}
                     </label>
                     <div className="grid grid-cols-2 rounded-xl overflow-hidden border border-surface-border bg-surface-card">
                         <button
                             type="button"
                             onClick={() => handleModeChange("delivery")}
-                            className={`py-3.5 px-3 sm:px-4 min-h-[50px] text-sm sm:text-base font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer font-display uppercase tracking-wide border-r border-surface-border ${isDelivery
+                            className={`py-3.5 px-3 sm:px-4 min-h-[50px] text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer font-sans uppercase tracking-wide border-r border-surface-border ${isDelivery
                                 ? "bg-brand-primary text-white"
                                 : "bg-surface-card text-text-muted hover:text-text-strong hover:bg-surface-canvas"
                                 }`}
@@ -258,7 +258,7 @@ export function DeliveryInfoSection({
                         <button
                             type="button"
                             onClick={() => handleModeChange("takeout")}
-                            className={`py-3.5 px-3 sm:px-4 min-h-[50px] text-sm sm:text-base font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer font-display uppercase tracking-wide ${!isDelivery
+                            className={`py-3.5 px-3 sm:px-4 min-h-[50px] text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer font-sans uppercase tracking-wide ${!isDelivery
                                 ? "bg-brand-primary text-white"
                                 : "bg-surface-card text-text-muted hover:text-text-strong hover:bg-surface-canvas"
                                 }`}
@@ -333,7 +333,7 @@ export function DeliveryInfoSection({
                             <div className="px-4 py-3 rounded-xl bg-surface-canvas border border-surface-border flex items-center gap-3 text-sm animate-in fade-in">
                                 <MapPin className="w-5 h-5 text-brand-primary shrink-0" />
                                 <div className="min-w-0 flex-1">
-                                    <span className="text-xs font-bold uppercase tracking-wider text-text-muted block font-display">
+                                    <span className="text-xs font-bold uppercase tracking-wider text-text-muted block font-sans">
                                         {t("addressLabel")}
                                     </span>
                                     <p className="font-bold text-text-strong text-sm sm:text-base truncate">
@@ -431,7 +431,7 @@ export function DeliveryInfoSection({
                                                 }`}
                                         >
                                             <div className="flex items-center justify-between mb-1">
-                                                <span className="font-bold text-text-strong text-base font-display uppercase">
+                                                <span className="font-bold text-text-strong text-base font-sans uppercase">
                                                     {b.name}
                                                 </span>
                                                 {isSelected && <CheckCircle2 className="w-5 h-5 text-brand-primary" />}
@@ -454,7 +454,7 @@ export function DeliveryInfoSection({
                             <Store className="w-5 h-5 text-brand-primary shrink-0 mt-0.5" />
                             <div className="min-w-0 space-y-1">
                                 <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                                    <span className="font-bold text-text-strong font-display uppercase text-base">
+                                    <span className="font-bold text-text-strong font-sans uppercase text-base">
                                         {t("branchHeading", { branch: currentBranch?.name || tForm("mainBranchFallback") })}
                                     </span>
                                     <span className="text-xs text-text-muted">

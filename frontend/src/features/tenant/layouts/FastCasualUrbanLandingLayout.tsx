@@ -36,12 +36,12 @@ export function FastCasualUrbanLandingLayout({
       <section className="w-full bg-surface-card border-b border-surface-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-primary text-white text-xs font-black uppercase tracking-widest font-display shadow-2xs">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-primary text-white text-xs font-bold uppercase tracking-widest font-sans shadow-2xs">
               <Zap className="w-3.5 h-3.5 text-brand-accent" />
               <span>{primarySlide?.badge || tenant?.tagline || "Especialidad Express"}</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight leading-none text-text-strong font-display">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-normal leading-[1.05] text-text-strong font-display">
               {primarySlide?.title || `DISFRUTA LO MEJOR DE ${brandName.toUpperCase()}`}
             </h1>
 
@@ -56,7 +56,7 @@ export function FastCasualUrbanLandingLayout({
                 <span className="text-xs font-bold uppercase tracking-wider text-text-muted block">
                   Envío Base
                 </span>
-                <span className="text-lg font-black text-text-strong font-mono">
+                <span className="text-lg font-bold text-text-strong font-mono">
                   ${(tenant?.baseDeliveryFee ?? 1.5).toFixed(2)}
                 </span>
               </div>
@@ -64,7 +64,7 @@ export function FastCasualUrbanLandingLayout({
                 <span className="text-xs font-bold uppercase tracking-wider text-text-muted block">
                   Despacho
                 </span>
-                <span className="text-lg font-black text-brand-primary font-mono">
+                <span className="text-lg font-bold text-brand-primary font-mono">
                   25-35 min
                 </span>
               </div>
@@ -72,7 +72,7 @@ export function FastCasualUrbanLandingLayout({
                 <span className="text-xs font-bold uppercase tracking-wider text-text-muted block">
                   Locales
                 </span>
-                <span className="text-lg font-black text-text-strong font-mono">
+                <span className="text-lg font-bold text-text-strong font-mono">
                   {tenant?.branches?.length || 1} Activo(s)
                 </span>
               </div>
@@ -81,7 +81,7 @@ export function FastCasualUrbanLandingLayout({
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <a
                 href="#catalogo"
-                className="inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white font-black text-base uppercase tracking-wider font-display px-8 py-4 min-h-[50px] rounded-full shadow-lg transition-all hover:scale-105 active:scale-95"
+                className="inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white font-bold text-base uppercase tracking-wider font-sans px-8 py-4 min-h-[50px] rounded-full shadow-lg transition-all hover:scale-105 active:scale-95"
               >
                 <span>{primarySlide?.ctaText || "ORDENAR AHORA"}</span>
                 <ArrowRight className="w-5 h-5" />
@@ -112,7 +112,7 @@ export function FastCasualUrbanLandingLayout({
                 <div className="flex items-center gap-2.5">
                   <Sparkles className="w-5 h-5 text-brand-primary shrink-0" />
                   <div>
-                    <p className="text-sm font-black uppercase tracking-wide text-text-strong font-display">
+                    <p className="text-sm font-bold uppercase tracking-wide text-text-strong font-sans">
                       {brandName} • Pedido Directo
                     </p>
                     <p className="text-xs text-text-muted">
@@ -148,7 +148,7 @@ export function FastCasualUrbanLandingLayout({
                 Menú Oficial en Línea
               </span>
               <h2
-                className="text-3xl sm:text-4xl font-black text-text-strong uppercase tracking-tight font-display"
+                className="text-3xl sm:text-4xl font-extrabold text-text-strong uppercase tracking-normal font-display"
                 suppressHydrationWarning
               >
                 Nuestra Carta

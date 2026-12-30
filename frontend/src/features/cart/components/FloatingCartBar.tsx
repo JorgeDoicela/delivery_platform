@@ -72,16 +72,16 @@ export function FloatingCartBar() {
         className="pointer-events-auto inline-flex items-center justify-between gap-3 sm:gap-5 h-14 min-w-[250px] sm:min-w-[340px] max-w-[calc(100vw-2rem)] sm:max-w-md px-4 sm:px-6 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white shadow-xl shadow-brand-primary/25 transition-all duration-200 hover:scale-[1.02] active:scale-95 cursor-pointer animate-in fade-in slide-in-from-bottom-4"
       >
         <span className="flex items-center gap-2.5 min-w-0">
-          <span className="min-w-7 h-7 px-2 rounded-full bg-white text-brand-primary text-sm font-black font-mono tabular-nums flex items-center justify-center shrink-0">
+          <span className="min-w-7 h-7 px-2 rounded-full bg-white text-brand-primary text-sm font-bold font-mono tabular-nums flex items-center justify-center shrink-0">
             {itemCount}
           </span>
-          <span className="inline-flex items-center gap-1.5 text-base sm:text-lg font-black uppercase tracking-wider font-display truncate">
+          <span className="inline-flex items-center gap-1.5 text-base sm:text-lg font-bold uppercase tracking-wider font-sans truncate">
             <Check className="w-4 h-4 stroke-[3] shrink-0" />
             <span>{t("viewOrder")}</span>
           </span>
         </span>
 
-        <span className="inline-flex items-center gap-1.5 text-sm sm:text-base font-black font-mono tabular-nums shrink-0">
+        <span className="inline-flex items-center gap-1.5 text-sm sm:text-base font-bold font-mono tabular-nums shrink-0">
           <span>{formatCurrency(subtotal)}</span>
           <ArrowRight className="w-4 h-4 stroke-[2.5]" />
         </span>

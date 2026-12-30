@@ -77,7 +77,7 @@ export function DashboardMobileDrawer({
                 />
               </div>
               <div className="min-w-0">
-                <span className="font-display font-black text-xl uppercase tracking-tight text-text-strong block leading-none truncate">
+                <span className="font-display font-extrabold text-xl uppercase tracking-normal text-text-strong block leading-none truncate">
                   {brandName}
                 </span>
                 <span className="text-xs tracking-wider text-brand-primary font-bold uppercase block mt-0.5 truncate">
@@ -98,7 +98,7 @@ export function DashboardMobileDrawer({
 
           {isSuperAdmin && (
             <div className="p-4 bg-surface-canvas rounded-2xl border border-surface-border space-y-2">
-              <div className="flex items-center gap-2 text-text-strong text-sm font-bold uppercase tracking-wider font-display">
+              <div className="flex items-center gap-2 text-text-strong text-xs font-bold uppercase tracking-wider font-sans">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
                 <span>{t("switchBrandTitle")}</span>
               </div>
@@ -147,7 +147,7 @@ export function DashboardMobileDrawer({
             <Link
               href={storefrontHref}
               onClick={onClose}
-              className="flex items-center justify-between px-4 py-3.5 rounded-2xl bg-surface-canvas hover:bg-surface-card-hover border border-surface-border text-text-strong text-sm font-bold uppercase tracking-wider font-display transition-colors min-h-[48px]"
+              className="flex items-center justify-between px-4 py-3.5 rounded-2xl bg-surface-canvas hover:bg-surface-card-hover border border-surface-border text-text-strong text-sm font-semibold font-sans transition-colors min-h-[48px]"
             >
               <div className="flex items-center gap-2.5">
                 <Store className="w-5 h-5 text-brand-primary" />

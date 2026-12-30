@@ -179,7 +179,7 @@ export function StorefrontMobileDrawer({
             <div className="min-w-0">
               <span
                 data-display-brand
-                className="font-black text-xl sm:text-[26px] tracking-tight text-brand-primary block leading-none uppercase font-display truncate max-w-[170px] sm:max-w-none"
+                className="font-extrabold text-xl sm:text-[26px] tracking-normal text-brand-primary block leading-none uppercase font-display truncate max-w-[170px] sm:max-w-none"
                 suppressHydrationWarning
               >
                 {brandName}
@@ -248,7 +248,7 @@ export function StorefrontMobileDrawer({
                       useAccountStore.getState().setActiveTab(item.id);
                       onClose();
                     }}
-                    className="flex items-center gap-3 px-4 py-3.5 min-h-[48px] rounded-2xl hover:bg-surface-canvas text-text-strong hover:text-brand-primary font-display font-black text-base uppercase tracking-wide transition-colors"
+                    className="flex items-center gap-3 px-4 py-3.5 min-h-[48px] rounded-2xl hover:bg-surface-canvas text-text-strong hover:text-brand-primary font-sans font-semibold text-sm tracking-normal transition-colors"
                   >
                     <Icon className="w-5 h-5 text-brand-primary shrink-0" />
                     <span>{tStore(`accountTabs.${item.id}`)}</span>
@@ -264,7 +264,7 @@ export function StorefrontMobileDrawer({
               <Link
                 href={operationalHref}
                 onClick={onClose}
-                className="flex items-center justify-between px-5 py-3 min-h-[48px] rounded-full bg-brand-primary text-white text-sm font-black uppercase tracking-wider font-display hover:bg-brand-primary-hover transition-colors shadow-xs"
+                className="flex items-center justify-between px-5 py-3 min-h-[48px] rounded-full bg-brand-primary text-white text-xs font-bold uppercase tracking-wider font-sans hover:bg-brand-primary-hover transition-colors shadow-xs"
               >
                 <span>{tNav("goTo", { label: operationalLabel || "" })}</span>
                 <span className="text-sm">&rarr;</span>
@@ -282,7 +282,7 @@ export function StorefrontMobileDrawer({
               <Link
                 href={routes.getSucursalesHref()}
                 onClick={onClose}
-                className={`flex items-center gap-3 px-4 py-3.5 min-h-[48px] rounded-2xl hover:bg-surface-canvas font-display font-black text-base uppercase tracking-wide transition-colors ${
+                className={`flex items-center gap-3 px-4 py-3.5 min-h-[48px] rounded-2xl hover:bg-surface-canvas font-sans font-semibold text-sm tracking-normal transition-colors ${
                   isSucursalesActive
                     ? "text-brand-primary"
                     : "text-text-strong hover:text-brand-primary"
@@ -296,7 +296,7 @@ export function StorefrontMobileDrawer({
             <Link
               href={routes.getTermsHref()}
               onClick={onClose}
-              className={`flex items-center gap-3 px-4 py-3.5 min-h-[48px] rounded-2xl hover:bg-surface-canvas font-display font-black text-base uppercase tracking-wide transition-colors ${
+              className={`flex items-center gap-3 px-4 py-3.5 min-h-[48px] rounded-2xl hover:bg-surface-canvas font-sans font-semibold text-sm tracking-normal transition-colors ${
                 isTermsActive
                   ? "text-brand-primary"
                   : "text-text-strong hover:text-brand-primary"
@@ -309,7 +309,7 @@ export function StorefrontMobileDrawer({
             <Link
               href={routes.getPrivacyHref()}
               onClick={onClose}
-              className={`flex items-center gap-3 px-4 py-3.5 min-h-[48px] rounded-2xl hover:bg-surface-canvas font-display font-black text-base uppercase tracking-wide transition-colors ${
+              className={`flex items-center gap-3 px-4 py-3.5 min-h-[48px] rounded-2xl hover:bg-surface-canvas font-sans font-semibold text-sm tracking-normal transition-colors ${
                 isPrivacyActive
                   ? "text-brand-primary"
                   : "text-text-strong hover:text-brand-primary"
@@ -330,7 +330,7 @@ export function StorefrontMobileDrawer({
                 await onLogout();
                 onClose();
               }}
-              className="w-full flex items-center gap-3 px-4 py-3.5 min-h-[48px] rounded-2xl hover:bg-surface-canvas text-text-strong hover:text-brand-primary font-display font-black text-base uppercase tracking-wide transition-colors cursor-pointer"
+              className="w-full flex items-center gap-3 px-4 py-3.5 min-h-[48px] rounded-2xl hover:bg-surface-canvas text-text-strong hover:text-brand-primary font-sans font-semibold text-sm tracking-normal transition-colors cursor-pointer"
             >
               <LogOut className="w-5 h-5 text-brand-primary shrink-0" />
               <span>{tNav("logout")}</span>
@@ -339,7 +339,7 @@ export function StorefrontMobileDrawer({
             <Link
               href={routes.getLoginHref()}
               onClick={onClose}
-              className={`flex items-center gap-3 px-4 py-3.5 min-h-[48px] rounded-2xl hover:bg-surface-canvas font-display font-black text-base uppercase tracking-wide transition-colors ${
+              className={`flex items-center gap-3 px-4 py-3.5 min-h-[48px] rounded-2xl hover:bg-surface-canvas font-sans font-semibold text-sm tracking-normal transition-colors ${
                 isLoginActive
                   ? "text-brand-primary"
                   : "text-text-strong hover:text-brand-primary"
@@ -354,7 +354,7 @@ export function StorefrontMobileDrawer({
               target="_blank"
               rel="noopener noreferrer"
               onClick={onClose}
-              className="w-full flex items-center justify-center gap-2.5 px-5 py-3.5 min-h-[48px] rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-display font-black text-base uppercase tracking-wider transition-colors shadow-xs"
+              className="w-full flex items-center justify-center gap-2.5 px-5 py-3.5 min-h-[48px] rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-sans font-bold text-sm uppercase tracking-wider transition-colors shadow-xs"
             >
               <WhatsAppIcon className="w-5 h-5 shrink-0" />
               <span>WhatsApp</span>

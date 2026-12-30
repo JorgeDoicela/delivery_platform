@@ -165,7 +165,7 @@ export function AuthGuard({ children, allowedRoles }: AuthGuardProps) {
           </p>
           <Link
             href={resolveTenantRouting({ pathname, explicitSlug: user.tenantSlug }).getHomeHref()}
-            className="mt-5 min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-bold uppercase tracking-wider font-display rounded-full transition-colors cursor-pointer shadow-sm"
+            className="mt-5 min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-bold uppercase tracking-wider font-sans rounded-full transition-colors cursor-pointer shadow-sm"
           >
             {t("goToMyRestaurant")}
           </Link>

@@ -233,7 +233,7 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                             />
                         </div>
                         <div className="min-w-0">
-                            <p className="font-bold text-sm text-text-strong truncate uppercase font-display leading-tight">
+                            <p className="font-bold text-sm text-text-strong truncate uppercase font-sans leading-tight">
                                 {product.name}
                             </p>
                             <p className="text-xs font-mono font-bold text-brand-primary">
@@ -262,7 +262,7 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                             />
                         </div>
 
-                        <span className="absolute top-3.5 left-4 z-10 text-xs sm:text-sm font-black uppercase tracking-wider text-text-muted font-display select-none">
+                        <span className="absolute top-3.5 left-4 z-10 text-xs sm:text-sm font-bold uppercase tracking-wider text-text-muted font-sans select-none">
                             {product.category}
                         </span>
                     </div>
@@ -271,10 +271,10 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                     <div className="p-4 sm:p-6 space-y-5">
                         <div className="space-y-1.5 pb-1">
                             <div className="flex items-start justify-between gap-3">
-                                <h2 id="modifier-modal-title" className="text-2xl sm:text-3xl font-black text-text-strong uppercase tracking-tight font-display leading-tight">
+                                <h2 id="modifier-modal-title" className="text-2xl sm:text-3xl font-extrabold text-text-strong uppercase tracking-normal font-display leading-tight">
                                     {product.name}
                                 </h2>
-                                <span className="text-xl sm:text-2xl font-black text-text-strong font-mono tabular-nums shrink-0">
+                                <span className="text-xl sm:text-2xl font-bold text-text-strong font-mono tabular-nums shrink-0">
                                     {formatCurrency(product.basePrice)}
                                 </span>
                             </div>
@@ -306,7 +306,7 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                                             className="space-y-1.5 scroll-mt-14"
                                         >
                                             <div className="flex items-baseline justify-between gap-2">
-                                                <h3 className="text-base sm:text-lg font-black text-text-strong font-display uppercase tracking-wide">
+                                                <h3 className="text-base sm:text-lg font-bold text-text-strong font-display uppercase tracking-wide">
                                                     {group.name}
                                                 </h3>
                                                 <span
@@ -378,7 +378,7 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                                                                     isUnavailable
                                                                         ? "text-text-muted"
                                                                         : option.additionalPrice > 0
-                                                                        ? "text-brand-primary font-black"
+                                                                        ? "text-brand-primary font-bold"
                                                                         : "text-text-muted"
                                                                 }`}
                                                             >
@@ -416,7 +416,7 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                         >
                             <Minus className="w-4 h-4 stroke-[2.5]" />
                         </button>
-                        <span className="w-7 text-center text-base sm:text-lg font-black text-text-strong font-mono tabular-nums">
+                        <span className="w-7 text-center text-base sm:text-lg font-bold text-text-strong font-mono tabular-nums">
                             {quantity}
                         </span>
                         <button
@@ -433,10 +433,10 @@ export function ModifierModal({ product, onClose }: ModifierModalProps) {
                     <button
                         type="button"
                         onClick={handleAddToCart}
-                        className="flex-1 min-w-0 h-12 sm:h-14 flex items-center justify-between text-base sm:text-lg font-black uppercase tracking-wider px-5 sm:px-6 rounded-full shadow-md transition-all font-display gap-2 cursor-pointer bg-brand-primary hover:bg-brand-primary-hover text-white active:scale-95 shadow-brand-primary/20 hover:shadow-lg"
+                        className="flex-1 min-w-0 h-12 sm:h-14 flex items-center justify-between text-base sm:text-lg font-bold uppercase tracking-wider px-5 sm:px-6 rounded-full shadow-md transition-all font-sans gap-2 cursor-pointer bg-brand-primary hover:bg-brand-primary-hover text-white active:scale-95 shadow-brand-primary/20 hover:shadow-lg"
                     >
                         <span className="truncate">{t("addToOrder")}</span>
-                        <span className="text-base sm:text-lg font-black tracking-tight font-mono tabular-nums shrink-0">
+                        <span className="text-base sm:text-lg font-bold tracking-tight font-mono tabular-nums shrink-0">
                             {formatCurrency(lineTotal)}
                         </span>
                     </button>

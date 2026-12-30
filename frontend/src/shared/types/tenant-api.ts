@@ -255,6 +255,7 @@ export interface TenantStorefrontConfigDto {
   acceptsCard: boolean;
   quickLinksEnabled: boolean;
   landingLayoutTemplate?: string;
+  typographyPreset?: string;
   customDomain?: string | null;
   termsAndConditionsMarkdown?: string | null;
   privacyPolicyMarkdown?: string | null;
@@ -305,6 +306,7 @@ export interface UpdateTenantStorefrontCommand {
   acceptsCard: boolean;
   quickLinksEnabled: boolean;
   landingLayoutTemplate?: string;
+  typographyPreset?: string;
   customDomain?: string | null;
   termsAndConditionsMarkdown?: string | null;
   privacyPolicyMarkdown?: string | null;
@@ -380,6 +382,7 @@ export interface CreateTenantCommand {
   adminPassword: string;
   logoUrl?: string;
   landingLayoutTemplate?: string;
+  typographyPreset?: string;
   heroBannerImageUrl?: string;
   customDomain?: string;
   storefrontMode?: StorefrontMode;

@@ -38,10 +38,10 @@ export function CartDrawerItem({ item }: CartDrawerItemProps) {
       {/* Contenido descriptivo */}
       <div className="flex-1 min-w-0 space-y-1.5">
         <div className="flex items-start justify-between gap-3">
-          <h4 className="font-display font-black text-base sm:text-lg uppercase tracking-wide text-text-strong leading-snug">
+          <h4 className="font-display font-bold text-base sm:text-lg uppercase tracking-wide text-text-strong leading-snug">
             {item.name}
           </h4>
-          <span className="font-mono font-black text-base sm:text-lg text-text-strong shrink-0 tabular-nums">
+          <span className="font-mono font-bold text-base sm:text-lg text-text-strong shrink-0 tabular-nums">
             ${itemTotal.toFixed(2)}
           </span>
         </div>
@@ -79,7 +79,7 @@ export function CartDrawerItem({ item }: CartDrawerItemProps) {
               <Minus className="w-4 h-4 stroke-[2.5]" />
             </button>
 
-            <span className="font-mono font-black text-sm sm:text-base text-text-strong min-w-[24px] text-center tabular-nums">
+            <span className="font-mono font-bold text-sm sm:text-base text-text-strong min-w-[24px] text-center tabular-nums">
               {item.quantity}
             </span>
 

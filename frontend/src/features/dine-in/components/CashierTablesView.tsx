@@ -96,7 +96,7 @@ export function CashierTablesView() {
             <span className="text-[11px] font-bold uppercase tracking-wider text-text-muted">
               {table.zone}
             </span>
-            <h3 className="font-display font-black text-2xl uppercase tracking-tight text-text-strong">
+            <h3 className="font-display font-bold text-2xl uppercase tracking-normal text-text-strong">
               {table.name}
             </h3>
           </div>
@@ -122,7 +122,7 @@ export function CashierTablesView() {
             <span className="text-[11px] uppercase font-bold text-text-muted block">
               {tSalon("balanceDueLabel")}
             </span>
-            <span className="font-mono font-black text-2xl text-brand-primary tabular-nums">
+            <span className="font-mono font-bold text-2xl text-brand-primary tabular-nums">
               {formatCurrency(table.balanceDue)}
             </span>
           </div>
@@ -146,7 +146,7 @@ export function CashierTablesView() {
         <button
           type="button"
           onClick={() => table.activeOrderId && setSettlingOrderId(table.activeOrderId)}
-          className="flex-1 min-h-[44px] px-4 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-black uppercase tracking-wider font-display inline-flex items-center justify-center gap-1.5 shadow-sm cursor-pointer active:scale-95"
+          className="flex-1 min-h-[44px] px-4 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-bold uppercase tracking-wider font-sans inline-flex items-center justify-center gap-1.5 shadow-sm cursor-pointer active:scale-95"
         >
           <Wallet className="w-4 h-4" />
           <span>{t("collectCta")}</span>
@@ -159,7 +159,7 @@ export function CashierTablesView() {
     <div className="space-y-6 w-full">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display font-black text-3xl uppercase tracking-tight text-text-strong">
+          <h1 className="font-display font-extrabold text-3xl uppercase tracking-normal text-text-strong">
             {t("title")}
           </h1>
           <p className="text-sm text-text-muted mt-0.5">{t("subtitle")}</p>
@@ -200,14 +200,14 @@ export function CashierTablesView() {
         </div>
       ) : data && !data.effectiveEnableDineIn ? (
         <div className="p-10 rounded-3xl bg-surface-card border border-surface-border text-center max-w-lg mx-auto space-y-2">
-          <h2 className="font-display font-black text-xl uppercase text-text-strong">
+          <h2 className="font-display font-bold text-xl uppercase text-text-strong">
             {tSalon("disabledTitle")}
           </h2>
           <p className="text-sm text-text-muted">{tSalon("disabledDescription")}</p>
         </div>
       ) : billingTables.length === 0 && occupiedTables.length === 0 ? (
         <div className="p-10 rounded-3xl bg-surface-card border border-surface-border text-center max-w-lg mx-auto space-y-2">
-          <h2 className="font-display font-black text-xl uppercase text-text-strong">
+          <h2 className="font-display font-bold text-xl uppercase text-text-strong">
             {t("emptyTitle")}
           </h2>
           <p className="text-sm text-text-muted">{t("emptyDescription")}</p>
@@ -216,7 +216,7 @@ export function CashierTablesView() {
         <div className="space-y-6">
           {billingTables.length > 0 && (
             <section className="space-y-3">
-              <h2 className="font-display font-black text-base uppercase tracking-wider text-brand-primary">
+              <h2 className="font-display font-bold text-base uppercase tracking-wider text-brand-primary">
                 {t("billingPriorityHeading", { count: billingTables.length })}
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -227,7 +227,7 @@ export function CashierTablesView() {
 
           {occupiedTables.length > 0 && (
             <section className="space-y-3">
-              <h2 className="font-display font-black text-base uppercase tracking-wider text-text-muted">
+              <h2 className="font-display font-bold text-base uppercase tracking-wider text-text-muted">
                 {t("openTablesHeading", { count: occupiedTables.length })}
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">

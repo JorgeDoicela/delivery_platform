@@ -250,7 +250,7 @@ export function CategoryVerticalDotsNav({
           }}
           className="absolute right-11 -translate-y-1/2 z-40 px-4 py-2 rounded-full bg-white/95 dark:bg-neutral-900/95 text-neutral-900 dark:text-white shadow-xl shadow-black/15 dark:shadow-black/50 backdrop-blur-md border border-neutral-200/90 dark:border-white/10 flex items-center justify-center transition-[top] duration-75 ease-out pointer-events-none whitespace-nowrap animate-in fade-in zoom-in-95"
         >
-          <span className="text-[13px] font-black font-display uppercase tracking-wide leading-none">
+          <span className="text-[13px] font-bold font-display uppercase tracking-wide leading-none">
             {displayCategoryName}
           </span>
           {/* Triángulo apuntador hacia los puntos */}

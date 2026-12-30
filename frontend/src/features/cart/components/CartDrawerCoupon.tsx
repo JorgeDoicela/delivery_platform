@@ -69,7 +69,7 @@ export function CartDrawerCoupon() {
             <Tag className="w-4 h-4 text-brand-primary shrink-0" />
             <span className="font-semibold text-sm tracking-wide">¿Tienes un código?</span>
           </div>
-          <div className="flex items-center gap-1 text-xs text-neutral-300 font-bold font-display uppercase tracking-wider">
+          <div className="flex items-center gap-1 text-xs text-neutral-300 font-bold font-sans uppercase tracking-wider">
             <span>Mi billetera</span>
             <ChevronRight className="w-4 h-4" />
           </div>
@@ -95,7 +95,7 @@ export function CartDrawerCoupon() {
 
             <button
               type="submit"
-              className="px-5 py-2.5 min-h-[44px] bg-brand-primary text-white text-sm font-bold font-display uppercase tracking-wider rounded-full hover:bg-brand-primary-hover transition-colors cursor-pointer"
+              className="px-5 py-2.5 min-h-[44px] bg-brand-primary text-white text-sm font-bold font-sans uppercase tracking-wider rounded-full hover:bg-brand-primary-hover transition-colors cursor-pointer"
             >
               Aplicar
             </button>

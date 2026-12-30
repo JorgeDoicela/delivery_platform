@@ -52,7 +52,7 @@ export function SteakhouseGourmetLandingLayout({
               <span>{primarySlide?.badge || "Parrilla de Autor & Cortes Angus"}</span>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight leading-none text-white font-display">
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-normal leading-[1.05] text-white font-display">
               {primarySlide?.title || "CORTES ANGUS AL QUEBRACHO"}
             </h1>
 
@@ -67,26 +67,26 @@ export function SteakhouseGourmetLandingLayout({
                 <span className="text-xs uppercase font-bold text-neutral-400 block tracking-wider">
                   Leña & Fuego
                 </span>
-                <span className="text-base font-black text-white font-mono">Quebracho</span>
+                <span className="text-base font-bold text-white font-mono">Quebracho</span>
               </div>
               <div>
                 <span className="text-xs uppercase font-bold text-neutral-400 block tracking-wider">
                   Maduración
                 </span>
-                <span className="text-base font-black text-emerald-400 font-mono">28 Días Dry</span>
+                <span className="text-base font-bold text-emerald-400 font-mono">28 Días Dry</span>
               </div>
               <div>
                 <span className="text-xs uppercase font-bold text-neutral-400 block tracking-wider">
                   Puntos
                 </span>
-                <span className="text-base font-black text-white font-mono">Bleu • 3/4 • Well</span>
+                <span className="text-base font-bold text-white font-mono">Bleu • 3/4 • Well</span>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href="#catalogo"
-                className="inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white font-black font-display text-base uppercase tracking-wider px-8 py-4 min-h-[50px] rounded-full shadow-2xl transition-all hover:scale-105 active:scale-95"
+                className="inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white font-bold font-sans text-base uppercase tracking-wider px-8 py-4 min-h-[50px] rounded-full shadow-2xl transition-all hover:scale-105 active:scale-95"
               >
                 <span>{primarySlide?.ctaText || "VER CARTA DE CORTES"}</span>
                 <ArrowRight className="w-5 h-5" />
@@ -111,7 +111,7 @@ export function SteakhouseGourmetLandingLayout({
             <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
               <Award className="w-6 h-6" />
             </div>
-            <h2 className="text-xl font-black uppercase tracking-tight text-white font-display">
+            <h2 className="text-xl font-bold uppercase tracking-normal text-white font-display">
               Cortes Angus Certificados
             </h2>
             <p className="text-sm text-neutral-300 leading-relaxed">
@@ -123,7 +123,7 @@ export function SteakhouseGourmetLandingLayout({
             <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
               <Clock className="w-6 h-6" />
             </div>
-            <h2 className="text-xl font-black uppercase tracking-tight text-white font-display">
+            <h2 className="text-xl font-bold uppercase tracking-normal text-white font-display">
               Cámara de Maduración Controlada
             </h2>
             <p className="text-sm text-neutral-300 leading-relaxed">
@@ -135,7 +135,7 @@ export function SteakhouseGourmetLandingLayout({
             <div className="w-12 h-12 rounded-2xl bg-brand-accent/10 border border-brand-accent/30 flex items-center justify-center text-amber-300">
               <Sparkles className="w-6 h-6" />
             </div>
-            <h2 className="text-xl font-black uppercase tracking-tight text-white font-display">
+            <h2 className="text-xl font-bold uppercase tracking-normal text-white font-display">
               Salsas & Chimichurri de Autor
             </h2>
             <p className="text-sm text-neutral-300 leading-relaxed">
@@ -158,7 +158,7 @@ export function SteakhouseGourmetLandingLayout({
               <span className="text-xs font-bold uppercase tracking-widest text-emerald-400 block mb-1">
                 La Carta de la Brasa
               </span>
-              <h2 className="text-3xl sm:text-4xl font-black text-white uppercase tracking-tight font-display" suppressHydrationWarning>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-normal font-display" suppressHydrationWarning>
                 Cortes, Parrilladas & Entradas
               </h2>
               <p className="text-sm sm:text-base text-neutral-300 mt-1 leading-relaxed" suppressHydrationWarning>

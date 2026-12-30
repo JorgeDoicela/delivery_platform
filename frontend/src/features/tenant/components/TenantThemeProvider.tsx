@@ -8,6 +8,10 @@ import { RESERVED_TENANT_SLUGS } from "../constants";
 import { useCurrentTenantQuery } from "../hooks/useTenantQueries";
 import { useTenantStore, getFallbackTenantConfigByDomain } from "../store/useTenantStore";
 import { resolveEffectiveLocales } from "../lib/localeResolution";
+import {
+  DEFAULT_TYPOGRAPHY_PRESET,
+  applyTypographyPresetToRoot,
+} from "../lib/typographyPresets";
 import { isPlatformHost, setApiClientLocale } from "@/shared/lib/tenant-context";
 import { useTenantHost } from "@/shared/lib/tenant-host-context";
 
@@ -78,6 +82,8 @@ function TenantThemeEffect() {
         root.style.setProperty("--brand-accent", effectiveTenant.brandAccentColor);
       }
 
+      applyTypographyPresetToRoot(root, effectiveTenant.typographyPreset);
+
       document.title = `${effectiveTenant.name} | ${effectiveTenant.tagline}`;
 
       // Forzar idioma permitido si el visitante accedió a un locale deshabilitado para este comercio/sucursal
@@ -99,6 +105,7 @@ function TenantThemeEffect() {
       root.style.setProperty("--brand-primary", "#E4002B");
       root.style.setProperty("--brand-primary-hover", "#C40024");
       root.style.setProperty("--brand-accent", "#F59E0B");
+      applyTypographyPresetToRoot(root, DEFAULT_TYPOGRAPHY_PRESET);
       document.title = "Mesafy | Gestión Gastronómica, Salón & Pedidos";
     }
   }, [

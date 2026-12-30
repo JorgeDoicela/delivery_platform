@@ -29,7 +29,7 @@ export interface DownloadButtonProps {
 
 const VARIANT_CLASSES: Record<DownloadButtonVariant, string> = {
   primary:
-    "bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-display font-black uppercase tracking-wider",
+    "bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-sans font-bold uppercase tracking-wider",
   secondary:
     "bg-surface-card hover:bg-surface-card-hover border border-surface-border font-bold text-text-strong",
   ghost:

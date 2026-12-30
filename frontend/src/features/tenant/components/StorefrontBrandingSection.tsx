@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import { Upload, Loader2 } from "lucide-react";
 import { Select, type SelectOption } from "@/shared/components/Select";
 import { StorefrontLocalizationSection } from "./StorefrontLocalizationSection";
+import { StorefrontTypographySection } from "./StorefrontTypographySection";
 import { useTenantStore } from "@/features/tenant/store/useTenantStore";
 import type { UpdateTenantStorefrontCommand } from "@/shared/types/api";
 
@@ -74,9 +75,10 @@ export function StorefrontBrandingSection({
     "w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-canvas border border-surface-border text-sm sm:text-base text-text-strong focus:outline-none focus:border-brand-primary focus:bg-surface-card transition-colors placeholder:text-text-muted";
 
   return (
+    <div className="space-y-6">
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       <div className="lg:col-span-2 bg-surface-card border border-surface-border rounded-3xl p-6 space-y-4 text-sm shadow-xs transition-colors duration-200">
-        <h3 className="text-lg font-black uppercase tracking-wide text-text-strong font-display border-b border-surface-border pb-2">
+        <h3 className="text-lg font-bold uppercase tracking-wide text-text-strong font-display border-b border-surface-border pb-2">
           Datos de Marca y Textos de Landing
         </h3>
 
@@ -257,7 +259,7 @@ export function StorefrontBrandingSection({
 
       {/* Panel de Paleta de Colores Dinámica */}
       <div className="bg-surface-card border border-surface-border rounded-3xl p-6 space-y-5 text-sm shadow-xs transition-colors duration-200">
-        <h3 className="text-lg font-black uppercase tracking-wide text-text-strong font-display border-b border-surface-border pb-2">
+        <h3 className="text-lg font-bold uppercase tracking-wide text-text-strong font-display border-b border-surface-border pb-2">
           Tokens de Color de Marca
         </h3>
 
@@ -361,6 +363,13 @@ export function StorefrontBrandingSection({
           </div>
         </div>
       </div>
+    </div>
+
+    <StorefrontTypographySection
+      value={formState.typographyPreset}
+      brandName={formState.name}
+      onChange={(preset) => onFieldChange("typographyPreset", preset)}
+    />
     </div>
   );
 }

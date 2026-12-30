@@ -1,3 +1,4 @@
+using Delivery.Core.Domain.Policies;
 using FluentValidation;
 
 namespace Delivery.Features.Tenants.UpdateTenantStorefront;
@@ -66,6 +67,11 @@ public sealed class UpdateTenantStorefrontValidator : AbstractValidator<UpdateTe
             .Matches(@"^\d{10,20}$")
             .When(x => !string.IsNullOrWhiteSpace(x.MetaPixelId))
             .WithMessage("El ID de Meta Pixel debe contener únicamente entre 10 y 20 dígitos numéricos.");
+
+        RuleFor(x => x.TypographyPreset)
+            .Must(TypographyPresetCatalog.IsSupported)
+            .When(x => !string.IsNullOrWhiteSpace(x.TypographyPreset))
+            .WithMessage("El preset tipográfico seleccionado no es válido.");
 
         RuleForEach(x => x.SocialLinks!)
             .ChildRules(link =>

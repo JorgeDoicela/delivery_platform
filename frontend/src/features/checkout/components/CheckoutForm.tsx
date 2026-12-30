@@ -381,7 +381,7 @@ export function CheckoutForm() {
             <button
               type="submit"
               disabled={isSubmitting || items.length === 0}
-              className="w-full hidden lg:flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover disabled:bg-surface-border disabled:text-text-muted text-white font-black text-base uppercase tracking-wider py-4 px-8 min-h-[54px] rounded-full shadow-xl transition-all hover:scale-[1.01] active:scale-95 disabled:active:scale-100 disabled:hover:scale-100 cursor-pointer font-display"
+              className="w-full hidden lg:flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover disabled:bg-surface-border disabled:text-text-muted text-white font-bold text-base uppercase tracking-wider py-4 px-8 min-h-[54px] rounded-full shadow-xl transition-all hover:scale-[1.01] active:scale-95 disabled:active:scale-100 disabled:hover:scale-100 cursor-pointer font-sans"
             >
               {isSubmitting ? (
                 <>
@@ -404,7 +404,7 @@ export function CheckoutForm() {
         style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
       >
         <div className="min-w-0">
-          <span className="text-xs uppercase tracking-wider font-bold text-text-muted block font-display" suppressHydrationWarning>
+          <span className="text-xs uppercase tracking-wider font-bold text-text-muted block font-sans" suppressHydrationWarning>
             {tForm("totalItemsLabel", {
               count: items.reduce((acc, i) => acc + i.quantity, 0),
               unit:
@@ -413,7 +413,7 @@ export function CheckoutForm() {
                   : tForm("itemPlural"),
             })}
           </span>
-          <span className="text-2xl font-black text-brand-primary font-mono tabular-nums leading-none" suppressHydrationWarning>
+          <span className="text-2xl font-bold text-brand-primary font-mono tabular-nums leading-none" suppressHydrationWarning>
             {formatCurrency(total)}
           </span>
         </div>
@@ -422,7 +422,7 @@ export function CheckoutForm() {
           <button
             type="submit"
             disabled={isSubmitting || items.length === 0}
-            className="flex-1 max-w-[250px] flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover disabled:bg-surface-border disabled:text-text-muted text-white font-black text-base uppercase tracking-wider py-3.5 px-5 rounded-full shadow-lg transition-all active:scale-95 disabled:active:scale-100 cursor-pointer font-display min-h-[48px]"
+            className="flex-1 max-w-[250px] flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover disabled:bg-surface-border disabled:text-text-muted text-white font-bold text-base uppercase tracking-wider py-3.5 px-5 rounded-full shadow-lg transition-all active:scale-95 disabled:active:scale-100 cursor-pointer font-sans min-h-[48px]"
           >
             {isSubmitting ? (
               <>
@@ -439,7 +439,7 @@ export function CheckoutForm() {
             onClick={() => {
               document.getElementById("checkout-auth-section")?.scrollIntoView({ behavior: "smooth" });
             }}
-            className="flex-1 max-w-[250px] flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white font-black text-base uppercase tracking-wider py-3.5 px-5 rounded-full shadow-lg transition-all active:scale-95 cursor-pointer font-display min-h-[48px]"
+            className="flex-1 max-w-[250px] flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white font-bold text-base uppercase tracking-wider py-3.5 px-5 rounded-full shadow-lg transition-all active:scale-95 cursor-pointer font-sans min-h-[48px]"
           >
             <LogIn className="w-5 h-5" />
             <span>{tForm("signIn")}</span>

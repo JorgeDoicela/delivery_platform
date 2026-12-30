@@ -19,7 +19,7 @@ export function CartDrawerUtensils() {
           <Utensils className="w-5 h-5 text-brand-primary stroke-[2.2] shrink-0" />
           <label
             htmlFor={switchId}
-            className="text-sm font-black font-display uppercase tracking-wider cursor-pointer"
+            className="text-sm font-bold font-sans uppercase tracking-wider cursor-pointer"
           >
             ¿Quieres añadir utensilios?
           </label>

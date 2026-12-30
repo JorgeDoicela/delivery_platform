@@ -143,7 +143,7 @@ function BranchScheduleForm({ branch, onClose }: BranchScheduleFormProps) {
           <div className="min-w-0">
             <h2
               id="modal-schedule-title"
-              className="font-display font-black text-lg sm:text-xl uppercase tracking-wide text-text-strong truncate"
+              className="font-display font-bold text-lg sm:text-xl uppercase tracking-wide text-text-strong truncate"
             >
               Horarios • {branch.name}
             </h2>
@@ -208,7 +208,7 @@ function BranchScheduleForm({ branch, onClose }: BranchScheduleFormProps) {
           <div>
             <label
               htmlFor={openingId}
-              className="block text-sm font-bold uppercase tracking-wider text-text-strong mb-1.5 font-display"
+              className="block text-sm font-bold uppercase tracking-wider text-text-strong mb-1.5 font-sans"
             >
               Hora de Apertura
             </label>
@@ -226,7 +226,7 @@ function BranchScheduleForm({ branch, onClose }: BranchScheduleFormProps) {
           <div>
             <label
               htmlFor={closingId}
-              className="block text-sm font-bold uppercase tracking-wider text-text-strong mb-1.5 font-display"
+              className="block text-sm font-bold uppercase tracking-wider text-text-strong mb-1.5 font-sans"
             >
               Hora de Cierre
             </label>
@@ -245,7 +245,7 @@ function BranchScheduleForm({ branch, onClose }: BranchScheduleFormProps) {
         {/* Toggle de Estado Activo */}
         <div className="pt-2 border-t border-surface-border flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <span className="text-sm font-bold text-text-strong block font-display uppercase tracking-wider">
+            <span className="text-sm font-bold text-text-strong block font-sans uppercase tracking-wider">
               Operación de la Sucursal
             </span>
             <span className="text-sm text-text-muted truncate block">
@@ -269,7 +269,7 @@ function BranchScheduleForm({ branch, onClose }: BranchScheduleFormProps) {
 
         {/* Configuración de Cobertura y Radio Haversine */}
         <div className="pt-2 border-t border-surface-border space-y-3">
-          <span className="text-sm font-bold text-text-strong block font-display uppercase tracking-wider">
+          <span className="text-sm font-bold text-text-strong block font-sans uppercase tracking-wider">
             Zona de Cobertura y Reparto (Haversine)
           </span>
 
@@ -350,7 +350,7 @@ function BranchScheduleForm({ branch, onClose }: BranchScheduleFormProps) {
           <button
             type="submit"
             disabled={mutation.isPending}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black font-display uppercase tracking-wider rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer min-h-[44px]"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-bold font-sans uppercase tracking-wider rounded-full shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer min-h-[44px]"
           >
             <Save className="w-4 h-4" />
             <span>{mutation.isPending ? "Guardando..." : "Guardar Horario"}</span>

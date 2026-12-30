@@ -48,7 +48,7 @@ export function OrderSearchView() {
     <div className="w-full max-w-4xl mx-auto py-8 sm:py-12 space-y-10">
       {/* Cabecera Principal */}
       <div className="text-center">
-        <h1 className="text-3xl sm:text-4xl font-black text-text-strong uppercase tracking-wide font-display">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-text-strong uppercase tracking-wide font-display">
           {t("title")}
         </h1>
       </div>
@@ -89,10 +89,10 @@ export function OrderSearchView() {
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <span className="text-xs font-black uppercase tracking-wider text-brand-primary font-display block">
+                        <span className="text-xs font-bold uppercase tracking-wider text-brand-primary font-sans block">
                           {order.branchName || order.tenantName}
                         </span>
-                        <h3 className="text-2xl font-black uppercase tracking-tight text-text-strong font-display">
+                        <h3 className="text-2xl font-bold uppercase tracking-normal text-text-strong font-display">
                           {t("orderNumber", {
                             number: order.orderNumber > 0 ? order.orderNumber : order.orderId.slice(0, 8),
                           })}
@@ -116,7 +116,7 @@ export function OrderSearchView() {
 
                     {order.items && order.items.length > 0 && (
                       <div className="bg-surface-canvas p-3.5 rounded-2xl text-sm space-y-1">
-                        <span className="text-xs font-bold uppercase tracking-wider text-text-subtle block font-display">
+                        <span className="text-xs font-bold uppercase tracking-wider text-text-subtle block font-sans">
                           {t("itemsCount", { count: order.items?.length || 0 })}
                         </span>
                         <p className="text-text-strong font-medium truncate">
@@ -131,13 +131,13 @@ export function OrderSearchView() {
                       <span className="text-xs uppercase font-bold text-text-muted block">
                         {t("total")}
                       </span>
-                      <span className="font-mono text-lg font-black text-text-strong tabular-nums">
+                      <span className="font-mono text-lg font-bold text-text-strong tabular-nums">
                         {formatCurrency(order.total)}
                       </span>
                     </div>
                     <Link
                       href={routes.getPedidosHref(order.orderId)}
-                      className="inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black uppercase tracking-wider py-3 px-5 min-h-[44px] rounded-full shadow-md transition-all active:scale-95 cursor-pointer font-display"
+                      className="inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-bold uppercase tracking-wider py-3 px-5 min-h-[44px] rounded-full shadow-md transition-all active:scale-95 cursor-pointer font-sans"
                     >
                       <span>{t("trackLive")}</span>
                       <ArrowRight className="w-4 h-4" />
@@ -150,7 +150,7 @@ export function OrderSearchView() {
             <div className="py-8 sm:py-12 text-center space-y-4">
               <ShoppingBag className="w-12 h-12 text-text-muted mx-auto stroke-[1.5]" />
               <div className="space-y-1.5">
-                <h3 className="text-lg sm:text-xl font-black uppercase tracking-wider text-text-strong font-display">
+                <h3 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-text-strong font-display">
                   {t("noActiveTitle")}
                 </h3>
                 <p className="text-sm text-text-muted max-w-md mx-auto leading-relaxed">
@@ -160,7 +160,7 @@ export function OrderSearchView() {
               <div className="pt-2 flex justify-center">
                 <Link
                   href={routes.getCatalogHref()}
-                  className="inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] bg-brand-primary hover:bg-brand-primary-hover text-white text-base uppercase tracking-wider rounded-full font-black shadow-md transition-all cursor-pointer font-display"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] bg-brand-primary hover:bg-brand-primary-hover text-white text-base uppercase tracking-wider rounded-full font-bold shadow-md transition-all cursor-pointer font-sans"
                 >
                   <span>{t("viewRestaurantMenu")}</span>
                   <ExternalLink className="w-4 h-4" />
@@ -174,10 +174,10 @@ export function OrderSearchView() {
         <div className="bg-surface-card border border-surface-border rounded-3xl p-6 sm:p-10 shadow-sm space-y-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
-              <span className="text-xs font-black uppercase tracking-wider text-brand-primary font-display block">
+              <span className="text-xs font-bold uppercase tracking-wider text-brand-primary font-sans block">
                 {t("guestEyebrow")}
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-text-strong font-display">
+              <h2 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-normal text-text-strong font-display">
                 {t("guestTitle")}
               </h2>
               <p className="text-sm sm:text-base text-text-muted leading-relaxed">
@@ -187,14 +187,14 @@ export function OrderSearchView() {
             <div className="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
               <Link
                 href={routes.getLoginHref({ redirect: routes.getPedidosHref() })}
-                className="inline-flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white font-black text-base uppercase tracking-wider py-3.5 px-6 min-h-[48px] rounded-full shadow-md transition-all active:scale-95 cursor-pointer font-display"
+                className="inline-flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white font-bold text-base uppercase tracking-wider py-3.5 px-6 min-h-[48px] rounded-full shadow-md transition-all active:scale-95 cursor-pointer font-sans"
               >
                 <LogIn className="w-4 h-4" />
                 <span>{t("signIn")}</span>
               </Link>
               <Link
                 href={routes.getRegisterHref({ redirect: routes.getPedidosHref() })}
-                className="inline-flex items-center justify-center gap-2 bg-surface-card hover:bg-surface-card-hover border border-surface-border text-text-strong font-bold text-base uppercase tracking-wider py-3.5 px-6 min-h-[48px] rounded-full transition-all active:scale-95 cursor-pointer font-display"
+                className="inline-flex items-center justify-center gap-2 bg-surface-card hover:bg-surface-card-hover border border-surface-border text-text-strong font-bold text-base uppercase tracking-wider py-3.5 px-6 min-h-[48px] rounded-full transition-all active:scale-95 cursor-pointer font-sans"
               >
                 <UserPlus className="w-4 h-4" />
                 <span>{t("registerAccount")}</span>

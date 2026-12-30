@@ -69,7 +69,7 @@ export function ShiftSummaryTab({
 
       <div className="border-0 sm:border sm:border-surface-border rounded-none sm:rounded-3xl bg-transparent sm:bg-surface-card p-0 sm:p-6 shadow-none sm:shadow-xs space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-surface-border">
-          <h3 className="font-display font-black text-lg sm:text-xl uppercase tracking-tight text-text-strong">
+          <h3 className="font-display font-bold text-lg sm:text-xl uppercase tracking-normal text-text-strong">
             {t('todayHistory', { count: deliveredToday.length })}
           </h3>
           <span className="text-xs font-bold uppercase tracking-wider text-text-muted">

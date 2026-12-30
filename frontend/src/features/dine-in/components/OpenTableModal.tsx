@@ -45,7 +45,7 @@ export function OpenTableModal({
             <span className="text-xs font-bold uppercase tracking-wider text-brand-primary block">
               {table.zone}
             </span>
-            <h2 className="font-display font-black text-xl uppercase tracking-tight text-text-strong">
+            <h2 className="font-display font-bold text-xl uppercase tracking-normal text-text-strong">
               {t("openTableTitle", { tableName: table.name })}
             </h2>
           </div>
@@ -71,7 +71,7 @@ export function OpenTableModal({
               >
                 <Minus className="w-5 h-5" />
               </button>
-              <div className="flex items-center gap-2 font-mono text-2xl font-black text-text-strong tabular-nums">
+              <div className="flex items-center gap-2 font-mono text-2xl font-bold text-text-strong tabular-nums">
                 <Users className="w-5 h-5 text-brand-primary" />
                 <span>{guestCount}</span>
               </div>
@@ -101,7 +101,7 @@ export function OpenTableModal({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full min-h-[52px] rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-display font-black text-base uppercase tracking-wider shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 active:scale-95"
+            className="w-full min-h-[52px] rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-sans font-bold text-base uppercase tracking-wider shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 active:scale-95"
           >
             {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
             <span>{isSubmitting ? t("opening") : t("openTableCta")}</span>

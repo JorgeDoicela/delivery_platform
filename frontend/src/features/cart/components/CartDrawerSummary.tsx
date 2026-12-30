@@ -147,13 +147,13 @@ export function CartDrawerSummary({
           </div>
         )}
 
-        <div className="flex items-center justify-between pt-2.5 border-t border-surface-border text-lg font-black text-text-strong font-display uppercase tracking-wide">
+        <div className="flex items-center justify-between pt-2.5 border-t border-surface-border text-lg font-bold text-text-strong font-display uppercase tracking-wide">
           <span>
             {isDeliveryOnly || isTakeoutSelectedOrOnly
               ? t("orderTotal")
               : t("orderSubtotal")}
           </span>
-          <span className="font-mono font-black text-2xl text-text-strong tabular-nums">
+          <span className="font-mono font-bold text-2xl text-text-strong tabular-nums">
             ${displayTotal.toFixed(2)}
           </span>
         </div>
@@ -165,13 +165,13 @@ export function CartDrawerSummary({
             type="button"
             onClick={handleCheckout}
             disabled={!whatsAppOrderUrl}
-            className="w-full h-14 py-4 px-6 rounded-full bg-[#25D366] hover:bg-[#20ba5a] disabled:opacity-50 text-white flex items-center justify-between font-display font-black text-base sm:text-lg uppercase tracking-wider shadow-lg hover:shadow-xl transition-all active:scale-[0.98] cursor-pointer"
+            className="w-full h-14 py-4 px-6 rounded-full bg-[#25D366] hover:bg-[#20ba5a] disabled:opacity-50 text-white flex items-center justify-between font-sans font-bold text-base sm:text-lg uppercase tracking-wider shadow-lg hover:shadow-xl transition-all active:scale-[0.98] cursor-pointer"
           >
             <div className="flex items-center gap-2.5">
               <WhatsAppIcon className="w-5 h-5 shrink-0" />
               <span>Pedir por WhatsApp</span>
             </div>
-            <span className="font-mono text-lg sm:text-xl font-black tabular-nums">
+            <span className="font-mono text-lg sm:text-xl font-bold tabular-nums">
               ${displayTotal.toFixed(2)}
             </span>
           </button>
@@ -179,13 +179,13 @@ export function CartDrawerSummary({
           <button
             type="button"
             onClick={handleCheckout}
-            className="w-full h-14 py-4 px-6 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white flex items-center justify-between font-display font-black text-base sm:text-lg uppercase tracking-wider shadow-lg hover:shadow-xl transition-all active:scale-[0.98] cursor-pointer"
+            className="w-full h-14 py-4 px-6 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white flex items-center justify-between font-sans font-bold text-base sm:text-lg uppercase tracking-wider shadow-lg hover:shadow-xl transition-all active:scale-[0.98] cursor-pointer"
           >
             <div className="flex items-center gap-2">
               <span>{isDeliveryOnly || isTakeoutSelectedOrOnly ? t("goToPay") : t("continue")}</span>
               <ArrowRight className="w-5 h-5" />
             </div>
-            <span className="font-mono text-lg sm:text-xl font-black tabular-nums">
+            <span className="font-mono text-lg sm:text-xl font-bold tabular-nums">
               ${displayTotal.toFixed(2)}
             </span>
           </button>

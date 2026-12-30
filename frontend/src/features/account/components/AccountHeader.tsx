@@ -121,7 +121,7 @@ export function AccountHeader({ profile, isLoading }: AccountHeaderProps) {
       <div className="flex items-center gap-4 sm:gap-5 min-w-0">
         {/* Contenedor de Avatar Interactivo circular (coherente con el navbar) */}
         <div className="relative group shrink-0">
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-surface-canvas text-text-strong font-black text-lg sm:text-xl flex items-center justify-center font-display tracking-wider overflow-hidden border border-surface-border">
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-surface-canvas text-text-strong font-bold text-lg sm:text-xl flex items-center justify-center font-sans tracking-wider overflow-hidden border border-surface-border">
             {isUploadingAvatar ? (
               <div className="w-full h-full flex flex-col items-center justify-center bg-surface-canvas/90 text-text-strong gap-1">
                 <Loader2 className="w-5 h-5 animate-spin text-brand-primary" />
@@ -173,7 +173,7 @@ export function AccountHeader({ profile, isLoading }: AccountHeaderProps) {
 
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-xl sm:text-2xl font-black text-text-strong font-display uppercase tracking-tight break-words">
+            <h1 className="text-xl sm:text-2xl font-bold text-text-strong font-display uppercase tracking-normal break-words">
               {profile.fullName || t("customerFallback")}
             </h1>
             {isWhatsAppSyntheticEmail ? (

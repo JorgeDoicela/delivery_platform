@@ -41,7 +41,7 @@ export function AvailableOrdersTab({
       <div className="border-0 sm:border sm:border-surface-border rounded-none sm:rounded-3xl bg-transparent sm:bg-surface-card p-6 sm:p-12 text-center shadow-none sm:shadow-xs space-y-4">
         <ChefHat className="w-12 h-12 text-brand-primary/60 mx-auto" strokeWidth={1.5} />
         <div>
-          <h3 className="font-display font-black text-2xl uppercase tracking-tight text-text-strong">
+          <h3 className="font-display font-bold text-2xl uppercase tracking-normal text-text-strong">
             {t('emptyTitle')}
           </h3>
           <p className="text-sm text-text-muted max-w-sm mx-auto mt-1 leading-relaxed">
@@ -84,7 +84,7 @@ export function AvailableOrdersTab({
                       {new Date(order.createdAt).toLocaleTimeString(intlLocale, { hour: '2-digit', minute: '2-digit' })}
                     </span>
                   </div>
-                  <h3 className="text-2xl font-black uppercase tracking-tight text-text-strong font-display mt-0.5">
+                  <h3 className="text-2xl font-bold uppercase tracking-normal text-text-strong font-display mt-0.5">
                     {t('orderHeading', { code: order.orderNumber || order.orderId.slice(0, 8) })}
                   </h3>
                 </div>

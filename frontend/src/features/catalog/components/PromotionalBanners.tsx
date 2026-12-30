@@ -48,7 +48,7 @@ export function PromotionalBanners({
               </div>
 
               <div className="space-y-1.5 sm:space-y-3 relative z-10 max-w-[280px] xs:max-w-sm sm:max-w-lg">
-                <h3 className="text-xl sm:text-3xl font-black uppercase tracking-tight leading-snug text-white drop-shadow-md font-display">
+                <h3 className="text-xl sm:text-3xl font-extrabold uppercase tracking-normal leading-snug text-white drop-shadow-md font-display">
                   {banner.title}
                 </h3>
                 <p className="text-sm sm:text-base text-white/90 leading-snug font-medium drop-shadow line-clamp-2 sm:line-clamp-none">
@@ -60,7 +60,7 @@ export function PromotionalBanners({
                 <Link
                   href={banner.ctaHref || "#catalogo"}
                   suppressHydrationWarning
-                  className="inline-flex items-center gap-2 text-sm sm:text-base font-black font-display uppercase tracking-wider px-5 py-2.5 sm:px-7 sm:py-3 min-h-[42px] rounded-full transition-all shadow-xs sm:shadow-md active:scale-95 hover:scale-105 bg-white hover:bg-neutral-100 text-brand-primary"
+                  className="inline-flex items-center gap-2 text-sm sm:text-base font-bold font-sans uppercase tracking-wider px-5 py-2.5 sm:px-7 sm:py-3 min-h-[42px] rounded-full transition-all shadow-xs sm:shadow-md active:scale-95 hover:scale-105 bg-white hover:bg-neutral-100 text-brand-primary"
                 >
                   <span>{banner.ctaText || "Ver Más"}</span>
                   <ArrowRight className="w-4 h-4" />

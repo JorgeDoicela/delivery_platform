@@ -177,7 +177,7 @@ export function KitchenTicketCard({
       {/* Cabecera limpia sin recuadros internos */}
       <div className="flex items-baseline justify-between gap-2">
         <div className="flex items-baseline gap-2 min-w-0">
-          <span className="font-mono text-base font-black text-text-strong tabular-nums">
+          <span className="font-mono text-base font-bold text-text-strong tabular-nums">
             #{getOrderDisplayCode(order)}
           </span>
           <span className="text-text-subtle text-xs">·</span>
@@ -213,7 +213,7 @@ export function KitchenTicketCard({
         <div className="flex items-baseline justify-between gap-2">
           <p className="font-bold text-base text-text-strong truncate">{order.customerName}</p>
           {order.total !== undefined && order.total > 0 && (
-            <span className="font-mono font-black text-brand-primary text-lg tabular-nums shrink-0">
+            <span className="font-mono font-bold text-brand-primary text-lg tabular-nums shrink-0">
               ${order.total.toFixed(2)}
             </span>
           )}
@@ -244,7 +244,7 @@ export function KitchenTicketCard({
           order.changeDue > 0 && (
             <p className="text-sm text-brand-accent font-semibold">
               {t('changeDueLabel')}{' '}
-              <strong className="font-mono font-black tabular-nums">
+              <strong className="font-mono font-bold tabular-nums">
                 ${order.changeDue.toFixed(2)}
               </strong>
             </p>
@@ -261,7 +261,7 @@ export function KitchenTicketCard({
       {isPendingValidation && (
         <div className="pt-2.5 border-t border-surface-border text-sm space-y-1.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-bold text-brand-accent uppercase tracking-wider font-display">
+            <span className="text-xs font-bold text-brand-accent uppercase tracking-wider font-sans">
               {t('transferMethodLabel')}
             </span>
             <div className="flex items-center gap-3 shrink-0">
@@ -270,7 +270,7 @@ export function KitchenTicketCard({
                   href={order.transferReceiptUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-brand-primary hover:underline font-display uppercase tracking-wide"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-brand-primary hover:underline font-sans uppercase tracking-wide"
                 >
                   {t('receiptLink')} <ExternalLink className="h-3.5 w-3.5" />
                 </a>
@@ -280,7 +280,7 @@ export function KitchenTicketCard({
                   href={whatsAppReceiptHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-status-success hover:underline font-display uppercase tracking-wide"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-status-success hover:underline font-sans uppercase tracking-wide"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   <span>WhatsApp</span>
@@ -298,7 +298,7 @@ export function KitchenTicketCard({
       <div className="pt-2.5 border-t border-surface-border space-y-2.5 flex-1 overflow-y-auto max-h-60">
         {order.items.map((item, idx) => (
           <div key={idx} className="flex items-start gap-2.5">
-            <span className="font-mono font-black text-brand-accent text-base w-7 text-right tabular-nums shrink-0">
+            <span className="font-mono font-bold text-brand-accent text-base w-7 text-right tabular-nums shrink-0">
               {item.quantity}x
             </span>
             <div className="flex-1 min-w-0">

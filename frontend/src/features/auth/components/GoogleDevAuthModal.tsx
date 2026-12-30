@@ -37,7 +37,7 @@ export function GoogleDevAuthModal({
         <div className="flex items-center justify-between pb-2 border-b border-surface-border/60">
           <div className="flex items-center gap-2">
             <KeyRound className="w-5 h-5 text-brand-primary" />
-            <h3 className="font-display font-black text-lg uppercase tracking-tight text-text-strong">
+            <h3 className="font-display font-bold text-lg uppercase tracking-normal text-text-strong">
               Google Sign-In
             </h3>
           </div>
@@ -140,7 +140,7 @@ export function GoogleDevAuthModal({
             <button
               type="button"
               onClick={onSubmit}
-              className="flex-1 min-h-[44px] bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-black text-sm uppercase tracking-wider font-display py-2.5 rounded-full shadow-xs transition-all cursor-pointer"
+              className="flex-1 min-h-[44px] bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-bold text-sm uppercase tracking-wider font-sans py-2.5 rounded-full shadow-xs transition-all cursor-pointer"
             >
               Simular Acceso con Google
             </button>

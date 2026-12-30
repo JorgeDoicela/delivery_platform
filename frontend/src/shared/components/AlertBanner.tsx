@@ -66,7 +66,7 @@ export function AlertBanner({
     >
       <div className="flex-1 min-w-0 space-y-1">
         {title && (
-          <h4 className={`text-sm font-display uppercase tracking-wide ${styles.titleClass}`}>
+          <h4 className={`text-sm font-sans tracking-normal ${styles.titleClass}`}>
             {title}
           </h4>
         )}

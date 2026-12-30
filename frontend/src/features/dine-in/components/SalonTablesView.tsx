@@ -124,7 +124,7 @@ export function SalonTablesView({ onOpenPreBill }: SalonTablesViewProps) {
             <UtensilsCrossed className="w-5 h-5" />
           </div>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight font-display text-text-strong">
+            <h1 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-normal font-display text-text-strong">
               {t("title")}
               {tenant?.name ? (
                 <>
@@ -163,7 +163,7 @@ export function SalonTablesView({ onOpenPreBill }: SalonTablesViewProps) {
       ) : data && !data.effectiveEnableDineIn ? (
         <div className="max-w-lg mx-auto my-12 p-6 bg-surface-card border border-surface-border rounded-3xl text-center space-y-2">
           <UtensilsCrossed className="w-10 h-10 text-text-muted mx-auto" />
-          <h2 className="font-display font-black text-xl uppercase text-text-strong">
+          <h2 className="font-display font-bold text-xl uppercase text-text-strong">
             {t("disabledTitle")}
           </h2>
           <p className="text-sm text-text-muted">{t("disabledDescription")}</p>
@@ -248,7 +248,7 @@ export function SalonTablesView({ onOpenPreBill }: SalonTablesViewProps) {
                       <span className="text-[11px] font-bold uppercase tracking-wider text-text-muted block truncate">
                         {table.zone}
                       </span>
-                      <h3 className="font-display font-black text-xl uppercase tracking-tight text-text-strong truncate">
+                      <h3 className="font-display font-bold text-xl uppercase tracking-normal text-text-strong truncate">
                         {table.name}
                       </h3>
                     </div>
@@ -281,7 +281,7 @@ export function SalonTablesView({ onOpenPreBill }: SalonTablesViewProps) {
                         <span className="text-xs text-text-muted">
                           {t("itemsLabel", { count: table.activeItemsCount })}
                         </span>
-                        <span className="font-mono font-black text-base text-brand-primary tabular-nums flex items-center gap-1">
+                        <span className="font-mono font-bold text-base text-brand-primary tabular-nums flex items-center gap-1">
                           {isBilling && <Receipt className="w-3.5 h-3.5 text-brand-accent" />}
                           {formatCurrency(table.balanceDue)}
                         </span>

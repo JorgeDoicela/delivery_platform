@@ -159,7 +159,7 @@ export function KitchenView() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 gap-4">
         <div className="flex items-center gap-3">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight font-display">
+            <h1 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-normal font-display">
               <span className="text-text-strong">
                 {useKitchenWorkflow ? t("titleKitchen") : t("titleCounter")}
               </span>
@@ -219,10 +219,10 @@ export function KitchenView() {
       {pendingValidationOrders.length > 0 && (
         <section className="space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-surface-border">
-            <h2 className="text-sm sm:text-base font-black uppercase tracking-wider text-brand-accent font-display">
+            <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-accent font-sans">
               {t("pendingTransfersHeading")}
             </h2>
-            <span className="font-mono text-sm font-black tabular-nums text-brand-accent">
+            <span className="font-mono text-sm font-bold tabular-nums text-brand-accent">
               {pendingValidationOrders.length}{" "}
               {pendingValidationOrders.length === 1 ? t("pendingSingular") : t("pendingPlural")}
             </span>
@@ -246,7 +246,7 @@ export function KitchenView() {
         <button
           type="button"
           onClick={() => setMobileColumn("confirmed")}
-          className={`flex-1 min-h-[44px] py-2 px-2 rounded-xl text-sm font-black uppercase font-display tracking-wide transition-all flex items-center justify-center gap-1.5 ${
+          className={`flex-1 min-h-[44px] py-2 px-2 rounded-xl text-xs sm:text-sm font-bold uppercase font-sans tracking-wide transition-all flex items-center justify-center gap-1.5 ${
             effectiveMobileColumn === "confirmed"
               ? "bg-status-warning text-neutral-950 shadow-sm"
               : "text-text-muted hover:text-text-strong"
@@ -262,7 +262,7 @@ export function KitchenView() {
           <button
             type="button"
             onClick={() => setMobileColumn("inkitchen")}
-            className={`flex-1 min-h-[44px] py-2 px-2 rounded-xl text-sm font-black uppercase font-display tracking-wide transition-all flex items-center justify-center gap-1.5 ${
+            className={`flex-1 min-h-[44px] py-2 px-2 rounded-xl text-xs sm:text-sm font-bold uppercase font-sans tracking-wide transition-all flex items-center justify-center gap-1.5 ${
               effectiveMobileColumn === "inkitchen"
                 ? "bg-status-info text-white shadow-sm"
                 : "text-text-muted hover:text-text-strong"
@@ -278,7 +278,7 @@ export function KitchenView() {
         <button
           type="button"
           onClick={() => setMobileColumn("ready")}
-          className={`flex-1 min-h-[44px] py-2 px-2 rounded-xl text-sm font-black uppercase font-display tracking-wide transition-all flex items-center justify-center gap-1.5 ${
+          className={`flex-1 min-h-[44px] py-2 px-2 rounded-xl text-xs sm:text-sm font-bold uppercase font-sans tracking-wide transition-all flex items-center justify-center gap-1.5 ${
             effectiveMobileColumn === "ready"
               ? "bg-status-success text-white shadow-sm"
               : "text-text-muted hover:text-text-strong"

@@ -45,7 +45,7 @@ export function PlatformLandingView() {
             <span>{t("heroBadge")}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight leading-none text-white drop-shadow-md font-display">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold uppercase tracking-normal leading-[1.05] text-white drop-shadow-md font-display">
             {t("heroTitle")}
           </h1>
 
@@ -56,7 +56,7 @@ export function PlatformLandingView() {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
             <a
               href="#restaurantes"
-              className="inline-flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white font-black text-base uppercase tracking-wider font-display px-7 sm:px-8 py-3.5 sm:py-4 min-h-[48px] rounded-full shadow-2xl transition-all hover:scale-105 active:scale-95 text-center"
+              className="inline-flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white font-bold text-base uppercase tracking-wider font-sans px-7 sm:px-8 py-3.5 sm:py-4 min-h-[48px] rounded-full shadow-2xl transition-all hover:scale-105 active:scale-95 text-center"
             >
               <span>{t("ctaChooseRestaurant")}</span>
               <ArrowRight className="w-4 h-4 text-white" />
@@ -77,7 +77,7 @@ export function PlatformLandingView() {
         {/* 2. Selector Rápido de Acción en Plataforma */}
         <section className="w-full text-center py-2">
           <div className="max-w-[760px] mx-auto space-y-4">
-            <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-wide text-text-strong font-display">
+            <h2 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-wide text-text-strong font-display">
               {t("quickActionTitle")}
             </h2>
 
@@ -90,7 +90,7 @@ export function PlatformLandingView() {
                   <span className="text-xs font-bold tracking-wider uppercase text-white/90 block leading-tight">
                     {t("quickOrderEyebrow")}
                   </span>
-                  <span className="text-lg sm:text-2xl font-black uppercase tracking-tight block leading-tight text-white font-display mt-0.5">
+                  <span className="text-lg sm:text-2xl font-bold uppercase tracking-normal block leading-tight text-white font-display mt-0.5">
                     {t("quickOrderTitle")}
                   </span>
                 </div>
@@ -105,7 +105,7 @@ export function PlatformLandingView() {
                   <span className="text-xs font-bold tracking-wider uppercase text-brand-accent block leading-tight">
                     {t("quickJoinEyebrow")}
                   </span>
-                  <span className="text-lg sm:text-2xl font-black uppercase tracking-tight block leading-tight text-text-strong font-display mt-0.5">
+                  <span className="text-lg sm:text-2xl font-bold uppercase tracking-normal block leading-tight text-text-strong font-display mt-0.5">
                     {t("quickJoinTitle")}
                   </span>
                 </div>
@@ -125,7 +125,7 @@ export function PlatformLandingView() {
               <span className="text-xs font-bold uppercase tracking-widest text-brand-primary block mb-1">
                 {t("directoryEyebrow")}
               </span>
-              <h2 className="text-3xl sm:text-4xl font-black text-text-strong uppercase tracking-wide font-display">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-text-strong uppercase tracking-wide font-display">
                 {t("directoryTitle", { count: tenants.length })}
               </h2>
               <p className="text-sm text-text-muted mt-0.5">
@@ -135,7 +135,7 @@ export function PlatformLandingView() {
 
             <a
               href="#afiliacion"
-              className="inline-flex items-center justify-center bg-surface-card hover:bg-surface-canvas text-text-strong border border-surface-border text-sm font-black uppercase tracking-wider font-display px-5 py-2.5 min-h-[44px] rounded-full transition-colors shrink-0"
+              className="inline-flex items-center justify-center bg-surface-card hover:bg-surface-canvas text-text-strong border border-surface-border text-sm font-bold uppercase tracking-wider font-sans px-5 py-2.5 min-h-[44px] rounded-full transition-colors shrink-0"
             >
               {t("directoryAddLocal")}
             </a>
@@ -197,7 +197,7 @@ export function PlatformLandingView() {
                             className="w-full h-full object-contain"
                           />
                         </div>
-                        <h3 className="text-xl font-black text-text-strong group-hover:text-brand-primary transition-colors uppercase tracking-tight leading-tight font-display">
+                        <h3 className="text-xl font-bold text-text-strong group-hover:text-brand-primary transition-colors uppercase tracking-normal leading-tight font-display">
                           {tenantItem.name}
                         </h3>
                       </div>
@@ -219,7 +219,7 @@ export function PlatformLandingView() {
                       <span className="text-xs text-text-muted block uppercase font-bold tracking-wider">
                         {t("baseDeliveryLabel")}
                       </span>
-                      <span className="text-2xl font-black text-text-strong tracking-tight tabular-nums font-mono">
+                      <span className="text-2xl font-bold text-text-strong tracking-tight tabular-nums font-mono">
                         {formatCurrency(tenantItem.baseDeliveryFee, locale)}
                       </span>
                     </div>
@@ -227,7 +227,7 @@ export function PlatformLandingView() {
                     <Link
                       href={withLocalePrefix(`/${tenantItem.slug}`, locale)}
                       onClick={() => setTenantSlug(tenantItem.slug)}
-                      className="inline-flex items-center justify-center bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black uppercase tracking-wider font-display py-3 px-6 min-h-[44px] rounded-full shadow-md transition-all hover:scale-105 active:scale-95"
+                      className="inline-flex items-center justify-center bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-bold uppercase tracking-wider font-sans py-3 px-6 min-h-[44px] rounded-full shadow-md transition-all hover:scale-105 active:scale-95"
                       style={{ backgroundColor: tenantItem.brandPrimaryColor }}
                     >
                       <span>{t("viewStore")}</span>
@@ -256,7 +256,7 @@ export function PlatformLandingView() {
               </div>
 
               <div className="space-y-3 relative z-10 max-w-md sm:max-w-lg">
-                <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight leading-tight text-white drop-shadow-md font-display">
+                <h3 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-normal leading-tight text-white drop-shadow-md font-display">
                   {t("banner1Title")}
                 </h3>
                 <p className="text-sm text-white/90 leading-relaxed font-medium drop-shadow">
@@ -267,7 +267,7 @@ export function PlatformLandingView() {
               <div className="pt-6 relative z-10">
                 <a
                   href="#afiliacion"
-                  className="inline-flex items-center gap-2 text-sm font-black uppercase tracking-wider font-display px-6 py-3 min-h-[44px] rounded-full transition-all shadow-md active:scale-95 hover:scale-105 bg-brand-primary hover:bg-brand-primary-hover text-white"
+                  className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider font-sans px-6 py-3 min-h-[44px] rounded-full transition-all shadow-md active:scale-95 hover:scale-105 bg-brand-primary hover:bg-brand-primary-hover text-white"
                 >
                   <span>{t("banner1Cta")}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -289,7 +289,7 @@ export function PlatformLandingView() {
               </div>
 
               <div className="space-y-3 relative z-10 max-w-md sm:max-w-lg">
-                <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight leading-tight text-white drop-shadow-md font-display">
+                <h3 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-normal leading-tight text-white drop-shadow-md font-display">
                   {t("banner2Title")}
                 </h3>
                 <p className="text-sm text-white/90 leading-relaxed font-medium drop-shadow">
@@ -300,7 +300,7 @@ export function PlatformLandingView() {
               <div className="pt-6 relative z-10">
                 <a
                   href="#restaurantes"
-                  className="inline-flex items-center gap-2 text-sm font-black uppercase tracking-wider font-display px-6 py-3 min-h-[44px] rounded-full transition-all shadow-md active:scale-95 hover:scale-105 bg-white hover:bg-neutral-100 text-brand-primary"
+                  className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider font-sans px-6 py-3 min-h-[44px] rounded-full transition-all shadow-md active:scale-95 hover:scale-105 bg-white hover:bg-neutral-100 text-brand-primary"
                 >
                   <span>{t("banner2Cta")}</span>
                   <ArrowRight className="w-4 h-4" />

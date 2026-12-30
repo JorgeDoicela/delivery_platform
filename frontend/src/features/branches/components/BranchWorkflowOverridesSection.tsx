@@ -39,7 +39,7 @@ export function BranchWorkflowOverridesSection({
   return (
     <div className="pt-2 border-t border-surface-border space-y-3">
       <div>
-        <span className="text-sm font-bold text-text-strong block font-display uppercase tracking-wider">
+        <span className="text-sm font-bold text-text-strong block font-sans uppercase tracking-wider">
           Flujo Operativo y Despacho de Repartidores
         </span>
         <span className="text-sm text-text-muted block">

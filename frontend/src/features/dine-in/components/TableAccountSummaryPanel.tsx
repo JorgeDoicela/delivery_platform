@@ -64,7 +64,7 @@ export function TableAccountSummaryPanel({
       <div className="space-y-3 max-h-[42vh] overflow-y-auto pr-1">
         {Array.from(roundsMap.entries()).map(([roundNum, items]) => (
           <div key={roundNum} className="space-y-1.5">
-            <span className="text-xs font-black uppercase tracking-wider text-text-muted font-display block border-b border-surface-border pb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-text-muted font-sans block border-b border-surface-border pb-1">
               {t("roundHeading", { round: roundNum })}
             </span>
             {items.map((item) => {
@@ -128,7 +128,7 @@ export function TableAccountSummaryPanel({
             <span className="font-mono tabular-nums">-{formatCurrency(order.paidAmount)}</span>
           </div>
         )}
-        <div className="flex justify-between font-black text-base text-text-strong pt-1">
+        <div className="flex justify-between font-bold text-base text-text-strong pt-1">
           <span>{t("balanceDueLabel")}</span>
           <span className="font-mono text-brand-primary tabular-nums">
             {formatCurrency(order.balanceDue)}

@@ -304,7 +304,7 @@ export function BiometricEnrollmentModal() {
               <div className="space-y-2 max-w-sm">
                 <h2
                   id="biometric-modal-title"
-                  className="text-3xl sm:text-4xl font-black font-display uppercase tracking-tight text-text-strong leading-none"
+                  className="text-3xl sm:text-4xl font-extrabold font-display uppercase tracking-normal text-text-strong leading-[1.05]"
                 >
                   Biometría activada
                 </h2>
@@ -324,7 +324,7 @@ export function BiometricEnrollmentModal() {
                 <div className="space-y-2.5">
                   <h2
                     id="biometric-modal-title"
-                    className="text-3xl sm:text-4xl font-black font-display uppercase tracking-tight text-text-strong leading-none"
+                    className="text-3xl sm:text-4xl font-extrabold font-display uppercase tracking-normal text-text-strong leading-[1.05]"
                   >
                     ¿Activar ingreso biométrico?
                   </h2>
@@ -353,7 +353,7 @@ export function BiometricEnrollmentModal() {
                   type="button"
                   onClick={handleActivate}
                   disabled={effectiveLoading}
-                  className="w-full min-h-[50px] px-6 py-3 bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-display font-black text-base uppercase tracking-wider rounded-full shadow-md transition-all flex items-center justify-center gap-2.5 focus-visible:ring-2 focus-visible:ring-brand-primary focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                  className="w-full min-h-[50px] px-6 py-3 bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white font-sans font-bold text-base uppercase tracking-wider rounded-full shadow-md transition-all flex items-center justify-center gap-2.5 focus-visible:ring-2 focus-visible:ring-brand-primary focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {effectiveLoading ? (
                     <>

@@ -161,12 +161,12 @@ export function ProductFormModal({
       <div className="w-full max-w-xl bg-surface-card border border-surface-border rounded-3xl shadow-2xl overflow-hidden my-4 sm:my-8 text-text-strong max-h-[92vh] flex flex-col">
         <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-surface-border flex items-center justify-between bg-surface-canvas shrink-0">
           <div className="min-w-0 pr-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-primary block font-display truncate">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-primary block font-sans truncate">
               Catálogo Multi-Tenant • Imagen y Ficha de Producto
             </span>
             <h2
               id="modal-product-form-title"
-              className="text-lg sm:text-xl font-black uppercase tracking-tight text-text-strong font-display truncate"
+              className="text-lg sm:text-xl font-bold uppercase tracking-normal text-text-strong font-display truncate"
             >
               {isEditing ? `Editar Producto #${productToEdit?.id}` : "Crear Nuevo Producto"}
             </h2>
@@ -386,7 +386,7 @@ export function ProductFormModal({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex-1 sm:flex-initial px-5 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black uppercase tracking-wider font-display inline-flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer shadow-md active:scale-95 min-h-[44px]"
+                className="flex-1 sm:flex-initial px-5 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-bold uppercase tracking-wider font-sans inline-flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer shadow-md active:scale-95 min-h-[44px]"
               >
                 {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                 <span>{isEditing ? "Guardar" : "Crear Producto"}</span>

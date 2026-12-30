@@ -87,6 +87,7 @@ function StorefrontCustomizerForm({
     maxDeliveryFee: tenant.maxDeliveryFee ?? null,
     freeDeliveryMinOrderAmount: tenant.freeDeliveryMinOrderAmount ?? null,
     landingLayoutTemplate: tenant.landingLayoutTemplate ?? "asadero-clasico",
+    typographyPreset: tenant.typographyPreset ?? "asadero-impacto",
     customDomain: tenant.customDomain ?? null,
     metaPixelId: tenant.metaPixelId ?? null,
     applyMetaPixelId: true,
@@ -139,7 +140,7 @@ function StorefrontCustomizerForm({
           <span className="text-xs font-mono uppercase tracking-widest text-brand-accent block">
             {t("eyebrow", { slug: tenant.slug })}
           </span>
-          <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-wide text-text-strong font-display mt-0.5">
+          <h1 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-wide text-text-strong font-display mt-0.5">
             {t("title")}
           </h1>
           <p className="text-sm text-text-muted mt-1 leading-relaxed">
@@ -158,7 +159,7 @@ function StorefrontCustomizerForm({
           <button
             type="submit"
             disabled={updateMutation.isPending}
-            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-black uppercase tracking-wider font-display shadow-lg transition-all active:scale-95 disabled:opacity-50 cursor-pointer min-h-[44px]"
+            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-bold uppercase tracking-wider font-sans shadow-lg transition-all active:scale-95 disabled:opacity-50 cursor-pointer min-h-[44px]"
           >
             {updateMutation.isPending && (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -200,7 +201,7 @@ function StorefrontCustomizerForm({
             key={key}
             type="button"
             onClick={() => setActiveTab(key)}
-            className={`px-4 py-2.5 rounded-full text-sm font-black uppercase tracking-wider font-display transition-all cursor-pointer shrink-0 whitespace-nowrap min-h-[44px] ${
+            className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider font-sans transition-all cursor-pointer shrink-0 whitespace-nowrap min-h-[44px] ${
               activeTab === key
                 ? "bg-brand-primary text-white shadow-md"
                 : "bg-surface-card text-text-muted hover:text-text-strong hover:bg-surface-card-hover border border-surface-border"

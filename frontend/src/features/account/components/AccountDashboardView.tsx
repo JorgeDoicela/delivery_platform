@@ -233,7 +233,7 @@ export function AccountDashboardView({ tenantSlug }: AccountDashboardViewProps) 
               <button
                 type="button"
                 onClick={handleLogout}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-surface-canvas border border-surface-border text-sm font-bold uppercase tracking-wider font-display text-text-muted hover:text-brand-primary hover:bg-surface-card-hover active:scale-95 transition-all min-h-[48px] cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-surface-canvas border border-surface-border text-sm font-bold uppercase tracking-wider font-sans text-text-muted hover:text-brand-primary hover:bg-surface-card-hover active:scale-95 transition-all min-h-[48px] cursor-pointer"
               >
                 <LogOut className="w-4 h-4 text-brand-primary" />
                 <span>{t("signOut")}</span>

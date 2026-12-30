@@ -63,7 +63,7 @@ export function TenantBranchSelector({ tenant }: TenantBranchSelectorProps) {
         <span className="hidden sm:inline text-xs uppercase tracking-wider text-text-muted font-semibold">
           Sucursal:
         </span>
-        <span className="font-display uppercase tracking-wide font-black text-sm text-text-strong max-w-[80px] sm:max-w-[130px] truncate">
+        <span className="font-sans uppercase tracking-wide font-bold text-sm text-text-strong max-w-[80px] sm:max-w-[130px] truncate">
           {currentBranch?.name || "Seleccionar"}
         </span>
         <ChevronDown
@@ -100,7 +100,7 @@ export function TenantBranchSelector({ tenant }: TenantBranchSelectorProps) {
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-display font-black text-sm uppercase tracking-wide">
+                      <span className="font-sans font-bold text-sm uppercase tracking-wide">
                         {b.name}
                       </span>
                     </div>
@@ -138,7 +138,7 @@ export function TenantBranchSelector({ tenant }: TenantBranchSelectorProps) {
             <Link
               href={routes.getSucursalesHref()}
               onClick={() => setIsOpen(false)}
-              className="inline-flex items-center min-h-[44px] font-bold text-brand-primary hover:underline font-display uppercase tracking-wider"
+              className="inline-flex items-center min-h-[44px] font-bold text-brand-primary hover:underline font-sans uppercase tracking-wider"
             >
               Ver mapa y horarios completos →
             </Link>

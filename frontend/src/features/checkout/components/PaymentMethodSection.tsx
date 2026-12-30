@@ -92,7 +92,7 @@ export function PaymentMethodSection({
                 : "bg-surface-card text-text-strong hover:bg-surface-canvas"
             }`}
           >
-            <span className="flex items-center justify-center gap-1.5 text-sm sm:text-base font-bold font-display uppercase tracking-wide">
+            <span className="flex items-center justify-center gap-1.5 text-sm sm:text-base font-bold font-sans uppercase tracking-wide">
               <Banknote className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 ${selectedPaymentMethod === 1 ? "text-white" : "text-text-muted"}`} />
               <span className="truncate">{t("cash")}</span>
             </span>
@@ -110,7 +110,7 @@ export function PaymentMethodSection({
                 : "bg-surface-card text-text-strong hover:bg-surface-canvas"
             }`}
           >
-            <span className="flex items-center justify-center gap-1.5 text-sm sm:text-base font-bold font-display uppercase tracking-wide">
+            <span className="flex items-center justify-center gap-1.5 text-sm sm:text-base font-bold font-sans uppercase tracking-wide">
               <ArrowLeftRight className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 ${selectedPaymentMethod === 2 ? "text-white" : "text-text-muted"}`} />
               <span className="truncate">{t("transfer")}</span>
             </span>
@@ -125,7 +125,7 @@ export function PaymentMethodSection({
       {showBankDetails && (
         <div className="p-4 bg-surface-canvas border border-surface-border/80 rounded-xl space-y-3 text-sm animate-in fade-in duration-200">
           <div className="flex items-center justify-between gap-2">
-            <p className="font-bold uppercase tracking-wide font-display text-base text-text-strong">
+            <p className="font-bold uppercase tracking-wide font-sans text-base text-text-strong">
               {t("bankDetailsTitle", { tenant: tenant?.name || t("restaurantFallback") })}
             </p>
             {activeAccount?.accountNumber && (

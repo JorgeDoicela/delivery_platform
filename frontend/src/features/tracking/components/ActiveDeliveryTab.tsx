@@ -98,7 +98,7 @@ export function ActiveDeliveryTab({
       <div className="border-0 sm:border sm:border-surface-border rounded-none sm:rounded-3xl bg-transparent sm:bg-surface-card p-6 sm:p-12 text-center shadow-none sm:shadow-xs space-y-4 my-2">
         <PackageCheck className="w-12 h-12 text-text-muted/60 mx-auto" strokeWidth={1.5} />
         <div>
-          <h3 className="font-display font-black text-2xl uppercase tracking-tight text-text-strong">
+          <h3 className="font-display font-bold text-2xl uppercase tracking-normal text-text-strong">
             {t('emptyTitle')}
           </h3>
           <p className="text-sm text-text-muted max-w-sm mx-auto mt-1 leading-relaxed">
@@ -167,7 +167,7 @@ export function ActiveDeliveryTab({
                 {new Date(currentOrder.createdAt).toLocaleTimeString(intlLocale, { hour: '2-digit', minute: '2-digit' })}
               </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-text-strong font-display mt-0.5">
+            <h2 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-normal text-text-strong font-display mt-0.5">
               {t('orderHeading', { code: currentOrder.orderNumber || currentOrder.orderId.slice(0, 8) })}
             </h2>
           </div>
@@ -245,7 +245,7 @@ export function ActiveDeliveryTab({
           <div className="flex justify-between items-center">
             <div>
               <p className="text-text-muted text-xs">{t('totalToCollect')}</p>
-              <p className="text-3xl font-black text-brand-primary font-mono tabular-nums leading-none mt-1">
+              <p className="text-3xl font-extrabold text-brand-primary font-mono tabular-nums leading-none mt-1">
                 ${currentOrder.total.toFixed(2)}
               </p>
             </div>
@@ -380,7 +380,7 @@ export function ActiveDeliveryTab({
             type="button"
             onClick={handleComplete}
             disabled={isCompleting}
-            className="w-full flex items-center justify-center gap-2 bg-status-success hover:bg-status-success/90 text-white font-black uppercase tracking-wider py-4 px-6 min-h-[54px] rounded-full text-sm sm:text-base shadow-lg transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 bg-status-success hover:bg-status-success/90 text-white font-bold uppercase tracking-wider py-4 px-6 min-h-[54px] rounded-full text-sm sm:text-base shadow-lg transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
           >
             <CheckCircle className="w-5 h-5" />
             <span>{isCompleting ? t('completing') : t('confirmDeliveryCta')}</span>
