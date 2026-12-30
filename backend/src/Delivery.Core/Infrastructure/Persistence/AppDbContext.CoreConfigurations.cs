@@ -287,6 +287,8 @@ public partial class AppDbContext
             b.Property(x => x.ClosingTime).HasMaxLength(10).IsRequired();
             b.Property(x => x.BaseDeliveryFeeOverride).HasPrecision(18, 2);
             b.Property(x => x.SocialLinksOverrideJson).HasColumnType("text");
+            b.Property(x => x.DefaultLocaleOverride).HasMaxLength(10);
+            b.Property(x => x.SupportedLocalesOverrideJson).HasColumnType("text");
 
             b.Property(x => x.LocationPoint)
                 .HasColumnType("geometry(Point, 4326)")

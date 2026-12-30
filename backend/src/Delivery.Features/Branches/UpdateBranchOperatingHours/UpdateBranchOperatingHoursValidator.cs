@@ -1,3 +1,4 @@
+using Delivery.Core.Common;
 using FluentValidation;
 
 namespace Delivery.Features.Branches.UpdateBranchOperatingHours;
@@ -57,5 +58,20 @@ public sealed class UpdateBranchOperatingHoursValidator : AbstractValidator<Upda
                     .WithMessage("La URL de la red social debe comenzar con http:// o https://.");
             })
             .When(x => x.SocialLinksOverride is not null);
+
+        RuleFor(x => x.WhatsAppPhone)
+            .MaximumLength(30)
+            .When(x => !string.IsNullOrWhiteSpace(x.WhatsAppPhone))
+            .WithMessage("El número de WhatsApp de la sucursal no puede exceder los 30 caracteres.");
+
+        RuleFor(x => x.DefaultLocaleOverride)
+            .Must(LocaleHelper.IsSupported)
+            .When(x => !string.IsNullOrWhiteSpace(x.DefaultLocaleOverride))
+            .WithMessage("El idioma principal de la sucursal no está soportado (use 'es' o 'en').");
+
+        RuleForEach(x => x.SupportedLocalesOverride!)
+            .Must(LocaleHelper.IsSupported)
+            .When(x => x.SupportedLocalesOverride is not null)
+            .WithMessage("Uno o más códigos de idioma de la sucursal no están soportados (use 'es' o 'en').");
     }
 }

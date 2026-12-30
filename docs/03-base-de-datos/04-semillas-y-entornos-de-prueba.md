@@ -115,6 +115,7 @@ Los catalogos oficiales residen en archivos JSON estructurados dentro de `backen
 1. **Lectura Directa en Disco:** Busca el archivo en rutas relativas del proyecto para reflejar adiciones inmediatas de items en entornos locales de desarrollo.
 2. **Fallback a Recurso Embebido:** Si los archivos no estan presentes como archivos sueltos en el contenedor (como en entornos de produccion o pruebas unitarias aisladas), los lee directamente desde el ensamblado compilado `Delivery.Core.dll` mediante `GetManifestResourceStream`.
 3. **Resolucion de `storefrontMode` Inicial (`ResolveStorefrontMode`):** Si el JSON declara `storefrontMode` (`FullEcommerce`, `WhatsAppCatalog` o `LandingOnly`), el seeder lo aplica unicamente al crear `TenantSettings` por primera vez sin sobrescribir cambios posteriores hechos por `SuperAdmin`.
+4. **Resolucion de Idiomas y Overrides por Sucursal (`ResolveInitialLocaleSettings` y `ResolveInitialBranchOverrides`):** El corpus admite `defaultLocale` y `supportedLocales` a nivel de marca, asi como un bloque opcional `branchOverrides` (`branchName`, `whatsAppPhone`, `defaultLocale`, `supportedLocales`) con coincidencia insensible a mayusculas y tildes para inicializar sedes especificas sin sobrescribir ediciones posteriores realizadas desde `/admin/sucursales`.
 
 ### 6.2. Script Operativo de Validacion de Corpus
 Para verificar la integridad de los JSON y la idempotencia de siembra:

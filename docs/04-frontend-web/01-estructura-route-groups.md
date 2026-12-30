@@ -202,6 +202,7 @@ Todos los Route Groups (`(storefront)`, `(dashboard)`, `(driver)`) residen bajo 
 * **Diccionarios sincronizados (`frontend/src/i18n/messages/{es,en}/`):** 15 namespaces (`common`, `navigation`, `metadata`, `errors`, `storefront`, `platform`, `catalog`, `cart`, `checkout`, `tracking`, `auth`, `account`, `kitchen`, `driver`, `admin`) validados mediante pruebas de paridad estricta (`i18n-parity.test.ts`).
 * **Proteccion de Slugs Reservados:** `es`, `en`, `pt` y `fr` estan bloqueados tanto en `RESERVED_TENANT_SLUGS` (frontend) como en `CreateTenantValidator` (backend).
 * **Propagacion a API y Cache:** `apiClient` inyecta automaticamente la cabecera `Accept-Language`, y las consultas TanStack Query (`useCurrentTenantQuery`, `useMenuQuery`) incluyen `locale` en su `queryKey` para refresco inmediato al alternar idioma mediante `LanguageSwitcher`.
+* **Idiomas Dinamicos por Tenant y Sucursal (`localeResolution.ts`):** `resolveEffectiveLocales(tenant, activeBranch)` prioriza los overrides de la sucursal activa (`effectiveDefaultLocale`, `effectiveSupportedLocales`) con herencia automatica desde `tenant`. `LanguageSwitcher` se oculta automaticamente en cabecera y drawer cuando solo hay 1 idioma habilitado, y `TenantThemeProvider` redirige limpiamente al `defaultLocale` efectivo si un visitante accede a un prefijo de idioma no habilitado para esa marca o sucursal.
 
 ---
 

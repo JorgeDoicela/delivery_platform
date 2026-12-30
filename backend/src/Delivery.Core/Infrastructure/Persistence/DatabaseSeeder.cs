@@ -229,11 +229,16 @@ public static partial class DatabaseSeeder
                 }
             };
 
+            var (initialDefaultLocale, initialSupportedLocalesJson) =
+                CorpusCatalogLoader.ResolveInitialLocaleSettings("la-granjita");
+
             settings = new TenantSetting
             {
                 TenantId = tenant.Id,
                 CustomDomain = "asaderolagranjita.com",
                 StorefrontMode = CorpusCatalogLoader.ResolveStorefrontMode("la-granjita"),
+                DefaultLocale = initialDefaultLocale,
+                SupportedLocalesJson = initialSupportedLocalesJson,
                 CurrencyCode = "USD",
                 SriEnvironment = "PRUEBAS",
                 BaseDeliveryFee = 1.50m,
@@ -438,6 +443,8 @@ public static partial class DatabaseSeeder
         if (branches.Count == 0)
         {
             var branch1Location = GeometryFactory.CreatePoint(new Coordinate(-78.557082, -0.332280));
+            var (branchWhatsApp, branchDefaultLocale, branchSupportedLocalesJson) =
+                CorpusCatalogLoader.ResolveInitialBranchOverrides("la-granjita", "Guamaní");
 
             branches = new List<Branch>
             {
@@ -447,6 +454,9 @@ public static partial class DatabaseSeeder
                     Name = "Guamaní",
                     Address = "Clodoveo Carrión, Sector Guamaní (Quito Sur)",
                     Phone = "+593981772784",
+                    WhatsAppPhone = branchWhatsApp,
+                    DefaultLocaleOverride = branchDefaultLocale,
+                    SupportedLocalesOverrideJson = branchSupportedLocalesJson,
                     LocationPoint = branch1Location,
                     CoveragePolygon = quitoDmqPolygon,
                     DeliveryRadiusKm = 35.0,

@@ -10,6 +10,19 @@ import {
   type DispatchModeOverrideOption,
   type TriStateMode,
 } from "./BranchWorkflowOverridesSection";
+import {
+  BranchLocaleOverridesSection,
+  deriveBranchLocaleState,
+  toBranchLocaleOverridePayload,
+} from "./BranchLocaleOverridesSection";
+
+function toTriState(value?: boolean | null): TriStateMode {
+  return value === true ? "enabled" : value === false ? "disabled" : "inherit";
+}
+
+function fromTriState(mode: TriStateMode): boolean | null {
+  return mode === "enabled" ? true : mode === "disabled" ? false : null;
+}
 
 interface BranchScheduleEditorModalProps {
   branch: BranchDetailDto | null;
@@ -33,25 +46,13 @@ function BranchScheduleForm({ branch, onClose }: BranchScheduleFormProps) {
     branch.isCoverageStrict ?? true
   );
   const [kitchenWorkflowMode, setKitchenWorkflowMode] = useState<TriStateMode>(
-    branch.enableKitchenWorkflowOverride === true
-      ? "enabled"
-      : branch.enableKitchenWorkflowOverride === false
-      ? "disabled"
-      : "inherit"
+    toTriState(branch.enableKitchenWorkflowOverride)
   );
   const [directTakeoutMode, setDirectTakeoutMode] = useState<TriStateMode>(
-    branch.allowDirectCounterTakeoutDeliveryOverride === true
-      ? "enabled"
-      : branch.allowDirectCounterTakeoutDeliveryOverride === false
-      ? "disabled"
-      : "inherit"
+    toTriState(branch.allowDirectCounterTakeoutDeliveryOverride)
   );
   const [directDeliveryMode, setDirectDeliveryMode] = useState<TriStateMode>(
-    branch.allowDirectCounterDeliveryDispatchOverride === true
-      ? "enabled"
-      : branch.allowDirectCounterDeliveryDispatchOverride === false
-      ? "disabled"
-      : "inherit"
+    toTriState(branch.allowDirectCounterDeliveryDispatchOverride)
   );
   const [driverDispatchMode, setDriverDispatchMode] = useState<DispatchModeOverrideOption>(
     branch.driverDispatchModeOverride
@@ -59,12 +60,15 @@ function BranchScheduleForm({ branch, onClose }: BranchScheduleFormProps) {
       : "inherit"
   );
   const [dineInMode, setDineInMode] = useState<TriStateMode>(
-    branch.enableDineInOverride === true
-      ? "enabled"
-      : branch.enableDineInOverride === false
-      ? "disabled"
-      : "inherit"
+    toTriState(branch.enableDineInOverride)
   );
+  const [localeState, setLocaleState] = useState(() =>
+    deriveBranchLocaleState(
+      branch.defaultLocaleOverride,
+      branch.supportedLocalesOverride
+    )
+  );
+  const [whatsAppPhone, setWhatsAppPhone] = useState(branch.whatsAppPhone ?? "");
   const [validationError, setValidationError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
@@ -94,35 +98,7 @@ function BranchScheduleForm({ branch, onClose }: BranchScheduleFormProps) {
     }
 
     try {
-      const enableKitchenWorkflowOverride =
-        kitchenWorkflowMode === "enabled"
-          ? true
-          : kitchenWorkflowMode === "disabled"
-          ? false
-          : null;
-      const allowDirectCounterTakeoutDeliveryOverride =
-        directTakeoutMode === "enabled"
-          ? true
-          : directTakeoutMode === "disabled"
-          ? false
-          : null;
-      const allowDirectCounterDeliveryDispatchOverride =
-        directDeliveryMode === "enabled"
-          ? true
-          : directDeliveryMode === "disabled"
-          ? false
-          : null;
-      const driverDispatchModeOverride =
-        driverDispatchMode === "inherit"
-          ? null
-          : (Number(driverDispatchMode) as DriverDispatchMode);
-      const enableDineInOverride =
-        dineInMode === "enabled"
-          ? true
-          : dineInMode === "disabled"
-          ? false
-          : null;
-
+      const localePayload = toBranchLocaleOverridePayload(localeState);
       await mutation.mutateAsync({
         branchId: branch.id,
         data: {
@@ -131,12 +107,18 @@ function BranchScheduleForm({ branch, onClose }: BranchScheduleFormProps) {
           isActive,
           deliveryRadiusKm,
           isCoverageStrict,
-          enableKitchenWorkflowOverride,
-          allowDirectCounterTakeoutDeliveryOverride,
-          allowDirectCounterDeliveryDispatchOverride,
-          driverDispatchModeOverride,
-          enableDineInOverride,
+          enableKitchenWorkflowOverride: fromTriState(kitchenWorkflowMode),
+          allowDirectCounterTakeoutDeliveryOverride: fromTriState(directTakeoutMode),
+          allowDirectCounterDeliveryDispatchOverride: fromTriState(directDeliveryMode),
+          driverDispatchModeOverride:
+            driverDispatchMode === "inherit"
+              ? null
+              : (Number(driverDispatchMode) as DriverDispatchMode),
+          enableDineInOverride: fromTriState(dineInMode),
           applyWorkflowOverrides: true,
+          whatsAppPhone: whatsAppPhone.trim() || null,
+          applyWhatsAppPhone: true,
+          ...localePayload,
         },
       });
 
@@ -344,6 +326,14 @@ function BranchScheduleForm({ branch, onClose }: BranchScheduleFormProps) {
           onDriverDispatchModeChange={setDriverDispatchMode}
           dineInMode={dineInMode}
           onDineInModeChange={setDineInMode}
+        />
+
+        {/* Idiomas y WhatsApp dedicados por sucursal */}
+        <BranchLocaleOverridesSection
+          localeState={localeState}
+          onLocaleStateChange={setLocaleState}
+          whatsAppPhone={whatsAppPhone}
+          onWhatsAppPhoneChange={setWhatsAppPhone}
         />
 
         {/* Botones de acción */}

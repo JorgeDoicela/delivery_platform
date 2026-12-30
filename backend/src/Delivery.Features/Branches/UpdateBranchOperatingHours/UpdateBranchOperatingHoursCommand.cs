@@ -23,7 +23,10 @@ public sealed record UpdateBranchOperatingHoursCommand(
     bool ApplyMetaPixelOverride = false,
     bool? EnableDineInOverride = null,
     string? WhatsAppPhone = null,
-    bool ApplyWhatsAppPhone = false
+    bool ApplyWhatsAppPhone = false,
+    string? DefaultLocaleOverride = null,
+    List<string>? SupportedLocalesOverride = null,
+    bool ApplyLocaleOverrides = false
 );
 
 public sealed record UpdateBranchOperatingHoursResponse(
@@ -49,5 +52,9 @@ public sealed record UpdateBranchOperatingHoursResponse(
     string? EffectiveMetaPixelId = null,
     bool? EnableDineInOverride = null,
     bool EffectiveEnableDineIn = false,
-    string? WhatsAppPhone = null
+    string? WhatsAppPhone = null,
+    string? DefaultLocaleOverride = null,
+    string EffectiveDefaultLocale = "es",
+    List<string>? SupportedLocalesOverride = null,
+    List<string>? EffectiveSupportedLocales = null
 );

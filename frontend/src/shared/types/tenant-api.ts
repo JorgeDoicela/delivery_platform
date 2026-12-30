@@ -119,6 +119,10 @@ export interface TenantBranchSummaryDto {
   enableDineInOverride?: boolean | null;
   effectiveEnableDineIn?: boolean;
   whatsAppPhone?: string | null;
+  defaultLocaleOverride?: string | null;
+  effectiveDefaultLocale?: string;
+  supportedLocalesOverride?: string[] | null;
+  effectiveSupportedLocales?: string[] | null;
 }
 
 export interface BranchDetailDto {
@@ -149,6 +153,10 @@ export interface BranchDetailDto {
   enableDineInOverride?: boolean | null;
   effectiveEnableDineIn?: boolean;
   whatsAppPhone?: string | null;
+  defaultLocaleOverride?: string | null;
+  effectiveDefaultLocale?: string;
+  supportedLocalesOverride?: string[] | null;
+  effectiveSupportedLocales?: string[] | null;
 }
 
 export interface UpdateBranchHoursRequest {
@@ -169,6 +177,9 @@ export interface UpdateBranchHoursRequest {
   enableDineInOverride?: boolean | null;
   whatsAppPhone?: string | null;
   applyWhatsAppPhone?: boolean;
+  defaultLocaleOverride?: string | null;
+  supportedLocalesOverride?: string[] | null;
+  applyLocaleOverrides?: boolean;
 }
 
 export interface UpdateBranchHoursResponse {
@@ -189,6 +200,10 @@ export interface UpdateBranchHoursResponse {
   allowDirectCounterDeliveryDispatch?: boolean;
   socialLinks?: TenantSocialLink[] | null;
   whatsAppPhone?: string | null;
+  defaultLocaleOverride?: string | null;
+  effectiveDefaultLocale?: string;
+  supportedLocalesOverride?: string[] | null;
+  effectiveSupportedLocales?: string[] | null;
 }
 
 export interface PublicTenantSummaryDto {

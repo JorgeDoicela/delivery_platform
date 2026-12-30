@@ -95,6 +95,18 @@ public class Branch : IMustHaveTenant
     public string? MetaPixelIdOverride { get; set; }
 
     /// <summary>
+    /// Override por sucursal del idioma principal (ej. "es" o "en").
+    /// null = heredar TenantSetting.DefaultLocale.
+    /// </summary>
+    public string? DefaultLocaleOverride { get; set; }
+
+    /// <summary>
+    /// Override por sucursal de los idiomas habilitados en formato JSON (ej. ["es"] o ["es","en"]).
+    /// null = heredar TenantSetting.SupportedLocalesJson.
+    /// </summary>
+    public string? SupportedLocalesOverrideJson { get; set; }
+
+    /// <summary>
     /// Capacidad operativa máxima de pedidos admitidos por ventana de 20 minutos (throttling).
     /// </summary>
     public int MaxOrdersPerSlot { get; set; } = 15;

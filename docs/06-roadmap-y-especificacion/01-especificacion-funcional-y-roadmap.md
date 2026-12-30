@@ -63,6 +63,8 @@ flowchart TD
 ### 2.4. Panel de Administración Central
 - [x] Configuración de identidad visual, landing pages, banners, tarifas de delivery y cuentas bancarias por Tenant (`UpdateTenantStorefront`).
 - [x] Administración y aprovisionamiento de comercios en plataforma SaaS (`CreateTenant`, `ToggleTenantStatus`).
+- [x] Gobernanza de modos comerciales de vitrina (`StorefrontMode`: `FullEcommerce`, `WhatsAppCatalog`, `LandingOnly`) exclusiva para `SuperAdmin` (`UpdateTenantStorefrontMode`), soporte de `WhatsAppPhone` por sucursal y configuración inicial declarativa vía corpus JSON.
+- [x] Idiomas dinámicos por marca y sucursal (`BranchLocalePolicy`, overrides de idioma en `/admin/sucursales`, `branchOverrides` en corpus JSON, ocultamiento automático de `LanguageSwitcher` y redirección en `TenantThemeProvider` ante locales no habilitados).
 - [ ] Configuración interactiva de polígonos de cobertura (geocercas) y horarios de servicio de cada sucursal en UI administrativa.
 - [ ] Reportes de ventas por sede, métricas de tiempos de preparación y liquidación de efectivo de repartidores al cierre de turno.
 

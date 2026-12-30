@@ -1,20 +1,25 @@
 "use client";
 
 import React, { Suspense, useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { normalizeLocale, stripLocalePrefix, withLocalePrefix } from "@/i18n/routing";
 import { useCartStore } from "@/features/cart";
 import { RESERVED_TENANT_SLUGS } from "../constants";
 import { useCurrentTenantQuery } from "../hooks/useTenantQueries";
 import { useTenantStore, getFallbackTenantConfigByDomain } from "../store/useTenantStore";
-import { isPlatformHost } from "@/shared/lib/tenant-context";
+import { resolveEffectiveLocales } from "../lib/localeResolution";
+import { isPlatformHost, setApiClientLocale } from "@/shared/lib/tenant-context";
 import { useTenantHost } from "@/shared/lib/tenant-host-context";
 
 function TenantThemeEffect() {
   const pathname = usePathname();
+  const router = useRouter();
   const host = useTenantHost();
   const isPlatform = isPlatformHost(host);
 
-  const rawSlug = pathname?.split("/").filter(Boolean)[0];
+  const { locale: parsedLocale, pathnameWithoutLocale } = stripLocalePrefix(pathname || "/");
+  const currentLocale = normalizeLocale(parsedLocale);
+  const rawSlug = pathnameWithoutLocale.split("/").filter(Boolean)[0];
   const activeSlug =
     rawSlug && !RESERVED_TENANT_SLUGS.has(rawSlug.toLowerCase())
       ? rawSlug
@@ -23,12 +28,13 @@ function TenantThemeEffect() {
   const setTenantSlug = useTenantStore((s) => s.setTenantSlug);
   const setCurrentTenant = useTenantStore((s) => s.setCurrentTenant);
   const syncTenantContext = useCartStore((s) => s.syncTenantContext);
+  const selectedBranchId = useCartStore((s) => s.branchId);
   const { data: tenant } = useCurrentTenantQuery(activeSlug);
 
   useEffect(() => {
     if (activeSlug) {
       setTenantSlug(activeSlug);
-    } else if (pathname === "/" && isPlatform) {
+    } else if (pathnameWithoutLocale === "/" && isPlatform) {
       setTenantSlug(null);
     } else if (!isPlatform && !activeSlug) {
       const fallback = getFallbackTenantConfigByDomain(host);
@@ -36,7 +42,7 @@ function TenantThemeEffect() {
         setTenantSlug(fallback.slug);
       }
     }
-  }, [activeSlug, pathname, isPlatform, host, setTenantSlug]);
+  }, [activeSlug, pathnameWithoutLocale, isPlatform, host, setTenantSlug]);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
@@ -73,14 +79,40 @@ function TenantThemeEffect() {
       }
 
       document.title = `${effectiveTenant.name} | ${effectiveTenant.tagline}`;
-    } else if (pathname === "/" && isPlatform) {
+
+      // Forzar idioma permitido si el visitante accedió a un locale deshabilitado para este comercio/sucursal
+      if (tenant && (activeSlug || !isPlatform)) {
+        const effectiveLocales = resolveEffectiveLocales(tenant, activeBranch);
+        if (!effectiveLocales.supportedLocales.includes(currentLocale)) {
+          setApiClientLocale(effectiveLocales.defaultLocale);
+          const search = typeof window !== "undefined" ? window.location.search : "";
+          const hash = typeof window !== "undefined" ? window.location.hash : "";
+          const localizedPath = withLocalePrefix(
+            pathnameWithoutLocale,
+            effectiveLocales.defaultLocale
+          );
+          router.replace(`${localizedPath}${search}${hash}`);
+        }
+      }
+    } else if (pathnameWithoutLocale === "/" && isPlatform) {
       setCurrentTenant(null);
       root.style.setProperty("--brand-primary", "#E4002B");
       root.style.setProperty("--brand-primary-hover", "#C40024");
       root.style.setProperty("--brand-accent", "#F59E0B");
       document.title = "Mesafy | Gestión Gastronómica, Salón & Pedidos";
     }
-  }, [tenant, activeSlug, pathname, isPlatform, host, syncTenantContext, setCurrentTenant]);
+  }, [
+    tenant,
+    activeSlug,
+    pathnameWithoutLocale,
+    isPlatform,
+    host,
+    selectedBranchId,
+    currentLocale,
+    router,
+    syncTenantContext,
+    setCurrentTenant,
+  ]);
 
   return null;
 }

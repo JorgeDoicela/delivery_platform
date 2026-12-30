@@ -23,4 +23,5 @@ export * from "./components/MetaPixelTracker";
 export * from "./hooks/usePwaInstall";
 export * from "./lib/storefrontCapabilities";
 export * from "./lib/whatsappUrlBuilder";
+export * from "./lib/localeResolution";
 export * from "./landings";

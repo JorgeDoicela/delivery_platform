@@ -21,6 +21,13 @@ export function StorefrontLocalizationSection({
   const currentList = formState.supportedLocales ?? ["es", "en"];
   const defaultLocale = formState.defaultLocale ?? "es";
 
+  const handleDefaultLocaleChange = (nextDefault: "es" | "en") => {
+    onFieldChange("defaultLocale", nextDefault);
+    if (!currentList.includes(nextDefault)) {
+      onFieldChange("supportedLocales", [nextDefault, ...currentList]);
+    }
+  };
+
   const handleToggleLocale = (code: "es" | "en", checked: boolean) => {
     const next = checked
       ? Array.from(new Set([...currentList, code]))
@@ -30,11 +37,31 @@ export function StorefrontLocalizationSection({
 
   return (
     <div className="sm:col-span-2 space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
-        <span className="text-xs font-bold uppercase tracking-wider text-text-muted">
-          {t("supportedLocalesLabel")}:
-        </span>
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-1">
+        <div className="flex items-center gap-2">
+          <label
+            htmlFor="tenant-default-locale"
+            className="text-xs font-bold uppercase tracking-wider text-text-muted"
+          >
+            Idioma Principal:
+          </label>
+          <select
+            id="tenant-default-locale"
+            value={defaultLocale}
+            onChange={(e) =>
+              handleDefaultLocaleChange(e.target.value === "en" ? "en" : "es")
+            }
+            className="min-h-[36px] px-2.5 py-1 rounded-xl bg-surface-canvas border border-surface-border text-xs font-bold text-text-strong focus:outline-none focus:border-brand-primary cursor-pointer"
+          >
+            <option value="es">{t("spanishLabel")}</option>
+            <option value="en">{t("englishLabel")}</option>
+          </select>
+        </div>
+
         <div className="flex items-center gap-4">
+          <span className="text-xs font-bold uppercase tracking-wider text-text-muted">
+            {t("supportedLocalesLabel")}:
+          </span>
           {(["es", "en"] as const).map((code) => {
             const checked = currentList.includes(code);
             const isDefault = defaultLocale === code;

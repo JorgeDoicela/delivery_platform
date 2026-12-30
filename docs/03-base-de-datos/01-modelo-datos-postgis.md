@@ -154,6 +154,8 @@ erDiagram
         string Address
         string Phone
         string WhatsAppPhone "Opcional"
+        string DefaultLocaleOverride "Opcional"
+        string SupportedLocalesOverrideJson "Opcional"
         geometry LocationPoint "Point SRID 4326"
         geometry CoveragePolygon "Polygon SRID 4326"
         int MaxOrdersPerSlot
@@ -550,6 +552,8 @@ Locales fisicos con resolucion de geocerca espacial vectorial e integracion de f
 | `Address` | `varchar(300)` | SI | - | Direccion fisica de la sucursal |
 | `Phone` | `varchar(30)` | SI | - | Telefono del local |
 | `WhatsAppPhone` | `varchar(30)` | SI | - | Numero dedicado de WhatsApp de la sucursal (opcional; fallback a `Phone` y luego a `Tenants.ContactPhone`) |
+| `DefaultLocaleOverride` | `varchar(10)` | SI | - | Override por sucursal del idioma principal (`es`, `en`); `null` hereda `TenantSettings.DefaultLocale` |
+| `SupportedLocalesOverrideJson` | `text` | SI | - | Override JSON de idiomas habilitados por sucursal (ej. `["es"]`, `["es","en"]`); `null` hereda `TenantSettings.SupportedLocalesJson` |
 | `LocationPoint` | `geometry(Point, 4326)` | NO | - | Coordenadas exactas del establecimiento |
 | `CoveragePolygon` | `geometry(Polygon, 4326)` | NO | Indice GiST | Poligono que delimita la zona de entrega directa |
 | `MaxOrdersPerSlot` | `int` | NO | Default: `15` | Capacidad maxima de pedidos por ranura de 20 min |

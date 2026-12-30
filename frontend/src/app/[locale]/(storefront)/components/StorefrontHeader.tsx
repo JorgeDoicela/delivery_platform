@@ -14,6 +14,7 @@ import {
   resolveActiveBranch,
   resolveWhatsAppPhone,
   buildDirectWhatsAppUrl,
+  resolveEffectiveLocales,
 } from "@/features/tenant";
 import { StorefrontMode } from "@/shared/types/api";
 import { useCartStore } from "@/features/cart";
@@ -53,6 +54,7 @@ export function StorefrontHeader() {
     : getStorefrontCapabilities(tenant?.storefrontMode);
   const selectedBranchId = useCartStore((s) => s.branchId);
   const activeBranch = resolveActiveBranch(tenant, selectedBranchId);
+  const effectiveLocales = resolveEffectiveLocales(tenant, activeBranch);
   const directWhatsAppHref = buildDirectWhatsAppUrl({
     phone: resolveWhatsAppPhone(activeBranch, tenant),
     tenantName: tenant?.name,
@@ -275,7 +277,7 @@ export function StorefrontHeader() {
 
             <div className="hidden sm:block">
               <LanguageSwitcher
-                supportedLocales={isPlatformRoot ? undefined : tenant?.supportedLocales}
+                supportedLocales={isPlatformRoot ? undefined : effectiveLocales.supportedLocales}
                 variant="compact"
               />
             </div>

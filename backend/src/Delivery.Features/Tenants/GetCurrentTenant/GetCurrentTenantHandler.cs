@@ -49,7 +49,11 @@ public sealed record TenantBranchSummaryDto(
     string? EffectiveMetaPixelId = null,
     bool? EnableDineInOverride = null,
     bool EffectiveEnableDineIn = false,
-    string? WhatsAppPhone = null
+    string? WhatsAppPhone = null,
+    string? DefaultLocaleOverride = null,
+    string EffectiveDefaultLocale = "es",
+    List<string>? SupportedLocalesOverride = null,
+    List<string>? EffectiveSupportedLocales = null
 );
 
 public sealed record TenantStorefrontConfigDto(
@@ -195,7 +199,19 @@ public sealed class GetCurrentTenantHandler : IHandler<GetCurrentTenantQuery, Re
                     : settings?.MetaPixelId,
                 b.EnableDineInOverride,
                 KitchenWorkflowPolicy.ResolveDineIn(settings?.EnableDineIn ?? false, b.EnableDineInOverride),
-                b.WhatsAppPhone
+                b.WhatsAppPhone,
+                b.DefaultLocaleOverride,
+                BranchLocalePolicy.ResolveDefaultLocale(settings?.DefaultLocale, b.DefaultLocaleOverride),
+                b.SupportedLocalesOverrideJson is not null
+                    ? LocaleHelper.ParseSupportedLocales(
+                        b.SupportedLocalesOverrideJson,
+                        BranchLocalePolicy.ResolveDefaultLocale(settings?.DefaultLocale, b.DefaultLocaleOverride))
+                    : null,
+                BranchLocalePolicy.ResolveSupportedLocales(
+                    settings?.SupportedLocalesJson,
+                    settings?.DefaultLocale,
+                    b.SupportedLocalesOverrideJson,
+                    b.DefaultLocaleOverride)
             ))
             .ToList();
 

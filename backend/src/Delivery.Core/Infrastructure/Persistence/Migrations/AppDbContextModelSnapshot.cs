@@ -57,6 +57,10 @@ namespace Delivery.Core.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("geometry(Polygon, 4326)");
 
+                    b.Property<string>("DefaultLocaleOverride")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
                     b.Property<double?>("DeliveryRadiusKm")
                         .HasColumnType("double precision");
 
@@ -115,6 +119,9 @@ namespace Delivery.Core.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasMaxLength(3)
                         .HasColumnType("character varying(3)");
+
+                    b.Property<string>("SupportedLocalesOverrideJson")
+                        .HasColumnType("text");
 
                     b.Property<Guid>("TenantId")
                         .HasColumnType("uuid");

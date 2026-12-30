@@ -24,7 +24,10 @@ public sealed record UpdateBranchOperatingHoursRequest(
     bool ApplyMetaPixelOverride = false,
     bool? EnableDineInOverride = null,
     string? WhatsAppPhone = null,
-    bool ApplyWhatsAppPhone = false
+    bool ApplyWhatsAppPhone = false,
+    string? DefaultLocaleOverride = null,
+    List<string>? SupportedLocalesOverride = null,
+    bool ApplyLocaleOverrides = false
 );
 
 public sealed class UpdateBranchOperatingHoursEndpoint : IEndpoint
@@ -55,7 +58,10 @@ public sealed class UpdateBranchOperatingHoursEndpoint : IEndpoint
                 ApplyMetaPixelOverride: request.ApplyMetaPixelOverride,
                 EnableDineInOverride: request.EnableDineInOverride,
                 WhatsAppPhone: request.WhatsAppPhone,
-                ApplyWhatsAppPhone: request.ApplyWhatsAppPhone
+                ApplyWhatsAppPhone: request.ApplyWhatsAppPhone,
+                DefaultLocaleOverride: request.DefaultLocaleOverride,
+                SupportedLocalesOverride: request.SupportedLocalesOverride,
+                ApplyLocaleOverrides: request.ApplyLocaleOverrides
             );
 
             var result = await handler.Handle(command, ct);

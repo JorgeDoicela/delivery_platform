@@ -16,9 +16,32 @@ public sealed class TenantCatalogCorpus
     /// </summary>
     public StorefrontMode? StorefrontMode { get; set; }
 
+    /// <summary>
+    /// Idioma principal inicial del comercio (ej. "es" o "en") para siembra inicial.
+    /// </summary>
+    public string? DefaultLocale { get; set; }
+
+    /// <summary>
+    /// Idiomas habilitados inicialmente para la marca (ej. ["es"] o ["es","en"]).
+    /// </summary>
+    public List<string>? SupportedLocales { get; set; }
+
+    /// <summary>
+    /// Overrides iniciales opcionales por sucursal (idiomas y WhatsApp dedicado) en siembra inicial.
+    /// </summary>
+    public List<CorpusBranchOverride> BranchOverrides { get; set; } = new();
+
     public List<CorpusCategory> Categories { get; set; } = new();
     public List<CorpusModifierGroup> ModifierGroups { get; set; } = new();
     public List<CorpusProduct> Products { get; set; } = new();
+}
+
+public sealed class CorpusBranchOverride
+{
+    public string BranchName { get; set; } = string.Empty;
+    public string? WhatsAppPhone { get; set; }
+    public string? DefaultLocale { get; set; }
+    public List<string>? SupportedLocales { get; set; }
 }
 
 public sealed class CorpusCategory

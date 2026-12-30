@@ -157,6 +157,42 @@ public sealed class UpdateBranchOperatingHoursHandler : IHandler<UpdateBranchOpe
                 : command.WhatsAppPhone.Trim();
         }
 
+        if (command.ApplyLocaleOverrides)
+        {
+            branch.DefaultLocaleOverride = string.IsNullOrWhiteSpace(command.DefaultLocaleOverride)
+                ? null
+                : LocaleHelper.Normalize(command.DefaultLocaleOverride);
+
+            if (command.SupportedLocalesOverride is null || command.SupportedLocalesOverride.Count == 0)
+            {
+                branch.SupportedLocalesOverrideJson = null;
+            }
+            else
+            {
+                var normalizedLocales = command.SupportedLocalesOverride
+                    .Where(LocaleHelper.IsSupported)
+                    .Select(code => LocaleHelper.Normalize(code))
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .ToList();
+
+                if (normalizedLocales.Count == 0)
+                {
+                    branch.SupportedLocalesOverrideJson = null;
+                }
+                else
+                {
+                    if (!string.IsNullOrWhiteSpace(branch.DefaultLocaleOverride) &&
+                        !normalizedLocales.Contains(branch.DefaultLocaleOverride, StringComparer.OrdinalIgnoreCase))
+                    {
+                        normalizedLocales.Insert(0, branch.DefaultLocaleOverride);
+                    }
+                    branch.SupportedLocalesOverrideJson = System.Text.Json.JsonSerializer.Serialize(
+                        normalizedLocales,
+                        JsonOptions);
+                }
+            }
+        }
+
         await _context.SaveChangesAsync(cancellationToken);
 
         var tenantWorkflow = branch.TenantId != Guid.Empty
@@ -172,7 +208,9 @@ public sealed class UpdateBranchOperatingHoursHandler : IHandler<UpdateBranchOpe
                     ts.DriverDispatchMode,
                     ts.AllowDirectCounterDeliveryDispatch,
                     ts.MetaPixelId,
-                    ts.EnableDineIn
+                    ts.EnableDineIn,
+                    ts.DefaultLocale,
+                    ts.SupportedLocalesJson
                 })
                 .FirstOrDefaultAsync(cancellationToken)
             : null;
@@ -205,6 +243,18 @@ public sealed class UpdateBranchOperatingHoursHandler : IHandler<UpdateBranchOpe
                 JsonOptions)
             : null;
 
+        var effectiveDefaultLocale = BranchLocalePolicy.ResolveDefaultLocale(
+            tenantWorkflow?.DefaultLocale,
+            branch.DefaultLocaleOverride);
+        var branchSupportedLocalesOverride = branch.SupportedLocalesOverrideJson is not null
+            ? LocaleHelper.ParseSupportedLocales(branch.SupportedLocalesOverrideJson, effectiveDefaultLocale)
+            : null;
+        var effectiveSupportedLocales = BranchLocalePolicy.ResolveSupportedLocales(
+            tenantWorkflow?.SupportedLocalesJson,
+            tenantWorkflow?.DefaultLocale,
+            branch.SupportedLocalesOverrideJson,
+            branch.DefaultLocaleOverride);
+
         return Result.Success(new UpdateBranchOperatingHoursResponse(
             branch.Id,
             branch.Name,
@@ -230,7 +280,11 @@ public sealed class UpdateBranchOperatingHoursHandler : IHandler<UpdateBranchOpe
                 : tenantWorkflow?.MetaPixelId,
             branch.EnableDineInOverride,
             effectiveDineIn,
-            branch.WhatsAppPhone
+            branch.WhatsAppPhone,
+            branch.DefaultLocaleOverride,
+            effectiveDefaultLocale,
+            branchSupportedLocalesOverride,
+            effectiveSupportedLocales
         ));
     }
 }

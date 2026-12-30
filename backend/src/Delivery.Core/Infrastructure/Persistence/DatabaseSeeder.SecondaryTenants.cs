@@ -207,10 +207,15 @@ public static partial class DatabaseSeeder
         await context.Tenants.AddAsync(tenant);
         await context.SaveChangesAsync();
 
+        var (initialDefaultLocale, initialSupportedLocalesJson) =
+            CorpusCatalogLoader.ResolveInitialLocaleSettings(slug);
+
         var settings = new TenantSetting
         {
             TenantId = tenant.Id,
             StorefrontMode = CorpusCatalogLoader.ResolveStorefrontMode(slug),
+            DefaultLocale = initialDefaultLocale,
+            SupportedLocalesJson = initialSupportedLocalesJson,
             CurrencyCode = "USD",
             SriEnvironment = "PRUEBAS",
             BaseDeliveryFee = baseDeliveryFee,
@@ -246,12 +251,18 @@ public static partial class DatabaseSeeder
             new Coordinate(-78.5400, -0.1400)
         });
 
+        var (branchWhatsApp, branchDefaultLocale, branchSupportedLocalesJson) =
+            CorpusCatalogLoader.ResolveInitialBranchOverrides(slug, branchName);
+
         var branch = new Branch
         {
             TenantId = tenant.Id,
             Name = branchName,
             Address = branchAddress,
             Phone = "0998887766",
+            WhatsAppPhone = branchWhatsApp,
+            DefaultLocaleOverride = branchDefaultLocale,
+            SupportedLocalesOverrideJson = branchSupportedLocalesJson,
             LocationPoint = branchLocation,
             CoveragePolygon = branchPolygon,
             DeliveryRadiusKm = 25.0,

@@ -24,6 +24,7 @@ import {
   resolveActiveBranch,
   resolveWhatsAppPhone,
   buildDirectWhatsAppUrl,
+  resolveEffectiveLocales,
 } from "@/features/tenant";
 import { StorefrontMode } from "@/shared/types/api";
 import { useCartStore } from "@/features/cart";
@@ -129,6 +130,7 @@ export function StorefrontMobileDrawer({
     : getStorefrontCapabilities(tenant?.storefrontMode);
   const selectedBranchId = useCartStore((s) => s.branchId);
   const activeBranch = resolveActiveBranch(tenant, selectedBranchId);
+  const effectiveLocales = resolveEffectiveLocales(tenant, activeBranch);
   const directWhatsAppHref = buildDirectWhatsAppUrl({
     phone: resolveWhatsAppPhone(activeBranch, tenant),
     tenantName: tenant?.name,
@@ -203,16 +205,18 @@ export function StorefrontMobileDrawer({
 
         {/* Contenido scrolleable del Drawer */}
         <div className="flex-1 overflow-y-auto px-4 py-3 sm:px-6 sm:py-4 space-y-5">
-          {/* Selector de Idioma en Móvil */}
-          <div className="flex items-center justify-between gap-2 px-1">
-            <span className="text-xs font-bold uppercase tracking-wider text-text-muted">
-              {tCommon("language.label")}
-            </span>
-            <LanguageSwitcher
-              supportedLocales={isPlatformRoot ? undefined : tenant?.supportedLocales}
-              variant="segmented"
-            />
-          </div>
+          {/* Selector de Idioma en Móvil (solo si la plataforma o el comercio/sucursal habilita >1 idioma) */}
+          {(isPlatformRoot || effectiveLocales.isMultilingual) && (
+            <div className="flex items-center justify-between gap-2 px-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-text-muted">
+                {tCommon("language.label")}
+              </span>
+              <LanguageSwitcher
+                supportedLocales={isPlatformRoot ? undefined : effectiveLocales.supportedLocales}
+                variant="segmented"
+              />
+            </div>
+          )}
 
           {/* Selector de Comercio o Sucursal en Móvil (solo si hay más de 1 sucursal o en raíz de plataforma) */}
           {hasMultipleBranches && (

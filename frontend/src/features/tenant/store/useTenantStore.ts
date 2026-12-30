@@ -40,6 +40,8 @@ export const FALLBACK_TENANT_CONFIGS: Record<string, TenantStorefrontConfigDto> 
     quickLinksEnabled: true,
     landingLayoutTemplate: "asadero-clasico",
     storefrontMode: StorefrontMode.WhatsAppCatalog,
+    defaultLocale: "es",
+    supportedLocales: ["es"],
     bankDetails: {
       bankName: "Banco Pichincha",
       accountType: "Cuenta Corriente",

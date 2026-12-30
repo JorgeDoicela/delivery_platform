@@ -175,7 +175,6 @@ export function useUpdateTenantStorefrontModeMutation() {
 
 export function useUpdateBranchHoursMutation() {
   const queryClient = useQueryClient();
-  const tenantSlug = useTenantStore((s) => s.tenantSlug);
 
   return useMutation({
     mutationFn: ({
@@ -187,7 +186,7 @@ export function useUpdateBranchHoursMutation() {
     }) => apiClient.updateBranchOperatingHours(branchId, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["branches"] });
-      queryClient.invalidateQueries({ queryKey: ["tenant", "current", tenantSlug] });
+      queryClient.invalidateQueries({ queryKey: ["tenant", "current"] });
       queryClient.invalidateQueries({ queryKey: ["branch-capacities"] });
     },
   });

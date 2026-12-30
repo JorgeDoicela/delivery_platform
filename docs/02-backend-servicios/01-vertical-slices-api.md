@@ -202,13 +202,18 @@ El backend de la plataforma esta construido en .NET 8 utilizando C# 12 y Minimal
 
 #### 2.1.4. Modificacion de Horarios y Disponibilidad Operativa (`PUT /api/branches/{id}/schedule`)
 * **Autorizacion Requerida:** Politica `BranchStaffOnly` (`TenantAdmin`, `BranchManager`, `SuperAdmin`).
-* **Descripcion:** Actualiza la hora de apertura, hora de cierre (en formato militar 24h `HH:mm`) y el estado operativo activo/pausa de una sucursal del establecimiento autenticado.
+* **Descripcion:** Actualiza la hora de apertura, hora de cierre (en formato militar 24h `HH:mm`), estado operativo, overrides de cobertura/workflow/redes/Meta Pixel, numero dedicado de WhatsApp (`whatsAppPhone` + `applyWhatsAppPhone`) y overrides de idioma por sucursal (`defaultLocaleOverride`, `supportedLocalesOverride`, `applyLocaleOverrides`).
 * **Cuerpo de Solicitud (Payload):**
   ```json
   {
     "openingTime": "10:30",
     "closingTime": "21:30",
-    "isActive": true
+    "isActive": true,
+    "whatsAppPhone": "+593981772784",
+    "applyWhatsAppPhone": true,
+    "defaultLocaleOverride": "en",
+    "supportedLocalesOverride": ["en", "es"],
+    "applyLocaleOverrides": true
   }
   ```
 * **Respuesta Exitosa (200 OK):**
@@ -218,7 +223,12 @@ El backend de la plataforma esta construido en .NET 8 utilizando C# 12 y Minimal
     "name": "Guamaní",
     "openingTime": "10:30",
     "closingTime": "21:30",
-    "isActive": true
+    "isActive": true,
+    "whatsAppPhone": "+593981772784",
+    "defaultLocaleOverride": "en",
+    "effectiveDefaultLocale": "en",
+    "supportedLocalesOverride": ["en", "es"],
+    "effectiveSupportedLocales": ["en", "es"]
   }
   ```
 * **Errores Controlados:** `400 Bad Request` ante formato no válido o si `openingTime == closingTime`, `404 Not Found` si la sucursal no pertenece al tenant activo.
@@ -489,9 +499,11 @@ El backend de la plataforma esta construido en .NET 8 utilizando C# 12 y Minimal
     "matrixBranchName": "Sucursal Matriz Centro",
     "matrixBranchAddress": "Av. 10 de Agosto y Colon",
     "brandPrimaryColor": "#D97706",
-    "customDomain": "pedidos.elbrasero.com"
+    "customDomain": "pedidos.elbrasero.com",
+    "storefrontMode": 0
   }
   ```
+* **Parametro `storefrontMode` (opcional):** `0` (`FullEcommerce`, valor por defecto), `1` (`WhatsAppCatalog`) o `2` (`LandingOnly`).
 * **Respuesta Exitosa (200 OK):** Retorna `CreatedTenantDto` con identificadores generados.
 
 #### 2.8.4. Directorio de Plataforma para SuperAdmin (`GET /api/tenants/platform`)

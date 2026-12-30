@@ -1,6 +1,8 @@
 {
   "tenantSlug": "brasas-del-valle",
   "storefrontMode": "FullEcommerce",
+  "defaultLocale": "es",
+  "supportedLocales": ["es", "en"],
   "categories": [
     {
       "name": "Parrilladas",

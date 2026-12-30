@@ -263,6 +263,7 @@ La funcionalidad de seguridad se encuentra dividida en 6 rebanadas verticales in
 2. **Register:** `Delivery.Features.Auth.Register`
    - Endpoint: `POST /api/v1/auth/register`
    - Registro de comensales con rol `Customer`, alta en directorio SRI del tenant y emision de sesion inmediata.
+   - **Restriccion por `StorefrontMode`:** Cuando el comercio opera en `WhatsAppCatalog` (`1`) o `LandingOnly` (`2`), `RegisterHandler`, el aprovisionamiento JIT de `GoogleAuthHandler` y `WhatsAppUserProvisioner` rechazan el alta publica de comensales con HTTP `403 Forbidden` (`Auth.Forbidden.CustomerRegistrationDisabled`). El endpoint `POST /api/v1/auth/login` permanece activo para roles internos (`SuperAdmin`, `TenantAdmin`, `BranchManager`, `Cashier`, `KitchenStaff`, `Driver`).
 3. **GoogleAuth:** `Delivery.Features.Auth.GoogleAuth`
    - Endpoint: `POST /api/v1/auth/google`
    - Verificacion criptografica de Google ID Token (OpenID Connect) con soporte FedCM, aprovisionamiento Just-In-Time de cuenta comensal con correo verificado (`IsEmailVerified = true`), resolucion determinista de directorio fiscal y emision de sesion JWT.

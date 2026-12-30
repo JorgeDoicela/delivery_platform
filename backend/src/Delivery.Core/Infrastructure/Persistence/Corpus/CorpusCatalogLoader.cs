@@ -1,6 +1,9 @@
+using System.Globalization;
 using System.Reflection;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Delivery.Core.Common;
 using Delivery.Core.Domain.Enums;
 
 namespace Delivery.Core.Infrastructure.Persistence.Corpus;
@@ -34,6 +37,120 @@ public static class CorpusCatalogLoader
             return mode;
         }
         return fallback;
+    }
+
+    /// <summary>
+    /// Resuelve el idioma principal e idiomas soportados iniciales declarados en el corpus del comercio.
+    /// </summary>
+    public static (string DefaultLocale, string SupportedLocalesJson) ResolveInitialLocaleSettings(
+        string tenantSlug,
+        string fallbackDefaultLocale = LocaleHelper.DefaultLocale)
+    {
+        var corpus = Load(tenantSlug);
+        var defaultLocale = LocaleHelper.Normalize(corpus?.DefaultLocale, fallbackDefaultLocale);
+
+        if (corpus?.SupportedLocales is null || corpus.SupportedLocales.Count == 0)
+        {
+            return (defaultLocale, LocaleHelper.DefaultSupportedLocalesJson);
+        }
+
+        var normalized = corpus.SupportedLocales
+            .Where(LocaleHelper.IsSupported)
+            .Select(code => LocaleHelper.Normalize(code))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        if (normalized.Count == 0)
+        {
+            normalized.Add(defaultLocale);
+        }
+        else if (!normalized.Contains(defaultLocale, StringComparer.OrdinalIgnoreCase))
+        {
+            normalized.Insert(0, defaultLocale);
+        }
+
+        return (defaultLocale, JsonSerializer.Serialize(normalized));
+    }
+
+    /// <summary>
+    /// Resuelve overrides iniciales por nombre de sucursal (WhatsApp dedicado e idiomas) desde el corpus del comercio.
+    /// Solo aplica al crear una sucursal nueva; nunca sobrescribe cambios posteriores de /admin/sucursales.
+    /// </summary>
+    public static (string? WhatsAppPhone, string? DefaultLocaleOverride, string? SupportedLocalesOverrideJson)
+        ResolveInitialBranchOverrides(string tenantSlug, string branchName)
+    {
+        return ResolveBranchOverrides(Load(tenantSlug), branchName);
+    }
+
+    public static (string? WhatsAppPhone, string? DefaultLocaleOverride, string? SupportedLocalesOverrideJson)
+        ResolveBranchOverrides(TenantCatalogCorpus? corpus, string branchName)
+    {
+        if (corpus?.BranchOverrides is null ||
+            corpus.BranchOverrides.Count == 0 ||
+            string.IsNullOrWhiteSpace(branchName))
+        {
+            return (null, null, null);
+        }
+
+        var normalizedTarget = NormalizeBranchKey(branchName);
+        var match = corpus.BranchOverrides.FirstOrDefault(o =>
+            !string.IsNullOrWhiteSpace(o.BranchName) &&
+            NormalizeBranchKey(o.BranchName) == normalizedTarget);
+
+        if (match is null)
+        {
+            return (null, null, null);
+        }
+
+        string? whatsAppPhone = null;
+        if (!string.IsNullOrWhiteSpace(match.WhatsAppPhone))
+        {
+            var trimmedPhone = match.WhatsAppPhone.Trim();
+            whatsAppPhone = trimmedPhone.Length > 30 ? trimmedPhone[..30] : trimmedPhone;
+        }
+
+        string? defaultLocaleOverride =
+            !string.IsNullOrWhiteSpace(match.DefaultLocale) && LocaleHelper.IsSupported(match.DefaultLocale)
+                ? LocaleHelper.Normalize(match.DefaultLocale)
+                : null;
+
+        string? supportedLocalesJson = null;
+        if (match.SupportedLocales is { Count: > 0 })
+        {
+            var normalizedLocales = match.SupportedLocales
+                .Where(LocaleHelper.IsSupported)
+                .Select(code => LocaleHelper.Normalize(code))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+
+            if (normalizedLocales.Count > 0)
+            {
+                if (!string.IsNullOrWhiteSpace(defaultLocaleOverride) &&
+                    !normalizedLocales.Contains(defaultLocaleOverride, StringComparer.OrdinalIgnoreCase))
+                {
+                    normalizedLocales.Insert(0, defaultLocaleOverride);
+                }
+
+                supportedLocalesJson = JsonSerializer.Serialize(normalizedLocales);
+            }
+        }
+
+        return (whatsAppPhone, defaultLocaleOverride, supportedLocalesJson);
+    }
+
+    private static string NormalizeBranchKey(string value)
+    {
+        var decomposed = value.Trim().Normalize(NormalizationForm.FormD);
+        var sb = new StringBuilder(decomposed.Length);
+        foreach (var ch in decomposed)
+        {
+            if (CharUnicodeInfo.GetUnicodeCategory(ch) != UnicodeCategory.NonSpacingMark)
+            {
+                sb.Append(char.ToLowerInvariant(ch));
+            }
+        }
+
+        return sb.ToString().Normalize(NormalizationForm.FormC);
     }
 
     public static TenantCatalogCorpus? Load(string tenantSlug)
