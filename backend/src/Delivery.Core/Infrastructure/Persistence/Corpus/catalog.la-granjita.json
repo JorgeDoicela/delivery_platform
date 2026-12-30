@@ -4,6 +4,7 @@
   "typographyPreset": "asadero-impacto",
   "defaultLocale": "es",
   "supportedLocales": ["es"],
+  "enablePwaInstallPrompt": false,
   "categories": [
     {
       "name": "Pollos",

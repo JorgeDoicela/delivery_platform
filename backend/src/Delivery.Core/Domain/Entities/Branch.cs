@@ -107,6 +107,12 @@ public class Branch : IMustHaveTenant
     public string? SupportedLocalesOverrideJson { get; set; }
 
     /// <summary>
+    /// Override por sucursal para mostrar u ocultar el botón flotante de instalación PWA.
+    /// null = heredar TenantSetting.EnablePwaInstallPrompt.
+    /// </summary>
+    public bool? EnablePwaInstallPromptOverride { get; set; }
+
+    /// <summary>
     /// Capacidad operativa máxima de pedidos admitidos por ventana de 20 minutos (throttling).
     /// </summary>
     public int MaxOrdersPerSlot { get; set; } = 15;

@@ -33,7 +33,12 @@ public sealed class TenantCatalogCorpus
     public List<string>? SupportedLocales { get; set; }
 
     /// <summary>
-    /// Overrides iniciales opcionales por sucursal (idiomas y WhatsApp dedicado) en siembra inicial.
+    /// Habilita o deshabilita el botón flotante de instalación PWA en siembra inicial (default: true).
+    /// </summary>
+    public bool? EnablePwaInstallPrompt { get; set; }
+
+    /// <summary>
+    /// Overrides iniciales opcionales por sucursal (idiomas, WhatsApp dedicado e instalación PWA) en siembra inicial.
     /// </summary>
     public List<CorpusBranchOverride> BranchOverrides { get; set; } = new();
 
@@ -48,6 +53,7 @@ public sealed class CorpusBranchOverride
     public string? WhatsAppPhone { get; set; }
     public string? DefaultLocale { get; set; }
     public List<string>? SupportedLocales { get; set; }
+    public bool? EnablePwaInstallPrompt { get; set; }
 }
 
 public sealed class CorpusCategory

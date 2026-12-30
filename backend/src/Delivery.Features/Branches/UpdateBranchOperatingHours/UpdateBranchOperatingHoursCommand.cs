@@ -26,7 +26,9 @@ public sealed record UpdateBranchOperatingHoursCommand(
     bool ApplyWhatsAppPhone = false,
     string? DefaultLocaleOverride = null,
     List<string>? SupportedLocalesOverride = null,
-    bool ApplyLocaleOverrides = false
+    bool ApplyLocaleOverrides = false,
+    bool? EnablePwaInstallPromptOverride = null,
+    bool ApplyPwaInstallPromptOverride = false
 );
 
 public sealed record UpdateBranchOperatingHoursResponse(
@@ -56,5 +58,7 @@ public sealed record UpdateBranchOperatingHoursResponse(
     string? DefaultLocaleOverride = null,
     string EffectiveDefaultLocale = "es",
     List<string>? SupportedLocalesOverride = null,
-    List<string>? EffectiveSupportedLocales = null
+    List<string>? EffectiveSupportedLocales = null,
+    bool? EnablePwaInstallPromptOverride = null,
+    bool EffectiveEnablePwaInstallPrompt = true
 );

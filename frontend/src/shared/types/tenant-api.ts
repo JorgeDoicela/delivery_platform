@@ -123,6 +123,8 @@ export interface TenantBranchSummaryDto {
   effectiveDefaultLocale?: string;
   supportedLocalesOverride?: string[] | null;
   effectiveSupportedLocales?: string[] | null;
+  enablePwaInstallPromptOverride?: boolean | null;
+  effectiveEnablePwaInstallPrompt?: boolean;
 }
 
 export interface BranchDetailDto {
@@ -157,6 +159,8 @@ export interface BranchDetailDto {
   effectiveDefaultLocale?: string;
   supportedLocalesOverride?: string[] | null;
   effectiveSupportedLocales?: string[] | null;
+  enablePwaInstallPromptOverride?: boolean | null;
+  effectiveEnablePwaInstallPrompt?: boolean;
 }
 
 export interface UpdateBranchHoursRequest {
@@ -180,6 +184,8 @@ export interface UpdateBranchHoursRequest {
   defaultLocaleOverride?: string | null;
   supportedLocalesOverride?: string[] | null;
   applyLocaleOverrides?: boolean;
+  enablePwaInstallPromptOverride?: boolean | null;
+  applyPwaInstallPromptOverride?: boolean;
 }
 
 export interface UpdateBranchHoursResponse {
@@ -204,6 +210,8 @@ export interface UpdateBranchHoursResponse {
   effectiveDefaultLocale?: string;
   supportedLocalesOverride?: string[] | null;
   effectiveSupportedLocales?: string[] | null;
+  enablePwaInstallPromptOverride?: boolean | null;
+  effectiveEnablePwaInstallPrompt?: boolean;
 }
 
 export interface PublicTenantSummaryDto {
@@ -254,6 +262,7 @@ export interface TenantStorefrontConfigDto {
   acceptsBankTransfer: boolean;
   acceptsCard: boolean;
   quickLinksEnabled: boolean;
+  enablePwaInstallPrompt?: boolean;
   landingLayoutTemplate?: string;
   typographyPreset?: string;
   customDomain?: string | null;
@@ -305,6 +314,7 @@ export interface UpdateTenantStorefrontCommand {
   acceptsBankTransfer: boolean;
   acceptsCard: boolean;
   quickLinksEnabled: boolean;
+  enablePwaInstallPrompt?: boolean;
   landingLayoutTemplate?: string;
   typographyPreset?: string;
   customDomain?: string | null;

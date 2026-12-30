@@ -41,6 +41,15 @@ public static class CorpusCatalogLoader
     }
 
     /// <summary>
+    /// Resuelve si el botón flotante de instalación PWA inicia habilitado según el corpus del comercio.
+    /// </summary>
+    public static bool ResolveInitialPwaInstallPrompt(string tenantSlug, bool fallback = true)
+    {
+        var corpus = Load(tenantSlug);
+        return corpus?.EnablePwaInstallPrompt ?? fallback;
+    }
+
+    /// <summary>
     /// Resuelve el preset tipográfico inicial declarado en el corpus del comercio.
     /// Si el corpus no existe, no define el campo o el valor no es válido, retorna el fallback normalizado.
     /// </summary>
@@ -92,23 +101,23 @@ public static class CorpusCatalogLoader
     }
 
     /// <summary>
-    /// Resuelve overrides iniciales por nombre de sucursal (WhatsApp dedicado e idiomas) desde el corpus del comercio.
+    /// Resuelve overrides iniciales por nombre de sucursal (WhatsApp dedicado, idiomas e instalación PWA) desde el corpus del comercio.
     /// Solo aplica al crear una sucursal nueva; nunca sobrescribe cambios posteriores de /admin/sucursales.
     /// </summary>
-    public static (string? WhatsAppPhone, string? DefaultLocaleOverride, string? SupportedLocalesOverrideJson)
+    public static (string? WhatsAppPhone, string? DefaultLocaleOverride, string? SupportedLocalesOverrideJson, bool? EnablePwaInstallPromptOverride)
         ResolveInitialBranchOverrides(string tenantSlug, string branchName)
     {
         return ResolveBranchOverrides(Load(tenantSlug), branchName);
     }
 
-    public static (string? WhatsAppPhone, string? DefaultLocaleOverride, string? SupportedLocalesOverrideJson)
+    public static (string? WhatsAppPhone, string? DefaultLocaleOverride, string? SupportedLocalesOverrideJson, bool? EnablePwaInstallPromptOverride)
         ResolveBranchOverrides(TenantCatalogCorpus? corpus, string branchName)
     {
         if (corpus?.BranchOverrides is null ||
             corpus.BranchOverrides.Count == 0 ||
             string.IsNullOrWhiteSpace(branchName))
         {
-            return (null, null, null);
+            return (null, null, null, null);
         }
 
         var normalizedTarget = NormalizeBranchKey(branchName);
@@ -118,7 +127,7 @@ public static class CorpusCatalogLoader
 
         if (match is null)
         {
-            return (null, null, null);
+            return (null, null, null, null);
         }
 
         string? whatsAppPhone = null;
@@ -154,7 +163,7 @@ public static class CorpusCatalogLoader
             }
         }
 
-        return (whatsAppPhone, defaultLocaleOverride, supportedLocalesJson);
+        return (whatsAppPhone, defaultLocaleOverride, supportedLocalesJson, match.EnablePwaInstallPrompt);
     }
 
     private static string NormalizeBranchKey(string value)

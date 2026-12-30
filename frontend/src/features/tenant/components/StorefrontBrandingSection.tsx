@@ -360,6 +360,18 @@ export function StorefrontBrandingSection({
               />
               <span>Mostrar panel de accesos rápidos en la landing</span>
             </label>
+
+            <label className="flex items-center gap-2.5 cursor-pointer text-text-base">
+              <input
+                type="checkbox"
+                checked={formState.enablePwaInstallPrompt ?? true}
+                onChange={(e) =>
+                  onFieldChange("enablePwaInstallPrompt", e.target.checked)
+                }
+                className="w-4 h-4 rounded border-surface-border shrink-0"
+              />
+              <span>Mostrar botón flotante de descarga de App (PWA)</span>
+            </label>
           </div>
         </div>
       </div>

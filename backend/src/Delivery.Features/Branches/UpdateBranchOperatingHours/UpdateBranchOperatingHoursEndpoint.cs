@@ -27,7 +27,9 @@ public sealed record UpdateBranchOperatingHoursRequest(
     bool ApplyWhatsAppPhone = false,
     string? DefaultLocaleOverride = null,
     List<string>? SupportedLocalesOverride = null,
-    bool ApplyLocaleOverrides = false
+    bool ApplyLocaleOverrides = false,
+    bool? EnablePwaInstallPromptOverride = null,
+    bool ApplyPwaInstallPromptOverride = false
 );
 
 public sealed class UpdateBranchOperatingHoursEndpoint : IEndpoint
@@ -61,7 +63,9 @@ public sealed class UpdateBranchOperatingHoursEndpoint : IEndpoint
                 ApplyWhatsAppPhone: request.ApplyWhatsAppPhone,
                 DefaultLocaleOverride: request.DefaultLocaleOverride,
                 SupportedLocalesOverride: request.SupportedLocalesOverride,
-                ApplyLocaleOverrides: request.ApplyLocaleOverrides
+                ApplyLocaleOverrides: request.ApplyLocaleOverrides,
+                EnablePwaInstallPromptOverride: request.EnablePwaInstallPromptOverride,
+                ApplyPwaInstallPromptOverride: request.ApplyPwaInstallPromptOverride
             );
 
             var result = await handler.Handle(command, ct);

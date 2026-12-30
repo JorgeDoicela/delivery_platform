@@ -73,6 +73,9 @@ namespace Delivery.Core.Infrastructure.Persistence.Migrations
                     b.Property<bool?>("EnableKitchenWorkflowOverride")
                         .HasColumnType("boolean");
 
+                    b.Property<bool?>("EnablePwaInstallPromptOverride")
+                        .HasColumnType("boolean");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
@@ -1698,6 +1701,11 @@ namespace Delivery.Core.Infrastructure.Persistence.Migrations
                         .HasDefaultValue(false);
 
                     b.Property<bool>("EnableKitchenWorkflow")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<bool>("EnablePwaInstallPrompt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
                         .HasDefaultValue(true);

@@ -240,6 +240,7 @@ public static partial class DatabaseSeeder
                 StorefrontMode = CorpusCatalogLoader.ResolveStorefrontMode("la-granjita"),
                 DefaultLocale = initialDefaultLocale,
                 SupportedLocalesJson = initialSupportedLocalesJson,
+                EnablePwaInstallPrompt = CorpusCatalogLoader.ResolveInitialPwaInstallPrompt("la-granjita"),
                 CurrencyCode = "USD",
                 SriEnvironment = "PRUEBAS",
                 BaseDeliveryFee = 1.50m,
@@ -445,7 +446,7 @@ public static partial class DatabaseSeeder
         if (branches.Count == 0)
         {
             var branch1Location = GeometryFactory.CreatePoint(new Coordinate(-78.557082, -0.332280));
-            var (branchWhatsApp, branchDefaultLocale, branchSupportedLocalesJson) =
+            var (branchWhatsApp, branchDefaultLocale, branchSupportedLocalesJson, branchPwaInstallPrompt) =
                 CorpusCatalogLoader.ResolveInitialBranchOverrides("la-granjita", "Guamaní");
 
             branches = new List<Branch>
@@ -459,6 +460,7 @@ public static partial class DatabaseSeeder
                     WhatsAppPhone = branchWhatsApp,
                     DefaultLocaleOverride = branchDefaultLocale,
                     SupportedLocalesOverrideJson = branchSupportedLocalesJson,
+                    EnablePwaInstallPromptOverride = branchPwaInstallPrompt,
                     LocationPoint = branch1Location,
                     CoveragePolygon = quitoDmqPolygon,
                     DeliveryRadiusKm = 35.0,

@@ -2,6 +2,8 @@
 
 import React from "react";
 
+import type { TriStateMode } from "./BranchWorkflowOverridesSection";
+
 export type BranchLocaleModeOption = "inherit" | "es" | "en" | "bilingual";
 
 export interface BranchLocaleOverrideState {
@@ -76,6 +78,8 @@ interface BranchLocaleOverridesSectionProps {
   onLocaleStateChange: (next: BranchLocaleOverrideState) => void;
   whatsAppPhone: string;
   onWhatsAppPhoneChange: (next: string) => void;
+  pwaInstallPromptMode: TriStateMode;
+  onPwaInstallPromptModeChange: (next: TriStateMode) => void;
 }
 
 export function BranchLocaleOverridesSection({
@@ -83,6 +87,8 @@ export function BranchLocaleOverridesSection({
   onLocaleStateChange,
   whatsAppPhone,
   onWhatsAppPhoneChange,
+  pwaInstallPromptMode,
+  onPwaInstallPromptModeChange,
 }: BranchLocaleOverridesSectionProps) {
   const inputClass =
     "w-full min-h-[44px] px-3.5 py-2.5 bg-surface-canvas border border-surface-border rounded-xl text-sm sm:text-base font-semibold text-text-strong focus:outline-none focus:ring-2 focus:ring-brand-primary";
@@ -168,6 +174,23 @@ export function BranchLocaleOverridesSection({
             />
           </div>
         )}
+
+        <div className="sm:col-span-2">
+          <label className="block text-sm font-bold text-text-muted mb-1.5 uppercase tracking-wider">
+            Botón Flotante de Descarga App (PWA)
+          </label>
+          <select
+            value={pwaInstallPromptMode}
+            onChange={(e) =>
+              onPwaInstallPromptModeChange(e.target.value as TriStateMode)
+            }
+            className={inputClass}
+          >
+            <option value="inherit">Heredar de la marca</option>
+            <option value="enabled">Mostrar en esta sucursal</option>
+            <option value="disabled">Ocultar en esta sucursal</option>
+          </select>
+        </div>
       </div>
     </div>
   );

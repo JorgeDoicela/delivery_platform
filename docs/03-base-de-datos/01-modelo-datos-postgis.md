@@ -107,6 +107,7 @@ erDiagram
         string BankAccountTaxId
         string LandingLayoutTemplate
         boolean QuickLinksEnabled
+        boolean EnablePwaInstallPrompt "Default: true"
         string HeroSlidesJson
         string PromotionalBannersJson
         string TermsAndConditionsMarkdown
@@ -156,6 +157,7 @@ erDiagram
         string WhatsAppPhone "Opcional"
         string DefaultLocaleOverride "Opcional"
         string SupportedLocalesOverrideJson "Opcional"
+        boolean EnablePwaInstallPromptOverride "Opcional"
         geometry LocationPoint "Point SRID 4326"
         geometry CoveragePolygon "Polygon SRID 4326"
         int MaxOrdersPerSlot
@@ -482,6 +484,7 @@ Almacena parametros tecnicos, fiscales, financieros, tarifarios y personalizacio
 | `BankAccountTaxId` | `varchar(20)` | SI | - | RUC o Cedula del titular de la cuenta bancaria |
 | `LandingLayoutTemplate` | `varchar(50)` | NO | Default: `'asadero-clasico'` | Plantilla visual activa para la landing page |
 | `QuickLinksEnabled`| `boolean` | NO | Default: `true` | Muestra barra de accesos rapidos operacionales |
+| `EnablePwaInstallPrompt` | `boolean` | NO | Default: `true` | Muestra u oculta el boton flotante de descarga/instalacion PWA en vitrina (sobrescribible por sucursal via `Branches.EnablePwaInstallPromptOverride`) |
 | `HeroSlidesJson` | `text` | NO | Default: `'[]'` | Coleccion JSON de diapositivas promocionales hero |
 | `PromotionalBannersJson`| `text` | NO | Default: `'[]'` | Coleccion JSON de banners de ofertas intermedias |
 | `SocialLinksJson` | `text` | NO | Default: `'[]'` | Coleccion JSON de redes sociales oficiales del tenant (sobrescribible por sucursal via `Branches.SocialLinksOverrideJson`) |
@@ -554,6 +557,7 @@ Locales fisicos con resolucion de geocerca espacial vectorial e integracion de f
 | `WhatsAppPhone` | `varchar(30)` | SI | - | Numero dedicado de WhatsApp de la sucursal (opcional; fallback a `Phone` y luego a `Tenants.ContactPhone`) |
 | `DefaultLocaleOverride` | `varchar(10)` | SI | - | Override por sucursal del idioma principal (`es`, `en`); `null` hereda `TenantSettings.DefaultLocale` |
 | `SupportedLocalesOverrideJson` | `text` | SI | - | Override JSON de idiomas habilitados por sucursal (ej. `["es"]`, `["es","en"]`); `null` hereda `TenantSettings.SupportedLocalesJson` |
+| `EnablePwaInstallPromptOverride` | `boolean` | SI | - | Override por sucursal del boton flotante de instalacion PWA (`null` hereda `TenantSettings.EnablePwaInstallPrompt`) |
 | `LocationPoint` | `geometry(Point, 4326)` | NO | - | Coordenadas exactas del establecimiento |
 | `CoveragePolygon` | `geometry(Polygon, 4326)` | NO | Indice GiST | Poligono que delimita la zona de entrega directa |
 | `MaxOrdersPerSlot` | `int` | NO | Default: `15` | Capacidad maxima de pedidos por ranura de 20 min |

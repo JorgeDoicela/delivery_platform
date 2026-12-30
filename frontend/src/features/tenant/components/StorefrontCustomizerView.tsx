@@ -75,6 +75,7 @@ function StorefrontCustomizerForm({
     acceptsBankTransfer: tenant.acceptsBankTransfer,
     acceptsCard: tenant.acceptsCard,
     quickLinksEnabled: tenant.quickLinksEnabled,
+    enablePwaInstallPrompt: tenant.enablePwaInstallPrompt ?? true,
     requireCoverageValidation: tenant.requireCoverageValidation ?? true,
     enableKitchenWorkflow: tenant.enableKitchenWorkflow ?? true,
     allowDirectCounterTakeoutDelivery: tenant.allowDirectCounterTakeoutDelivery ?? true,

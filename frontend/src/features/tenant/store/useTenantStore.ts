@@ -41,6 +41,7 @@ export const FALLBACK_TENANT_CONFIGS: Record<string, TenantStorefrontConfigDto> 
     landingLayoutTemplate: "asadero-clasico",
     typographyPreset: "asadero-impacto",
     storefrontMode: StorefrontMode.WhatsAppCatalog,
+    enablePwaInstallPrompt: false,
     defaultLocale: "es",
     supportedLocales: ["es"],
     bankDetails: {

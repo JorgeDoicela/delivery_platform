@@ -69,6 +69,9 @@ function BranchScheduleForm({ branch, onClose }: BranchScheduleFormProps) {
     )
   );
   const [whatsAppPhone, setWhatsAppPhone] = useState(branch.whatsAppPhone ?? "");
+  const [pwaInstallPromptMode, setPwaInstallPromptMode] = useState<TriStateMode>(
+    toTriState(branch.enablePwaInstallPromptOverride)
+  );
   const [validationError, setValidationError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
@@ -118,6 +121,8 @@ function BranchScheduleForm({ branch, onClose }: BranchScheduleFormProps) {
           applyWorkflowOverrides: true,
           whatsAppPhone: whatsAppPhone.trim() || null,
           applyWhatsAppPhone: true,
+          enablePwaInstallPromptOverride: fromTriState(pwaInstallPromptMode),
+          applyPwaInstallPromptOverride: true,
           ...localePayload,
         },
       });
@@ -328,12 +333,14 @@ function BranchScheduleForm({ branch, onClose }: BranchScheduleFormProps) {
           onDineInModeChange={setDineInMode}
         />
 
-        {/* Idiomas y WhatsApp dedicados por sucursal */}
+        {/* Idiomas, WhatsApp y botón PWA dedicados por sucursal */}
         <BranchLocaleOverridesSection
           localeState={localeState}
           onLocaleStateChange={setLocaleState}
           whatsAppPhone={whatsAppPhone}
           onWhatsAppPhoneChange={setWhatsAppPhone}
+          pwaInstallPromptMode={pwaInstallPromptMode}
+          onPwaInstallPromptModeChange={setPwaInstallPromptMode}
         />
 
         {/* Botones de acción */}

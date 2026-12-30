@@ -222,10 +222,10 @@ Ubicado en `frontend/src/features/tenant/lib/storefrontCapabilities.ts`, expone 
 * **Bolsa (`CartDrawer` / `CartDrawerSummary` / `FloatingCartBar`):** En `LandingOnly` la bolsa queda deshabilitada. En `WhatsAppCatalog`, el boton principal cambia a `"Pedir por WhatsApp"` y abre `buildWhatsAppOrderUrl(...)` con el detalle de productos, modificadores, sucursal y total estimado.
 * **PWA Dinamica (`app/manifest.json/route.ts`):** Omite el shortcut `"Mis Pedidos"` cuando `showOrderTracking === false`.
 
-### 9.3. Idiomas Dinamicos por Marca y Sucursal (`localeResolution.ts`)
-* **Nivel Marca (`/admin/personalizacion` — `StorefrontLocalizationSection.tsx`):** Permite elegir el idioma principal (`defaultLocale`) y activar/desactivar `es`/`en` en `supportedLocales`.
-* **Nivel Sucursal (`/admin/sucursales` — `BranchLocaleOverridesSection.tsx` en `BranchScheduleEditorModal.tsx`):** Permite heredar los idiomas de la marca o sobrescribirlos por sede (`Solo Espanol`, `Solo Ingles`, `Bilingue ES + EN`) ademas de definir `whatsAppPhone` dedicado por sucursal.
-* **Resolucion en Vitrina:** `resolveEffectiveLocales(tenant, activeBranch)` alimenta `LanguageSwitcher` (ocultandolo cuando solo hay 1 idioma activo) y `TenantThemeProvider` (redirigiendo automaticamente si el visitante accede a un prefijo de idioma no habilitado para esa marca o sucursal).
+### 9.3. Idiomas Dinamicos y Boton de Descarga PWA por Marca y Sucursal (`localeResolution.ts` y `FloatingPwaInstallButton.tsx`)
+* **Nivel Marca (`/admin/personalizacion` — `StorefrontLocalizationSection.tsx` y `StorefrontBrandingSection.tsx`):** Permite elegir el idioma principal (`defaultLocale`), activar/desactivar `es`/`en` en `supportedLocales` y activar/desactivar el boton flotante de descarga/instalacion de App PWA (`enablePwaInstallPrompt`).
+* **Nivel Sucursal (`/admin/sucursales` — `BranchLocaleOverridesSection.tsx` en `BranchScheduleEditorModal.tsx`):** Permite heredar o sobrescribir por sede los idiomas (`Solo Espanol`, `Solo Ingles`, `Bilingue ES + EN`), el numero `whatsAppPhone` dedicado y la visibilidad del boton flotante de descarga PWA (`enablePwaInstallPromptOverride`: heredar / mostrar / ocultar).
+* **Resolucion en Vitrina:** `resolveEffectiveLocales(tenant, activeBranch)` alimenta `LanguageSwitcher` y `TenantThemeProvider`; `FloatingPwaInstallButton` evalua `effectiveEnablePwaInstallPrompt` de la sucursal activa con fallback a `tenant.enablePwaInstallPrompt` y no renderiza nada cuando esta deshabilitado.
 
 ---
 

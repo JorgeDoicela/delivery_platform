@@ -193,6 +193,15 @@ public sealed class UpdateBranchOperatingHoursHandler : IHandler<UpdateBranchOpe
             }
         }
 
+        if (command.ApplyPwaInstallPromptOverride)
+        {
+            branch.EnablePwaInstallPromptOverride = command.EnablePwaInstallPromptOverride;
+        }
+        else if (command.EnablePwaInstallPromptOverride.HasValue)
+        {
+            branch.EnablePwaInstallPromptOverride = command.EnablePwaInstallPromptOverride;
+        }
+
         await _context.SaveChangesAsync(cancellationToken);
 
         var tenantWorkflow = branch.TenantId != Guid.Empty
@@ -210,7 +219,8 @@ public sealed class UpdateBranchOperatingHoursHandler : IHandler<UpdateBranchOpe
                     ts.MetaPixelId,
                     ts.EnableDineIn,
                     ts.DefaultLocale,
-                    ts.SupportedLocalesJson
+                    ts.SupportedLocalesJson,
+                    ts.EnablePwaInstallPrompt
                 })
                 .FirstOrDefaultAsync(cancellationToken)
             : null;
@@ -255,6 +265,10 @@ public sealed class UpdateBranchOperatingHoursHandler : IHandler<UpdateBranchOpe
             branch.SupportedLocalesOverrideJson,
             branch.DefaultLocaleOverride);
 
+        var effectivePwaInstallPrompt = StorefrontFeaturePolicy.ResolvePwaInstallPrompt(
+            tenantWorkflow?.EnablePwaInstallPrompt ?? true,
+            branch.EnablePwaInstallPromptOverride);
+
         return Result.Success(new UpdateBranchOperatingHoursResponse(
             branch.Id,
             branch.Name,
@@ -284,7 +298,9 @@ public sealed class UpdateBranchOperatingHoursHandler : IHandler<UpdateBranchOpe
             branch.DefaultLocaleOverride,
             effectiveDefaultLocale,
             branchSupportedLocalesOverride,
-            effectiveSupportedLocales
+            effectiveSupportedLocales,
+            branch.EnablePwaInstallPromptOverride,
+            effectivePwaInstallPrompt
         ));
     }
 }

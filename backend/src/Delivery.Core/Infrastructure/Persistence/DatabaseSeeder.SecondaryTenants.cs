@@ -218,6 +218,7 @@ public static partial class DatabaseSeeder
             StorefrontMode = CorpusCatalogLoader.ResolveStorefrontMode(slug),
             DefaultLocale = initialDefaultLocale,
             SupportedLocalesJson = initialSupportedLocalesJson,
+            EnablePwaInstallPrompt = CorpusCatalogLoader.ResolveInitialPwaInstallPrompt(slug),
             CurrencyCode = "USD",
             SriEnvironment = "PRUEBAS",
             BaseDeliveryFee = baseDeliveryFee,
@@ -254,7 +255,7 @@ public static partial class DatabaseSeeder
             new Coordinate(-78.5400, -0.1400)
         });
 
-        var (branchWhatsApp, branchDefaultLocale, branchSupportedLocalesJson) =
+        var (branchWhatsApp, branchDefaultLocale, branchSupportedLocalesJson, branchPwaInstallPrompt) =
             CorpusCatalogLoader.ResolveInitialBranchOverrides(slug, branchName);
 
         var branch = new Branch
@@ -266,6 +267,7 @@ public static partial class DatabaseSeeder
             WhatsAppPhone = branchWhatsApp,
             DefaultLocaleOverride = branchDefaultLocale,
             SupportedLocalesOverrideJson = branchSupportedLocalesJson,
+            EnablePwaInstallPromptOverride = branchPwaInstallPrompt,
             LocationPoint = branchLocation,
             CoveragePolygon = branchPolygon,
             DeliveryRadiusKm = 25.0,

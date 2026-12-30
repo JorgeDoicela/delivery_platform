@@ -96,39 +96,51 @@ public class BranchLocalePolicyTests
             context,
             new UpdateBranchOperatingHoursValidator());
 
-        // 1. Habilitar override bilingüe con inglés por defecto en la sucursal
+        // 1. Habilitar override bilingüe con inglés por defecto y botón PWA desactivado en la sucursal
         var setRes = await handler.Handle(new UpdateBranchOperatingHoursCommand(
             BranchId: 77,
             OpeningTime: "08:00",
             ClosingTime: "22:00",
             DefaultLocaleOverride: "en",
             SupportedLocalesOverride: ["en", "es"],
-            ApplyLocaleOverrides: true));
+            ApplyLocaleOverrides: true,
+            EnablePwaInstallPromptOverride: false,
+            ApplyPwaInstallPromptOverride: true));
 
         setRes.IsSuccess.Should().BeTrue();
         setRes.Value.DefaultLocaleOverride.Should().Be("en");
         setRes.Value.EffectiveDefaultLocale.Should().Be("en");
         setRes.Value.EffectiveSupportedLocales.Should().Equal("en", "es");
+        setRes.Value.EnablePwaInstallPromptOverride.Should().BeFalse();
+        setRes.Value.EffectiveEnablePwaInstallPrompt.Should().BeFalse();
 
-        // 2. Limpiar override para volver a heredar de la marca (solo "es")
+        // 2. Limpiar overrides para volver a heredar de la marca (solo "es" y PWA true)
         var clearRes = await handler.Handle(new UpdateBranchOperatingHoursCommand(
             BranchId: 77,
             OpeningTime: "08:00",
             ClosingTime: "22:00",
             DefaultLocaleOverride: null,
             SupportedLocalesOverride: null,
-            ApplyLocaleOverrides: true));
+            ApplyLocaleOverrides: true,
+            EnablePwaInstallPromptOverride: null,
+            ApplyPwaInstallPromptOverride: true));
 
         clearRes.IsSuccess.Should().BeTrue();
         clearRes.Value.DefaultLocaleOverride.Should().BeNull();
         clearRes.Value.SupportedLocalesOverride.Should().BeNull();
         clearRes.Value.EffectiveDefaultLocale.Should().Be("es");
         clearRes.Value.EffectiveSupportedLocales.Should().Equal("es");
+        clearRes.Value.EnablePwaInstallPromptOverride.Should().BeNull();
+        clearRes.Value.EffectiveEnablePwaInstallPrompt.Should().BeTrue();
     }
 
     [Fact]
     public void CorpusCatalogLoader_ShouldResolveBranchOverrides_IgnoringAccentsAndCase()
     {
+        CorpusCatalogLoader.ResolveInitialPwaInstallPrompt("la-granjita").Should().BeFalse();
+        CorpusCatalogLoader.ResolveInitialPwaInstallPrompt("brasas-del-valle").Should().BeTrue();
+        CorpusCatalogLoader.ResolveInitialPwaInstallPrompt("inexistente").Should().BeTrue();
+
         var corpus = new TenantCatalogCorpus
         {
             TenantSlug = "demo",
@@ -139,23 +151,26 @@ public class BranchLocalePolicyTests
                     BranchName = "Guamani",
                     WhatsAppPhone = " +593981772784 ",
                     DefaultLocale = "en",
-                    SupportedLocales = ["es"]
+                    SupportedLocales = ["es"],
+                    EnablePwaInstallPrompt = false
                 }
             ]
         };
 
-        var (wa, defLocale, supportedJson) =
+        var (wa, defLocale, supportedJson, pwaPrompt) =
             CorpusCatalogLoader.ResolveBranchOverrides(corpus, "Guamaní");
 
         wa.Should().Be("+593981772784");
         defLocale.Should().Be("en");
         supportedJson.Should().Be("[\"en\",\"es\"]");
+        pwaPrompt.Should().BeFalse();
 
-        var (missingWa, missingDef, missingSup) =
+        var (missingWa, missingDef, missingSup, missingPwa) =
             CorpusCatalogLoader.ResolveBranchOverrides(corpus, "Otra Sucursal");
 
         missingWa.Should().BeNull();
         missingDef.Should().BeNull();
         missingSup.Should().BeNull();
+        missingPwa.Should().BeNull();
     }
 }

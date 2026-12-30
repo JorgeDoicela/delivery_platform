@@ -40,7 +40,9 @@ public sealed record BranchDetailDto(
     string? DefaultLocaleOverride = null,
     string EffectiveDefaultLocale = "es",
     List<string>? SupportedLocalesOverride = null,
-    List<string>? EffectiveSupportedLocales = null
+    List<string>? EffectiveSupportedLocales = null,
+    bool? EnablePwaInstallPromptOverride = null,
+    bool EffectiveEnablePwaInstallPrompt = true
 );
 
 public sealed class GetBranchesHandler : IHandler<GetBranchesQuery, Result<List<BranchDetailDto>>>
@@ -90,7 +92,9 @@ public sealed class GetBranchesHandler : IHandler<GetBranchesQuery, Result<List<
                 b.DefaultLocaleOverride,
                 b.SupportedLocalesOverrideJson,
                 TenantDefaultLocale = b.Tenant.Settings != null ? b.Tenant.Settings.DefaultLocale : LocaleHelper.DefaultLocale,
-                TenantSupportedLocalesJson = b.Tenant.Settings != null ? b.Tenant.Settings.SupportedLocalesJson : LocaleHelper.DefaultSupportedLocalesJson
+                TenantSupportedLocalesJson = b.Tenant.Settings != null ? b.Tenant.Settings.SupportedLocalesJson : LocaleHelper.DefaultSupportedLocalesJson,
+                b.EnablePwaInstallPromptOverride,
+                TenantEnablePwaInstallPrompt = b.Tenant.Settings == null || b.Tenant.Settings.EnablePwaInstallPrompt
             })
             .ToListAsync(cancellationToken);
 
@@ -139,7 +143,11 @@ public sealed class GetBranchesHandler : IHandler<GetBranchesQuery, Result<List<
                 b.DefaultLocaleOverride,
                 effectiveDefaultLocale,
                 supportedOverride,
-                effectiveSupported
+                effectiveSupported,
+                b.EnablePwaInstallPromptOverride,
+                StorefrontFeaturePolicy.ResolvePwaInstallPrompt(
+                    b.TenantEnablePwaInstallPrompt,
+                    b.EnablePwaInstallPromptOverride)
             );
         }).ToList();
 

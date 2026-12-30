@@ -4,6 +4,7 @@
   "typographyPreset": "gourmet-editorial",
   "defaultLocale": "es",
   "supportedLocales": ["es", "en"],
+  "enablePwaInstallPrompt": true,
   "categories": [
     {
       "name": "Parrilladas",

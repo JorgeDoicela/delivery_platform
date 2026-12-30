@@ -4,14 +4,28 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { FloatingPwaInstallButton } from "./FloatingPwaInstallButton";
 import * as pwaHook from "../hooks/usePwaInstall";
 
+let mockTenantData: {
+  id: string;
+  name: string;
+  slug: string;
+  enablePwaInstallPrompt?: boolean;
+  branches: Array<{
+    id: number;
+    name: string;
+    enablePwaInstallPromptOverride?: boolean | null;
+    effectiveEnablePwaInstallPrompt?: boolean;
+  }>;
+} = {
+  id: "tenant-1",
+  name: "La Granjita",
+  slug: "la-granjita",
+  enablePwaInstallPrompt: true,
+  branches: [{ id: 1, name: "Matriz" }],
+};
+
 vi.mock("../hooks/useTenantQueries", () => ({
   useCurrentTenantQuery: () => ({
-    data: {
-      id: "tenant-1",
-      name: "La Granjita",
-      slug: "la-granjita",
-      branches: [{ id: 1, name: "Matriz" }],
-    },
+    data: mockTenantData,
   }),
 }));
 
@@ -27,6 +41,13 @@ describe("FloatingPwaInstallButton", () => {
   beforeEach(() => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
+    mockTenantData = {
+      id: "tenant-1",
+      name: "La Granjita",
+      slug: "la-granjita",
+      enablePwaInstallPrompt: true,
+      branches: [{ id: 1, name: "Matriz" }],
+    };
     container = document.createElement("div");
     document.body.appendChild(container);
     root = createRoot(container);
@@ -179,5 +200,62 @@ describe("FloatingPwaInstallButton", () => {
 
     const dialog = document.body.querySelector('[role="dialog"]');
     expect(dialog?.textContent).toContain("Abre el menú del navegador");
+  });
+
+  it("no renderiza el botón cuando enablePwaInstallPrompt es false a nivel de tenant", async () => {
+    mockTenantData = {
+      id: "tenant-1",
+      name: "La Granjita",
+      slug: "la-granjita",
+      enablePwaInstallPrompt: false,
+      branches: [{ id: 1, name: "Guamaní", effectiveEnablePwaInstallPrompt: false }],
+    };
+    vi.spyOn(pwaHook, "usePwaInstall").mockReturnValue({
+      isSupported: true,
+      isInstalled: false,
+      isIos: false,
+      isAndroid: true,
+      hasPrompt: true,
+      triggerInstall: vi.fn(),
+    });
+
+    await act(async () => {
+      root.render(<FloatingPwaInstallButton />);
+    });
+
+    expect(container.querySelector("button")).toBeNull();
+  });
+
+  it("respeta el override por sucursal por encima de la configuración de marca", async () => {
+    mockTenantData = {
+      id: "tenant-1",
+      name: "La Granjita",
+      slug: "la-granjita",
+      enablePwaInstallPrompt: false,
+      branches: [
+        {
+          id: 1,
+          name: "Sucursal Norte",
+          enablePwaInstallPromptOverride: true,
+          effectiveEnablePwaInstallPrompt: true,
+        },
+      ],
+    };
+    vi.spyOn(pwaHook, "usePwaInstall").mockReturnValue({
+      isSupported: true,
+      isInstalled: false,
+      isIos: false,
+      isAndroid: true,
+      hasPrompt: true,
+      triggerInstall: vi.fn(),
+    });
+
+    await act(async () => {
+      root.render(<FloatingPwaInstallButton />);
+    });
+
+    const button = container.querySelector("button");
+    expect(button).not.toBeNull();
+    expect(button?.getAttribute("aria-label")).toContain("La Granjita (Sucursal Norte)");
   });
 });

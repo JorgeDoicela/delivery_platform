@@ -84,6 +84,12 @@ public class TenantSetting : IMustHaveTenant
     public string LandingLayoutTemplate { get; set; } = "asadero-clasico";
     public string TypographyPreset { get; set; } = "asadero-impacto";
     public bool QuickLinksEnabled { get; set; } = true;
+
+    /// <summary>
+    /// Habilita o deshabilita el botón flotante de descarga/instalación de PWA en la vitrina pública.
+    /// Sobrescribible por sucursal mediante Branch.EnablePwaInstallPromptOverride.
+    /// </summary>
+    public bool EnablePwaInstallPrompt { get; set; } = true;
     public string HeroSlidesJson { get; set; } = "[]";
     public string PromotionalBannersJson { get; set; } = "[]";
     public string SocialLinksJson { get; set; } = "[]";

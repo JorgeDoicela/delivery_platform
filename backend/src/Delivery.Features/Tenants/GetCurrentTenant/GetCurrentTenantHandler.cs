@@ -53,7 +53,9 @@ public sealed record TenantBranchSummaryDto(
     string? DefaultLocaleOverride = null,
     string EffectiveDefaultLocale = "es",
     List<string>? SupportedLocalesOverride = null,
-    List<string>? EffectiveSupportedLocales = null
+    List<string>? EffectiveSupportedLocales = null,
+    bool? EnablePwaInstallPromptOverride = null,
+    bool EffectiveEnablePwaInstallPrompt = true
 );
 
 public sealed record TenantStorefrontConfigDto(
@@ -107,7 +109,8 @@ public sealed record TenantStorefrontConfigDto(
     List<string>? SupportedLocales = null,
     Dictionary<string, Dictionary<string, string>>? Translations = null,
     StorefrontMode StorefrontMode = StorefrontMode.FullEcommerce,
-    string TypographyPreset = TypographyPresetCatalog.DefaultPreset
+    string TypographyPreset = TypographyPresetCatalog.DefaultPreset,
+    bool EnablePwaInstallPrompt = true
 );
 
 public sealed class GetCurrentTenantHandler : IHandler<GetCurrentTenantQuery, Result<TenantStorefrontConfigDto>>
@@ -212,7 +215,11 @@ public sealed class GetCurrentTenantHandler : IHandler<GetCurrentTenantQuery, Re
                     settings?.SupportedLocalesJson,
                     settings?.DefaultLocale,
                     b.SupportedLocalesOverrideJson,
-                    b.DefaultLocaleOverride)
+                    b.DefaultLocaleOverride),
+                b.EnablePwaInstallPromptOverride,
+                StorefrontFeaturePolicy.ResolvePwaInstallPrompt(
+                    settings?.EnablePwaInstallPrompt ?? true,
+                    b.EnablePwaInstallPromptOverride)
             ))
             .ToList();
 
@@ -312,7 +319,8 @@ public sealed class GetCurrentTenantHandler : IHandler<GetCurrentTenantQuery, Re
             LocaleHelper.ParseSupportedLocales(settings?.SupportedLocalesJson, settings?.DefaultLocale ?? LocaleHelper.DefaultLocale),
             mergedTranslations,
             settings?.StorefrontMode ?? StorefrontMode.FullEcommerce,
-            TypographyPresetCatalog.Normalize(settings?.TypographyPreset)
+            TypographyPresetCatalog.Normalize(settings?.TypographyPreset),
+            settings?.EnablePwaInstallPrompt ?? true
         );
 
         return Result.Success(dto);

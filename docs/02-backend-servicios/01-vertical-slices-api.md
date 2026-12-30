@@ -202,7 +202,7 @@ El backend de la plataforma esta construido en .NET 8 utilizando C# 12 y Minimal
 
 #### 2.1.4. Modificacion de Horarios y Disponibilidad Operativa (`PUT /api/branches/{id}/schedule`)
 * **Autorizacion Requerida:** Politica `BranchStaffOnly` (`TenantAdmin`, `BranchManager`, `SuperAdmin`).
-* **Descripcion:** Actualiza la hora de apertura, hora de cierre (en formato militar 24h `HH:mm`), estado operativo, overrides de cobertura/workflow/redes/Meta Pixel, numero dedicado de WhatsApp (`whatsAppPhone` + `applyWhatsAppPhone`) y overrides de idioma por sucursal (`defaultLocaleOverride`, `supportedLocalesOverride`, `applyLocaleOverrides`).
+* **Descripcion:** Actualiza la hora de apertura, hora de cierre (en formato militar 24h `HH:mm`), estado operativo, overrides de cobertura/workflow/redes/Meta Pixel, numero dedicado de WhatsApp (`whatsAppPhone` + `applyWhatsAppPhone`), overrides de idioma por sucursal (`defaultLocaleOverride`, `supportedLocalesOverride`, `applyLocaleOverrides`) y visibilidad del boton flotante de descarga PWA (`enablePwaInstallPromptOverride` + `applyPwaInstallPromptOverride`).
 * **Cuerpo de Solicitud (Payload):**
   ```json
   {

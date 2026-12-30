@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { usePwaInstall } from "../hooks/usePwaInstall";
 import { useCurrentTenantQuery } from "../hooks/useTenantQueries";
+import { resolveActiveBranch } from "../lib/whatsappUrlBuilder";
 import { useCartStore } from "@/features/cart";
 import { useIsMounted } from "@/shared/hooks/useIsMounted";
 
@@ -45,19 +46,26 @@ export function FloatingPwaInstallButton() {
     };
   }, [showInstructionsModal, isInstalled]);
 
-  // Si la aplicación ya está instalada en el dispositivo (modo standalone), no mostrar
-  if (isInstalled) {
+  const matchedBranch = resolveActiveBranch(tenant, selectedBranchId);
+  const isPwaInstallPromptEnabled =
+    matchedBranch?.effectiveEnablePwaInstallPrompt ??
+    matchedBranch?.enablePwaInstallPromptOverride ??
+    tenant?.enablePwaInstallPrompt ??
+    true;
+
+  // Si la aplicación ya está instalada o el botón fue desactivado para el comercio/sucursal, no mostrar
+  if (isInstalled || !isPwaInstallPromptEnabled) {
     return null;
   }
 
   const brandName = tenant?.name || "el restaurante";
-  const matchedBranch =
+  const selectedMatchedBranch =
     selectedBranchId && tenant?.branches
       ? tenant.branches.find((b) => b.id === selectedBranchId)
       : null;
 
-  const appDisplayName = matchedBranch
-    ? `${brandName} (${matchedBranch.name})`
+  const appDisplayName = selectedMatchedBranch
+    ? `${brandName} (${selectedMatchedBranch.name})`
     : brandName;
 
   const handleInstallClick = async () => {
