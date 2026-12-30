@@ -1,5 +1,7 @@
 using System.Reflection;
 using System.Text.Json;
+using System.Text.Json.Serialization;
+using Delivery.Core.Domain.Enums;
 
 namespace Delivery.Core.Infrastructure.Persistence.Corpus;
 
@@ -14,8 +16,25 @@ public static class CorpusCatalogLoader
     {
         PropertyNameCaseInsensitive = true,
         ReadCommentHandling = JsonCommentHandling.Skip,
-        AllowTrailingCommas = true
+        AllowTrailingCommas = true,
+        Converters = { new JsonStringEnumConverter() }
     };
+
+    /// <summary>
+    /// Resuelve el modo comercial inicial de vitrina declarado en el corpus del comercio.
+    /// Si el corpus no existe o no especifica el campo, retorna el valor fallback.
+    /// </summary>
+    public static StorefrontMode ResolveStorefrontMode(
+        string tenantSlug,
+        StorefrontMode fallback = StorefrontMode.FullEcommerce)
+    {
+        var corpus = Load(tenantSlug);
+        if (corpus?.StorefrontMode is { } mode && Enum.IsDefined(mode))
+        {
+            return mode;
+        }
+        return fallback;
+    }
 
     public static TenantCatalogCorpus? Load(string tenantSlug)
     {

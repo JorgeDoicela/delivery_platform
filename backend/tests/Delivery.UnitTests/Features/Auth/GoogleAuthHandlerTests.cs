@@ -52,7 +52,7 @@ public class GoogleAuthHandlerTests
             .Returns(("raw.mock.refresh.token", "hash.mock.refresh.token", DateTime.UtcNow.AddDays(7)));
 
         var handler = new GoogleAuthHandler(context, mockTenantContext.Object, mockTokenValidator.Object, mockTokenProvider.Object);
-        var command = new GoogleAuthCommand("valid-google-id-token", "la-granjita");
+        var command = new GoogleAuthCommand("valid-google-id-token", "brasas-del-valle");
 
         // Act
         var result = await handler.Handle(command, CancellationToken.None);

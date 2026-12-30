@@ -40,7 +40,7 @@ public class EmailVerificationTests
         await using var context = new AppDbContext(CreateOptions());
         await DatabaseSeeder.SeedAsync(context);
 
-        var tenant = await context.Tenants.FirstAsync(t => t.Slug == "la-granjita");
+        var tenant = await context.Tenants.FirstAsync(t => t.Slug == "brasas-del-valle");
         var fakeTenantContext = new FakeTenantContext
         {
             TenantId = tenant.Id,
@@ -70,7 +70,7 @@ public class EmailVerificationTests
             Password: "Password123!",
             FullName: "Cliente Nuevo",
             Phone: "0991234567",
-            TenantSlug: "la-granjita");
+            TenantSlug: "brasas-del-valle");
 
         // Act
         var result = await handler.Handle(command);
@@ -257,7 +257,7 @@ public class EmailVerificationTests
         await using var context = new AppDbContext(CreateOptions());
         await DatabaseSeeder.SeedAsync(context);
 
-        var tenant = await context.Tenants.FirstAsync(t => t.Slug == "la-granjita");
+        var tenant = await context.Tenants.FirstAsync(t => t.Slug == "brasas-del-valle");
         var fakeTenantContext = new FakeTenantContext
         {
             TenantId = tenant.Id,
@@ -290,7 +290,7 @@ public class EmailVerificationTests
         var mockEmailQueue = new Mock<IBackgroundEmailQueue>();
         var handler = new ResendVerificationHandler(context, fakeTenantContext, mockEmailQueue.Object);
 
-        var request = new ResendVerificationRequest("reenvio@granjita.com", "la-granjita");
+        var request = new ResendVerificationRequest("reenvio@granjita.com", "brasas-del-valle");
 
         // Act
         var result = await handler.Handle(request);
@@ -322,7 +322,7 @@ public class EmailVerificationTests
         await using var context = new AppDbContext(CreateOptions());
         await DatabaseSeeder.SeedAsync(context);
 
-        var tenant = await context.Tenants.FirstAsync(t => t.Slug == "la-granjita");
+        var tenant = await context.Tenants.FirstAsync(t => t.Slug == "brasas-del-valle");
         var fakeTenantContext = new FakeTenantContext
         {
             TenantId = tenant.Id,
@@ -346,7 +346,7 @@ public class EmailVerificationTests
         var mockEmailQueue = new Mock<IBackgroundEmailQueue>();
         var handler = new ResendVerificationHandler(context, fakeTenantContext, mockEmailQueue.Object);
 
-        var request = new ResendVerificationRequest("ya_verificado@granjita.com", "la-granjita");
+        var request = new ResendVerificationRequest("ya_verificado@granjita.com", "brasas-del-valle");
 
         // Act
         var result = await handler.Handle(request);

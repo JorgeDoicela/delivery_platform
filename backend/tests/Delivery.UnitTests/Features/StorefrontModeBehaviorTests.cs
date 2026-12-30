@@ -4,6 +4,7 @@ using Delivery.Core.Domain.Common;
 using Delivery.Core.Domain.Entities;
 using Delivery.Core.Domain.Enums;
 using Delivery.Core.Infrastructure.Persistence;
+using Delivery.Core.Infrastructure.Persistence.Corpus;
 using Delivery.Features.Auth.GoogleAuth;
 using Delivery.Features.Auth.Register;
 using Delivery.Features.Common.Security;
@@ -246,5 +247,16 @@ public class StorefrontModeBehaviorTests
 
         result.IsFailure.Should().BeTrue();
         result.Error.Code.Should().Be("Auth.Forbidden.CustomerRegistrationDisabled");
+    }
+
+    [Fact]
+    public void CorpusCatalogLoader_ShouldResolveStorefrontModeFromCorpusJson()
+    {
+        CorpusCatalogLoader.ResolveStorefrontMode("la-granjita")
+            .Should().Be(StorefrontMode.WhatsAppCatalog);
+        CorpusCatalogLoader.ResolveStorefrontMode("brasas-del-valle")
+            .Should().Be(StorefrontMode.FullEcommerce);
+        CorpusCatalogLoader.ResolveStorefrontMode("inexistente")
+            .Should().Be(StorefrontMode.FullEcommerce);
     }
 }

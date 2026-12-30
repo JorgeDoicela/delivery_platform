@@ -1,5 +1,6 @@
 {
   "tenantSlug": "brasas-del-valle",
+  "storefrontMode": "FullEcommerce",
   "categories": [
     {
       "name": "Parrilladas",

@@ -1,5 +1,6 @@
 {
   "tenantSlug": "la-granjita",
+  "storefrontMode": "WhatsAppCatalog",
   "categories": [
     {
       "name": "Pollos",

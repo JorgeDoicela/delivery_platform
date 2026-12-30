@@ -46,8 +46,8 @@ describe("Dynamic Multi-Tenant PWA Manifest Handler", () => {
     expect(manifest.screenshots).toHaveLength(1);
     expect(manifest.screenshots[0].form_factor).toBe("wide");
     expect(manifest.screenshots[0].type).toBe("image/webp");
+    expect(manifest.shortcuts).toHaveLength(1);
     expect(manifest.shortcuts[0].url).toBe("/la-granjita/menu");
-    expect(manifest.shortcuts[1].url).toBe("/la-granjita/pedidos");
   });
 
   it("genera el manifest aislado para una sucursal especifica de un tenant", async () => {
@@ -85,6 +85,9 @@ describe("Dynamic Multi-Tenant PWA Manifest Handler", () => {
     expect(manifest.screenshots[0].form_factor).toBe("wide");
     expect(manifest.screenshots[0].src).toBe("/images/tenants/brasas-del-valle/banners/hero-combo-familiar.webp");
     expect(manifest.screenshots[0].type).toBe("image/webp");
+    expect(manifest.shortcuts).toHaveLength(2);
+    expect(manifest.shortcuts[0].url).toBe("/brasas-del-valle/menu");
+    expect(manifest.shortcuts[1].url).toBe("/brasas-del-valle/pedidos");
   });
 
   it("soporta subdominios multi-tenant ajustando scope y start_url a la raiz", async () => {
@@ -102,7 +105,7 @@ describe("Dynamic Multi-Tenant PWA Manifest Handler", () => {
     expect(manifest.start_url).toBe("/");
     expect(manifest.scope).toBe("/");
     expect(manifest.short_name).toBe("La Granjita");
+    expect(manifest.shortcuts).toHaveLength(1);
     expect(manifest.shortcuts[0].url).toBe("/menu");
-    expect(manifest.shortcuts[1].url).toBe("/pedidos");
   });
 });

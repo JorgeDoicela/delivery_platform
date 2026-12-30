@@ -72,6 +72,7 @@ En entornos de desarrollo local, las cuentas sembradas obtienen su contraseña a
 ### 4.1. Tenant Principal: La Granjita Asadero (`la-granjita`)
 * **Propuesta Gastronomica:** Asadero tradicional de pollos a la brasa y carnes al carbon en Quito.
 * **Plantilla Visual:** `asadero-clasico`
+* **Modo de Vitrina Inicial (`storefrontMode` en corpus):** `WhatsAppCatalog` (landing + catalogo interactivo con bolsa local y despacho estructurado a WhatsApp; sin login de clientes ni checkout web; modificable en vivo por `SuperAdmin` desde `/superadmin`).
 * **Colores de Marca:** Primario `#E4002B` (rojo vivo), Hover `#C40024`, Acento `#F59E0B` (ambar calido).
 * **Sucursal Activa:**
   1. `Guamaní` (Establecimiento SRI 001): Ubicada en Clodoveo Carrión, Sector Guamaní (Quito Sur) (`-0.332280, -78.557082`). Polígono GiST cubriendo el sur de Quito (Guamaní, Nueva Aurora, Ciudad Quitumbe). Capacidad de hornos configurada a 15 órdenes por ventana de 20 minutos.
@@ -79,6 +80,7 @@ En entornos de desarrollo local, las cuentas sembradas obtienen su contraseña a
 ### 4.2. Tenant Secundario: Brasas del Valle (`brasas-del-valle`)
 * **Propuesta Gastronomica:** Parrilla argentina gourmet y cortes Angus madurados.
 * **Plantilla Visual:** `steakhouse-gourmet`
+* **Modo de Vitrina Inicial (`storefrontMode` en corpus):** `FullEcommerce` (e-commerce completo con checkout, KDS, reparto y rastreo).
 * **Colores de Marca:** Primario `#047857` (verde esmeralda oscuro), Hover `#065F46`, Acento `#D97706`.
 * **Sucursal Activa:** `Matriz Cumbaya` (`-0.2014, -78.4312`). Poligono GiST cubriendo el Valle de Cumbaya y Tumbaco.
 * **Servicio en Mesa (`EnableDineIn = true`):** Habilitado por defecto con 10 mesas sembradas en zonas *Salon Principal*, *Terraza* y *VIP* y usuario mesero `mesero@brasasdelvalle.com`. En contraste, `la-granjita` mantiene `EnableDineIn = false` (ambos configurables por marca y sucursal desde la GUI).
@@ -112,6 +114,7 @@ Los catalogos oficiales residen en archivos JSON estructurados dentro de `backen
 ### 6.1. Estrategia de Carga Resiliente (`CorpusCatalogLoader.cs`)
 1. **Lectura Directa en Disco:** Busca el archivo en rutas relativas del proyecto para reflejar adiciones inmediatas de items en entornos locales de desarrollo.
 2. **Fallback a Recurso Embebido:** Si los archivos no estan presentes como archivos sueltos en el contenedor (como en entornos de produccion o pruebas unitarias aisladas), los lee directamente desde el ensamblado compilado `Delivery.Core.dll` mediante `GetManifestResourceStream`.
+3. **Resolucion de `storefrontMode` Inicial (`ResolveStorefrontMode`):** Si el JSON declara `storefrontMode` (`FullEcommerce`, `WhatsAppCatalog` o `LandingOnly`), el seeder lo aplica unicamente al crear `TenantSettings` por primera vez sin sobrescribir cambios posteriores hechos por `SuperAdmin`.
 
 ### 6.2. Script Operativo de Validacion de Corpus
 Para verificar la integridad de los JSON y la idempotencia de siembra:

@@ -5,6 +5,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { ScrollReveal } from "@/shared/components/ScrollReveal";
 import { useTenantRoutes } from "@/shared/lib/tenant-routing";
+import {
+  getStorefrontCapabilities,
+  resolveWhatsAppPhone,
+  buildDirectWhatsAppUrl,
+} from "@/features/tenant";
 import type { TenantLandingProps } from "@/features/tenant/landings/types";
 
 interface StoryBand {
@@ -12,6 +17,7 @@ interface StoryBand {
   title: string;
   description: string;
   ctaLabel: string;
+  externalHref?: string | null;
   imageSrc: string;
   imageAlt: string;
   enterFrom: "left" | "right";
@@ -141,12 +147,23 @@ function CinematicStoryBand({ band, menuHref }: CinematicStoryBandProps) {
                   : `opacity-0 ${textHiddenShift}`
               }`}
             >
-              <Link
-                href={menuHref}
-                className="inline-flex items-center justify-center min-h-[46px] px-8 py-3 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-display font-black text-sm sm:text-base uppercase tracking-wider shadow-xl transition-all active:scale-95 focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
-              >
-                {band.ctaLabel}
-              </Link>
+              {band.externalHref ? (
+                <a
+                  href={band.externalHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center min-h-[46px] px-8 py-3 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-display font-black text-sm sm:text-base uppercase tracking-wider shadow-xl transition-all active:scale-95 focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
+                >
+                  {band.ctaLabel}
+                </a>
+              ) : (
+                <Link
+                  href={menuHref}
+                  className="inline-flex items-center justify-center min-h-[46px] px-8 py-3 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white font-display font-black text-sm sm:text-base uppercase tracking-wider shadow-xl transition-all active:scale-95 focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
+                >
+                  {band.ctaLabel}
+                </Link>
+              )}
             </div>
           </div>
         </div>
@@ -157,6 +174,12 @@ function CinematicStoryBand({ band, menuHref }: CinematicStoryBandProps) {
 
 export function LaGranjitaStorySection({ tenant, activeBranch }: TenantLandingProps) {
   const routes = useTenantRoutes(tenant?.slug);
+  const capabilities = getStorefrontCapabilities(tenant?.storefrontMode);
+  const directWhatsAppUrl = buildDirectWhatsAppUrl({
+    phone: resolveWhatsAppPhone(activeBranch, tenant),
+    tenantName: tenant?.name,
+    branchName: (tenant?.branches?.length ?? 0) > 1 ? activeBranch?.name : null,
+  });
   const branchName = activeBranch?.name ?? "Guamaní";
   const scheduleLabel =
     activeBranch?.openingTime && activeBranch?.closingTime
@@ -188,7 +211,8 @@ export function LaGranjitaStorySection({ tenant, activeBranch }: TenantLandingPr
       id: "entrega-familiar",
       title: "DEL ASADERO A TU MESA",
       description: `Pide directo en ${branchName} sin intermediarios: para servirte en el local, retirar para llevar o recibir a domicilio de ${scheduleLabel}.`,
-      ctaLabel: "PEDIR AHORA",
+      ctaLabel: capabilities.isReadOnlyMenu && directWhatsAppUrl ? "PEDIR POR WHATSAPP" : "PEDIR AHORA",
+      externalHref: capabilities.isReadOnlyMenu ? directWhatsAppUrl : null,
       imageSrc: "/images/tenants/la-granjita/story/entrega-familiar.webp",
       imageAlt: "Pollo asado listo para compartir en familia en Ecuador",
       enterFrom: "left",

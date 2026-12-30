@@ -4,7 +4,10 @@ import React from "react";
 import { useTranslations } from "next-intl";
 import { Motorbike, Building2, ArrowRight } from "lucide-react";
 import { useCartStore } from "@/features/cart";
-import { useCurrentTenantQuery } from "@/features/tenant";
+import {
+  useCurrentTenantQuery,
+  getStorefrontCapabilities,
+} from "@/features/tenant";
 import { useIsMounted } from "@/shared/hooks/useIsMounted";
 
 export function OrderModeSelector() {
@@ -14,6 +17,11 @@ export function OrderModeSelector() {
   const deliveryType = isMounted ? rawDeliveryType : "delivery";
   const setDeliveryType = useCartStore((s) => s.setDeliveryType);
   const { data: tenant } = useCurrentTenantQuery();
+  const capabilities = getStorefrontCapabilities(tenant?.storefrontMode);
+
+  if (!capabilities.canOrderOnline) {
+    return null;
+  }
 
   const brandName = tenant?.name || t("restaurantFallback");
   const enableDelivery = tenant?.enableDelivery ?? true;

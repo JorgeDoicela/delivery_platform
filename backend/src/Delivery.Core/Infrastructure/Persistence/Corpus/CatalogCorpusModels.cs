@@ -1,3 +1,5 @@
+using Delivery.Core.Domain.Enums;
+
 namespace Delivery.Core.Infrastructure.Persistence.Corpus;
 
 /// <summary>
@@ -7,6 +9,13 @@ namespace Delivery.Core.Infrastructure.Persistence.Corpus;
 public sealed class TenantCatalogCorpus
 {
     public string TenantSlug { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Modo comercial inicial de la vitrina pública para entornos nuevos o siembra inicial.
+    /// No sobrescribe cambios posteriores realizados por SuperAdmin en bases de datos existentes.
+    /// </summary>
+    public StorefrontMode? StorefrontMode { get; set; }
+
     public List<CorpusCategory> Categories { get; set; } = new();
     public List<CorpusModifierGroup> ModifierGroups { get; set; } = new();
     public List<CorpusProduct> Products { get; set; } = new();

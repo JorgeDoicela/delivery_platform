@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Delivery.Core.Domain.Entities;
 using Delivery.Core.Domain.ValueObjects;
+using Delivery.Core.Infrastructure.Persistence.Corpus;
 using Microsoft.EntityFrameworkCore;
 using NetTopologySuite.Geometries;
 
@@ -232,6 +233,7 @@ public static partial class DatabaseSeeder
             {
                 TenantId = tenant.Id,
                 CustomDomain = "asaderolagranjita.com",
+                StorefrontMode = CorpusCatalogLoader.ResolveStorefrontMode("la-granjita"),
                 CurrencyCode = "USD",
                 SriEnvironment = "PRUEBAS",
                 BaseDeliveryFee = 1.50m,

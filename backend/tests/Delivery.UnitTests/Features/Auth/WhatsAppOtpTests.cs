@@ -130,7 +130,7 @@ public class WhatsAppOtpTests
             .Returns(("raw_refresh_test", "hash_refresh_test", DateTime.UtcNow.AddDays(7)));
 
         var handler = new VerifyWhatsAppOtpHandler(context, mockRedis.Object, mockHasher.Object, mockTokenProvider.Object);
-        var result = await handler.Handle(new VerifyWhatsAppOtpCommand("0998877665", "654321", "la-granjita"));
+        var result = await handler.Handle(new VerifyWhatsAppOtpCommand("0998877665", "654321", "brasas-del-valle"));
 
         result.IsSuccess.Should().BeTrue();
         result.Value.AccessToken.Should().Be("access_token_otp_test");
@@ -179,8 +179,8 @@ public class WhatsAppOtpTests
         await DatabaseSeeder.SeedAsync(context);
 
         var mockStore = new Mock<IWhatsAppAuthChallengeStore>();
-        mockStore.Setup(s => s.CreateChallengeAsync("la-granjita", It.IsAny<TimeSpan?>(), It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new WhatsAppAuthChallenge("chg_abc123", "K7M9P2", "pending", "la-granjita", null, null, DateTime.UtcNow));
+        mockStore.Setup(s => s.CreateChallengeAsync("brasas-del-valle", It.IsAny<TimeSpan?>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WhatsAppAuthChallenge("chg_abc123", "K7M9P2", "pending", "brasas-del-valle", null, null, DateTime.UtcNow));
 
         var config = new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?>
@@ -190,7 +190,7 @@ public class WhatsAppOtpTests
             .Build();
 
         var handler = new CreateWhatsAppChallengeHandler(context, mockStore.Object, config);
-        var result = await handler.Handle(new CreateWhatsAppChallengeCommand("la-granjita"));
+        var result = await handler.Handle(new CreateWhatsAppChallengeCommand("brasas-del-valle"));
 
         result.IsSuccess.Should().BeTrue();
         result.Value.ChallengeId.Should().Be("chg_abc123");
@@ -211,7 +211,7 @@ public class WhatsAppOtpTests
             "chg_verified",
             "K7M9P2",
             "verified",
-            "la-granjita",
+            "brasas-del-valle",
             "593991112233",
             "Carlos Perez",
             DateTime.UtcNow);
@@ -251,7 +251,7 @@ public class WhatsAppOtpTests
 
         var mockStore = new Mock<IWhatsAppAuthChallengeStore>();
         mockStore.Setup(s => s.ConsumeMagicLinkAsync("magic_tok_123", It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new WhatsAppMagicLinkPayload("593988776655", "Ana Lopez", "la-granjita", "/menu", DateTime.UtcNow));
+            .ReturnsAsync(new WhatsAppMagicLinkPayload("593988776655", "Ana Lopez", "brasas-del-valle", "/menu", DateTime.UtcNow));
 
         var mockHasher = new Mock<IPasswordHasher>();
         mockHasher.Setup(h => h.Hash(It.IsAny<string>())).Returns("hash_pwd");
@@ -263,7 +263,7 @@ public class WhatsAppOtpTests
             .Returns(("raw_refresh", "hash_refresh", DateTime.UtcNow.AddDays(7)));
 
         var handler = new ExchangeWhatsAppMagicLinkHandler(context, mockStore.Object, mockHasher.Object, mockTokenProvider.Object);
-        var result = await handler.Handle(new ExchangeWhatsAppMagicLinkCommand("magic_tok_123", "la-granjita"));
+        var result = await handler.Handle(new ExchangeWhatsAppMagicLinkCommand("magic_tok_123", "brasas-del-valle"));
 
         result.IsSuccess.Should().BeTrue();
         result.Value.AccessToken.Should().Be("access_magic_token");

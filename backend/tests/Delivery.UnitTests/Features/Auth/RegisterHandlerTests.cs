@@ -33,7 +33,7 @@ public class RegisterHandlerTests
         await using var context = new AppDbContext(CreateOptions(dbName));
         await DatabaseSeeder.SeedAsync(context);
 
-        var tenant = await context.Tenants.FirstAsync(t => t.Slug == "la-granjita");
+        var tenant = await context.Tenants.FirstAsync(t => t.Slug == "brasas-del-valle");
         var fakeTenantContext = new FakeTenantContext
         {
             TenantId = tenant.Id,
@@ -56,7 +56,7 @@ public class RegisterHandlerTests
             Password: "Password123!",
             FullName: "Maria Lopez",
             Phone: "0998877665",
-            TenantSlug: "la-granjita",
+            TenantSlug: "brasas-del-valle",
             IdentificationType: "CEDULA",
             IdentificationNumber: "1712345678");
 
@@ -90,7 +90,7 @@ public class RegisterHandlerTests
         await using var context = new AppDbContext(CreateOptions(dbName));
         await DatabaseSeeder.SeedAsync(context);
 
-        var tenant = await context.Tenants.FirstAsync(t => t.Slug == "la-granjita");
+        var tenant = await context.Tenants.FirstAsync(t => t.Slug == "brasas-del-valle");
         var fakeTenantContext = new FakeTenantContext
         {
             TenantId = tenant.Id,
@@ -132,7 +132,7 @@ public class RegisterHandlerTests
         await using var context = new AppDbContext(CreateOptions(dbName));
         await DatabaseSeeder.SeedAsync(context);
 
-        var tenant = await context.Tenants.FirstAsync(t => t.Slug == "la-granjita");
+        var tenant = await context.Tenants.FirstAsync(t => t.Slug == "brasas-del-valle");
         var fakeTenantContext = new FakeTenantContext
         {
             TenantId = tenant.Id,
@@ -150,7 +150,7 @@ public class RegisterHandlerTests
             Password: "Password123!",
             FullName: "Admin Duplicado",
             Phone: "0999999999",
-            TenantSlug: "la-granjita");
+            TenantSlug: "brasas-del-valle");
 
         var result = await handler.Handle(command);
 

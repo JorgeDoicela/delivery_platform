@@ -4,9 +4,10 @@ import {
   getApiClientTenantSlug,
   setApiClientTenantSlug,
 } from "@/shared/lib/api-client";
-import type {
-  PublicTenantSummaryDto,
-  TenantStorefrontConfigDto,
+import {
+  StorefrontMode,
+  type PublicTenantSummaryDto,
+  type TenantStorefrontConfigDto,
 } from "@/shared/types/api";
 
 export const FALLBACK_TENANT_CONFIGS: Record<string, TenantStorefrontConfigDto> = {
@@ -38,6 +39,7 @@ export const FALLBACK_TENANT_CONFIGS: Record<string, TenantStorefrontConfigDto> 
     allowCustomBilling: false,
     quickLinksEnabled: true,
     landingLayoutTemplate: "asadero-clasico",
+    storefrontMode: StorefrontMode.WhatsAppCatalog,
     bankDetails: {
       bankName: "Banco Pichincha",
       accountType: "Cuenta Corriente",
